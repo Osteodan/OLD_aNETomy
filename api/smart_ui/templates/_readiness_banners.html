@@ -1,0 +1,11 @@
+{% macro readiness_banners(readiness, blocca_attr=false) -%}
+{% if readiness and readiness.avvisi %}
+  {% for av in readiness.avvisi %}
+  <div class="banner {{ av.livello or 'warn' }}">
+    <strong>{{ av.titolo }}</strong><br/>
+    {{ av.messaggio }}
+    {% if av.azione %}<br/><span class="hint">{{ av.azione }}</span>{% endif %}
+  </div>
+  {% endfor %}
+{% endif %}
+{%- endmacro %}

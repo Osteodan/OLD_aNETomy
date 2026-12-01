@@ -1,0 +1,9 @@
+{# Deprecato: l’elenco verticale è stato sostituito dalla striscia orizzontale. #}
+{% set pcode = paziente_id or (paziente.id if paziente else none) or (timeline.paziente_id if timeline else none) %}
+{% set list_href = "/smart/sedute?paziente_id=" ~ ((pcode or '')|urlencode) %}
+{% set events = (timeline.events if timeline else []) or [] %}
+{% set next = (timeline.next_step if timeline else {}) or {} %}
+{% set selected_id = none %}
+{% if pcode and events %}
+  {% include "sedute_path_strip.html" %}
+{% endif %}

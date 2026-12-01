@@ -1,0 +1,20 @@
+﻿aNETomy / AI_Clinic â€” pacchetto deploy 20260816_1421
+=============================================
+
+Contenuto: codice aggiornato da aNETomy_2.1 (SENZA database, secrets, venv).
+
+Sul server (es. ~/MiniApp/AI_Clinic):
+1. Ferma i servizi (streamlit / gate / uvicorn).
+2. Backup obbligatorio di:
+   - data/*.db
+   - .streamlit/secrets.toml
+   - .env (se presente)
+   - consensi_firmati/, contratti_firmati/, backups/
+3. Sostituisci i file di CODICE con quelli di questo zip
+   (oppure estrai in cartella nuova e ricopia data/ + secrets dalla vecchia).
+4. NON sovrascrivere data/*.db ne secrets.toml con file di sviluppo.
+5. Se serve: nel venv del server â†’ pip install -r requirements.txt
+6. Riavvia i servizi.
+
+Copia locale precedente aggiornata anche in: C:\Users\sfeno\Desktop\aNETomy
+(data/ e secrets preservati).

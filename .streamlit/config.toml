@@ -1,0 +1,25 @@
+# Visualizzazione: layout WIDE fissato dall'app (app.py → Config.setup_page() → st.set_page_config(layout="wide")).
+# Non è configurabile da qui; l'app forza anche max-width:100% sull'area principale.
+# Tema: sfondo elegante, sidebar e area centrale più scure, contenuti in blocchi chiari.
+
+[theme]
+base = "light"
+primaryColor = "#005A6F"
+backgroundColor = "#002B49"
+secondaryBackgroundColor = "#003555"
+textColor = "#f8fafc"
+font = "sans serif"
+
+[browser]
+# Obbligatorio con server.address = 0.0.0.0: altrimenti Streamlit apre il browser su http://0.0.0.0:8502 (ERR_ADDRESS_INVALID).
+serverAddress = "localhost"
+
+[server]
+# Necessario per aprire l’app dal cellulare/tablet sulla stessa LAN (altrimenti Streamlit resta solo su localhost).
+# NON digitare http://0.0.0.0:8502 nel browser: usa http://localhost:8502 (stesso PC) o http://IP_LAN:8502 (es. 192.168.1.135).
+address = "0.0.0.0"
+enableXsrfProtection = true
+enableCORS = true
+maxUploadSize = 200  # Consente upload HRV/piu' pesanti (in MB)
+# Evita OSError [Errno 22] su Windows/OneDrive con il file watcher
+fileWatcherType = "none"

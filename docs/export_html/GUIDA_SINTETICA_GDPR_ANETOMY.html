@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guida sintetica GDPR - aNETomy</title>
+    <style>
+        @page { size: A4; margin: 2cm; }
+        body {
+            font-family: 'Segoe UI', 'Calibri', Arial, sans-serif;
+            line-height: 1.5;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            font-size: 10pt;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            page-break-after: avoid;
+            font-size: 20pt;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 22px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 5px;
+            page-break-after: avoid;
+            font-size: 14pt;
+        }
+        h3 {
+            color: #7f8c8d;
+            margin-top: 16px;
+            page-break-after: avoid;
+            font-size: 12pt;
+        }
+        h4 {
+            color: #95a5a6;
+            margin-top: 12px;
+            font-size: 11pt;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 12px 0;
+            page-break-inside: avoid;
+            font-size: 9pt;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) { background-color: #f8f9fa; }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 9pt;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 12px;
+            border-radius: 5px;
+            overflow-x: auto;
+            page-break-inside: avoid;
+            font-size: 8pt;
+            border: 1px solid #ddd;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            margin: 12px 0;
+            padding-left: 16px;
+            color: #555;
+        }
+        ul, ol { margin: 10px 0; padding-left: 28px; }
+        li { margin: 4px 0; }
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 20px 0;
+        }
+        strong { color: #2c3e50; font-weight: bold; }
+        a { color: #3498db; text-decoration: none; }
+        .page-break { page-break-before: always; }
+        @media print {
+            body { max-width: 100%; padding: 0; }
+            h1, h2, h3 { page-break-after: avoid; }
+            table, pre { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<h1>📋 GUIDA SINTETICA GDPR PER PROGETTO DI RICERCA</h1>
+<h2>Documentazione aNETomy Clinic AI - Progetto di Ricerca Scientifica</h2>
+<p><strong>Versione:</strong> 2.5 — Sintesi allineata al Manuale di Gestione Privacy v2.5 (ruolo Gemini come ETL cognitivo; validazione dati estratti prima di statistiche deterministiche)<br />
+<strong>Data:</strong> Maggio 2026<br />
+<strong>Sistema:</strong> aNETomy Clinic AI - The Anatomical Network APS<br />
+<strong>Tipo:</strong> Progetto di Ricerca Scientifica Pura (Fase 2 - Studio di Validazione Clinica Controllata)</p>
+<hr />
+<h2>🎯 FINALITÀ DELLA GUIDA</h2>
+<p>Fornire una panoramica chiara e sintetica del GDPR e della documentazione correlata per:</p>
+<ul>
+<li><strong>Responsabile Scientifico</strong> e <strong>Ricercatori</strong> (Titolare e Incaricati del trattamento)</li>
+<li><strong>Partecipanti alla Ricerca</strong> (Interessati - volontari con consenso informato)</li>
+<li><strong>Partner di Ricerca</strong> (Università di Firenze, FIFS)</li>
+<li><strong>Comitato Etico</strong> e <strong>Audit</strong></li>
+</ul>
+<hr />
+<h2>📚 I 7 PRINCIPI CHIAVE DEL GDPR (Art. 5)</h2>
+<h3>1. Liceità, correttezza, trasparenza ✅</h3>
+<p>I dati devono essere trattati in modo lecito, corretto e trasparente</p>
+<p><strong>Documento applicativo:</strong> Informativa Estesa (Art. 13)</p>
+<hr />
+<h3>2. Limitazione delle finalità 🎯</h3>
+<p>I dati raccolti per scopi specifici non possono essere riutilizzati in modo incompatibile</p>
+<p><strong>Documento applicativo:</strong> Integrazione Registro Trattamenti</p>
+<hr />
+<h3>3. Minimizzazione dei dati 📉</h3>
+<p>Solo i dati necessari per le finalità prestabilite</p>
+<p><strong>Documento applicativo:</strong> Algoritmo PrivacyAnonymizer</p>
+<hr />
+<h3>4. Esattezza ✔️</h3>
+<p>I dati devono essere accurati e aggiornati</p>
+<p><strong>Documento applicativo:</strong> Diritti Interessati (SOP)</p>
+<hr />
+<h3>5. Limitazione della conservazione ⏳</h3>
+<p>I dati conservati solo per il tempo necessario</p>
+<p><strong>Documento applicativo:</strong> Politiche di Conservazione</p>
+<hr />
+<h3>6. Integrità e riservatezza 🔒</h3>
+<p>Sicurezza dei dati contro trattamento non autorizzato</p>
+<p><strong>Documento applicativo:</strong> Misure di Sicurezza Tecniche</p>
+<hr />
+<h3>7. Responsabilizzazione (Accountability) 📝</h3>
+<p>Il Titolare deve dimostrare la conformità</p>
+<p><strong>Documento applicativo:</strong> Manuale Privacy completo</p>
+<hr />
+<h2>🏛️ RUOLI GDPR NELLA PIATTAFORMA (PROGETTO DI RICERCA)</h2>
+<table>
+<thead>
+<tr>
+<th>Ruolo</th>
+<th>Definizione GDPR</th>
+<th>Chi è in aNETomy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Titolare</strong></td>
+<td>Decide finalità e mezzi del trattamento</td>
+<td>The Anatomical Network APS (ente responsabile progetto di ricerca)</td>
+</tr>
+<tr>
+<td><strong>Responsabile Scientifico</strong></td>
+<td>Coordina il progetto di ricerca</td>
+<td>Daniele Della Posta (Presidente APS)</td>
+</tr>
+<tr>
+<td><strong>Responsabile</strong></td>
+<td>Tratta dati per conto del Titolare</td>
+<td>The Anatomical Network APS (infrastruttura tecnica)</td>
+</tr>
+<tr>
+<td><strong>Interessato</strong></td>
+<td>Persona cui si riferiscono i dati</td>
+<td>Partecipante alla ricerca (volontario con consenso informato)</td>
+</tr>
+<tr>
+<td><strong>Incaricato</strong></td>
+<td>Persona autorizzata dal Titolare/Responsabile</td>
+<td>Ricercatori Università di Firenze, Fisioterapisti FIFS, Soci co-sviluppatori</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>📄 DOCUMENTAZIONE GDPR - MAPPA CONCETTUALE</h2>
+<h3>📗 DOCUMENTO PRINCIPALE</h3>
+<p><strong>📘 MANUALE DI GESTIONE PRIVACY (v2.4 - Progetto di Ricerca + App Anagrafica)</strong></p>
+<pre><code>├── 📍 Scopo: Documentazione completa del sistema per progetto di ricerca
+├── 📍 Base Giuridica: Art. 24 GDPR (Responsabilizzazione) + Art. 9(2)(i) GDPR (Ricerca)
+├── 📍 Contiene:
+│   ├── Parte I: Progetto di Ricerca (Etica, Comitato Etico, Protocollo)
+│   ├── Parte II-IV: Requisiti standard GDPR adattati per ricerca
+│   ├── Parte V: Verifiche tecniche implementate
+│   ├── SOP: Procedure operative per ricerca
+│   ├── Registro Trattamenti (finalità ricerca scientifica)
+│   └── § 8.4.1: Adempimenti amministrativi (documenti incasso, Sistema TS, FSE, ricevute archiviate)
+└── 📍 Per chi: Responsabile Scientifico, Ricercatori, Comitato Etico, Audit, Professionista/titolare studio
+</code></pre>
+<p><strong>Nota (Aprile 2026):</strong> I partecipanti possono essere <strong>pazienti paganti</strong> dello studio: sussistono finalità <strong>obbligatorie</strong> di fatturazione e invio ai sistemi <strong>Tessera Sanitaria</strong> e <strong>FSE</strong> (ove applicabile), oltre alla finalità di <strong>ricerca</strong>. Non è una mera «burocrazia»: sono <strong>trattamenti distinti</strong> che devono comparire nel <strong>registro Art. 30</strong> (cfr. <strong>Manuale §18.9</strong> e <strong>§7.0</strong>) e nelle <strong>informative / consensi</strong> (Art. 13/14), separati dal percorso <strong>Comitato Etico</strong> quando attinente al protocollo. Il <strong>CE</strong> è in <strong>fase di individuazione</strong> per il disegno di studio (Manuale, intestazione). Dettaglio operativo App Anagrafica: <strong>Manuale § 8.4.1</strong>.</p>
+<hr />
+<h3>📕 REGISTRO DEI TRATTAMENTI (Art. 30)</h3>
+<p><strong>📙 INTEGRAZIONE AL REGISTRO</strong></p>
+<pre><code>├── 📍 Scopo: Documentare trattamento specifico AI
+├── 📍 Base Giuridica: Art. 30 GDPR
+├── 📍 Contiene:
+│   ├── Descrizione trattamento AI
+│   ├── Flusso anonimizzazione local-first
+│   ├── Modello BYOK (Bring Your Own Key)
+│   └── Misure sicurezza specifiche
+└── 📍 Per chi: Allegato al registro principale
+</code></pre>
+<hr />
+<h3>📘 NOMINA RESPONSABILE (Art. 28)</h3>
+<p><strong>📗 NOMINA A RESPONSABILE</strong></p>
+<pre><code>├── 📍 Scopo: Formalizzare rapporto Titolare-Responsabile
+├── 📍 Base Giuridica: Art. 28 GDPR
+├── 📍 Contiene:
+│   ├── Oggetto nomina
+│   ├── Obblighi Responsabile (APS)
+│   ├── Responsabilità Titolare (Medico)
+│   ├── Human-in-the-Loop obbligatorio
+│   └── Clausole di manleva
+└── 📍 Per chi: Da firmare da entrambe le parti
+</code></pre>
+<hr />
+<h3>📙 INFORMATIVA PARTECIPANTI ALLA RICERCA (Art. 13)</h3>
+<p><strong>📕 INFORMATIVA PER PARTECIPANTI</strong></p>
+<pre><code>├── 📍 Scopo: Informare il partecipante sul trattamento per ricerca
+├── 📍 Base Giuridica: Art. 13 GDPR + Protocollo Comitato Etico
+├── 📍 Contiene:
+│   ├── Finalità ricerca scientifica
+│   ├── Base giuridica (Art. 9(2)(i) + Art. 9(2)(a) GDPR)
+│   ├── Obiettivi del progetto di ricerca
+│   ├── Diritti partecipante (incluso ritiro dalla ricerca)
+│   ├── Flusso anonimizzazione AI
+│   ├── Human-in-the-Loop
+│   └── Contatti Responsabile Scientifico
+└── 📍 Per chi: Consegnare a ogni partecipante prima del consenso informato
+</code></pre>
+<hr />
+<h3>📒 CONSENSO INFORMATO PER RICERCA (Art. 9)</h3>
+<p><strong>📓 MODULO DI CONSENSO INFORMATO</strong></p>
+<pre><code>├── 📍 Scopo: Ottenere consenso informato per partecipazione alla ricerca
+├── 📍 Base Giuridica: Art. 9(2)(i) GDPR (ricerca) + Art. 9(2)(a) GDPR (consenso esplicito)
+├── 📍 Contiene:
+│   ├── Dati partecipante
+│   ├── Finalità ricerca scientifica (non commerciale)
+│   ├── Obiettivi misurabili del progetto (O1-O5)
+│   ├── Human-in-the-Loop
+│   ├── Zero-Persistence API Key
+│   ├── Base giuridica completa (Art. 6, 9, 22)
+│   ├── Diritto ritiro dalla ricerca
+│   └── Conservazione dati anonimizzati post-ricerca
+└── 📍 Per chi: Firma da ogni partecipante (conforme protocollo Comitato Etico)
+</code></pre>
+<hr />
+<h2>🔄 FLUSSO DOCUMENTALE OPERATIVO</h2>
+<h3>FASE 1: CONFIGURAZIONE INIZIALE</h3>
+<ol>
+<li><strong>📘 Manuale Privacy</strong> → Formazione personale</li>
+<li><strong>📗 Nomina Responsabile</strong> → Firma con APS</li>
+<li><strong>📙 Integrazione Registro</strong> → Aggiornamento registro</li>
+</ol>
+<hr />
+<h3>FASE 2: RECLUTAMENTO PARTECIPANTE</h3>
+<ol>
+<li><strong>📕 Informativa Partecipanti</strong> → Consegnare al potenziale partecipante</li>
+<li><strong>📓 Modulo Consenso Informato</strong> → Ottenere firma (conforme protocollo Comitato Etico)</li>
+<li><strong>📋 SOP-001</strong> → Registrare consenso nel sistema (con versione protocollo)</li>
+<li><strong>📋 SOP-005</strong> → Verificare criteri inclusione/esclusione</li>
+</ol>
+<hr />
+<h3>FASE 3: TRATTAMENTO IN CORSO (RICERCA)</h3>
+<ol>
+<li><strong>🔄 SOP-002</strong> → Anonimizzazione automatica (local-first)</li>
+<li><strong>🔄 SOP-003</strong> → Validazione obbligatoria ricercatore/fisioterapista</li>
+<li><strong>📊 Audit Log</strong> → Registrazione attività per conformità ricerca</li>
+<li><strong>📊 Raccolta Metriche</strong> → Dati per obiettivi O1-O5</li>
+</ol>
+<hr />
+<h3>FASE 4: GESTIONE DIRITTI E RITIRO</h3>
+<ol>
+<li><strong>📋 SOP diritti</strong> → Gestione richieste partecipanti</li>
+<li><strong>📋 SOP-007</strong> → Gestione ritiro partecipanti dalla ricerca</li>
+<li><strong>⚠️ SOP data breach</strong> → Gestione incidenti</li>
+<li><strong>🔄 Aggiornamenti</strong> → Manutenzione documentazione</li>
+<li><strong>📊 Report Comitato Etico</strong> → Report periodici sullo stato ricerca</li>
+</ol>
+<hr />
+<h2>🛡️ MISURE TECNICHE CHIAVE GDPR</h2>
+<h3>1. ANONIMIZZAZIONE LOCAL-FIRST 🔒</h3>
+<ul>
+<li><strong>📍 GDPR:</strong> Art. 25 (Privacy by Design)</li>
+<li><strong>📍 Documento:</strong> Manuale Parte V + Informativa</li>
+<li><strong>📍 Implementazione:</strong> PrivacyAnonymizer su VPS OVH Roubaix, Francia (UE)</li>
+<li><strong>📍 Perché:</strong> Dati de-identificati PRIMA di lasciare controllo UE</li>
+</ul>
+<hr />
+<h3>1a. GEMINI COME ETL COGNITIVO (NON DECISORE) 🧩</h3>
+<ul>
+<li><strong>📍 Ruolo:</strong> Il modello cloud <strong>non</strong> sostituisce il giudizio clinico; opera come <strong>motore di estrazione</strong> (<em>interruttore di linguaggio</em>): da linguaggio naturale del medico a <strong>dati strutturati</strong> (JSON / campi SOAP–ICD proposti).</li>
+<li><strong>📍 Binario locale:</strong> <strong>Algoritmi deterministici</strong> e moduli statistici dell’applicativo (score, simulazioni su grafo anatomico, ipotesi probabilistiche di diffusione ove implementate) elaborano i dati <strong>dopo</strong> normalizzazione e <strong>dopo</strong> validazione umana.</li>
+<li><strong>📍 Documento:</strong> Manuale §8.5.1a + SOP-003 (validazione <strong>dati estratti</strong>).</li>
+<li><strong>📍 Implementazione:</strong> <code>services/gemini_service.py</code> (chiamata Gemini) + validazione in <code>ui/dashboard.py</code> (checkbox e <code>validato_da_user_id</code>).</li>
+</ul>
+<hr />
+<h3>2. HUMAN-IN-THE-LOOP OBBLIGATORIO 👨‍⚕️</h3>
+<ul>
+<li><strong>📍 GDPR:</strong> Art. 22 (Decisioni automatizzate)</li>
+<li><strong>📍 Documento:</strong> SOP-003 + Tutti i documenti</li>
+<li><strong>📍 Implementazione:</strong> Casella validazione obbligatoria</li>
+<li><strong>📍 Perché:</strong> Garanzia controllo umano sui <strong>dati estratti</strong> prima che alimentino in modo esteso elaborazioni deterministiche e statistiche in piattaforma</li>
+</ul>
+<hr />
+<h3>3. API KEY E SEPARAZIONE DAL CONTENUTO CLINICO 🔑</h3>
+<ul>
+<li><strong>📍 GDPR:</strong> Art. 32 (Sicurezza del trattamento)</li>
+<li><strong>📍 Documento:</strong> Manuale <strong>§14.2</strong> e <strong>§26.1</strong> (BYOK: chiave nel profilo <code>utenti</code>; <strong>mai</strong> nelle tabelle <code>analisi</code> insieme al JSON clinico)</li>
+<li><strong>📍 Implementazione:</strong> chiave personale (BYOK) per chiamate Google; risposta AI salvata separatamente</li>
+<li><strong>📍 Perché:</strong> BYOK richiede persistenza della chiave sul profilo; il GDPR richiede di <strong>non mescolare</strong> credenziali e contenuto clinico nei medesimi record</li>
+</ul>
+<hr />
+<h3>4. BYOK (BRING YOUR OWN KEY) 🗝️</h3>
+<ul>
+<li><strong>📍 GDPR:</strong> Art. 28 / rapporti con fornitore cloud (processor)</li>
+<li><strong>📍 Documento:</strong> Manuale <strong>§14</strong>; <code>GUIDA_CONFIGURAZIONE_GOOGLE_CLOUD_GDPR.md</code> se presente</li>
+<li><strong>📍 Implementazione:</strong> API Key / progetto Google del titolare o dello studio; regione UE a carico del configuratore</li>
+<li><strong>📍 Perché:</strong> Controllo del configuratore sull’account cloud e separazione tra fornitore software (APS) e fornitore calcolo (Google)</li>
+</ul>
+<hr />
+<h2>📊 DIRITTI DEGLI INTERESSATI (PARTECIPANTI ALLA RICERCA)</h2>
+<table>
+<thead>
+<tr>
+<th>Diritto</th>
+<th>Articolo GDPR</th>
+<th>Documento di riferimento</th>
+<th>Note per Ricerca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Accesso</strong></td>
+<td>Art. 15</td>
+<td>Informativa + SOP diritti</td>
+<td>Applicabile</td>
+</tr>
+<tr>
+<td><strong>Rettifica</strong></td>
+<td>Art. 16</td>
+<td>SOP diritti</td>
+<td>Applicabile</td>
+</tr>
+<tr>
+<td><strong>Cancellazione</strong></td>
+<td>Art. 17</td>
+<td>SOP diritti</td>
+<td>Limitato: dati anonimizzati possono essere conservati se necessari per ricerca</td>
+</tr>
+<tr>
+<td><strong>Limitazione</strong></td>
+<td>Art. 18</td>
+<td>SOP diritti</td>
+<td>Applicabile</td>
+</tr>
+<tr>
+<td><strong>Portabilità</strong></td>
+<td>Art. 20</td>
+<td>SOP diritti (formati JSON/PDF)</td>
+<td>Applicabile ai dati forniti direttamente</td>
+</tr>
+<tr>
+<td><strong>Opposizione</strong></td>
+<td>Art. 21</td>
+<td>Informativa</td>
+<td>Non applicabile se trattamento necessario per ricerca (Art. 21(6))</td>
+</tr>
+<tr>
+<td><strong>Ritiro dalla Ricerca</strong></td>
+<td>Art. 7 + Protocollo</td>
+<td>Modulo Consenso Informato</td>
+<td>Diritto di ritirarsi in qualsiasi momento (SOP-007)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>⚠️ GESTIONE RISCHI E CONFORMITÀ</h2>
+<h3>DPIA (Data Protection Impact Assessment per Ricerca)</h3>
+<ul>
+<li><strong>📍 GDPR:</strong> Art. 35 (Valutazione d'impatto)</li>
+<li><strong>📍 Documento:</strong> Manuale Parte III - DPIA per Progetto di Ricerca</li>
+<li><strong>📍 Quando:</strong> Obbligatorio per AI su dati sanitari in contesto di ricerca</li>
+<li><strong>📍 Contenuto:</strong> Matrice rischi + mitigazioni specifiche per partecipanti alla ricerca</li>
+<li><strong>📍 Conformità:</strong> Protocollo di studio approvato dal Comitato Etico</li>
+</ul>
+<hr />
+<h3>DATA BREACH PROCEDURE</h3>
+<ul>
+<li><strong>📍 GDPR:</strong> Art. 33-34 (Notifica violazione)</li>
+<li><strong>📍 Documento:</strong> SOP-020 (Gestione Data Breach)</li>
+<li><strong>📍 Tempistiche:</strong> Notifica Garante entro 72h se rischio alto</li>
+</ul>
+<hr />
+<h3>AUDIT E VERIFICA</h3>
+<ul>
+<li><strong>📍 GDPR:</strong> Art. 24 (Responsabilizzazione)</li>
+<li><strong>📍 Documento:</strong> Manuale Parte V + Log audit</li>
+<li><strong>📍 Frequenza:</strong> Trimestrale tecnica, annuale completa</li>
+</ul>
+<hr />
+<h3>BACKUP E CONTINUITÀ (sintesi — dettaglio in Manuale §21.1)</h3>
+<ul>
+<li><strong>📍 Livelli:</strong> backup <strong>GPG</strong> sul server (VPS) con <strong>registry JSONL</strong> (hash); replica <strong>offsite</strong> su repository Git <strong>privato</strong> con <strong>solo</strong> artefatti cifrati (<code>.gpg</code>) + registry; backup da <strong>app</strong> (AES/Fernet, tabella <code>backup_log</code>).</li>
+<li><strong>📍 Controllo compliance repo offsite:</strong> verifica periodica che nell’indice Git non compaiano database/SQL in chiaro; esito anche visibile in app (pagina Backup per ruoli autorizzati) tramite file di stato; dettaglio operativo in <strong><code>docs/BACKUP_CRON_VPS.md</code></strong>.</li>
+<li><strong>📍 Privacy by design:</strong> disporre di job legacy che copiano <code>.db</code> in chiaro su Git è <strong>incompatibile</strong> con il modello attuale — vedi Manuale §21.1 e check-list crontab.</li>
+</ul>
+<hr />
+<h2>📅 CALENDARIO OBBLIGHI</h2>
+<h3>GIORNALIERO</h3>
+<ul>
+<li>✅ Verifica consensi prima elaborazione AI</li>
+<li>✅ Backup automatici (VPS GPG +, dove configurato, cron backup app cifrato)</li>
+<li>✅ Monitoraggio log sicurezza</li>
+</ul>
+<hr />
+<h3>MENSILE</h3>
+<ul>
+<li>🔄 Review log accessi e attività sospette</li>
+<li>🔄 Aggiornamenti sicurezza software</li>
+<li>🔄 Verifica backup</li>
+</ul>
+<hr />
+<h3>TRIMESTRALE</h3>
+<ul>
+<li>📊 Audit tecnico compliance</li>
+<li>📊 Review DPIA e rischi</li>
+<li>📊 Aggiornamento formazione personale</li>
+</ul>
+<hr />
+<h3>ANNUALE</h3>
+<ul>
+<li>🗓️ Review completa documentazione privacy</li>
+<li>🗓️ Aggiornamento manuale privacy</li>
+<li>🗓️ Test disaster recovery</li>
+<li>🗓️ Valutazione fornitori (Art. 28)</li>
+</ul>
+<hr />
+<h2>🎯 PUNTI CHIAVE PER IL RESPONSABILE SCIENTIFICO</h2>
+<h3>1. RESPONSABILITÀ PRINCIPALI 📝</h3>
+<ul>
+<li>✅ Rispettare rigorosamente il protocollo di studio approvato dal Comitato Etico</li>
+<li>✅ Ottenere consenso informato da ogni partecipante (conforme protocollo)</li>
+<li>✅ Configurare Data Residency EU su Google Cloud (se applicabile)</li>
+<li>✅ Validare OBBLIGATORIAMENTE tutti i risultati AI (human-in-the-loop)</li>
+<li>✅ Conservare dati identificativi per durata progetto + 5 anni (max)</li>
+<li>✅ Anonimizzare dati identificativi post-ricerca</li>
+<li>✅ Report periodici al Comitato Etico sullo stato della ricerca</li>
+</ul>
+<hr />
+<h3>2. DOCUMENTI DA CONSERVARE 🗄️</h3>
+<p><strong>Obbligatori:</strong><br />
+- Manuale Privacy (v2.4 - Progetto di Ricerca; dettaglio backup §21.1; §18.9 multi-finalità)<br />
+- Registro Trattamenti (finalità ricerca)<br />
+- Consensi Informati partecipanti (conforme protocollo Comitato Etico)<br />
+- Protocollo di Studio approvato<br />
+- Approvazione Comitato Etico</p>
+<p><strong>Operativi:</strong><br />
+- Informativa consegnata<br />
+- Log attività<br />
+- Backup</p>
+<p><strong>Contrattuali:</strong><br />
+- Nomina Responsabile<br />
+- Accordi fornitori</p>
+<hr />
+<h3>3. VERIFICHE PERIODICHE 🔍</h3>
+<ul>
+<li>☑️ Consensi informati partecipanti aggiornati e conformi protocollo</li>
+<li>☑️ Conformità al protocollo di studio approvato</li>
+<li>☑️ Configurazione Google Cloud corretta (EU region) - se applicabile</li>
+<li>☑️ Backup funzionanti e testati</li>
+<li>☑️ Ricercatori e personale formato su procedure privacy e ricerca</li>
+<li>☑️ Report periodici al Comitato Etico</li>
+<li>☑️ Raccolta metriche per obiettivi O1-O5</li>
+</ul>
+<hr />
+<h2>📞 IN CASO DI...</h2>
+<h3>AUDIT AUTORITÀ</h3>
+<ul>
+<li>Presentare Manuale Privacy completo</li>
+<li>Mostrare Registro Trattamenti aggiornato</li>
+<li>Dimostrare Consensi pazienti raccolti</li>
+<li>Illustrare Misure tecniche implementate</li>
+<li>Fornire Log audit delle attività</li>
+</ul>
+<hr />
+<h3>RICHIESTA PARTECIPANTE / RITIRO DALLA RICERCA</h3>
+<ul>
+<li>Verificare identità richiedente</li>
+<li>Applicare SOP diritti interessati (con limitazioni specifiche per ricerca)</li>
+<li>Applicare SOP-007 per gestione ritiro dalla ricerca</li>
+<li>Rispondere entro 30 giorni (60 se complesso)</li>
+<li>Documentare tutto (incluso motivo ritiro se fornito)</li>
+</ul>
+<hr />
+<h3>VIOLAZIONE DATI</h3>
+<ul>
+<li>Attivare SOP data breach</li>
+<li>Valutare rischio entro 72 ore</li>
+<li>Notificare Garante se rischio alto</li>
+<li>Comunicare interessati se necessario</li>
+</ul>
+<hr />
+<h2>✅ CHECKLIST CONFORMITÀ FINALE (PROGETTO DI RICERCA)</h2>
+<ul>
+<li>[ ] Documentazione completa e aggiornata (Manuale v2.4 - Progetto di Ricerca)</li>
+<li>[ ] Protocollo di Studio approvato dal Comitato Etico</li>
+<li>[ ] Consensi Informati per ricerca raccolti (conforme protocollo)</li>
+<li>[ ] Human-in-the-Loop implementato e verificato</li>
+<li>[ ] Anonimizzazione local-first funzionante</li>
+<li>[ ] Data Residency EU configurata su Google Cloud (se applicabile)</li>
+<li>[ ] Backup regolari e testati</li>
+<li>[ ] Ricercatori e personale formato su procedure GDPR e ricerca</li>
+<li>[ ] Audit log attivi e monitorati</li>
+<li>[ ] DPIA per Progetto di Ricerca completato e aggiornato</li>
+<li>[ ] Procedure incidenti pronte all'uso</li>
+<li>[ ] Report periodici al Comitato Etico</li>
+<li>[ ] Raccolta metriche per obiettivi O1-O5 in corso</li>
+<li>[ ] Verificata <strong>coerenza codice ↔ Manuale</strong> (<code>docs/CODE_PRIVACY_COHERENCE.md</code>, Manuale §27.0)</li>
+</ul>
+<hr />
+<h2>📌 NOTE FINALI</h2>
+<p>Questa guida sintetica rappresenta una <strong>mappa concettuale</strong> della documentazione GDPR del sistema aNETomy Clinic AI. </p>
+<p>Per dettagli completi, fare riferimento ai documenti specifici indicati:</p>
+<ul>
+<li><strong>Manuale di Gestione Privacy v2.4 (Progetto di Ricerca)</strong> - Documentazione completa (§21 backup / offsite / DR; §18.9 TS/FSE; §27.0 coerenza codice)</li>
+<li><strong><code>docs/CODE_PRIVACY_COHERENCE.md</code></strong> — Matrice affermazioni privacy ↔ file sorgente (manutenzione a ogni cambio rilevante)</li>
+<li><strong>Protocollo di Studio</strong> - Approvato dal Comitato Etico</li>
+<li><strong>Registro dei Trattamenti</strong> - Finalità ricerca scientifica</li>
+<li><strong>Nomina Responsabile Art. 28</strong> - Relazione Titolare-Responsabile</li>
+<li><strong>Informativa Partecipanti Art. 13</strong> - Informazione partecipanti alla ricerca</li>
+<li><strong>Modulo Consenso Informato Art. 9</strong> - Consenso per partecipazione alla ricerca</li>
+</ul>
+<hr />
+<p><strong>Versione:</strong> 2.4 — Sintesi allineata al Manuale v2.4<br />
+<strong>Data:</strong> Aprile 2026<br />
+<strong>Sistema:</strong> aNETomy Clinic AI - Progetto di Ricerca Scientifica<br />
+<strong>The Anatomical Network APS</strong><br />
+<strong>Responsabile Scientifico:</strong> Daniele Della Posta</p>
+</body>
+</html>

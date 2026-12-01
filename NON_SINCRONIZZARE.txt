@@ -1,0 +1,20 @@
+﻿Cartella pronta per aggiornamento VPS (solo codice + asset).
+
+CONTENUTO UTILE:
+- app.py, app_anagrafica.py, requirements.txt
+- api, application, clinical_dialogue_core, core, features, models,
+  reingegnerizzazione_v2, services, ui, templates, scripts
+- .streamlit/config.toml (+ secrets.toml.example)
+- data/ SOLO asset (classifications, ts_specs, gemini_pricing) — NESSUN .db
+- loghi, network.xlsx, tabelle master/OSIICS, mappature
+- docs + manuali GDPR
+- tools ridotti (setup chiave, check DB, launcher, backup encrypt)
+
+NON PRESENTE (e non va caricato):
+- data/*.db
+- .streamlit/secrets.toml
+- venv, tests, __pycache__
+- script di debug/eval/audit
+
+Sul server: sincronizza questi file di codice SENZA sovrascrivere
+data/*.db, secrets.toml, venv, backups, logs, consensi/contratti firmati.

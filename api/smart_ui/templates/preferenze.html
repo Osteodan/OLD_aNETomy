@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% set nav = "preferenze" %}
+{% block title %}Preferenze — aNETomy Smart{% endblock %}
+{% block content %}
+<div class="prefs-page">
+  <h1>Preferenze</h1>
+
+  {% if ok %}<div class="banner ok">{{ ok }}</div>{% endif %}
+  {% if error %}<div class="banner err">{{ error }}</div>{% endif %}
+
+  <div class="card prefs-account">
+    <h2>Account</h2>
+    <div class="prefs-grid">
+      <div class="prefs-chip">
+        <span class="prefs-k">Utente</span>
+        <span class="prefs-v">{{ user_profile.username if user_profile else user.username }}</span>
+      </div>
+      <div class="prefs-chip">
+        <span class="prefs-k">Ruolo</span>
+        <span class="prefs-v">{{ user_profile.ruolo if user_profile else "—" }}</span>
+      </div>
+      <div class="prefs-chip">
+        <span class="prefs-k">Piano</span>
+        <span class="prefs-v">{{ user_profile.piano if user_profile else "—" }}</span>
+      </div>
+      <div class="prefs-chip">
+        <span class="prefs-k">Accesso</span>
+        <span class="prefs-v">{{ user_profile.accesso if user_profile else "—" }}</span>
+      </div>
+    </div>
+    <a class="btn btn-secondary" href="/smart/apri/clinica?pagina=profilo">Apri il mio profilo</a>
+  </div>
+
+  <div class="card prefs-entry">
+    <h2>Ingresso dopo il login</h2>
+    <form method="post" action="/smart/preferenze" class="prefs-form">
+      {% for c in entry_choices %}
+      <label class="prefs-option{% if c.selected %} is-selected{% endif %}">
+        <input type="radio" name="entry_pref" value="{{ c.id }}" {% if c.selected %}checked{% endif %}/>
+        <span class="prefs-option-body">
+          <strong>{{ c.label }}</strong>
+          <span>{{ c.help }}</span>
+        </span>
+      </label>
+      {% endfor %}
+
+      <h2 style="margin-top:1.35rem">Dettatura cloud — adesione</h2>
+      <p class="hint" style="margin-top:0;text-align:left">
+        Opzionale. Adesione al servizio gestito da <strong>The Anatomical Network APS</strong>
+        (Google Cloud Speech-to-Text). Comporta una <strong>quota mensile aggiuntiva</strong>
+        (fatturazione offline / accordo APS — non è inclusa di default nel piano).
+        L’adesione sul profilo è <strong>indipendente</strong> dalla configurazione server GCP:
+        puoi attivarla/disattivarla anche senza contratto cloud.
+      </p>
+      <label class="prefs-option{% if dettatura_cloud_opt_in %} is-selected{% endif %}">
+        <input type="checkbox" name="dettatura_cloud_opt_in" value="1"
+          {% if dettatura_cloud_opt_in %}checked{% endif %}/>
+        <span class="prefs-option-body">
+          <strong>Adesione dettatura cloud APS (quota mensile)</strong>
+          <span>
+            Se attiva e il servizio è configurato sul server: microfono in Colloquio → backend APS → Google Cloud STT → testo.
+            Se il servizio cloud non è configurato: in Colloquio resta disponibile la dettatura locale (Web Speech).
+            Se disattiva con servizio cloud attivo: <strong>solo digita / incolla</strong>.
+          </span>
+        </span>
+      </label>
+      {% if dettatura_cloud_service_ok %}
+      <p class="hint" style="text-align:left;color:var(--ok, #1b7a3d)">
+        Servizio cloud configurato sul server
+        {% if dettatura_cloud_opt_in %}— con adesione attiva il microfono cloud è disponibile in Colloquio{% else %}— attiva l’adesione per usare il microfono cloud{% endif %}.
+      </p>
+      {% elif dettatura_adesione_pending_service %}
+      <p class="hint" style="text-align:left;color:#8a5a00">
+        Adesione cloud salvata. Servizio GCP non ancora attivo sul server
+        {% if dettatura_cloud_service_reason %}({{ dettatura_cloud_service_reason }}){% endif %}.
+        In Colloquio puoi già usare Dettatura locale (Web Speech); il mic cloud APS si attiverà quando GCP sarà abilitato.
+      </p>
+      {% else %}
+      <p class="hint" style="text-align:left;color:#8a5a00">
+        Servizio cloud non configurato sul server
+        {% if dettatura_cloud_service_reason %}({{ dettatura_cloud_service_reason }}){% endif %}.
+        In Colloquio è disponibile Dettatura locale (Web Speech). Puoi salvare l’adesione cloud per quando APS abiliterà GCP STT.
+      </p>
+      {% endif %}
+      {% if dettatura_cloud_usage and dettatura_cloud_usage.chunks %}
+      <p class="hint" style="text-align:left">
+        Uso mese {{ dettatura_cloud_usage.yyyymm }}:
+        {{ dettatura_cloud_usage.chunks }} chunk
+        ({{ dettatura_cloud_usage.bytes }} byte audio trascritti).
+      </p>
+      {% endif %}
+
+      <button type="submit" class="primary" style="margin-top:0.85rem">Salva preferenze</button>
+    </form>
+  </div>
+
+  <div class="actions">
+    <a class="btn btn-ghost" href="/smart/">← Torna alla Home</a>
+    <a class="btn btn-secondary" href="/smart/logout">Esci</a>
+  </div>
+</div>
+{% endblock %}

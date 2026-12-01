@@ -1,0 +1,291 @@
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+ANALISI SOAP
+Paziente: —
+Codice: P-DB11B9
+Codice fiscale: CCL**********01P
+Data colloquio: 16/07/2026 16:00
+Informazioni generali sulla prestazione
+• Tipo documento: Relazione/Referto (SOAP)
+• Setting e durata: Studio | 45 min
+• Specialista: Dr. Daniele Della Posta (Studio Osteodan)
+Metadati prestazione (FSE / documento clinico)
+• Tipo documento: Relazione/Referto (SOAP)
+• Data prestazione: 2026-07-16 16:00:00
+• Setting: Studio
+• Durata (minuti): 45
+• Tecniche / interventi: N/D
+• Strumenti: N/D
+• Obiettivi: N/D
+• Prossimi passi: Rivalutazione clinica nella settimana successiva, da concordare in base al miglioramento.,
+Mobilizzazione assistita degli arti inferiori (estensione e apertura del ginocchio, spinta del piede sul lettino),
+Tecniche di riduzione del carico sul sistema corporeo generale, Riequilibrio posturale senza manipolazioni dirette
+o aggressive
+• Anagrafica estesa nel referto PDF: No
+S — SOGGETTIVO (Anamnesi e sintomatologia)
+Motivo del consulto e sintomatologia attuale
+- I sintomi attuali includono una marcata sensazione di instabilità e "sballo", simile all'ubriachezza, con un
+percepito ritardo nella vista e una forte pressione alla testa, specialmente la sera. - Nelle scorse giornate sono
+ripresi fenomeni di formicolio diffuso e la paziente si sveglia con una sensazione di rigidità e stanchezza,
+descrivendo il sonno come non ristoratore. - Riferisce inoltre digrignamento dei denti (bruxismo) e una
+sensazione di gonfiore e oppressione addominale. - Occasionalmente si ripresentano fitte e indurimento al fianco
+destro, esiti di un trauma pregresso. - Da alcuni giorni avverte vibrazioni all'orecchio destro. - La paziente
+manifesta un'elevata sensibilità sensoriale, con fastidio a monitor, luci forti e movimenti veloci. - Riferisce inoltre
+dolore dorso-lombare riferito. - Parestesia/addormentamento della mano (anche notturno / a riposo). - Sonno
+non ristoratore, stanchezza al risveglio, rigidità al risveglio. - Episodio di sensazione di asfissia riferito (non
+ripetuto). Riferisce inoltre dolore cervicale intenso al risveglio / al mattino. Fastidio/dolore alla spalla destra.
+Storia clinica (anamnesi remota)
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+- Contestualmente, lamenta dolore cervicale, peggiorato circa dieci giorni fa a seguito di una manipolazione
+osteopatica
+Anamnesi patologica e comorbidità:
+- Nevrite diffusa pregressa (circa 20-30 anni fa)
+- Trauma cranico in età minore (caduta di testa, circa
+- Diagnosi pregressa di due protrusioni cervicali
+- Episodio di vertigini importanti
+- Seduta corrente: prosecuzione trattamento del quadro noto e valutazione di nuovi sintomi
+- Visita osteopatica (circa 10 giorni fa) con manipolazioni cervicali e esercizi posturali
+- Bruxismo con tentativo di bite in passato
+Fattori aggravanti
+- Manipolazione cervicale
+- Sollevamento peso
+- Consumo di alcol (dopo manipolazione)
+- Luci forti
+- Movimenti veloci
+- Stress
+Fattori allevianti
+- Nessuno esplicitamente menzionato per i sintomi attuali
+- Ma la respirazione diaframmatica è suggerita come potenziale alleviante
+RED FLAGS (segnali da verificare)
+• Neurologico · formicolio
+  Stato: in attesa · Gravità: alta
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale neurologico: «formicolio» emerso in anamnesi — verificare sequele e
+pertinenza rispetto al quadro attuale.
+  Passaggio nel colloquio: «…ista e una forte pressione alla testa, specialmente la sera. - Nelle scorse giornate
+sono ripresi fenomeni di formicolio diffuso e la paziente si sveglia con una sensazione di rigidità e stanchezza,
+descrivendo il sonno»
+  Azione raccomandata: Valutazione medica urgente
+• Neurologico · instabilità
+  Stato: in attesa · Gravità: alta
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale neurologico: «instabilità» emerso in anamnesi — verificare sequele e
+pertinenza rispetto al quadro attuale.
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+  Passaggio nel colloquio: «- I sintomi attuali includono una marcata sensazione di instabilità e "sballo", simile
+all'ubriachezza, con un percepito ritardo nella vista e una forte pressione alla testa, sp…»
+  Azione raccomandata: Valutazione medica urgente
+• Infettivo · calore
+  Stato: in attesa · Gravità: media
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale infettivo: «calore» emerso in anamnesi — verificare sequele e pertinenza
+rispetto al quadro attuale.
+  Azione raccomandata: Valutazione medica
+• Vascolare · freddo
+  Stato: in attesa · Gravità: media
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale vascolare: «freddo» emerso in anamnesi — verificare sequele e pertinenza
+rispetto al quadro attuale.
+  Azione raccomandata: Valutazione clinica prioritaria
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+O — OBIETTIVO (Esame obiettivo e segni)
+Limitazioni funzionali osservate in seduta
+- Non è stata osservata instabilità oggettiva durante la deambulazione iniziale.
+- Difficoltà a mantenere l'equilibrio, sensazione di instabilità, stanchezza al risveglio, ipersensibilità sensoriale.
+Segni clinici osservati
+Lombare: Tensione muscolare diffusa, dolorabilità alla palpazione lombosacrale e cervicale.
+Ginocchio: Riferisce che il ginocchio Tira tantissimo e durante l Estensione e la apertura della gamba.
+Spalla: Test di resistenza della spalla destra con pollice in basso: Alla spalla e test di resistenza della spalla
+destra con pollice in basso: Test di resistenza della spalla destra con pollice in basso: riferisce.
+Mobilità mandibolare: Apertura massima della bocca.
+Polso / mano: Test di sollevamento del braccio con mano sulla spalla destra: Test di sollevamento del braccio
+con mano sulla riferisce dolore e fastidio sopportabile.
+Rilevazioni strutturate (palpazione / strumenti)
+Note d'esame (testo — palpazione / test / pattern motorio)
+• Lombare: Tensione muscolare diffusa, dolorabilità alla palpazione lombosacrale e cervicale.
+• Ginocchio: Riferisce che il ginocchio Tira tantissimo e durante l Estensione e la apertura della gamba.
+• Spalla: Test di resistenza della spalla destra con pollice in basso: Alla spalla e test di resistenza della spalla
+destra con pollice in basso: Test di resistenza della spalla destra con pollice in basso: riferisce.
+• Mobilità mandibolare: Apertura massima della bocca.
+• Polso / mano: Test di sollevamento del braccio con mano sulla spalla destra: Test di sollevamento del braccio
+con mano sulla riferisce dolore e fastidio sopportabile.
+Disfunzioni somatiche (nodo / TART)
+• L1 (Modulo Costo-Toraco-Lombare) · Reg. ICD: Modulo Costo-Toraco-Lombare — Severità Tc: 1/3 (somma
+SDSS 1/12) — Stato rilevazione: Automatica
+• L2 (Modulo Costo-Toraco-Lombare) · Reg. ICD: Modulo Costo-Toraco-Lombare — Severità Tc: 1/3 (somma
+SDSS 1/12) — Stato rilevazione: Automatica
+• L3 (Modulo Costo-Toraco-Lombare) · Reg. ICD: Modulo Costo-Toraco-Lombare — Severità Tc: 1/3 (somma
+SDSS 1/12) — Stato rilevazione: Automatica
+• L4 (Modulo Costo-Toraco-Lombare) · Reg. ICD: Modulo Costo-Toraco-Lombare — Severità Tc: 1/3 (somma
+SDSS 1/12) — Stato rilevazione: Automatica
+• L5 (Modulo Costo-Toraco-Lombare) · Reg. ICD: Modulo Costo-Toraco-Lombare — Severità Tc: 1/3 (somma
+SDSS 1/12) — Stato rilevazione: Automatica
+• Sacro (Modulo Costo-Toraco-Lombare) · Reg. ICD: Modulo Costo-Toraco-Lombare — Severità Tc: 1/3 (TART
+T=0/A=0/R=0/Te=1 · somma SDSS 1/12) — Stato rilevazione: Automatica
+• Capsula articolare del ginocchio DX (Modulo Addomino-Pelvi-Crurale DX) · Reg. ICD: Modulo
+Addomino-Pelvi-Crurale DX — Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+• Capsula articolare del ginocchio SN (Modulo Addomino-Pelvi-Crurale SN) · Reg. ICD: Modulo
+Addomino-Pelvi-Crurale SN — Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+• Capsula articolare gleno-omerale DX (Modulo Scapolo-Palmare DX) · Reg. ICD: Modulo Scapolo-Palmare
+DX — Severità Tc: 2/3 (TART T=0/A=0/R=2/Te=0 · somma SDSS 2/12) — Stato rilevazione: Automatica
+• Capsula articolare temporomandibolare DX (Modulo Cranio-Facciale) · Reg. ICD: Modulo Cranio-Facciale
+— Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+• Capsula articolare temporomandibolare SN (Modulo Cranio-Facciale) · Reg. ICD: Modulo Cranio-Facciale
+— Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+Riscontri valutativi
+Fattori Rischio: Somatizzazione, stress
+A — VALUTAZIONE (Inquadramento clinico)
+1. Filo rosso — sintesi interpretativa
+Dolore alla spalla destra insorto dopo aver sollevato un peso, con risonanza magnetica di giugno 2024 che ha
+evidenziato tendinosi del sovraspinato e una piccola distrazione parcellare. Contestualmente, lamenta dolore
+cervicale, peggiorato circa dieci giorni fa a seguito di una manipolazione osteopatica. I sintomi attuali includono
+una marcata sensazione di instabilità e "sballo", simile all'ubriachezza, con un percepito ritardo nella vista e una
+forte pressione alla testa, specialmente la sera. Nelle scorse giornate sono ripresi fenomeni di formicolio diffuso
+e la paziente si sveglia con una sensazione di rigidità e stanchezza, descrivendo il sonno come non ristoratore.
+Segnala inoltre digrignamento dei denti (bruxismo) e una sensazione di gonfiore e oppressione addominale.
+Occasionalmente si ripresentano fitte e indurimento al fianco destro, esiti di un trauma pregresso. Da alcuni
+giorni avverte vibrazioni all'orecchio destro. La paziente manifesta un'elevata sensibilità sensoriale, con fastidio a
+monitor, luci forti e movimenti veloci. Nota anche dolore dorso-lombare riferito. Parestesia/addormentamento
+della mano (anche notturno / a riposo). Episodio di sensazione di asfissia riferito (non ripetuto).
+2. Snapshot rete anatomica
+Nodi con Tc≥1: 11. Pattern: Rigidità multi-distrettuale con focus su Modulo Costo-Toraco-Lombare, Modulo
+Cranio-Facciale. Moduli critici: Modulo Costo-Toraco-Lombare, Modulo Cranio-Facciale, Modulo
+Addomino-Pelvi-Crurale DX, Modulo Addomino-Pelvi-Crurale SN.
+3. Dinamica per sistemi funzionali
+Cefalico-cervicale / ATM
+— Reperto O: Mobilità mandibolare: Apertura massima della bocca.
+Assiale (dorsale-lombare-sacrale)
+— Trauma da caduta da cavallo sul fianco destro e coccige (marzo 2024, circa
+— * Trauma cranico in età minore (caduta di testa, circa 20 anni fa)
+— Circa 20 anni fa)
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+— Nevrite diffusa pregressa (circa 20-30 anni fa)
+Periferico superiore
+— Spalla: Test di resistenza della spalla destra con pollice in basso: Test di resistenza della spalla destra con
+pollice in basso: riferisce
+— Reperto O: Spalla: Test di resistenza della spalla destra con pollice in basso: Test di resistenza della spalla
+destra con pollice in basso:
+— Spalla: Limitazione funzionale in seduta — Spalla: Test di resistenza della spalla destra con pollice in basso:
+Test di resistenza della spa
+— La paziente riferisce dolore alla spalla destra insorto dopo aver sollevato un peso
+Periferico inferiore
+— Reperto O: Ginocchio: Riferisce che il ginocchio "tira tantissimo" durante l'estensione e l'apertura della
+gamba.
+4. Indicatori di carico clinico
+Intensità sintomi (VAS) 7.6/10 | Complessità sistemica (SCC) 71/100 | PHS 5.0/10 | Priorità Ridurre il carico sul
+sistema, ripristinare l'equilibrio, modulare l'attività vagale | Urgenza routine
+Certezza globale: basso. Prima visita o filoni clinici ancora da confermare al follow-up.
+Ipotesi di lavoro
+1. Squilibrio del sistema neurovegetativo con influenza sul senso dell'equilibrio
+2. Difficoltà di drenaggio venoso a livello cervicale
+3. Reattività in area trigeminale (correlata a bruxismo/denti)
+4. Sovraccarico del sistema corporeo che ha superato la soglia critica
+Appendice — mappatura problema_n (ricerca / Codici & VAS)
+• n.1: Spalla: Test di resistenza della spalla destra con pollice in basso: Test di resistenza della spalla destra con
+pollice in basso: riferisce "granch" (scricchiolio).
+• n.4: Reperto O: Mobilità mandibolare: Apertura massima della bocca.
+• n.5: Reperto O: Ginocchio: Riferisce che il ginocchio "tira tantissimo" durante l'estensione e l'apertura della
+gamba.
+• n.7: Trauma da caduta da cavallo sul fianco destro e coccige (marzo 2024, circa
+• n.8: * Trauma cranico in età minore (caduta di testa, circa 20 anni fa)
+• n.9: Circa 20 anni fa)
+Categorizzazione sintomi
+Persistenti
+— Alla spalla, la paziente riferisce dolore alla spalla destra insorto dopo aver sollevato un peso.
+Phs Fonte Seduta: default
+Livello Certezza Globale: basso
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+CLASSIFICAZIONE ICD-11 / ICF
+Conteggi: 8 totali · 5 seduta · 3 remoti. «Codici clinici» = solo seduta (attuali / clinicamente attivi); i pregressi a VAS 0 sono in «Anamnesi
+remota — codici». Non confrontare il solo blocco seduta col totale della pagina Codici. Nella sezione seduta i 5 codici sono raggruppati in 4
+blocchi per distretto (non è un elenco 1 riga = 1 codice).
+Codici clinici — seduta (5 di 8)
+Solo sintomi e rilievi della seduta attuale (5 voci). Non è l’elenco completo della pagina Codici. I 3 pregressi a VAS 0 sono sotto in Anamnesi
+remota — codici. Raggruppamento per distretto: 4 blocchi (più codici possono comparire sulla stessa riga).
+1–2. Rachide cervicale: b710: B710 — Mobilità articolare rachide cervicale sinistra (Cervicale: Riferisce
+sensazione di "tutta tirata" e "bruciore" a sinistra durante i movimenti) (Mobility of joint functions) (VAS 9.0/10) ·
+Tipo: Attuale; lamenta dolore cervicale (Cervical spine pain) (VAS 9.0/10) · Tipo: Attuale
+2. Spalla: B280 — Dolore alla palpazione spalla (spalla: riferisce dolore e fastidio sopportabile) (Sensation of
+pain) (VAS 3.5/10) · Tipo: Attuale
+3. ATM / mandibola: b710: B710 — Mobilità articolare atm / mandibola (Capsula articolare temporomandibolare
+DX; Capsula articolare temporomandibolare SN, Tc max 1) (Mobility of joint functions) (VAS N/D/10) · Tipo:
+Attuale
+4. Ginocchio: b710: B710 — Mobilità articolare ginocchio (Capsula articolare del ginocchio DX; Capsula
+articolare del ginocchio SN, Tc max 1) (Mobility of joint functions) (VAS N/D/10) · Tipo: Attuale
+Anamnesi remota — codici (3 di 8)
+Baseline / storia (tipo pregresso, VAS 0): 3 voci. Allineata a «Storia clinica (anamnesi remota)» in S; contesto anamnestico, non focus
+primario della seduta.
+6. Trauma da caduta da cavallo sul fianco destro e coccige (marzo 2024, circa · Tipo: Pregresso
+7. History of craniofacial trauma / concussion (Craniofacial trauma or concussion (history)) · Tipo: Pregresso
+8. Nevrite diffusa pregressa (circa 20-30 anni fa) · Tipo: Pregresso
+P — PIANO (Programma terapeutico)
+Interventi e indicazioni in seduta:
+• Mobilizzazione assistita degli arti inferiori (estensione e apertura del ginocchio, spinta del piede sul lettino) (per
+ginocchio).
+• Tecniche di riduzione del carico sul sistema corporeo generale.
+• Riequilibrio posturale senza manipolazioni dirette o aggressive.
+Terapie in corso (prescritte da altri / percorso già avviato):
+• Fisioterapia in corso (altro professionista / percorso già avviato).
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+Autocura domiciliaria:
+• Esercizi di respirazione diaframmatica con ritmo 4 secondi inspirazione e 6 secondi espirazione (o 7/11 se più
+efficace), da praticare più volte al giorno in posizione sdraiata o seduta
+• Esercizi di respirazione diaframmatica/costale
+Esami da prescrivere o richiedere:
+• Considerare l Acquisto di un cardiofrequenzimetro (es. garmin) per il monitoraggio della variabilità della
+frequenza cardiaca e la applicazione di tecniche di biofeedback per la rieducazione vagale
+Monitoraggio e follow-up:
+• Rivalutazione clinica nella settimana successiva, da concordare in base al miglioramento.
+Contatti dello studio
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it

@@ -1,0 +1,34 @@
+# Template per /etc/default/anetomy sulla VPS (systemd EnvironmentFile).
+# Copia sul server: sudo cp deploy/etc-default-anetomy.example /etc/default/anetomy
+# Poi: sudo systemctl restart anetomy-clinica.service anetomy-anagrafica.service anetomy-gate.service
+
+# URL pubblici HTTPS (Nginx termina TLS; niente 127.0.0.1 qui)
+GATE_LOGIN_URL=https://app.anetomy.net
+CLINICA_APP_URL=https://clinic.anetomy.net
+ANAGRAFICA_APP_URL=https://anagrafica.anetomy.net
+
+# Porte interne solo per systemd (localhost)
+GATE_PORT=8000
+CLINICA_STREAMLIT_PORT=8503
+ANAGRAFICA_STREAMLIT_PORT=8504
+
+GATE_CORS_ORIGINS=https://app.anetomy.net,https://clinic.anetomy.net,https://anagrafica.anetomy.net
+
+GATE_LOGIN_ANAGRAFICA=1
+
+CLINICA_LISTEN_HOST=127.0.0.1
+CLINICA_LISTEN_PORT=8503
+ANAGRAFICA_LISTEN_HOST=127.0.0.1
+ANAGRAFICA_LISTEN_PORT=8504
+
+# Pipeline analisi colloquio (IMPORTANTE)
+# 0 = default Step 1-first se c'è grezzo utilizzabile (qualità S)
+# 1 = Legacy direct grezzo→SOAP (veloce, 1 chiamata) — con grezzo Step 1 resta obbligatorio
+#     salvo override esplicito ANETOMY_LEGACY_DIRECT_FORCE=1
+ANETOMY_LEGACY_DIRECT_SOAP=0
+ANETOMY_LEGACY_DIRECT_FORCE=0
+ANETOMY_LEGACY_DIRECT_SOAP_CHAR_LIMIT=16000
+
+# Post-process (valgono anche in legacy): TART meno aggressivo
+ANETOMY_TART_SKIP_MASTER_TEXT_SCAN=1
+ANETOMY_TART_PREFER_SOAP_OBJECTIVE=1

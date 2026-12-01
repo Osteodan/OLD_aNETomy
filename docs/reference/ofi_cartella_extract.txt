@@ -1,0 +1,42 @@
+pages=3
+
+==== PAGE 1 ====
+Nome e cognome del Professionista:
+Titolare dello studio con sede in:
+Iscrizione Ordine n. :
+DATI DEL PAZIENTE
+Il/la sottoscritto/a
+Nato/a a 
+Residente
+MMG/ specialista di riferimento
+1Questo documento che può essere reso in formato analogico o digitale, va conservato per 10 anni dalla conclusione del rapporto professionale.
+Più analitica è la descrizione, maggiore sarà la possibilità di tutela nel caso di contenzioso. Ogni professionista può implementare questo modello
+/fac simile, in ragione della tipologia delle prestazioni professionali, degli ambiti di intervento, delle esigenze organizzative.
+Diagnosi medica e indicazioni cliniche per i quali il paziente richiede la ﬁsioterapia 
+FAC-SIMILE CARTELLA FISIOTERAPICA1
+DA COMPILARE SOLO in caso di mInori / interdetti / beneﬁciari di amm. di sostegno
+Il/la sottoscritto/a
+Nato/a a
+Genitore /Tutore/ Amministratore di sostegno di
+il
+il
+Anamnesi del paziente
+==== PAGE 2 ====
+1Questo documento che può essere reso in formato analogico o digitale, va conservato per 10 anni dalla conclusione del rapporto professionale.
+Più analitica è la descrizione, maggiore sarà la possibilità di tutela nel caso di contenzioso. Ogni professionista può implementare questo modello
+/fac simile, in ragione della tipologia delle prestazioni professionali, degli ambiti di intervento, delle esigenze organizzative.
+FAC-SIMILE CARTELLA FISIOTERAPICA1
+Valutazione ﬁsioterapica e diagnosi ﬁsioterapica
+Descrizione della documentazione sanitaria eventualmente esaminata
+Programmazione dell’intervento ﬁsioterapico
+Obiettivi del programma ﬁsioterapico
+==== PAGE 3 ====
+1Questo documento che può essere reso in formato analogico o digitale, va conservato per 10 anni dalla conclusione del rapporto professionale.
+Più analitica è la descrizione, maggiore sarà la possibilità di tutela nel caso di contenzioso. Ogni professionista può implementare questo modello
+/fac simile, in ragione della tipologia delle prestazioni professionali, degli ambiti di intervento, delle esigenze organizzative.
+FAC-SIMILE CARTELLA FISIOTERAPICA1
+data nome del ﬁsioterapista ﬁrma del ﬁsioterapista
+Esiti attesi e strategie di intervento ﬁsioterapico
+Diario ﬁsioterapico, risposte del paziente, valutazioni intermedie
+Valutazione ﬁsioterapica ﬁnale
+Eventuali indicazioni/osservazioni

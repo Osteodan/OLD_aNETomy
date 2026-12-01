@@ -1,0 +1,326 @@
+--- PAGE 1/8 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+ANALISI SOAP
+Paziente: —
+Codice: P-DB11B9
+Codice fiscale: CCL**********01P
+Data colloquio: 16/07/2026 16:00
+Informazioni generali sulla prestazione
+• Tipo documento: Relazione/Referto (SOAP)
+• Setting e durata: Studio | 45 min
+• Specialista: Dr. Daniele Della Posta (Studio Osteodan)
+Metadati prestazione (FSE / documento clinico)
+• Tipo documento: Relazione/Referto (SOAP)
+• Data prestazione: 2026-07-16 16:00:00
+• Setting: Studio
+• Durata (minuti): 45
+• Tecniche / interventi: N/D
+• Strumenti: N/D
+• Obiettivi: N/D
+• Prossimi passi: Aggiornamento sulla sintomatologia tra un paio di giorni. · Prossima seduta la settimana
+successiva per valutare i progressi e decidere i passi successivi., Mobilizzazione dolce della spalla destra,
+Esercizi di rinforzo per la spalla e la gamba, Consigli sulla gestione dell'attività vagale tramite respirazione
+• Anagrafica estesa nel referto PDF: No
+S — SOGGETTIVO (Anamnesi e sintomatologia)
+Motivo del consulto e sintomatologia attuale
+- La paziente riferisce una storia di nevrite diffusa iniziata in età universitaria, circa 20-30 anni fa, con
+problematiche a carico della cervicale e della spalla. - Attualmente, lamenta dolore alla spalla destra insorto
+sollevando un peso, con sospetta problematica pregressa. - Riferisce anche formicolio diffuso, sensazione di
+caldo/freddo, e una sensazione di rigidità al risveglio. - Attualmente, la sensazione è di instabilità interna più che
+vertigine vera e propria, associata ad ansia e malessere. - Ha anche problemi di masticazione e digrigna i denti,
+con indicazione a fare un bite. - Il sonno non è ristoratore, si sveglia stanca. - Ha avuto un episodio di risveglio
+traumatico con sensazione di asfissia e attacco di panico, ma non ricorda altri episodi simili. - Riferisce anche
+una sensazione di pressione alla testa, soprattutto la sera, che potrebbe dipendere dalla cervicale o da difficoltà
+di drenaggio venoso. - Ha notato fastidio alla luce forte e ai monitor. - Recentemente, ha avvertito vibrazioni
+all'orecchio destro. - Ha avuto un trauma al coccige/fianco destro cadendo da cavallo circa 2 anni fa, con fitte
+dolorose e indurimento, che ora si ripresentano occasionalmente. - Riferisce anche una sensazione di
+oppressione e gonfiore addominale. - Riferisce inoltre dolore dorso-lombare riferito. - Però non si sta
+ripristinando spontaneamente, quindi io vedo che c'hai le dolori sulle spalle la schiena. -
+Parestesia/addormentamento della mano (anche notturno / a riposo).
+
+--- PAGE 2/8 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+Storia clinica (anamnesi remota)
+- La risonanza magnetica della spalla destra ha evidenziato tendinosi del sovraspinato e piccola lesione
+parcellare
+- Cinque anni fa ha avuto un episodio di vertigini importanti
+- Con sensazione di mal di terra
+- Da circa 10 giorni, a seguito di una manipolazione cervicale effettuata da un osteopata, ha sviluppato sintomi
+vestibolari quali instabilità, sensazione di barcollamento, ritardo nella vista, pressione alla testa e sensazione di
+instabilità anche da sdraiata, descritta come essere ubriaca
+- Ma in quel caso era la stanza (altro centro)
+- Questi sintomi sono iniziati dopo aver esagerato con alcol e cibo, e sono persistiti nonostante il parere
+dell'osteopata che li attribuiva allo stress del trattamento cervicale
+Anamnesi patologica e comorbidità:
+- La paziente ha una storia di nevrite diffusa iniziata in età universitaria (20-30 anni fa)
+- Trauma cranico in età minore (caduta di testa) che sospetta essere l'origine di molti dei suoi problemi
+- Trauma da caduta da cavallo
+- Ha avuto un episodio di vertigini importanti: risolto con trattamento osteopatico
+- Ha subito l'estrazione di un dente del giudizio incluso con comunicazione oro-antrale
+- Ha sofferto di digrignamento/bruxismo con tentativo di bite
+Fattori aggravanti
+- Manipolazioni cervicali
+- Sollevare pesi
+- Sforzi fisici improvvisi
+- Alcol
+- Cibo in eccesso
+- Luci forti
+- Monitor
+- Sbalzi di temperatura
+- Rumori improvvisi
+- Stress
+Fattori allevianti
+- Riposo
+- Esercizi di respirazione
+RED FLAGS (segnali da verificare)
+• Neurologico · formicolio
+  Stato: in attesa · Gravità: alta
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+
+--- PAGE 3/8 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+  Motivo clinico: Possibile segnale neurologico: «formicolio» emerso in anamnesi — verificare sequele e
+pertinenza rispetto al quadro attuale.
+  Passaggio nel colloquio: «…dolore alla spalla destra insorto sollevando un peso, con sospetta problematica
+pregressa. - Riferisce anche formicolio diffuso, sensazione di caldo/freddo, e una sensazione di rigidità al
+risveglio. - Attualmente, la s»
+  Azione raccomandata: Valutazione medica urgente
+• Neurologico · instabilità
+  Stato: in attesa · Gravità: alta
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale neurologico: «instabilità» emerso in anamnesi — verificare sequele e
+pertinenza rispetto al quadro attuale.
+  Passaggio nel colloquio: «…uso, sensazione di caldo/freddo, e una sensazione di rigidità al risveglio. -
+Attualmente, la sensazione è di instabilità interna più che vertigine vera e propria, associata ad ansia e
+malessere. - Ha anche problemi.»
+  Azione raccomandata: Valutazione medica urgente
+• Infettivo · calore
+  Stato: in attesa · Gravità: media
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale infettivo: «calore» emerso in anamnesi — verificare sequele e pertinenza
+rispetto al quadro attuale.
+  Azione raccomandata: Valutazione medica
+• Vascolare · freddo
+  Stato: in attesa · Gravità: media
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale vascolare: «freddo» emerso in anamnesi — verificare sequele e pertinenza
+rispetto al quadro attuale.
+  Passaggio nel colloquio: «…vando un peso, con sospetta problematica pregressa. - Riferisce anche formicolio
+diffuso, sensazione di caldo/freddo, e una sensazione di rigidità al risveglio. - Attualmente, la sensazione è di
+instabilità interna più»
+  Azione raccomandata: Valutazione clinica prioritaria
+
+--- PAGE 4/8 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+O — OBIETTIVO (Esame obiettivo e segni)
+Limitazioni funzionali osservate in seduta
+- Cervicale: Alla spalla, verticalizzazione del rachide cervicale, possibile conflitto subacromiale alla spalla destra
+(leggero), reattività in area trigeminale, possibile distonia neurovegetativa con influenza sul senso dell'equilibrio,
+possibile attivazione vagale, Possibile distonia neurovegetativa con influenza sul senso dell, Equilibrio.
+- Cervicale: Possibile distonia neurovegetativa con influenza sul senso dell, Equilibrio.
+- Difficoltà a mantenere la posizione eretta con occhi chiusi, tendenza ad andare indietro.
+Segni clinici osservati
+Piede: Al piede, test di spinta del piede sul lettino con estensione della gamba: Test di spinta del piede sul lettino
+con estensione della gamba: riferito tiraggio intenso e test di spinta del piede sul lettino con estensione della
+gamba: Al piede.
+ATM / trigemino: Difficoltà di masticazione e reattività in area trigeminale destra alla spalla.
+Spalla: Test di resistenza alla pressione sulla spalla destra: riferito e (probabilmente crepitio o scroscio) e fastidio
+sopportabile e più marcato a destra e possibile conflitto subacromiale alla spalla destra (leggero) e test di
+resistenza alla pressione sulla spalla destra: Alla spalla.
+Arto superiore: Sollevamento del braccio sulla Sollevamento del braccio sulla riferito fastidio (lato?), ma non
+dolore intenso.
+Movimenti del capo e del collo: Riferito dolore e sensazione di tiraggio diffuso, bruciore e verticalizzazione del
+rachide cervicale destra.
+Orecchio: Sensazione di vibrazioni all'orecchio destro durante la seduta.
+Rilevazioni strutturate (palpazione / strumenti)
+Note d'esame (testo — palpazione / test / pattern motorio)
+• Piede: Al piede, test di spinta del piede sul lettino con estensione della gamba: Test di spinta del piede sul
+lettino con estensione della gamba: riferito tiraggio intenso e test di spinta del piede sul lettino con estensione
+della gamba: Al piede.
+• ATM / trigemino: Difficoltà di masticazione e reattività in area trigeminale destra alla spalla.
+• Spalla: Test di resistenza alla pressione sulla spalla destra: riferito e (probabilmente crepitio o scroscio) e
+fastidio sopportabile e più marcato a destra e possibile conflitto subacromiale alla spalla destra (leggero) e test di
+resistenza alla pressione sulla spalla destra: Alla spalla.
+• Arto superiore: Sollevamento del braccio sulla Sollevamento del braccio sulla riferito fastidio (lato?), ma non
+dolore intenso.
+• Movimenti del capo e del collo: Riferito dolore e sensazione di tiraggio diffuso, bruciore e verticalizzazione del
+rachide cervicale destra.
+• Orecchio: Sensazione di vibrazioni all'orecchio destro durante la seduta.
+Disfunzioni somatiche (nodo / TART)
+• Modulo Podalico-Crurale (Modulo Podalico-Crurale) · Reg. ICD: Modulo Podalico-Crurale — Severità Tc: 1/3
+(somma SDSS 1/12) — Stato rilevazione: Automatica
+
+--- PAGE 5/8 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+• Capsula articolare temporomandibolare DX (Modulo Cranio-Facciale) · Reg. ICD: Modulo Cranio-Facciale
+— Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+• Capsula articolare gleno-omerale DX (Modulo Scapolo-Palmare DX) · Reg. ICD: Modulo Scapolo-Palmare
+DX — Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+• Modulo Scapolo-Palmare DX (Modulo Scapolo-Palmare DX) · Reg. ICD: Modulo Scapolo-Palmare DX —
+Severità Tc: 1/3 (TART T=0/A=0/R=0/Te=1 · somma SDSS 1/12) — Stato rilevazione: Automatica
+• Modulo Scapolo-Palmare SN (Modulo Scapolo-Palmare SN) · Reg. ICD: Modulo Scapolo-Palmare SN —
+Severità Tc: 1/3 (TART T=0/A=0/R=0/Te=1 · somma SDSS 1/12) — Stato rilevazione: Automatica
+• Modulo Occipito-Cervico-Toracico (Modulo Occipito-Cervico-Toracico) · Reg. ICD: Modulo
+Occipito-Cervico-Toracico — Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+Riscontri valutativi
+Fattori Rischio: Storia di nevrite diffusa, trauma cranico in età minore, protrusioni cervicali, verticalizzazione
+cervicale, bruxismo, caduta da cavallo, estrazione dentale con complicanze, possibile distonia neurovegetativa
+A — VALUTAZIONE (Inquadramento clinico)
+1. Filo rosso — sintesi interpretativa
+Il quadro attuale riguarda e sono persistiti nonostante il parere dell'osteopata che li attribuiva allo stress del
+trattamento cervicale; Spalla: Test di resistenza alla pressione sulla spalla destra: riferito "granc" (probabilmente
+crepitio o scroscio) e fastidio dolore sopportabile; Spalla: Limitazione funzionale in seduta — Spalla: Test di
+resistenza alla pressione sulla spalla destra: riferito "grancgranc" (probabilmente crepitio o scroscio) e fastidio
+dolore sopportabile. In sintesi interpretativa: contesto di traumi cranio-facciali pregressi coerente con il distretto
+cervico-mandibolare attuale; rete somatica con 5 nodi Tc≥1 (pattern di rigidità segmentaria con focus su modulo
+scapolo-palmare dx, modulo podalico-crurale).
+2. Snapshot rete anatomica
+Nodi con Tc≥1: 6. Pattern: Pattern di rigidità segmentaria con focus su Modulo Scapolo-Palmare DX, Modulo
+Podalico-Crurale. Moduli critici: Modulo Scapolo-Palmare DX, Modulo Podalico-Crurale, Modulo Cranio-Facciale,
+Modulo Scapolo-Palmare SN.
+3. Dinamica per sistemi funzionali
+Cefalico-cervicale / ATM
+— e sono persistiti nonostante il parere dell'osteopata che li attribuiva allo stress del trattamento cervicale
+— Reperto O: ATM / trigemino: Difficoltà di masticazione e reattività in area trigeminale destra.
+Assiale (dorsale-lombare-sacrale)
+— Sacro: 2 anni fa
+— con interessamento del fianco/coccige
+
+--- PAGE 6/8 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+— Ha avuto un trauma cranico in età minore (caduta di testa) che sospetta essere l'origine di molti dei suoi
+problemi
+Pelvico-coxofemorale
+— Reperto O: Anca: Sensazione di instabilità interna
+Periferico superiore
+— Spalla: Test di resistenza alla pressione sulla spalla destra: riferito "granc" (probabilmente crepitio o scroscio)
+e fastidio dolore soppor
+— Spalla: Limitazione funzionale in seduta — Spalla: Test di resistenza alla pressione sulla spalla destra: riferito
+"grancgranc" (probabilmen
+— possibile conflitto subacromiale alla spalla destra (leggero)
+Periferico inferiore
+— Reperto O: Piede: Test di spinta del piede sul lettino con estensione della gamba: Test di spinta del piede sul
+lettino con estensione della
+4. Indicatori di carico clinico
+Intensità sintomi (VAS) 7.9/10 | Complessità sistemica (SCC) 72/100 | PHS 5.0/10 | Priorità Gestione
+dell'instabilità vestibolare e dei sintomi neurovegetativi, riduzione del carico posturale e del sovraccarico
+somatico | Urgenza routine
+Certezza globale: basso. Prima visita o filoni clinici ancora da confermare al follow-up.
+Ipotesi di lavoro
+1. Instabilità vestibolare secondaria a manipolazione cervicale
+2. Distonia neurovegetativa con possibile coinvolgimento del nervo vago
+3. Conflitto subacromiale spalla destra
+4. Sindrome da sovraccarico posturale con compensazioni multiple
+Appendice — mappatura problema_n (ricerca / Codici & VAS)
+• n.2: e sono persistiti nonostante il parere dell'osteopata che li attribuiva allo stress del trattamento cervicale
+• n.3: Spalla: Test di resistenza alla pressione sulla spalla destra: riferito "granc" (probabilmente crepitio o
+scroscio) e fastidio dolore sopportabile
+• n.5: Reperto O: Anca: Sensazione di instabilità interna
+• n.6: Reperto O: Piede: Test di spinta del piede sul lettino con estensione della gamba: Test di spinta del piede
+sul lettino con estensione della gamba: riferito tiraggio intenso.
+• n.7: Reperto O: ATM / trigemino: Difficoltà di masticazione e reattività in area trigeminale destra.
+• n.9: Sacro: 2 anni fa
+Categorizzazione sintomi
+Persistenti
+— E sono persistiti nonostante il parere dell'osteopata che li attribuiva allo stress del trattamento cervicale.
+
+--- PAGE 7/8 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+— Alla spalla, la risonanza magnetica dell'a spalla ha evidenziato tendinosi del sovraspinato e piccola lesione
+parcellare.
+Phs Fonte Seduta: default
+Livello Certezza Globale: basso
+CLASSIFICAZIONE ICD-11 / ICF
+Conteggi: 12 totali · 7 seduta · 5 remoti. «Codici clinici» = solo seduta (attuali / clinicamente attivi); i pregressi a VAS 0 sono in «Anamnesi
+remota — codici». Non confrontare il solo blocco seduta col totale della pagina Codici. Nella sezione seduta i 7 codici sono raggruppati in 5
+blocchi per distretto (non è un elenco 1 riga = 1 codice).
+Codici clinici — seduta (7 di 12)
+Solo sintomi e rilievi della seduta attuale (7 voci). Non è l’elenco completo della pagina Codici. I 5 pregressi a VAS 0 sono sotto in Anamnesi
+remota — codici. Raggruppamento per distretto: 5 blocchi (più codici possono comparire sulla stessa riga).
+1. Rachide cervicale: b710: B710 — Mobilità articolare rachide cervicale (Movimenti del capo e del collo: riferito
+dolore e sensazione di tiraggio diffuso, bruciore) (Mobility of joint functions) (VAS 9.0/10) · Tipo: Attuale
+2–3. Anca: B715 — Stabilità articolare anca (Anca: Sensazione di instabilità interna, come essere ubriaca,
+anche da sdraiata) (Stability of joint functions) (VAS 9.0/10) · Tipo: Attuale; si sveglia stanca (Cervical spine pain)
+(VAS 9.0/10) · Tipo: Attuale
+3–4. Spalla: B280 — Dolore alla palpazione spalla (Capsula articolare gleno-omerale DX, Tc max 1) (Sensation
+of pain) (VAS 3.5/10) · Tipo: Attuale; Tendinopatia (VAS N/D/10) · Tipo: Attuale
+4. Piede: b710: B710 — Limitazione funzionale piede (Modulo Podalico-Crurale, Tc max 1) (Mobility of joint
+functions) (VAS N/D/10) · Tipo: Attuale
+5. ATM / mandibola: b710: B710 — Limitazione funzionale atm / mandibola (Capsula articolare
+temporomandibolare DX, Tc max 1) (Mobility of joint functions) (VAS N/D/10) · Tipo: Attuale
+Anamnesi remota — codici (5 di 12)
+Baseline / storia (tipo pregresso, VAS 0): 5 voci. Allineata a «Storia clinica (anamnesi remota)» in S; contesto anamnestico, non focus
+primario della seduta.
+8. 2 anni fa, con interessamento del fianco/coccige, che ha causato fitte dolorose e indurimento · Tipo: Pregresso
+9. History of craniofacial trauma / concussion (Craniofacial trauma or concussion (history)) · Tipo: Pregresso
+10. 5 anni fa, risolto con trattamento osteopatico · Tipo: Pregresso
+11. La paziente ha una storia di nevrite diffusa iniziata in età universitaria (20-30 anni fa) · Tipo: Pregresso
+12. Trauma da caduta da cavallo · Tipo: Pregresso
+P — PIANO (Programma terapeutico)
+
+--- PAGE 8/8 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+Interventi e indicazioni in seduta:
+• Mobilizzazione dolce della spalla destra (per spalla).
+• Esercizi di rinforzo per la spalla e la gamba (per gamba).
+• Consigli sulla gestione dell'attività vagale tramite respirazione.
+Terapie in corso (prescritte da altri / percorso già avviato):
+• Fisioterapia in corso (altro professionista / percorso già avviato).
+Autocura domiciliaria:
+• Esercizi di respirazione diaframmatica con schema 4 secondi inspirazione, 6 secondi espirazione, da eseguire
+più volte al giorno in posizione sdraiata o seduta tranquilla
+• Continuare gli esercizi di respirazione come metodo per modulare l'attività vagale e favorire il rilassamento
+• Evitare di sovraccaricare il corpo con ulteriori impegni fisici o stressanti
+• Esercizi di respirazione diaframmatica/costale
+Esami da prescrivere o richiedere:
+• Valutazione specialistica per disturbi vestibolari, se i sintomi persistono
+• Approfondimento su disturbi neurovegetativi e attivazione vagale
+Monitoraggio e follow-up:
+• Aggiornamento sulla sintomatologia tra un paio di giorni.
+• Prossima seduta la settimana successiva per valutare i progressi e decidere i passi successivi.
+Contatti dello studio
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it

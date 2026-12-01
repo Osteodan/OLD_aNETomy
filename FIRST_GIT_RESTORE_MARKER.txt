@@ -1,0 +1,6 @@
+﻿FIRST_GIT_COPIA_RESTORE
+sha=0d7323a2c0f4c75fb93e63608b59e97d33043b5b
+branch=cursor/restore-first-git-3338
+restored_at=2026-10-18T00:05:00+02:00
+source=origin/anetomy-copia (first Desktop Copia upload to GitHub)
+note=Not origin/main tip 877cd01 (Jan 2026 pre-Copia GDPR tree). Not morning 1ffc6b4 (Motivo/browser experiments already present).

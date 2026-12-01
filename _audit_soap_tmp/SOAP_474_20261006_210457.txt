@@ -1,0 +1,122 @@
+===== PAGE 1 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+ANALISI SOAP
+Paziente: —
+Codice: P-69C43E
+Data colloquio: 29/08/2026 12:00
+Informazioni generali sulla prestazione
+• Tipo documento: Relazione/Referto (SOAP)
+• Setting e durata: Studio | 45 min
+• Specialista: Dr. Daniele Della Posta (Studio Osteodan)
+Metadati prestazione (FSE / documento clinico)
+• Tipo documento: Relazione/Referto (SOAP)
+• Data prestazione: 2026-08-29 12:00:00
+• Setting: Studio
+• Durata (minuti): 45
+• Tecniche / interventi: Scarico Allostatico Osteo Mio Fasciale (metodo KNT), Onde d'urto (EMS)
+• Strumenti: N/D
+• Obiettivi: N/D
+• Prossimi passi: Evoluzione sintomi motivo di consulto e tolleranza alle attività quotidiane. · Risposta a
+trattamento/ esercizi concordati in seduta. · In seduta successiva: mobilità distretti limitati e sintomi notturni.,
+Mobilizzazione della spalla sinistra tramite tecniche KNT, Applicazione di onde d'urto alla spalla sinistra,
+Trattamento manuale della muscolatura scapolare sinistra (sottoscapolare, medio scapolare, infrascapolare,
+soprascapolare), Onde d'urto indicato in seduta
+• Anagrafica estesa nel referto PDF: No
+S — SOGGETTIVO (Anamnesi e sintomatologia)
+Motivo del consulto e sintomatologia attuale
+Oggi ho visitato. Appare una componente degenerativa della muscolatura della cuffia dei rotatori, ma anche una
+sofferenza dello spazio subacromiale. A fine seduta sembrerebbe avere un leggero beneficio dal trattamento.
+Riferisce inoltre fastidio/dolore alla spalla sinistra. Percorso di cure già intrapreso: RM.
+Storia clinica (anamnesi remota)
+- Il problema alla spalla sinistra è presente da oltre un mese
+Fattori allevianti
+- A fine seduta sembrerebbe avere un leggero beneficio dal trattamento
+
+===== PAGE 2 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+O — OBIETTIVO (Esame obiettivo e segni)
+Segni clinici osservati
+Spalla sinistra: La mobilizzazione della spalla sinistra è risultata molto dolente.
+Arto superiore: In alcune traiettorie del braccio sinistro.
+Mano destra: I test di valutazione sono risultati molto positivi, in particolare all'elevazione del braccio sinistro con
+la mano destra apposta sulla spalla sinistra.
+Rilevazioni strutturate (palpazione / strumenti)
+Note d'esame (testo — palpazione / test / pattern motorio)
+• Spalla sinistra: La mobilizzazione della spalla sinistra è risultata molto dolente.
+• Arto superiore: In alcune traiettorie del braccio sinistro.
+• Mano destra: I test di valutazione sono risultati molto positivi, in particolare all'elevazione del braccio sinistro
+con la mano destra apposta sulla spalla sinistra.
+Disfunzioni somatiche (nodo / TART)
+• Capsula articolare gleno-omerale SN (Modulo Scapolo-Palmare SN) · Reg. ICD: Modulo Scapolo-Palmare
+SN — Severità Tc: 2/3 (TART T=0/A=0/R=0/Te=2 · somma SDSS 2/12) — Stato rilevazione: Automatica
+• Modulo Scapolo-Palmare SN (Modulo Scapolo-Palmare SN) · Reg. ICD: Modulo Scapolo-Palmare SN —
+Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+• Modulo Scapolo-Palmare DX (Modulo Scapolo-Palmare DX) · Reg. ICD: Modulo Scapolo-Palmare DX —
+Severità Tc: 2/3 (TART T=0/A=0/R=2/Te=0 · somma SDSS 2/12) — Stato rilevazione: Automatica
+A — VALUTAZIONE (Inquadramento clinico)
+1. Filo rosso — sintesi interpretativa
+Quadro di accesso: oggi ho visitato. Appare una componente degenerativa della muscolatura della cuffia dei
+rotatori, ma anche una sofferenza dello spazio subacromiale. In concomitante riferisce fastidio/dolore alla spalla
+sinistra. In sintesi interpretativa: percorso di cure già intrapreso (imaging); all'esame obiettivo reperti su spalla e
+arto superiore (mano/parestesie); Dolore spalla sinistra correlato a degenerazione cuffia rotatori e conflitto
+subacromiale. La mobilizzazione limitata e dolente suggerisce infiammazione o disfunzione meccanica locale.
+Classificazione ICD/ICF: 2 voci in codifica.
+Appendice — mappatura problema_n (ricerca / Codici & VAS)
+• n.1: Componente degenerativa della muscolatura della cuffia dei rotatori della spalla sinistra
+Categorizzazione sintomi
+
+===== PAGE 3 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+Phs Fonte Seduta: default
+Livello Certezza Globale: basso
+CLASSIFICAZIONE ICD-11 / ICF
+Conteggi: 1 totali · 1 seduta · 0 remoti. «Codici clinici» = solo seduta (attuali / clinicamente attivi); i pregressi a VAS 0 sono in «Anamnesi
+remota — codici». Non confrontare il solo blocco seduta col totale della pagina Codici.
+Codici clinici — seduta (1 di 1)
+Solo sintomi e rilievi della seduta attuale (1 voci). Non è l’elenco completo della pagina Codici.
+1. Spalla: B710 — Limitazione funzionale spalla (Modulo Scapolo-Palmare SN, Tc max 1) (destra) (Mobility of
+joint functions) (VAS N/D/10) · Tipo: Attuale
+P — PIANO (Programma terapeutico)
+Interventi e indicazioni in seduta:
+• Mobilizzazione della spalla sinistra tramite tecniche KNT (per spalla).
+• Applicazione di onde d'urto alla spalla sinistra (per spalla).
+• Trattamento manuale della muscolatura scapolare sinistra (sottoscapolare, medio scapolare, infrascapolare,
+soprascapolare).
+• Onde d'urto indicato in seduta.
+Monitoraggio e follow-up:
+• Evoluzione sintomi motivo di consulto e tolleranza alle attività quotidiane.
+• Risposta a trattamento/ esercizi concordati in seduta.
+• In seduta successiva: mobilità distretti limitati e sintomi notturni.
+I PRESCRIZIONE FISIOTERAPICA
+Terapie prescritte (questa seduta):
+I Scarico Allostatico Osteo Mio Fasciale (metodo KNT)
+I Onde d'urto (EMS)
+Contatti dello studio
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+
+===== PAGE 4 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it

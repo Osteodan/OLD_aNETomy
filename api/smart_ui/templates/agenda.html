@@ -1,0 +1,2202 @@
+{% extends "base.html" %}
+{% set nav = "agenda" %}
+{% block title %}Agenda — aNETomy Smart{% endblock %}
+{% block head %}
+<style>
+  .agenda-page { margin: 0 0 4.25rem; }
+  .agenda-page h1 { margin: 0 0 0.2rem; font-size: 1.22rem; line-height: 1.2; }
+  .agenda-day-nav {
+    display: grid;
+    grid-template-columns: 2.35rem 1fr 2.35rem;
+    gap: 0.3rem;
+    align-items: center;
+    margin: 0 0 0.3rem;
+  }
+  /* Prev/next only — not nested .agenda-oggi (that was stacking a second tall chip). */
+  .agenda-day-nav > a {
+    min-height: 2rem;
+    height: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: rgba(15, 23, 42, 0.88);
+    color: var(--text);
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .agenda-day-nav > a:active { border-color: var(--accent); }
+  .agenda-day-center {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2rem;
+    height: 2rem;
+    padding: 0 0.45rem;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: rgba(15, 23, 42, 0.88);
+  }
+  .agenda-day-center input[type="date"] {
+    width: auto;
+    max-width: 9.5rem;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-align: center;
+    min-height: 0;
+    height: 1.5rem;
+    line-height: 1.5rem;
+    padding: 0;
+  }
+  .agenda-day-center .agenda-oggi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-height: 0;
+    height: 1.45rem;
+    padding: 0 0.55rem;
+    border-radius: 999px;
+    border: 1px solid rgba(32, 201, 151, 0.4);
+    background: transparent;
+    color: #6ee7b7;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+  }
+  .agenda-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+  .agenda-row {
+    display: grid;
+    grid-template-columns: 4.2rem 1fr;
+    gap: 0.75rem;
+    align-items: center;
+    min-height: var(--touch);
+    padding: 0.7rem 0.85rem;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: rgba(15, 23, 42, 0.92);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .agenda-row.agenda-pick { grid-template-columns: 1fr; }
+  .agenda-row.agenda-free {
+    border-style: dashed;
+    border-color: rgba(148, 163, 184, 0.28);
+    background: transparent;
+    min-height: 2.6rem;
+    padding: 0.45rem 0.75rem;
+    opacity: 0.92;
+  }
+  .agenda-row.agenda-free .agenda-time { color: var(--muted); font-weight: 650; font-size: 0.92rem; }
+  .agenda-row.agenda-free .agenda-who { font-weight: 550; color: var(--muted); font-size: 0.9rem; }
+  .agenda-row.agenda-free .agenda-meta { display: none; }
+  .agenda-row.agenda-busy {
+    border-color: rgba(148, 163, 184, 0.28);
+    border-left: none;
+    box-shadow: inset 5px 0 0 var(--appt-color, #94a3b8);
+  }
+  .agenda-row.agenda-pausa {
+    border-style: dashed;
+    border-color: rgba(251, 191, 36, 0.28);
+    background: transparent;
+    box-shadow: inset 4px 0 0 rgba(245, 158, 11, 0.65);
+    cursor: default;
+    pointer-events: none;
+    min-height: 2.35rem;
+    padding: 0.4rem 0.75rem;
+    opacity: 0.9;
+  }
+  .agenda-row.agenda-pausa .agenda-time { color: #d4a017; font-size: 0.88rem; }
+  .agenda-row.agenda-pausa .agenda-who { color: var(--muted); font-weight: 550; font-size: 0.88rem; }
+  .agenda-row.agenda-pausa .agenda-meta { display: none; }
+  .agenda-day-empty {
+    text-align: center;
+    padding: 0.45rem 0.65rem 0.2rem;
+  }
+  .agenda-day-empty p { margin: 0 0 0.35rem; color: var(--muted); font-size: 0.88rem; }
+  .agenda-day-empty-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .agenda-free-slots-details {
+    margin: 0 0 0.45rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.55);
+    overflow: hidden;
+  }
+  .agenda-free-slots-details > summary {
+    list-style: none;
+    cursor: pointer;
+    min-height: 2.5rem;
+    display: flex;
+    align-items: center;
+    padding: 0 0.75rem;
+    font-weight: 650;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .agenda-free-slots-details > summary::-webkit-details-marker { display: none; }
+  .agenda-free-slots-details[open] > summary { color: #6ee7b7; border-bottom: 1px solid var(--line); }
+  .agenda-free-slots-body { padding: 0.45rem; }
+  .agenda-free-hint {
+    margin: 0 0 0.55rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .agenda-slot-inizi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr));
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .agenda-slot-inizi-grid a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--touch);
+    padding: 0.35rem 0.4rem;
+    border-radius: 10px;
+    border: 1px solid rgba(110, 231, 183, 0.35);
+    background: rgba(32, 201, 151, 0.12);
+    color: #ecfdf5;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+  .agenda-slot-inizi-grid a:active { transform: scale(0.98); }
+  .agenda-date-human {
+    display: block;
+    margin: 0.15rem 0 0.45rem;
+    font-size: 0.92rem;
+    font-weight: 650;
+    color: #6ee7b7;
+  }
+  /* Teal «Oggi · gio …» duplicate under the date nav was removed (single-row nav). */
+  .agenda-date-pick { margin: 0 0 0.35rem; }
+  .agenda-date-nav-row {
+    display: grid;
+    grid-template-columns: 2.75rem 1fr 2.75rem;
+    gap: 0.35rem;
+    align-items: stretch;
+  }
+  .agenda-date-step {
+    min-height: var(--touch);
+    min-width: 2.75rem;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: rgba(15, 23, 42, 0.85);
+    color: var(--text);
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+  }
+  .agenda-date-step:active { border-color: rgba(32, 201, 151, 0.55); color: #6ee7b7; }
+  .agenda-date-strip {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    padding: 0.15rem 0.1rem;
+    scrollbar-width: thin;
+  }
+  .agenda-date-chip {
+    flex: 0 0 auto;
+    scroll-snap-align: center;
+    min-height: var(--touch);
+    min-width: 4.6rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: rgba(15, 23, 42, 0.75);
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .agenda-date-chip .d2 {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    opacity: 0.85;
+    margin-top: 0.1rem;
+  }
+  .agenda-date-chip.is-on {
+    border-color: rgba(32, 201, 151, 0.7);
+    background: rgba(32, 201, 151, 0.18);
+    color: #6ee7b7;
+  }
+  .agenda-date-input-sync {
+    /* visivamente nascosto ma apribile con showPicker / Altra data */
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.15rem;
+    height: var(--touch);
+    opacity: 0;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    z-index: 0;
+  }
+  .agenda-date-pick { position: relative; }
+  .pausa-card {
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    border-radius: 12px;
+    padding: 0.75rem;
+    margin: 0 0 0.65rem;
+    background: rgba(251, 191, 36, 0.06);
+  }
+  .pausa-card h3 { margin: 0 0 0.55rem; font-size: 0.95rem; color: #fcd34d; }
+  .agenda-month-cell.is-off {
+    opacity: 0.42;
+    background: rgba(15, 23, 42, 0.35);
+    border-style: dashed;
+  }
+  .agenda-month-cell.is-off .d { color: var(--muted); }
+  .agenda-month-cell.is-off .agenda-month-count { color: var(--muted); }
+  .agenda-days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.35rem;
+    margin: 0.35rem 0 0.75rem;
+  }
+  .agenda-day-chip {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: rgba(15, 23, 42, 0.75);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .agenda-day-chip input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+  }
+  .agenda-day-chip:has(input:checked),
+  .agenda-day-chip.is-on {
+    border-color: rgba(32, 201, 151, 0.65);
+    background: rgba(32, 201, 151, 0.16);
+    color: #6ee7b7;
+  }
+  .agenda-settings-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2rem;
+    margin: 0.25rem 0 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 650;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .agenda-settings-link:active { color: #6ee7b7; }
+  .agenda-offday-banner {
+    margin: 0 0 0.75rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 12px;
+    border: 1px dashed rgba(148, 163, 184, 0.45);
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  .agenda-offday-note {
+    margin: 0 0 0.45rem;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 550;
+    text-align: left;
+    opacity: 0.9;
+  }
+  .agenda-day-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(15, 23, 42, 0.35);
+  }
+  .agenda-day-list > li + li {
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+  }
+  .agenda-day-item {
+    display: grid;
+    grid-template-columns: 3.35rem 1fr auto;
+    gap: 0.55rem;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.65rem 0.4rem 0.55rem;
+    color: var(--text);
+    text-decoration: none;
+    background: transparent;
+    border-left: 3px solid var(--appt-color, #94a3b8);
+    box-sizing: border-box;
+  }
+  .agenda-day-item:active { background: rgba(32, 201, 151, 0.08); }
+  .agenda-day-item .t {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+  .agenda-day-item .who {
+    font-weight: 600;
+    font-size: 0.9rem;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .agenda-day-item .dur {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .agenda-day-item .agenda-badge-conflict,
+  .agenda-day-item .agenda-badge-paziente {
+    margin-left: 0.25rem;
+    font-size: 0.68rem;
+    vertical-align: middle;
+  }
+  .agenda-day-item.is-conflict {
+    border-left-color: #f59e0b;
+  }
+  .agenda-day-item.is-pausa {
+    border-left-color: rgba(245, 158, 11, 0.65);
+    border-left-style: dashed;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+  .agenda-day-item.is-pausa .who { color: var(--muted); font-weight: 550; }
+  .agenda-day-panel {
+    padding: 0;
+    margin: 0 0 0.75rem;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+  .agenda-page > .sub { margin: 0 0 0.65rem; font-size: 0.88rem; }
+  .agenda-timeline-card {
+    padding: 0.55rem;
+    margin: 0 0 0.85rem;
+  }
+  .agenda-fascia-inline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    margin: 0 0 0.3rem;
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+  .agenda-time-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+  .agenda-row.agenda-conflict {
+    border-color: #fbbf24 !important;
+    box-shadow:
+      inset 4px 0 0 #fbbf24,
+      0 0 0 1px rgba(251, 191, 36, 0.35);
+    background: rgba(251, 191, 36, 0.08);
+  }
+  .agenda-row.agenda-conflict .agenda-time { color: #fbbf24; }
+  .agenda-badge-conflict {
+    display: inline-block;
+    margin-left: 0.35rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    background: rgba(251, 191, 36, 0.22);
+    color: #fbbf24;
+  }
+  .agenda-badge-paziente {
+    display: inline-block;
+    margin-left: 0.35rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .agenda-badge-paziente.spostamento {
+    background: rgba(249, 115, 22, 0.22);
+    color: #fdba74;
+  }
+  .agenda-badge-paziente.annullato {
+    background: rgba(248, 113, 113, 0.22);
+    color: #fecaca;
+  }
+  .agenda-badge-paziente.confermato {
+    background: rgba(52, 211, 153, 0.18);
+    color: #6ee7b7;
+  }
+  .agenda-row.agenda-paziente-pending {
+    border-color: rgba(249, 115, 22, 0.65) !important;
+    box-shadow: inset 4px 0 0 #f97316;
+  }
+  .agenda-conflict-banner {
+    margin: 0 0 0.65rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 12px;
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    background: rgba(251, 191, 36, 0.12);
+    color: #fde68a;
+    font-size: 0.88rem;
+    font-weight: 650;
+    text-align: center;
+  }
+  .agenda-suggest-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: var(--touch);
+    margin: 0 0 0.85rem;
+    font-size: 1.05rem;
+    font-weight: 750;
+    border-color: rgba(32, 201, 151, 0.55) !important;
+    color: #6ee7b7 !important;
+    background: rgba(32, 201, 151, 0.14) !important;
+  }
+  .agenda-suggest-cta:active {
+    border-color: var(--accent) !important;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  #btn-slot-mic.is-listening {
+    border-color: rgba(248, 113, 113, 0.65) !important;
+    color: #fecaca !important;
+    background: rgba(248, 113, 113, 0.14) !important;
+  }
+  .agenda-slot-banner {
+    margin: 0 0 0.85rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    border: 1px solid rgba(32, 201, 151, 0.55);
+    background: rgba(32, 201, 151, 0.14);
+    color: #6ee7b7;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .agenda-row .agenda-time {
+    font-size: 1.05rem;
+    font-weight: 750;
+    letter-spacing: 0.02em;
+    color: var(--appt-color, var(--accent));
+  }
+  .agenda-row .agenda-who { font-weight: 650; font-size: 0.98rem; line-height: 1.25; }
+  .agenda-row .agenda-meta {
+    margin-top: 0.15rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .agenda-stato {
+    display: inline-block;
+    margin-left: 0.35rem;
+    padding: 0.08rem 0.4rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    background: rgba(148, 163, 184, 0.18);
+    color: var(--muted);
+  }
+  .agenda-stato.confermato { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; }
+  .agenda-stato.da_confermare { background: rgba(251, 191, 36, 0.18); color: #fbbf24; }
+  .agenda-stato.annullato { background: rgba(248, 113, 113, 0.18); color: #f87171; }
+  .agenda-stato.completato { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+  .agenda-empty {
+    text-align: center;
+    padding: 0.75rem 0.65rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .agenda-fab {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: max(0.65rem, env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+    width: min(calc(100% - 1.5rem), 640px - 1.5rem);
+    max-width: calc(100vw - 1.5rem);
+  }
+  .agenda-fab .btn {
+    width: 100%;
+    min-height: 2.75rem;
+    font-size: 0.95rem;
+    font-weight: 750;
+    box-shadow: 0 10px 28px rgba(2, 8, 23, 0.45);
+  }
+  .agenda-form label { margin-top: 0.55rem; }
+  .agenda-form .btn { min-height: var(--touch); margin-top: 0.85rem; }
+  .agenda-form .agenda-form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-top: 0.65rem;
+  }
+  .agenda-form .agenda-form-actions > .btn-primary {
+    width: 100%;
+    margin-top: 0.25rem;
+  }
+  .agenda-actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+    margin-top: 0.35rem;
+  }
+  .agenda-actions-grid .btn,
+  .agenda-actions-grid a.agenda-action-link {
+    min-height: var(--touch);
+    width: 100%;
+    margin: 0;
+    padding: 0.45rem 0.55rem;
+    font-size: 0.84rem;
+    font-weight: 650;
+    line-height: 1.15;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: rgba(15, 23, 42, 0.55);
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+  .agenda-actions-grid .btn:active,
+  .agenda-actions-grid a.agenda-action-link:active {
+    border-color: rgba(32, 201, 151, 0.45);
+    color: #6ee7b7;
+  }
+  .agenda-actions-more {
+    margin-top: 0.55rem;
+    text-align: center;
+  }
+  .agenda-actions-more summary {
+    list-style: none;
+    cursor: pointer;
+    min-height: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.75rem;
+    font-size: 0.86rem;
+    font-weight: 650;
+    color: var(--muted);
+  }
+  .agenda-actions-more summary::-webkit-details-marker { display: none; }
+  .agenda-actions-more[open] > summary { color: #6ee7b7; }
+  .agenda-actions-more-body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    margin-top: 0.25rem;
+  }
+  .agenda-link-quiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--touch);
+    padding: 0.35rem 0.5rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .agenda-link-quiet:active { color: #6ee7b7; }
+  .agenda-link-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--touch);
+    width: 100%;
+    padding: 0.35rem 0.5rem;
+    margin: 0;
+    border: none;
+    background: transparent;
+    font-size: 0.86rem;
+    font-weight: 650;
+    color: #f87171;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .agenda-link-danger:active { color: #fecaca; }
+  .agenda-detail-actions {
+    margin-top: 0.35rem;
+  }
+  .agenda-date-altra {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    margin-top: 0.25rem;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  .agenda-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    margin: 0 0 0.5rem;
+    font-weight: 650;
+  }
+  .agenda-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.75rem 0.85rem;
+    border-radius: 12px;
+    border: 1px solid rgba(32, 201, 151, 0.45);
+    background: rgba(32, 201, 151, 0.12);
+    margin: 0 0 0.75rem;
+  }
+  .agenda-chip .agenda-who { font-weight: 700; }
+  .agenda-chip .agenda-meta { margin-top: 0.15rem; font-size: 0.78rem; color: var(--muted); }
+  .agenda-chip .btn {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 2.5rem;
+    margin: 0;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.82rem;
+  }
+  .agenda-search-card { margin: 0 0 0.85rem; }
+  .agenda-search-card .btn { min-height: var(--touch); margin-top: 0.55rem; width: 100%; }
+  .agenda-slot-search {
+    margin: 0 0 0.4rem;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: rgba(15, 23, 42, 0.92);
+    padding: 0;
+  }
+  .agenda-slot-search > summary {
+    list-style: none;
+    cursor: pointer;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.75rem;
+    font-weight: 700;
+    font-size: 0.86rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .agenda-slot-search > summary::-webkit-details-marker { display: none; }
+  .agenda-slot-search > summary::after {
+    content: "▾";
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .agenda-slot-search[open] > summary::after { content: "▴"; }
+  .agenda-slot-search[open] > summary { color: #6ee7b7; border-bottom: 1px solid var(--line); }
+  .agenda-slot-search-body { padding: 0.55rem 0.75rem 0.65rem; }
+  .agenda-slot-row {
+    display: grid;
+    grid-template-columns: 1fr 2.75rem 2.75rem;
+    gap: 0.4rem;
+    align-items: center;
+  }
+  .agenda-slot-row input[type="text"] {
+    margin: 0;
+    min-height: 2.75rem;
+    font-size: 0.92rem;
+  }
+  .agenda-slot-row .btn {
+    margin: 0;
+    width: 2.75rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+    font-size: 1.05rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .agenda-slot-search .hint,
+  .agenda-slot-search #slot-mic-hint {
+    margin: 0.35rem 0 0;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .agenda-slot-search #slot-mic-err {
+    margin: 0.3rem 0 0;
+    color: #fecaca;
+    font-size: 0.8rem;
+    font-weight: 650;
+  }
+  .agenda-section-title {
+    margin: 0.85rem 0 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .agenda-toolbar {
+    display: flex;
+    gap: 0.45rem;
+    margin: 0 0 0.75rem;
+  }
+  .agenda-toolbar .btn {
+    flex: 1;
+    min-height: 2.6rem;
+    font-size: 0.82rem;
+  }
+  .agenda-view-toggle {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.3rem;
+    margin: 0 0 0.4rem;
+  }
+  .agenda-view-toggle a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: rgba(15, 23, 42, 0.75);
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.84rem;
+    text-decoration: none;
+  }
+  .agenda-view-toggle a.is-on {
+    border-color: rgba(32, 201, 151, 0.65);
+    background: rgba(32, 201, 151, 0.16);
+    color: #6ee7b7;
+  }
+  .agenda-range-nav {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr 2.6rem;
+    gap: 0.45rem;
+    align-items: center;
+    margin: 0 0 0.65rem;
+  }
+  .agenda-range-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--touch);
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .agenda-range-center {
+    text-align: center;
+  }
+  .agenda-range-center .agenda-range-title {
+    font-weight: 750;
+    font-size: 1.02rem;
+  }
+  .agenda-range-center .agenda-oggi {
+    display: inline-flex;
+    margin-top: 0.35rem;
+    min-height: 2.2rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid rgba(32, 201, 151, 0.45);
+    color: #6ee7b7;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  /* Settimana = una riga di 7 celle (stesso linguaggio del mese) */
+  .agenda-week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.35rem;
+    margin: 0 0 0.85rem;
+  }
+  .agenda-week-grid .agenda-month-cell {
+    aspect-ratio: auto;
+    min-height: 4.1rem;
+    padding: 0.35rem 0.15rem;
+  }
+  .agenda-week-grid .agenda-month-cell .d {
+    font-size: 1.05rem;
+  }
+  .agenda-week-appt {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.4rem 0.75rem;
+    text-decoration: none;
+    color: inherit;
+    min-height: 2.2rem;
+    font-size: 0.88rem;
+    box-shadow: inset 3px 0 0 var(--appt-color, #94a3b8);
+  }
+  .agenda-week-appt .agenda-time {
+    flex: 0 0 2.8rem;
+    font-size: 0.88rem;
+    font-weight: 750;
+    color: var(--appt-color, var(--accent));
+  }
+  .agenda-week-appt .agenda-who {
+    font-weight: 650;
+    font-size: 0.88rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .agenda-week-more {
+    display: block;
+    padding: 0.4rem 0.75rem 0.55rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #6ee7b7;
+    text-decoration: none;
+  }
+  .agenda-month-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.3rem;
+    margin: 0 0 0.85rem;
+  }
+  .agenda-month-wd {
+    text-align: center;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0.2rem 0;
+  }
+  .agenda-month-cell {
+    aspect-ratio: 1;
+    min-height: 2.7rem;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: rgba(15, 23, 42, 0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    text-decoration: none;
+    color: inherit;
+    padding: 0.2rem;
+  }
+  .agenda-month-cell.is-empty {
+    border-color: transparent;
+    background: transparent;
+    pointer-events: none;
+  }
+  .agenda-month-cell.is-today {
+    border-color: rgba(32, 201, 151, 0.65);
+  }
+  .agenda-month-cell.is-selected {
+    background: rgba(32, 201, 151, 0.14);
+  }
+  .agenda-month-cell .d {
+    font-weight: 800;
+    font-size: 1.05rem;
+    line-height: 1.1;
+  }
+  .agenda-month-dots {
+    display: flex;
+    gap: 0.15rem;
+    min-height: 0.35rem;
+    justify-content: center;
+  }
+  .agenda-month-dots span {
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 999px;
+    background: var(--dot, #94a3b8);
+  }
+  .agenda-month-count {
+    font-size: 0.58rem;
+    font-weight: 650;
+    color: var(--muted);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+  .agenda-fascia {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin: 0 0 0.55rem;
+    text-align: center;
+  }
+  .color-swatches {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin: 0.45rem 0 0.65rem;
+  }
+  .color-swatch {
+    position: relative;
+    min-height: var(--touch);
+    border-radius: 12px;
+    border: 2px solid transparent;
+    cursor: pointer;
+  }
+  .color-swatch input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+  }
+  .color-swatch.is-on,
+  .color-swatch:has(input:checked) {
+    border-color: #fff;
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  .tratt-card {
+    border: 2px solid var(--t-color, var(--line));
+    border-radius: 14px;
+    padding: 0.75rem;
+    margin: 0 0 0.65rem;
+    background: rgba(15, 23, 42, 0.92);
+    box-shadow: inset 4px 0 0 var(--t-color, transparent);
+  }
+  .tratt-card.is-off { opacity: 0.55; }
+  .tratt-card h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+</style>
+<script>
+(function () {
+  var WD_SHORT = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"];
+  var WD_LONG = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
+  var MESI = ["", "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+
+  function parseISO(v) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v || "")) return null;
+    var p = v.split("-");
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    d.setHours(0, 0, 0, 0);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function toISO(d) {
+    var y = d.getFullYear();
+    var m = d.getMonth() + 1;
+    var day = d.getDate();
+    return y + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+  }
+  function today0() {
+    var t = new Date();
+    t.setHours(0, 0, 0, 0);
+    return t;
+  }
+  function deltaDays(d, ref) {
+    return Math.round((d - ref) / 86400000);
+  }
+  function dmOf(d) {
+    var day = d.getDate(), m = d.getMonth() + 1;
+    return (day < 10 ? "0" : "") + day + "/" + (m < 10 ? "0" : "") + m;
+  }
+  function humanLabel(iso) {
+    var d = parseISO(iso);
+    if (!d) return "";
+    var ref = today0();
+    var delta = deltaDays(d, ref);
+    var corto = WD_SHORT[d.getDay()];
+    var dm = dmOf(d);
+    if (delta === 0) return "Oggi · " + corto + " " + dm;
+    if (delta === 1) return "Domani · " + corto + " " + dm;
+    if (delta === 2) return "Dopodomani · " + corto + " " + dm;
+    if (delta === -1) return "Ieri · " + corto + " " + dm;
+    if (d.getFullYear() !== ref.getFullYear()) {
+      return WD_LONG[d.getDay()] + " " + d.getDate() + " " + MESI[d.getMonth() + 1] + " " + d.getFullYear();
+    }
+    return WD_LONG[d.getDay()] + " " + d.getDate() + " " + MESI[d.getMonth() + 1];
+  }
+  function chipParts(iso) {
+    var d = parseISO(iso);
+    if (!d) return { title: "—", sub: "" };
+    var delta = deltaDays(d, today0());
+    var dm = dmOf(d);
+    if (delta === 0) return { title: "Oggi", sub: dm };
+    if (delta === 1) return { title: "Domani", sub: dm };
+    if (delta === 2) return { title: "Dopodomani", sub: dm };
+    if (delta === -1) return { title: "Ieri", sub: dm };
+    return { title: WD_SHORT[d.getDay()] + " " + dm, sub: "" };
+  }
+
+  window.anetomyDateHuman = function (inputEl, outId) {
+    var out = document.getElementById(outId || "data-human");
+    if (!out) return;
+    out.textContent = humanLabel((inputEl && inputEl.value) || "");
+  };
+
+  /** Strip ±14gg + ‹ › + sync input date + label. */
+  window.anetomyDateScroller = function (opts) {
+    opts = opts || {};
+    var input = document.getElementById(opts.inputId || "data");
+    var labelId = opts.labelId || "data-human";
+    var strip = document.getElementById(opts.stripId || "agenda-date-strip");
+    var root = document.getElementById(opts.rootId || "agenda-date-pick");
+    var altra = document.getElementById(opts.altraId || "data-altra");
+    if (!input || !strip) return;
+
+    var RANGE = 14;
+
+    function setDate(iso, scroll) {
+      var d = parseISO(iso);
+      if (!d) return;
+      var v = toISO(d);
+      if (input.value !== v) {
+        input.value = v;
+        try {
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          input.dispatchEvent(new Event("change", { bubbles: true }));
+        } catch (e) {}
+      }
+      window.anetomyDateHuman(input, labelId);
+      Array.prototype.forEach.call(strip.querySelectorAll(".agenda-date-chip"), function (chip) {
+        var on = chip.getAttribute("data-date") === v;
+        chip.classList.toggle("is-on", on);
+        chip.setAttribute("aria-selected", on ? "true" : "false");
+        if (on && scroll) {
+          try {
+            chip.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+          } catch (e2) {
+            try { chip.scrollIntoView(false); } catch (e3) {}
+          }
+        }
+      });
+    }
+
+    function buildStrip() {
+      strip.innerHTML = "";
+      var base = today0();
+      for (var i = -RANGE; i <= RANGE; i++) {
+        var d = new Date(base.getTime());
+        d.setDate(base.getDate() + i);
+        var iso = toISO(d);
+        var parts = chipParts(iso);
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "agenda-date-chip";
+        btn.setAttribute("role", "option");
+        btn.setAttribute("data-date", iso);
+        btn.setAttribute("aria-label", humanLabel(iso) || iso);
+        btn.innerHTML = parts.sub
+          ? (parts.title + '<span class="d2">' + parts.sub + "</span>")
+          : parts.title;
+        btn.addEventListener("click", function (ev) {
+          var iso2 = ev.currentTarget.getAttribute("data-date");
+          setDate(iso2, true);
+        });
+        strip.appendChild(btn);
+      }
+    }
+
+    buildStrip();
+    if (!parseISO(input.value)) input.value = toISO(today0());
+    setDate(input.value, true);
+
+    if (root) {
+      Array.prototype.forEach.call(root.querySelectorAll("[data-date-step]"), function (btn) {
+        btn.addEventListener("click", function () {
+          var step = parseInt(btn.getAttribute("data-date-step") || "0", 10);
+          if (!step) return;
+          var cur = parseISO(input.value) || today0();
+          cur.setDate(cur.getDate() + step);
+          setDate(toISO(cur), true);
+        });
+      });
+    }
+
+    input.addEventListener("input", function () {
+      setDate(input.value, true);
+    });
+    input.addEventListener("change", function () {
+      setDate(input.value, true);
+    });
+
+    if (altra) {
+      altra.addEventListener("click", function () {
+        try {
+          if (typeof input.showPicker === "function") input.showPicker();
+          else input.click();
+        } catch (e) {
+          input.focus();
+          try { input.click(); } catch (e2) {}
+        }
+      });
+    }
+  };
+})();
+</script>
+{% endblock %}
+{% block content %}
+<div class="agenda-page">
+
+{% if view == 'cerca_paziente' %}
+  {% set _return_to = return_to or '' %}
+  {% set _return_qs = return_qs or (('return_to=' ~ (_return_to|urlencode)) if _return_to else '') %}
+  <a class="agenda-back" href="{% if intent == 'nuovo' %}/smart/agenda/nuovo?{% if slot_qs %}{{ slot_qs }}{% else %}data={{ giorno|urlencode }}{% endif %}{% if _return_qs %}&{{ _return_qs }}{% endif %}{% else %}/smart/agenda?data={{ giorno|urlencode }}{% endif %}">← Indietro</a>
+  <h1>{% if intent == 'nuovo' %}Scegli paziente{% else %}Cerca paziente{% endif %}</h1>
+  {% if slot_sticky and slot_sticky.sticky %}
+  <div class="agenda-slot-banner" role="status">
+    Slot riservato: {{ slot_sticky.data[8:10] }}/{{ slot_sticky.data[5:7] }} {{ slot_sticky.ora }}
+    · {{ slot_sticky.durata or 60 }} min{% if slot_sticky.trattamento_nome %} · {{ slot_sticky.trattamento_nome }}{% endif %}
+  </div>
+  {% endif %}
+  <div class="card agenda-search-card">
+    <form method="post" action="/smart/agenda/cerca-paziente">
+      <input type="hidden" name="intent" value="{{ intent or 'richiamo' }}"/>
+      <input type="hidden" name="data" value="{{ (slot_sticky.data if slot_sticky and slot_sticky.data else giorno) }}"/>
+      {% if _return_to %}<input type="hidden" name="return_to" value="{{ _return_to }}"/>{% endif %}
+      {% if slot_sticky and slot_sticky.ora %}<input type="hidden" name="ora" value="{{ slot_sticky.ora }}"/>{% endif %}
+      {% if slot_sticky and slot_sticky.durata %}<input type="hidden" name="durata" value="{{ slot_sticky.durata }}"/>{% endif %}
+      {% if slot_sticky and slot_sticky.trattamento_id %}<input type="hidden" name="trattamento_id" value="{{ slot_sticky.trattamento_id }}"/>{% endif %}
+      {% if slot_sticky and slot_sticky.trattamento_nome %}<input type="hidden" name="trattamento_nome" value="{{ slot_sticky.trattamento_nome }}"/>{% endif %}
+      <label for="q">Cerca</label>
+      <input id="q" name="q" value="{{ q or '' }}" placeholder="Rossi · Mario · P-AB12CD" autofocus required/>
+      <button type="submit" class="btn btn-secondary">Cerca</button>
+    </form>
+  </div>
+  <div class="card" style="padding:0.75rem">
+    {% if q %}
+      {% if items %}
+      <ul class="agenda-list">
+        {% for p in items %}
+        <li>
+          <a class="agenda-row agenda-pick"
+             href="{% if intent == 'nuovo' %}/smart/agenda/nuovo?{% if slot_qs %}{{ slot_qs }}&{% else %}data={{ giorno|urlencode }}&{% endif %}paziente_id={{ p.id|urlencode }}{% if _return_qs %}&{{ _return_qs }}{% endif %}{% else %}/smart/agenda/paziente/{{ p.id|urlencode }}{% if _return_qs %}?{{ _return_qs }}{% endif %}{% endif %}">
+            <span class="agenda-who">{{ p.id or 'Paziente' }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="agenda-empty">Nessun paziente trovato per «{{ q }}».</p>
+      {% endif %}
+      {% if intent == 'nuovo' %}
+      <div style="height:0.75rem"></div>
+      <a class="btn btn-primary" href="/smart/agenda/nuovo-paziente?{% if slot_qs %}{{ slot_qs }}{% else %}data={{ giorno|urlencode }}{% if slot_sticky and slot_sticky.ora %}&ora={{ slot_sticky.ora|urlencode }}&durata={{ slot_sticky.durata or 60 }}{% endif %}{% endif %}{% if _return_qs %}&{{ _return_qs }}{% endif %}" style="width:100%;min-height:var(--touch)">
+        Non in elenco — registra paziente
+      </a>
+      {% endif %}
+    {% else %}
+      <p class="agenda-empty">Digita almeno un nome o cognome.</p>
+    {% endif %}
+  </div>
+
+{% elif view == 'nuovo_paziente' %}
+  {% set _return_to = return_to or '' %}
+  {% set _return_qs = return_qs or (('return_to=' ~ (_return_to|urlencode)) if _return_to else '') %}
+  <a class="agenda-back" href="/smart/agenda/nuovo?{% if slot_qs %}{{ slot_qs }}{% else %}data={{ giorno|urlencode }}{% endif %}{% if _return_qs %}&{{ _return_qs }}{% endif %}">← Nuovo appuntamento</a>
+  <h1>Nuovo paziente</h1>
+  {% if slot_sticky and slot_sticky.sticky %}
+  <div class="agenda-slot-banner" role="status">
+    Slot riservato: {{ slot_sticky.data[8:10] }}/{{ slot_sticky.data[5:7] }} {{ slot_sticky.ora }}
+    · {{ slot_sticky.durata or 60 }} min{% if slot_sticky.trattamento_nome %} · {{ slot_sticky.trattamento_nome }}{% endif %}
+  </div>
+  {% endif %}
+  <div class="card">
+    <form class="agenda-form" method="post" action="/smart/agenda/nuovo-paziente">
+      <input type="hidden" name="data" value="{{ (slot_sticky.data if slot_sticky and slot_sticky.data else giorno) }}"/>
+      {% if _return_to %}<input type="hidden" name="return_to" value="{{ _return_to }}"/>{% endif %}
+      {% if slot_sticky and slot_sticky.ora %}<input type="hidden" name="ora" value="{{ slot_sticky.ora }}"/>{% endif %}
+      {% if slot_sticky and slot_sticky.durata %}<input type="hidden" name="durata" value="{{ slot_sticky.durata }}"/>{% endif %}
+      {% if slot_sticky and slot_sticky.trattamento_id %}<input type="hidden" name="trattamento_id" value="{{ slot_sticky.trattamento_id }}"/>{% endif %}
+      {% if slot_sticky and slot_sticky.trattamento_nome %}<input type="hidden" name="trattamento_nome" value="{{ slot_sticky.trattamento_nome }}"/>{% endif %}
+      <label for="cognome">Cognome</label>
+      <input id="cognome" name="cognome" value="{{ cognome or '' }}" autocomplete="family-name" required autofocus/>
+      <label for="nome">Nome</label>
+      <input id="nome" name="nome" value="{{ nome or '' }}" autocomplete="given-name" required/>
+      <label for="telefono">Telefono</label>
+      <input id="telefono" name="telefono" value="{{ telefono or '' }}" type="tel" inputmode="tel" autocomplete="tel" required/>
+      <div class="agenda-form-actions">
+        <button type="submit" class="btn btn-primary">Registra e continua</button>
+        <a class="agenda-link-quiet" href="/smart/agenda/nuovo?{% if slot_qs %}{{ slot_qs }}{% else %}data={{ giorno|urlencode }}{% endif %}{% if _return_qs %}&{{ _return_qs }}{% endif %}">Annulla</a>
+      </div>
+    </form>
+  </div>
+
+{% elif view == 'trattamenti' %}
+  <a class="agenda-back" href="/smart/agenda">← Agenda</a>
+  <h1>Impostazioni</h1>
+
+  <div class="card">
+    <h2 style="margin-top:0">Giorni e orario</h2>
+    <form class="agenda-form" method="post" action="/smart/agenda/fascia">
+      <label>Giorni in cui lavori</label>
+      <div class="agenda-days-grid" role="group" aria-label="Giorni lavorativi">
+        {% for g in giorni_ui or [] %}
+        <label class="agenda-day-chip{% if g.on %} is-on{% endif %}">
+          <input type="checkbox" name="giorni" value="{{ g.i }}" {% if g.on %}checked{% endif %}
+                 onchange="this.parentElement.classList.toggle('is-on', this.checked)"/>
+          {{ g.label }}
+        </label>
+        {% endfor %}
+      </div>
+      <div class="agenda-time-pair">
+        <div>
+          <label for="fascia_ini">Inizio</label>
+          <input id="fascia_ini" name="giorno_inizio" type="time" step="300"
+                 value="{{ (fascia.inizio if fascia else '08:00') }}" required/>
+        </div>
+        <div>
+          <label for="fascia_fine">Fine</label>
+          <input id="fascia_fine" name="giorno_fine" type="time" step="300"
+                 value="{{ (fascia.fine if fascia else '20:00') }}" required/>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Salva giorni e orari</button>
+    </form>
+  </div>
+  <div style="height:0.75rem"></div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Pause</h2>
+    <form class="agenda-form" method="post" action="/smart/agenda/pause">
+      <label for="pausa_et_new">Etichetta (opz.)</label>
+      <input id="pausa_et_new" name="etichetta" maxlength="80" placeholder="es. Pranzo"/>
+      <div class="agenda-time-pair">
+        <div>
+          <label for="pausa_ini_new">Inizio</label>
+          <input id="pausa_ini_new" name="ora_inizio" type="time" step="300" value="13:00" required/>
+        </div>
+        <div>
+          <label for="pausa_fine_new">Fine</label>
+          <input id="pausa_fine_new" name="ora_fine" type="time" step="300" value="14:00" required/>
+        </div>
+      </div>
+      <label class="agenda-day-chip" style="margin:0.35rem 0 0.55rem;justify-content:flex-start;padding:0 0.75rem;gap:0.5rem">
+        <input type="checkbox" name="solo_alcuni" value="1" id="pausa_solo_new"
+               onchange="document.getElementById('pausa_giorni_new').hidden=!this.checked"/>
+        Solo alcuni giorni
+      </label>
+      <div id="pausa_giorni_new" class="agenda-days-grid" role="group" aria-label="Giorni pausa" hidden>
+        {% for g in giorni_ui or [] %}
+        <label class="agenda-day-chip{% if g.on %} is-on{% endif %}">
+          <input type="checkbox" name="giorni" value="{{ g.i }}"
+                 onchange="this.parentElement.classList.toggle('is-on', this.checked)"/>
+          {{ g.label }}
+        </label>
+        {% endfor %}
+      </div>
+      <button type="submit" class="btn btn-primary">Aggiungi pausa</button>
+    </form>
+  </div>
+  <div style="height:0.75rem"></div>
+  {% if pause %}
+    {% for p in pause %}
+    <div class="pausa-card">
+      <h3>{{ p.etichetta or 'Pausa' }} · {{ p.ora_inizio }}–{{ p.ora_fine }}</h3>
+      <form class="agenda-form" method="post" action="/smart/agenda/pause/{{ p.id }}">
+        <label>Etichetta</label>
+        <input name="etichetta" value="{{ p.etichetta or 'Pausa' }}" maxlength="80"/>
+        <div class="agenda-time-pair">
+          <div>
+            <label>Inizio</label>
+            <input name="ora_inizio" type="time" step="300" value="{{ p.ora_inizio }}" required/>
+          </div>
+          <div>
+            <label>Fine</label>
+            <input name="ora_fine" type="time" step="300" value="{{ p.ora_fine }}" required/>
+          </div>
+        </div>
+        {% set p_giorni = p.giorni %}
+        <label class="agenda-day-chip" style="margin:0.35rem 0 0.55rem;justify-content:flex-start;padding:0 0.75rem;gap:0.5rem">
+          <input type="checkbox" name="solo_alcuni" value="1" {% if p_giorni %}checked{% endif %}
+                 onchange="var g=this.form.querySelector('.pausa-giorni-edit'); if(g) g.hidden=!this.checked"/>
+          Solo alcuni giorni
+        </label>
+        <div class="agenda-days-grid pausa-giorni-edit" role="group" aria-label="Giorni pausa" {% if not p_giorni %}hidden{% endif %}>
+          {% for g in giorni_ui or [] %}
+          <label class="agenda-day-chip{% if p_giorni and g.i in p_giorni %} is-on{% endif %}">
+            <input type="checkbox" name="giorni" value="{{ g.i }}"
+                   {% if p_giorni and g.i in p_giorni %}checked{% endif %}
+                   onchange="this.parentElement.classList.toggle('is-on', this.checked)"/>
+            {{ g.label }}
+          </label>
+          {% endfor %}
+        </div>
+        <button type="submit" class="btn btn-secondary">Salva</button>
+      </form>
+      <form method="post" action="/smart/agenda/pause/{{ p.id }}" style="margin-top:0.45rem">
+        <input type="hidden" name="azione" value="elimina"/>
+        <button type="submit" class="btn btn-ghost" style="width:100%">Elimina</button>
+      </form>
+    </div>
+    {% endfor %}
+  {% endif %}
+  <div style="height:0.75rem"></div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Trattamenti</h2>
+    <form class="agenda-form" method="post" action="/smart/agenda/trattamenti">
+      <label for="nome_new">Nome</label>
+      <input id="nome_new" name="nome" required placeholder="es. Prima visita" autofocus/>
+      <label for="dur_new">Durata (min)</label>
+      <input id="dur_new" name="durata_minuti" type="number" min="5" max="240" step="5" value="60" inputmode="numeric"/>
+      <label>Colore</label>
+      <div class="color-swatches">
+        {% for c in palette or [] %}
+        <label class="color-swatch{% if loop.first %} is-on{% endif %}" style="background:{{ c }}">
+          <input type="radio" name="colore" value="{{ c }}" {% if loop.first %}checked{% endif %}/>
+        </label>
+        {% endfor %}
+      </div>
+      <button type="submit" class="btn btn-primary">Aggiungi trattamento</button>
+    </form>
+  </div>
+
+  <div style="height:0.75rem"></div>
+  {% if trattamenti %}
+    {% for t in trattamenti %}
+    <div class="tratt-card{% if not t.attivo %} is-off{% endif %}" style="--t-color: {{ t.colore or '#94a3b8' }}">
+      <h3>{{ t.nome }} · {{ t.durata_minuti }} min</h3>
+      <form class="agenda-form" method="post" action="/smart/agenda/trattamenti/{{ t.id }}">
+        <label>Nome</label>
+        <input name="nome" value="{{ t.nome }}" required/>
+        <label>Durata (min)</label>
+        <input name="durata_minuti" type="number" min="5" max="240" step="5" value="{{ t.durata_minuti }}" inputmode="numeric"/>
+        <label>Colore</label>
+        <div class="color-swatches">
+          {% for c in palette or [] %}
+          <label class="color-swatch{% if (t.colore or '')|lower == c|lower %} is-on{% endif %}" style="background:{{ c }}">
+            <input type="radio" name="colore" value="{{ c }}" {% if (t.colore or '')|lower == c|lower %}checked{% endif %}/>
+          </label>
+          {% endfor %}
+        </div>
+        <button type="submit" class="btn btn-secondary">Salva</button>
+      </form>
+      <form method="post" action="/smart/agenda/trattamenti/{{ t.id }}" style="margin-top:0.45rem">
+        {% if t.attivo %}
+        <input type="hidden" name="azione" value="disattiva"/>
+        <button type="submit" class="btn btn-ghost" style="width:100%">Disattiva</button>
+        {% else %}
+        <input type="hidden" name="azione" value="attiva"/>
+        <button type="submit" class="btn btn-ghost" style="width:100%">Riattiva</button>
+        {% endif %}
+      </form>
+    </div>
+    {% endfor %}
+  {% else %}
+  <p class="agenda-empty">Nessun trattamento ancora.</p>
+  {% endif %}
+
+{% elif view == 'paziente_appuntamenti' and paziente %}
+  {% set _back_href = return_href or '/smart/agenda' %}
+  {% set _back_label = return_label or '← Agenda' %}
+  {% set _list_return = "/smart/agenda/paziente/" ~ paziente.id %}
+  {% set _list_return_qs = "return_to=" ~ (_list_return|urlencode) %}
+  <a class="agenda-back" href="{{ _back_href }}">{{ _back_label }}</a>
+  <h1>Appuntamenti</h1>
+  <p class="sub">{{ paziente.id or 'Paziente' }}</p>
+  {% set n_conf = ((futuri or []) + (passati or [])) | selectattr('sovrapposto') | list | length %}
+  {% if n_conf > 0 %}
+  <div class="agenda-conflict-banner" role="status">
+    {{ n_conf }} appuntament{% if n_conf == 1 %}o sovrapposto{% else %}i sovrapposti{% endif %} — rivedi gli orari evidenziati.
+  </div>
+  {% endif %}
+  <div class="card" style="padding:0.75rem">
+    <p class="agenda-section-title">Prossimi</p>
+    {% if futuri %}
+    <ul class="agenda-list">
+      {% for a in futuri %}
+      <li>
+        <a class="agenda-row agenda-busy{% if a.sovrapposto %} agenda-conflict{% endif %}{% if a.risposta_paziente == 'spostamento_richiesto' %} agenda-paziente-pending{% endif %}" href="/smart/agenda/{{ a.id }}?{{ _list_return_qs }}"
+           style="--appt-color: {{ a.trattamento_colore or '#94a3b8' }}">
+          <span class="agenda-time">{{ a.ora or '—' }}</span>
+          <span>
+            <span class="agenda-who">
+              {{ a.data or '—' }}
+              {% if a.sovrapposto %}<span class="agenda-badge-conflict">Sovrapposto</span>{% endif %}
+              {% if a.risposta_paziente == 'spostamento_richiesto' %}<span class="agenda-badge-paziente spostamento">Spostamento</span>
+              {% elif a.risposta_paziente == 'annullato' %}<span class="agenda-badge-paziente annullato">Annullato pz</span>
+              {% elif a.risposta_paziente == 'confermato' %}<span class="agenda-badge-paziente confermato">Conf. pz</span>{% endif %}
+            </span>
+            <div class="agenda-meta">
+              {{ a.trattamento_nome or a.codice_paziente }} · {{ a.durata_minuti or 60 }} min
+              <span class="agenda-stato {{ a.stato }}">{{ a.stato.replace('_', ' ') if a.stato else '' }}</span>
+            </div>
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="agenda-empty" style="padding:0.75rem 0">Nessun appuntamento futuro.</p>
+    {% endif %}
+    {% if passati %}
+    <p class="agenda-section-title">Recenti</p>
+    <ul class="agenda-list">
+      {% for a in passati %}
+      <li>
+        <a class="agenda-row agenda-busy{% if a.sovrapposto %} agenda-conflict{% endif %}" href="/smart/agenda/{{ a.id }}?{{ _list_return_qs }}"
+           style="--appt-color: {{ a.trattamento_colore or '#94a3b8' }}">
+          <span class="agenda-time">{{ a.ora or '—' }}</span>
+          <span>
+            <span class="agenda-who">{{ a.data or '—' }}{% if a.sovrapposto %}<span class="agenda-badge-conflict">Sovrapposto</span>{% endif %}</span>
+            <div class="agenda-meta">{{ a.codice_paziente }}</div>
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+  <div class="agenda-fab">
+    <a class="btn btn-primary" href="/smart/agenda/nuovo?paziente_id={{ paziente.id|urlencode }}&data={{ giorno|urlencode }}&{{ _list_return_qs }}">+ Nuovo per questo paziente</a>
+  </div>
+
+{% elif view == 'nuovo' %}
+  {% set _back_href = return_href or ('/smart/agenda?data=' ~ (giorno|urlencode)) %}
+  {% set _back_label = return_label or '← Agenda' %}
+  {% set _return_to = return_to or _back_href %}
+  {% set _return_qs = return_qs or ('return_to=' ~ (_return_to|urlencode)) %}
+  <a class="agenda-back" href="{{ _back_href }}">{{ _back_label }}</a>
+  <h1>Nuovo appuntamento</h1>
+  {% if slot_sticky and slot_sticky.sticky %}
+  <div class="agenda-slot-banner" role="status">
+    Slot riservato: {{ giorno[8:10] }}/{{ giorno[5:7] }} {{ ora_default or slot_sticky.ora }}
+    · {{ durata_default or slot_sticky.durata or 60 }} min
+    {% if slot_sticky.trattamento_nome %} · {{ slot_sticky.trattamento_nome }}{% endif %}
+  </div>
+  {% endif %}
+  {% if slot_warn %}
+  <div class="banner err" role="alert">{{ slot_warn }}</div>
+  {% endif %}
+  {% if suggerimento_ora %}
+  <button type="button" class="btn agenda-suggest-cta" id="usa-slot-libero"
+          data-ora="{{ suggerimento_ora }}">Usa {{ suggerimento_ora }}</button>
+  {% endif %}
+
+  {% if not paziente_id or not paziente %}
+  <div class="card agenda-search-card">
+    <form method="post" action="/smart/agenda/cerca-paziente">
+      <input type="hidden" name="intent" value="nuovo"/>
+      <input type="hidden" name="data" value="{{ giorno }}"/>
+      {% if _return_to %}<input type="hidden" name="return_to" value="{{ _return_to }}"/>{% endif %}
+      {% if ora_default %}<input type="hidden" name="ora" value="{{ ora_default }}"/>{% endif %}
+      {% if durata_default %}<input type="hidden" name="durata" value="{{ durata_default }}"/>{% endif %}
+      {% if trattamento_id %}<input type="hidden" name="trattamento_id" value="{{ trattamento_id }}"/>{% endif %}
+      {% if slot_sticky and slot_sticky.trattamento_nome %}<input type="hidden" name="trattamento_nome" value="{{ slot_sticky.trattamento_nome }}"/>{% endif %}
+      <label for="q">Paziente</label>
+      <input id="q" name="q" placeholder="Nome, cognome, CF o codice" autofocus required/>
+      <button type="submit" class="btn btn-secondary">Cerca paziente</button>
+    </form>
+    <a class="btn btn-primary" href="/smart/agenda/nuovo-paziente?{% if slot_qs %}{{ slot_qs }}{% else %}data={{ giorno|urlencode }}&ora={{ (ora_default or '09:00')|urlencode }}&durata={{ durata_default or 60 }}{% if trattamento_id %}&trattamento_id={{ trattamento_id }}{% endif %}{% endif %}{% if _return_qs %}&{{ _return_qs }}{% endif %}"
+       style="width:100%;min-height:var(--touch);margin-top:0.75rem">
+      Nuovo paziente (non in elenco)
+    </a>
+  </div>
+  {% else %}
+  <div class="card">
+    <div class="agenda-chip">
+      <div>
+        <div class="agenda-who">{{ paziente.id or 'Paziente' }}</div>
+      </div>
+      <a class="btn btn-ghost" href="/smart/agenda/nuovo?{% if slot_qs %}{{ slot_qs }}{% else %}data={{ giorno|urlencode }}&ora={{ (ora_default or '09:00')|urlencode }}{% endif %}{% if _return_qs %}&{{ _return_qs }}{% endif %}">Cambia</a>
+    </div>
+    <form class="agenda-form" method="post" action="/smart/agenda" id="form-nuovo-appt">
+      <input type="hidden" name="paziente_id" value="{{ paziente_id }}"/>
+      {% if _return_to %}<input type="hidden" name="return_to" value="{{ _return_to }}"/>{% endif %}
+
+      <label for="trattamento_id">Trattamento</label>
+      <select id="trattamento_id" name="trattamento_id">
+        <option value="">— senza tipo —</option>
+        {% for t in trattamenti or [] %}
+        <option value="{{ t.id }}" data-durata="{{ t.durata_minuti }}" data-colore="{{ t.colore }}"
+          {% if trattamento_id and trattamento_id == t.id %}selected{% endif %}>
+          {{ t.nome }} ({{ t.durata_minuti }} min)
+        </option>
+        {% endfor %}
+      </select>
+
+      <label for="data">Data</label>
+      <span class="agenda-date-human" id="data-human" aria-live="polite"></span>
+      <div class="agenda-date-pick" id="agenda-date-pick">
+        <div class="agenda-date-nav-row">
+          <button type="button" class="agenda-date-step" data-date-step="-1" aria-label="Giorno precedente">‹</button>
+          <div class="agenda-date-strip" id="agenda-date-strip" role="listbox" aria-label="Scegli giorno"></div>
+          <button type="button" class="agenda-date-step" data-date-step="1" aria-label="Giorno successivo">›</button>
+        </div>
+        <input id="data" name="data" type="date" class="agenda-date-input-sync" value="{{ giorno }}" required/>
+        <button type="button" class="agenda-link-quiet agenda-date-altra" id="data-altra">Altra data</button>
+      </div>
+
+      <label for="ora">Ora</label>
+      <input id="ora" name="ora" type="time" value="{{ ora_default or '09:00' }}" step="300" required autofocus/>
+
+      <label for="durata_minuti">Durata (min)</label>
+      <input id="durata_minuti" name="durata_minuti" type="number" min="5" max="240" step="5"
+             value="{{ durata_default or 60 }}" inputmode="numeric"/>
+
+      <label for="note">Note (opz.)</label>
+      <input id="note" name="note" maxlength="200" placeholder="es. controllo"/>
+
+      <div class="agenda-form-actions">
+        <button type="submit" class="btn btn-primary">Salva appuntamento</button>
+        <a class="agenda-link-quiet" href="{{ _back_href }}">Annulla</a>
+      </div>
+    </form>
+  </div>
+  <script>
+  (function () {
+    var sel = document.getElementById("trattamento_id");
+    var dur = document.getElementById("durata_minuti");
+    if (sel && dur) {
+      sel.addEventListener("change", function () {
+        var opt = sel.options[sel.selectedIndex];
+        var d = opt && opt.getAttribute("data-durata");
+        if (d) dur.value = d;
+      });
+    }
+    var btn = document.getElementById("usa-slot-libero");
+    var ora = document.getElementById("ora");
+    if (btn && ora) {
+      btn.addEventListener("click", function () {
+        var v = btn.getAttribute("data-ora") || "";
+        if (!v) return;
+        ora.value = v;
+        ora.focus();
+        try { ora.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+      });
+    }
+    if (window.anetomyDateScroller) window.anetomyDateScroller();
+  })();
+  </script>
+  {% endif %}
+
+{% elif view == 'dettaglio' and appt %}
+  {% set _back_href = return_href or ('/smart/agenda?data=' ~ ((appt.data or giorno)|urlencode)) %}
+  {% set _back_label = return_label or '← Agenda' %}
+  {% set _return_to = return_to or _back_href %}
+  {% set _return_action = return_action_label or "Torna all'agenda" %}
+  <a class="agenda-back" href="{{ _back_href }}">{{ _back_label }}</a>
+  <h1>Modifica</h1>
+  <p class="sub">{{ appt.codice_paziente or 'Paziente' }}</p>
+  {% if appt.risposta_paziente == 'spostamento_richiesto' %}
+  <div class="agenda-conflict-banner" role="status" style="border-color:rgba(249,115,22,0.55);background:rgba(249,115,22,0.12);color:#fdba74">
+    Paziente ha richiesto uno spostamento{% if appt.nota_paziente %}: {{ appt.nota_paziente }}{% endif %}
+  </div>
+  {% elif appt.risposta_paziente == 'annullato' %}
+  <div class="agenda-conflict-banner" role="status">Annullato dal paziente</div>
+  {% elif appt.risposta_paziente == 'confermato' %}
+  <p class="sub" style="color:#6ee7b7">Confermato dal paziente{% if appt.risposta_paziente_il %} · {{ appt.risposta_paziente_il }}{% endif %}</p>
+  {% endif %}
+  {% if suggerimento_ora %}
+  <button type="button" class="btn agenda-suggest-cta" id="usa-slot-libero"
+          data-ora="{{ suggerimento_ora }}">Usa {{ suggerimento_ora }}</button>
+  {% endif %}
+  <div class="card" style="border:2px solid {{ appt.trattamento_colore or '#94a3b8' }}; box-shadow: inset 4px 0 0 {{ appt.trattamento_colore or '#94a3b8' }}">
+    <form class="agenda-form" method="post" action="/smart/agenda/{{ appt.id }}">
+      {% if _return_to %}<input type="hidden" name="return_to" value="{{ _return_to }}"/>{% endif %}
+      <label for="trattamento_id">Trattamento</label>
+      <select id="trattamento_id" name="trattamento_id">
+        <option value="0">— senza tipo —</option>
+        {% for t in trattamenti or [] %}
+        <option value="{{ t.id }}" data-durata="{{ t.durata_minuti }}"
+          {% if appt.trattamento_id and appt.trattamento_id == t.id %}selected{% endif %}>
+          {{ t.nome }} ({{ t.durata_minuti }} min)
+        </option>
+        {% endfor %}
+      </select>
+
+      <label for="data">Data</label>
+      <span class="agenda-date-human" id="data-human" aria-live="polite">{{ giorno_label or '' }}</span>
+      <div class="agenda-date-pick" id="agenda-date-pick">
+        <div class="agenda-date-nav-row">
+          <button type="button" class="agenda-date-step" data-date-step="-1" aria-label="Giorno precedente">‹</button>
+          <div class="agenda-date-strip" id="agenda-date-strip" role="listbox" aria-label="Scegli giorno"></div>
+          <button type="button" class="agenda-date-step" data-date-step="1" aria-label="Giorno successivo">›</button>
+        </div>
+        <input id="data" name="data" type="date" class="agenda-date-input-sync"
+               value="{{ appt.data or giorno }}" required/>
+        <button type="button" class="agenda-link-quiet agenda-date-altra" id="data-altra">Altra data</button>
+      </div>
+
+      <label for="ora">Ora</label>
+      <input id="ora" name="ora" type="time" value="{{ appt.ora or '09:00' }}" step="300" required autofocus/>
+
+      <label for="durata_minuti">Durata (min)</label>
+      <input id="durata_minuti" name="durata_minuti" type="number" min="5" max="240" step="5"
+             value="{{ appt.durata_minuti or 60 }}" inputmode="numeric"/>
+
+      <label for="stato">Stato</label>
+      <select id="stato" name="stato">
+        {% for st, lab in [('confermato','Confermato'),('da_confermare','Da confermare'),('completato','Completato'),('annullato','Annullato')] %}
+        <option value="{{ st }}" {% if appt.stato == st %}selected{% endif %}>{{ lab }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="note">Note (opz.)</label>
+      <input id="note" name="note" maxlength="200" value="{{ appt.note or '' }}"/>
+
+      <div class="agenda-form-actions">
+        <button type="submit" class="btn btn-primary">Salva modifiche</button>
+      </div>
+    </form>
+    <div class="agenda-detail-actions">
+      <div class="agenda-actions-grid">
+        <a class="agenda-action-link" href="{{ _back_href }}">{{ _return_action }}</a>
+        <a class="agenda-action-link" href="/smart/pazienti/{{ appt.codice_paziente|urlencode }}">Apri paziente</a>
+      </div>
+      <details class="agenda-actions-more">
+        <summary>Altro</summary>
+        <div class="agenda-actions-more-body">
+          <a class="agenda-link-quiet" href="/smart/agenda/paziente/{{ appt.codice_paziente|urlencode }}">Tutti gli appuntamenti</a>
+          {% if appt.stato != 'annullato' %}
+          <form method="post" action="/smart/agenda/{{ appt.id }}/annulla"
+                onsubmit="return confirm('Annullare questo appuntamento?');">
+            {% if _return_to %}<input type="hidden" name="return_to" value="{{ _return_to }}"/>{% endif %}
+            <button type="submit" class="agenda-link-danger">Annulla appuntamento</button>
+          </form>
+          {% endif %}
+        </div>
+      </details>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var sel = document.getElementById("trattamento_id");
+    var dur = document.getElementById("durata_minuti");
+    if (sel && dur) {
+      sel.addEventListener("change", function () {
+        var opt = sel.options[sel.selectedIndex];
+        var d = opt && opt.getAttribute("data-durata");
+        if (d) dur.value = d;
+      });
+    }
+    var btn = document.getElementById("usa-slot-libero");
+    var ora = document.getElementById("ora");
+    if (btn && ora) {
+      btn.addEventListener("click", function () {
+        var v = btn.getAttribute("data-ora") || "";
+        if (!v) return;
+        ora.value = v;
+        ora.focus();
+        try { ora.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+      });
+    }
+    if (window.anetomyDateScroller) window.anetomyDateScroller();
+  })();
+  </script>
+
+{% elif view == 'settimana' %}
+  <h1>Agenda</h1>
+  <nav class="agenda-view-toggle" aria-label="Vista agenda">
+    <a href="/smart/agenda?vista=giorno&data={{ giorno|urlencode }}">Giorno</a>
+    <a class="is-on" href="/smart/agenda?vista=settimana&data={{ giorno|urlencode }}">Settimana</a>
+    <a href="/smart/agenda?vista=mese&data={{ giorno|urlencode }}">Mese</a>
+  </nav>
+  <div class="agenda-range-nav">
+    <a href="/smart/agenda?vista=settimana&data={{ prev_ref|urlencode }}" aria-label="Settimana precedente">‹</a>
+    <div class="agenda-range-center">
+      <div class="agenda-range-title">{{ week_inizio[8:10] }}/{{ week_inizio[5:7] }} – {{ week_fine[8:10] }}/{{ week_fine[5:7] }}</div>
+      <a class="agenda-oggi" href="/smart/agenda?vista=settimana&data={{ oggi|urlencode }}">Oggi</a>
+    </div>
+    <a href="/smart/agenda?vista=settimana&data={{ next_ref|urlencode }}" aria-label="Settimana successiva">›</a>
+  </div>
+  {% if conflitti and conflitti > 0 %}
+  <div class="agenda-conflict-banner" role="status">{{ conflitti }} sovrapposizioni in settimana</div>
+  {% endif %}
+  {% if slot_proposta %}
+  <div class="card" style="border:2px solid rgba(32,201,151,0.55);margin-bottom:0.85rem">
+    <p style="margin:0 0 0.35rem;font-weight:750;color:#6ee7b7">Slot pronto</p>
+    <p style="margin:0 0 0.55rem">{{ slot_proposta.giorno }} · <strong>{{ slot_proposta.ora }}</strong> · {{ slot_proposta.durata_minuti }} min</p>
+    <a class="btn btn-primary" href="{{ slot_proposta.nuovo_url }}" style="width:100%;min-height:var(--touch)">Scegli paziente e prenota</a>
+  </div>
+  {% endif %}
+  <div class="agenda-week-grid" aria-label="Settimana {{ week_inizio }} – {{ week_fine }}">
+    {% for wd in ['lun','mar','mer','gio','ven','sab','dom'] %}
+    <div class="agenda-month-wd">{{ wd }}</div>
+    {% endfor %}
+    {% for day in week_days or [] %}
+    <a class="agenda-month-cell{% if day.is_today %} is-today{% endif %}{% if day.is_selected %} is-selected{% endif %}{% if day.is_lavorativo is defined and not day.is_lavorativo %} is-off{% endif %}"
+       href="/smart/agenda?vista=giorno&data={{ day.data|urlencode }}"
+       title="{% if day.is_lavorativo is defined and not day.is_lavorativo %}Non lavorativo{% elif day.count %}{{ day.count }} app.{% else %}Libero{% endif %}">
+      <span class="d">{{ day.giorno_num }}</span>
+      {% if day.is_lavorativo is defined and not day.is_lavorativo %}
+      <span class="agenda-month-count">off</span>
+      {% elif day.count %}
+      <span class="agenda-month-dots" aria-hidden="true">
+        {% for c in day.colori or [] %}
+        <span style="--dot: {{ c }}"></span>
+        {% endfor %}
+      </span>
+      <span class="agenda-month-count">{{ day.count }} app.</span>
+      {% endif %}
+    </a>
+    {% endfor %}
+  </div>
+  <div class="agenda-fab">
+    <a class="btn btn-primary" href="/smart/agenda/nuovo?data={{ giorno|urlencode }}">+ Nuovo appuntamento</a>
+  </div>
+
+{% elif view == 'mese' %}
+  <h1>Agenda</h1>
+  <nav class="agenda-view-toggle" aria-label="Vista agenda">
+    <a href="/smart/agenda?vista=giorno&data={{ giorno|urlencode }}">Giorno</a>
+    <a href="/smart/agenda?vista=settimana&data={{ giorno|urlencode }}">Settimana</a>
+    <a class="is-on" href="/smart/agenda?vista=mese&data={{ giorno|urlencode }}">Mese</a>
+  </nav>
+  <div class="agenda-range-nav">
+    <a href="/smart/agenda?vista=mese&data={{ prev_ref|urlencode }}" aria-label="Mese precedente">‹</a>
+    <div class="agenda-range-center">
+      <div class="agenda-range-title">{{ month_label }}</div>
+      <a class="agenda-oggi" href="/smart/agenda?vista=mese&data={{ oggi|urlencode }}">Oggi</a>
+    </div>
+    <a href="/smart/agenda?vista=mese&data={{ next_ref|urlencode }}" aria-label="Mese successivo">›</a>
+  </div>
+  <div class="agenda-month-grid" aria-label="Calendario {{ month_label }}">
+    {% for wd in ['lun','mar','mer','gio','ven','sab','dom'] %}
+    <div class="agenda-month-wd">{{ wd }}</div>
+    {% endfor %}
+    {% for cell in month_cells or [] %}
+      {% if cell.is_pad %}
+      <div class="agenda-month-cell is-empty" aria-hidden="true"></div>
+      {% else %}
+      <a class="agenda-month-cell{% if cell.is_today %} is-today{% endif %}{% if cell.is_selected %} is-selected{% endif %}{% if cell.is_lavorativo is defined and not cell.is_lavorativo %} is-off{% endif %}"
+         href="/smart/agenda?vista=giorno&data={{ cell.data|urlencode }}"
+         title="{% if cell.is_lavorativo is defined and not cell.is_lavorativo %}Non lavorativo{% elif cell.count %}{{ cell.count }} app.{% else %}Libero{% endif %}">
+        <span class="d">{{ cell.giorno_num }}</span>
+        {% if cell.is_lavorativo is defined and not cell.is_lavorativo %}
+        <span class="agenda-month-count">off</span>
+        {% elif cell.count %}
+        <span class="agenda-month-dots" aria-hidden="true">
+          {% for c in cell.colori %}
+          <span style="--dot: {{ c }}"></span>
+          {% endfor %}
+        </span>
+        <span class="agenda-month-count">{{ cell.count }} app.</span>
+        {% endif %}
+      </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+  <div class="agenda-fab">
+    <a class="btn btn-primary" href="/smart/agenda/nuovo?data={{ giorno|urlencode }}">+ Nuovo appuntamento</a>
+  </div>
+
+{% elif view == 'giorno' %}
+  <h1>Agenda</h1>
+
+  <nav class="agenda-view-toggle" aria-label="Vista agenda">
+    <a class="is-on" href="/smart/agenda?vista=giorno&data={{ giorno|urlencode }}">Giorno</a>
+    <a href="/smart/agenda?vista=settimana&data={{ giorno|urlencode }}">Settimana</a>
+    <a href="/smart/agenda?vista=mese&data={{ giorno|urlencode }}">Mese</a>
+  </nav>
+
+  <form class="agenda-day-nav" method="get" action="/smart/agenda" id="agenda-day-form">
+    <input type="hidden" name="vista" value="giorno"/>
+    <a href="/smart/agenda?vista=giorno&data={{ prev_day|urlencode }}" aria-label="Giorno precedente">‹</a>
+    <div class="agenda-day-center">
+      <input type="date" name="data" value="{{ giorno }}"
+             onchange="document.getElementById('agenda-day-form').submit()"
+             aria-label="{% if giorno_label %}{{ giorno_label }}{% else %}Data{% endif %}"/>
+      {% if oggi %}<a class="agenda-oggi" href="/smart/agenda?vista=giorno&data={{ oggi|urlencode }}">Oggi</a>{% endif %}
+    </div>
+    <a href="/smart/agenda?vista=giorno&data={{ next_day|urlencode }}" aria-label="Giorno successivo">›</a>
+  </form>
+
+  <div class="agenda-fascia-inline">
+    <span>{{ (fascia.inizio if fascia else '08:00') }}–{{ (fascia.fine if fascia else '20:00') }}</span>
+    <a class="agenda-settings-link" href="/smart/agenda/trattamenti" style="margin:0;min-height:auto">Impostazioni</a>
+  </div>
+
+  {% set tl = timeline or [] %}
+  {% set booked = tl | rejectattr('kind', 'equalto', 'free') | list %}
+  {% set free_slots = tl | selectattr('kind', 'equalto', 'free') | list %}
+  {% set inizi = slot_inizi if slot_inizi is defined else [] %}
+  {% set finestre = finestre_libere if finestre_libere is defined else [] %}
+  {% set dur_slot = slot_durata_ui if slot_durata_ui is defined else 60 %}
+
+  {% if lavorativo is defined and not lavorativo %}
+    {% if booked %}
+    <p class="agenda-offday-note" role="status">Giorno non lavorativo · slot liberi non proposti</p>
+    {% else %}
+    <div class="agenda-offday-banner" role="status">Giorno non lavorativo — nessun slot libero proposto</div>
+    {% endif %}
+  {% endif %}
+
+  {% if conflitti and conflitti > 0 %}
+  <div class="agenda-conflict-banner" role="status">{{ conflitti }} sovrapposizion{% if conflitti == 1 %}e{% else %}i{% endif %}</div>
+  {% endif %}
+
+  {% if slot_proposta %}
+  <div class="card" style="border:2px solid rgba(32,201,151,0.55);margin-bottom:0.75rem">
+    <p style="margin:0 0 0.35rem;font-weight:750;color:#6ee7b7">Slot pronto</p>
+    <p style="margin:0 0 0.55rem">
+      {{ slot_proposta.giorno }} · <strong>{{ slot_proposta.ora }}</strong>
+      · {{ slot_proposta.durata_minuti }} min
+      {% if slot_proposta.trattamento_nome %} · {{ slot_proposta.trattamento_nome }}{% endif %}
+    </p>
+    <a class="btn btn-primary agenda-suggest-cta" href="{{ slot_proposta.nuovo_url }}"
+       style="margin:0;width:100%;min-height:var(--touch)">Scegli paziente e prenota</a>
+  </div>
+  {% endif %}
+
+  <div class="agenda-day-panel">
+    {% if booked %}
+    <ul class="agenda-day-list">
+      {% for block in booked %}
+      <li>
+        {% if block.kind == 'pausa' %}
+        <div class="agenda-day-item is-pausa" role="status">
+          <span class="t">{{ block.ora }}</span>
+          <span class="who">Pausa{% if block.etichetta and block.etichetta != 'Pausa' %} · {{ block.etichetta }}{% endif %}</span>
+          <span class="dur">{{ block.ora_fine }}</span>
+        </div>
+        {% else %}
+        {% set a = block.appt or {} %}
+        <a class="agenda-day-item{% if a.sovrapposto or block.sovrapposto %} is-conflict{% endif %}"
+           href="/smart/agenda/{{ a.id }}?return_to={{ ('/smart/agenda?data=' ~ giorno)|urlencode }}"
+           style="--appt-color: {{ a.trattamento_colore or '#94a3b8' }}">
+          <span class="t">{{ block.ora or a.ora or '—' }}</span>
+          <span class="who">
+            {{ a.codice_paziente or '—' }}
+            {% if a.sovrapposto or block.sovrapposto %}<span class="agenda-badge-conflict">Overlap</span>{% endif %}
+            {% if a.risposta_paziente == 'spostamento_richiesto' %}<span class="agenda-badge-paziente spostamento">Sposta</span>
+            {% elif a.risposta_paziente == 'annullato' %}<span class="agenda-badge-paziente annullato">Annullato</span>
+            {% elif a.risposta_paziente == 'confermato' %}<span class="agenda-badge-paziente confermato">Ok pz</span>{% endif %}
+          </span>
+          <span class="dur">{{ a.durata_minuti or block.durata_minuti or 60 }}′</span>
+        </a>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="agenda-day-empty">
+      {% if lavorativo is defined and not lavorativo %}
+      <p>Nessun appuntamento · giorno chiuso</p>
+      {% else %}
+      <p>Nessun appuntamento in questo giorno</p>
+      {% if inizi or free_slots %}
+      <div class="agenda-day-empty-actions">
+        {# Single Nuovo CTA stays in .agenda-fab below — avoid duplicate green + Nuovo here. #}
+        <button type="button" class="btn btn-ghost" id="btn-apri-slot-liberi"
+                onclick="var d=document.getElementById('agenda-slot-liberi'); if(d){d.open=true; d.scrollIntoView({behavior:'smooth',block:'nearest'});}">
+          Mostra orari liberi
+        </button>
+      </div>
+      {% endif %}
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+
+  {% if (inizi or free_slots) and (lavorativo is not defined or lavorativo) %}
+  <details class="agenda-free-slots-details" id="agenda-slot-liberi"{% if slot_proposta %} open{% endif %}>
+    <summary>Mostra orari liberi</summary>
+    <div class="agenda-free-slots-body">
+      {% if finestre %}
+      <p class="agenda-free-hint">
+        Libero
+        {% for f in finestre %}{% if not loop.first %}, {% endif %}dalle {{ f.replace('–', ' alle ') }}{% endfor %}
+        · {{ dur_slot }} min
+      </p>
+      {% endif %}
+      {% if inizi %}
+      <ul class="agenda-slot-inizi-grid" aria-label="Orari di inizio liberi">
+        {% for s in inizi %}
+        <li>
+          <a href="/smart/agenda/nuovo?data={{ giorno|urlencode }}&ora={{ (s.ora or '09:00')|urlencode }}">{{ s.ora }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="agenda-free-hint">Nessun orario · {{ dur_slot }} min</p>
+      {% endif %}
+    </div>
+  </details>
+  {% endif %}
+
+  <details class="agenda-slot-search"{% if slot_proposta %} open{% endif %}>
+    <summary>Cerca slot</summary>
+    <div class="agenda-slot-search-body">
+      <form method="post" action="/smart/agenda/cerca-slot" id="form-cerca-slot">
+        <input type="hidden" name="data" value="{{ giorno }}"/>
+        <label class="sr-only" for="q_slot">Cerca slot voce o testo</label>
+        <div class="agenda-slot-row">
+          <input id="q_slot" name="q" type="text" maxlength="220"
+                 placeholder="es. mercoledì tra 1 mese pomeriggio"
+                 autocomplete="off" required/>
+          <button type="button" class="btn btn-secondary" id="btn-slot-mic"
+                  aria-label="Cerca slot con voce" aria-pressed="false" title="Voce">🎤</button>
+          <button type="submit" class="btn btn-primary" id="btn-slot-cerca"
+                  aria-label="Cerca slot" title="Cerca">🔎</button>
+        </div>
+        <p class="hint" id="slot-mic-hint" role="status" aria-live="polite"></p>
+        <p id="slot-mic-err" role="alert" hidden></p>
+      </form>
+    </div>
+  </details>
+
+  <details class="agenda-slot-search">
+    <summary>Cerca paziente</summary>
+    <div class="agenda-slot-search-body">
+      <form method="post" action="/smart/agenda/cerca-paziente">
+        <input type="hidden" name="intent" value="richiamo"/>
+        <input type="hidden" name="data" value="{{ giorno }}"/>
+        <div class="agenda-slot-row" style="grid-template-columns:1fr auto">
+          <input id="q_day" name="q" placeholder="Nome, CF o codice" autocomplete="off"/>
+          <button type="submit" class="btn btn-secondary" style="width:auto;min-width:4.5rem;padding:0 0.75rem">Cerca</button>
+        </div>
+      </form>
+    </div>
+  </details>
+
+  <div class="agenda-fab">
+    <a class="btn btn-primary" href="/smart/agenda/nuovo?data={{ giorno|urlencode }}">+ Nuovo</a>
+  </div>
+  <script>
+  (function () {
+    var ta = document.getElementById("q_slot");
+    var btn = document.getElementById("btn-slot-mic");
+    var hint = document.getElementById("slot-mic-hint");
+    var errEl = document.getElementById("slot-mic-err");
+    var form = document.getElementById("form-cerca-slot");
+    if (!ta || !btn || !form) return;
+
+    var LABEL_IDLE = "🎤";
+    var LABEL_LISTEN = "⏹";
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var rec = null;
+    var listening = false;
+    var gotResult = false;
+
+    function setHint(msg) {
+      if (hint) hint.textContent = msg || "";
+    }
+    function setErr(msg) {
+      if (!errEl) return;
+      if (msg) {
+        errEl.hidden = false;
+        errEl.textContent = msg;
+      } else {
+        errEl.hidden = true;
+        errEl.textContent = "";
+      }
+    }
+    function setListeningUI(on) {
+      listening = !!on;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.textContent = on ? LABEL_LISTEN : LABEL_IDLE;
+      btn.setAttribute("aria-label", on ? "Stop ascolto" : "Cerca slot con voce");
+      btn.setAttribute("title", on ? "Stop" : "Voce");
+      btn.classList.toggle("is-listening", on);
+    }
+    function errorMessage(code) {
+      var c = String(code || "");
+      if (c === "not-allowed" || c === "service-not-allowed") {
+        return "Permesso microfono negato. Consenti il microfono per questo sito (lucchetto → Microfono) e riprova.";
+      }
+      if (c === "audio-capture") {
+        return "Microfono non disponibile o già in uso da un’altra app.";
+      }
+      if (c === "network") {
+        return "Servizio di riconoscimento non raggiungibile (serve rete). Usa il campo testo.";
+      }
+      if (c === "no-speech") {
+        return "Nessuna voce rilevata. Riprova parlando più vicino al microfono, oppure scrivi nel campo.";
+      }
+      if (c === "aborted") return "";
+      if (c === "bad-grammar" || c === "language-not-supported") {
+        return "Riconoscimento non supportato in questa lingua. Usa il campo testo.";
+      }
+      return c ? ("Errore microfono: " + c + ". Usa il campo testo.") : "Microfono non riuscito. Usa il campo testo.";
+    }
+    function submitSearch() {
+      var q = (ta.value || "").trim();
+      if (q.length < 2) {
+        setErr("Scrivi o detta almeno una richiesta (es. «domani controllo»).");
+        return;
+      }
+      setErr("");
+      setHint("Cerco lo slot…");
+      if (typeof form.requestSubmit === "function") {
+        form.requestSubmit();
+      } else {
+        form.submit();
+      }
+    }
+    function stopRec() {
+      if (!rec) return;
+      try { rec.onresult = null; } catch (e0) {}
+      try { rec.onerror = null; } catch (e1) {}
+      try { rec.onend = null; } catch (e2) {}
+      try { rec.stop(); } catch (e3) {}
+      try { rec.abort(); } catch (e4) {}
+      rec = null;
+    }
+    function finishIdle() {
+      setListeningUI(false);
+    }
+
+    if (!SR) {
+      btn.disabled = true;
+      btn.textContent = "—";
+      btn.setAttribute("aria-label", "Voce non supportata");
+      btn.setAttribute("title", "Voce non supportata");
+      setHint("Voce non supportata — scrivi e tocca 🔎");
+      return;
+    }
+    if (typeof window.isSecureContext !== "undefined" && !window.isSecureContext) {
+      setHint(
+        "Contesto non sicuro (HTTP remoto): il microfono può essere bloccato. " +
+        "Apri da localhost, HTTPS, o usa il campo testo."
+      );
+    }
+
+    btn.addEventListener("click", function () {
+      setErr("");
+      if (listening) {
+        stopRec();
+        finishIdle();
+        setHint(gotResult ? "Testo aggiornato — tocca «Cerca slot» o riprova voce." : "Ascolto interrotto.");
+        return;
+      }
+      gotResult = false;
+      stopRec();
+      rec = new SR();
+      rec.lang = "it-IT";
+      rec.continuous = false;
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+
+      rec.onstart = function () {
+        setListeningUI(true);
+        setHint("In ascolto… parla ora (es. «domani controllo 45 minuti»).");
+      };
+      rec.onaudiostart = function () {
+        setHint("Microfono attivo — parla…");
+      };
+      rec.onresult = function (ev) {
+        if (!ev || !ev.results) return;
+        var interim = "";
+        var finalTxt = "";
+        for (var i = ev.resultIndex; i < ev.results.length; i++) {
+          var r = ev.results[i];
+          var piece = (r[0] && r[0].transcript) ? String(r[0].transcript) : "";
+          if (!piece) continue;
+          if (r.isFinal) finalTxt += piece;
+          else interim += piece;
+        }
+        if (interim && !finalTxt) {
+          setHint("Ho capito: «" + interim.trim() + "»…");
+        }
+        if (finalTxt) {
+          gotResult = true;
+          var piece2 = finalTxt.replace(/\s+/g, " ").trim();
+          ta.value = piece2;
+          try { ta.dispatchEvent(new Event("input", { bubbles: true })); } catch (e5) {}
+          setHint("Riconosciuto: «" + piece2 + "». Cerco lo slot…");
+          // Ferma e invia (una frase = una ricerca)
+          try { rec.stop(); } catch (e6) {}
+          window.setTimeout(submitSearch, 80);
+        }
+      };
+      rec.onerror = function (ev) {
+        var code = (ev && ev.error) || "";
+        var msg = errorMessage(code);
+        if (msg) setErr(msg);
+        if (code === "no-speech") {
+          setHint("Nessuna voce — riprova o scrivi nel campo.");
+        } else if (code === "not-allowed" || code === "service-not-allowed") {
+          setHint("Permesso microfono negato — usa il testo.");
+        } else {
+          setHint("Problema voce — puoi comunque scrivere e toccare «Cerca slot».");
+        }
+        // non azzerare gotResult: se c’era testo resta utilizzabile
+      };
+      rec.onend = function () {
+        finishIdle();
+        if (!gotResult && !(ta.value || "").trim()) {
+          setHint("Ascolto terminato senza testo. Riprova voce oppure scrivi e tocca «Cerca slot».");
+        } else if (gotResult) {
+          setHint("Testo nel campo. Se non parte la ricerca, tocca «Cerca slot».");
+        }
+        rec = null;
+      };
+
+      setListeningUI(true);
+      setHint("Avvio microfono…");
+      try {
+        rec.start();
+      } catch (e) {
+        var already = e && (
+          e.name === "InvalidStateError" ||
+          /already started/i.test(String(e.message || e))
+        );
+        stopRec();
+        finishIdle();
+        if (already) {
+          setErr("Microfono ancora occupato. Attendi un secondo e tocca di nuovo «Cerca slot (voce)».");
+          setHint("Riprova il microfono tra poco.");
+        } else {
+          setErr("Impossibile avviare il microfono. Usa il campo testo.");
+          setHint("Voce non avviata — scrivi la richiesta e tocca «Cerca slot».");
+        }
+      }
+    });
+  })();
+  </script>
+{% endif %}
+
+</div>
+{% endblock %}

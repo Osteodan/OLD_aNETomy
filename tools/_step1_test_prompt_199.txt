@@ -1,0 +1,158 @@
+========================================================================
+STEP 1 da file: _tmp_colloquio_199.txt | modello gemini-2.5-flash-lite | 12.3s
+========================================================================
+
+INPUT grezzo (anon=no): 44420 char
+
+========================================================================
+NARRATIVA CLINICA (bonificata)
+========================================================================
+ANAMNESI (Soggettivo):
+Anamnesi patologica e comorbidità:
+- Ernia inguinale bilaterale operata in giovane età
+
+- Limitazione mobilità anca e ginocchio (estensione e rotazione)
+
+- Ecografia bilaterale: lieve ispessimento fascia plantare in fase inserzionale calcaneare
+- Gamba sinistra leggermente più corta dell'altra (diagnosticata in passato)
+- patologica remota e baseline
+- Risonanza magnetica (piede sinistro): aponeurosi plantare spessore regolare, non alterazioni segnale, minima falda liquida primo spazio intermetatarsale (borsite)
+
+PLAN:
+esplicito
+- Continuare stretching muscolatura posteriore polpaccio e anca.
+- Applicazione ghiaccio al bisogno.
+- Eseguire RX bilaterale piedi per valutazione articolazioni alluce.
+- Continuare con plantari, segnalando al podologo necessità di scarico zona alluce.
+- Evitare uso tacchi per un periodo.
+- Iniziare esercizi specifici per elasticità alluce (una volta ridotta infiammazione).
+- Lavoro su respirazione diaframmatica (4 sec inspirazione, 6 sec espirazione) quotidianamente.
+- Controllo a settembre.
+- Trattamento con onde d'urto, che ha peggiorato la situazione.
+- comparsa di dolore al ginocchio e al polpaccio), antidolorifici (Brufen), specialista (con manipolazione del bacino e scrocchi), onde d'urto (che hanno peggiorato la situazione), laser e plantari su misura (che hanno aumentato il dolore). Attualmente cammina prevalentemente
+- Trattamento con onde d'urto
+
+Fattori aggravanti
+- Scarpe rigide e con tacco.
+- Scarpe non ammortizzate.
+- Movimenti che sollecitano l'alluce.
+- Stress (per emicranie).
+
+Fattori allevianti
+- Stretching muscolatura posteriore polpaccio.
+- Ghiaccio.
+- Scarpe da ginnastica ammortizzate.
+- Riposo.
+- Respirazione diaframmatica.
+
+Clinical Medical Reasoning
+**Rappresentazione del problema**
+Dolore plantare bilaterale, rigidità dell'alluce e contratture muscolari, con possibile eziologia multifattoriale legata a un alluce rigido, schema motorio viziato e rigidità muscolo-articolare.
+**Timeline clinica**
+- Ernia inguinale bilaterale operata in giovane età.
+- Disfunzione occlusale
+- problemi alla lingua.
+- Gamba sinistra leggermente più corta dell'altra (diagnosticata in passato).
+- Emicranie ricorrenti, Endometriosi.
+- dolori correlati al ciclo mestruale.
+- Storia di ginnastica artistica e corpo libero.
+**Fattori contribuenti**
+- Alluce rigido bilaterale (più marcato a sinistra).
+- Scarpe inadeguate (tacco, rigidità).
+- Schema motorio viziato (possibile correlazione con gamba più corta).
+- Rigidità muscolare diffusa (polpacci, catena posteriore).
+- Limitazione mobilità articolare (anca, ginocchio, colonna lombare).
+- Possibile componente infiammatoria (borsite, fascite).
+**Ipotesi / filoni da verificare**
+- Ruolo dell'alluce rigido come causa primaria del dolore plantare e dell'infiammazione.
+- Correlazione tra la rigidità dell'alluce e la tensione sull'arco plantare.
+- Impatto dello schema motorio viziato sulla distribuzione del carico e sull'insorgenza dei sintomi.
+- Contributo della rigidità muscolare e articolare alla sintomatologia generale.
+- Possibile influenza di fattori sistemici (emicrania, endometriosi) sul quadro muscoloscheletrico.
+**Incertezze e dati da verificare**
+- Conferma diagnostica dell'alluce rigido tramite RX.
+- Valutazione dell'entità della borsite e dell'infiammazione della fascia plantare.
+- Quantificazione della rigidità muscolare e articolare.
+- Definizione precisa dello schema motorio e delle compensazioni attive.
+- Risposta alle terapie specifiche per l'alluce rigido e la rigidità muscolare.
+
+========================================================================
+FACTS: 0
+========================================================================
+
+========================================================================
+SOAP COMPILATO (deterministico)
+========================================================================
+
+[S] SUBJECTIVE — sintomi/anamnesi
+  Rispetto alle sedute precedenti, dolore diffuso alla pianta del piede sinistra, esteso alla porzione laterale su entrambi i piedi, insorto, migliorato ma non risolto. Novità di questa seduta: ginocchio: Comparsa di dolore al e al polpaccio. Lombare, Leggera scoliosi e rigidità. Anca e coscia: Limitazioni nella mobilità dell' e del ginocchio, difficoltà nella completa estensione e rotazione. Tensione eccessiva nella catena muscolare posteriore. Inoltre stress (fattore scatenante emicranie)
+
+[O] OBJECTIVE — Palpazione TART / osservazioni esame
+  - Contrattura muscolatura posteriore del polpaccio bilateralmente.
+  - Leggera scoliosi lombare.
+  - Rigidità lombare.
+  - Limitazione mobilità anca e ginocchio (estensione e rotazione).
+  - Tensione eccessiva catena muscolare posteriore.
+
+[O] OBJECTIVE — Valutazione funzionale / limitazioni
+  - ['Deficit estensione/rigidità 1° raggio - alluce sinistro.', 'Deficit estensione/rigidità 1° raggio - alluce destro.', 'Limitazione estensione ginocchio.', 'Limitazione estensione ginocchio.', 'Limitazione rotazione anca.', 'Limitazione rotazione anca.'.
+
+[O] OBJECTIVE — Disfunzioni somatiche (DS)
+  - {"distretto_osservazione": "Alluce", "tessuto": "—", "tart": {"T": 0, "A": 0, "R": 3, "Tenderness": 0}, "note": "Alluce: Rigidità e deficit di estensione del primo raggio (alluce) bilaterale, più marcato a sinistra", "stato_rilevazione": "Automatica", "origine": "note_esame_tart", "riga_origine": "Alluce: Rigidità e deficit di estensione del primo raggio (alluce) bilaterale, più marcato a sinistra.", "nodo_specifico": "Capsula articolare metatarso-falangea dell'alluce DX", "nodo": "Capsula articolare metatarso-falangea dell'alluce DX", "regione": "Modulo Podalico-Crurale DX", "modulo": "Modulo Podalico-Crurale DX", "ancoraggio": "nodo_master"}
+  - {"distretto_osservazione": "Alluce", "tessuto": "—", "tart": {"T": 0, "A": 0, "R": 3, "Tenderness": 0}, "note": "Alluce: Rigidità e deficit di estensione del primo raggio (alluce) bilaterale, più marcato a sinistra", "stato_rilevazione": "Automatica", "origine": "note_esame_tart", "riga_origine": "Alluce: Rigidità e deficit di estensione del primo raggio (alluce) bilaterale, più marcato a sinistra.", "nodo_specifico": "Capsula articolare metatarso-falangea dell'alluce SN", "nodo": "Capsula articolare metatarso-falangea dell'alluce SN", "regione": "Modulo Podalico-Crurale SN", "modulo": "Modulo Podalico-Crurale SN", "ancoraggio": "nodo_master"}
+  - {"distretto_osservazione": "Polpaccio", "tessuto": "muscolare", "tart": {"T": 2, "A": 0, "R": 0, "Tenderness": 0}, "note": "Polpaccio: Contrattura muscolatura posteriore del polpaccio bilateralmente", "stato_rilevazione": "Automatica", "origine": "note_esame_tart", "riga_origine": "Polpaccio: Contrattura muscolatura posteriore del polpaccio bilateralmente.", "nodo_specifico": "M.gastrocnemio (capo mediale) DX", "nodo": "M.gastrocnemio (capo mediale) DX", "regione": "Modulo Scapolo-Palmare DX", "modulo": "Modulo Scapolo-Palmare DX", "ancoraggio": "nodo_master"}
+  - {"distretto_osservazione": "Polpaccio", "tessuto": "muscolare", "tart": {"T": 2, "A": 0, "R": 0, "Tenderness": 0}, "note": "Polpaccio: Contrattura muscolatura posteriore del polpaccio bilateralmente", "stato_rilevazione": "Automatica", "origine": "note_esame_tart", "riga_origine": "Polpaccio: Contrattura muscolatura posteriore del polpaccio bilateralmente.", "nodo_specifico": "M.gastrocnemio (capo mediale) SN", "nodo": "M.gastrocnemio (capo mediale) SN", "regione": "Modulo Scapolo-Palmare SN", "modulo": "Modulo Scapolo-Palmare SN", "ancoraggio": "nodo_master"}
+  - {"distretto_osservazione": "Lombare", "tessuto": "—", "tart": {"T": 0, "A": 0, "R": 2, "Tenderness": 0}, "note": "Lombare: Rigidità lombare", "stato_rilevazione": "Automatica", "origine": "note_esame_tart", "riga_origine": "Lombare: Rigidità lombare.", "nodo_specifico": "L1", "nodo": "L1", "regione": "Modulo Costo-Toraco-Lombare", "modulo": "Modulo Costo-Toraco-Lombare", "ancoraggio": "nodo_master"}
+  - {"distretto_osservazione": "Lombare", "tessuto": "—", "tart": {"T": 0, "A": 0, "R": 2, "Tenderness": 0}, "note": "Lombare: Rigidità lombare", "stato_rilevazione": "Automatica", "origine": "note_esame_tart", "riga_origine": "Lombare: Rigidità lombare.", "nodo_specifico": "L2", "nodo": "L2", "regione": "Modulo Costo-Toraco-Lombare", "modulo": "Modulo Costo-Toraco-Lombare", "ancoraggio": "nodo_master"}
+  - {"distretto_osservazione": "Lombare", "tessuto": "—", "tart": {"T": 0, "A": 0, "R": 2, "Tenderness": 0}, "note": "Lombare: Rigidità lombare", "stato_rilevazione": "Automatica", "origine": "note_esame_tart", "riga_origine": "Lombare: Rigidità lombare.", "nodo_specifico": "L3", "nodo": "L3", "regione": "Modulo Costo-Toraco-Lombare", "modulo": "Modulo Costo-Toraco-Lombare", "ancoraggio": "nodo_master"}
+  - {"distretto_osservazione": "Lombare", "tessuto": "—", "tart": {"T": 0, "A": 0, "R": 2, "Tenderness": 0}, "note": "Lombare: Rigidità lombare", "stato_rilevazione": "Automatica", "origine": "note_esame_tart", "riga_origine": "Lombare: Rigidità lombare.", "nodo_specifico": "L4", "nodo": "L4", "regione": "Modulo Costo-Toraco-Lombare", "modulo": "Modulo Costo-Toraco-Lombare", "ancoraggio": "nodo_master"}
+  - {"distretto_osservazione": "Lombare", "tessuto": "—", "tart": {"T": 0, "A": 0, "R": 2, "Tenderness": 0}, "note": "Lombare: Rigidità lombare", "stato_rilevazione": "Automatica", "origine": "note_esame_tart", "riga_origine": "Lombare: Rigidità lombare.", "nodo_specifico": "L5", "nodo": "L5", "regione": "Modulo Costo-Toraco-Lombare", "modulo": "Modulo Costo-Toraco-Lombare", "ancoraggio": "nodo_master"}
+  - {"distretto_osservazione": "Ginocchio", "tessuto": "—", "tart": {"T": 0, "A": 0, "R": 1, "Tenderness": 0}, "note": "Ginocchio: Limitazione mobilità anca e ginocchio (estensione e rotazione)", "stato_rilevazione": "Automatica", "origine": "note_esame_tart", "riga_origine": "Ginocchio: Limitazione mobilità anca e ginocchio (estensione e rotazione).", "nodo_specifico": "Capsula articolare del ginocchio DX", "nodo": "Capsula articolare del ginocchio DX", "regione": "Modulo Addomino-Pelvi-Crurale DX", "modulo": "Modulo Addomino-Pelvi-Crurale DX", "ancoraggio": "nodo_master"}
+  - {"distretto_osservazione": "Ginocchio", "tessuto": "—", "tart": {"T": 0, "A": 0, "R": 1, "Tenderness": 0}, "note": "Ginocchio: Limitazione mobilità anca e ginocchio (estensione e rotazione)", "stato_rilevazione": "Automatica", "origine": "note_esame_tart", "riga_origine": "Ginocchio: Limitazione mobilità anca e ginocchio (estensione e rotazione).", "nodo_specifico": "Capsula articolare del ginocchio SN", "nodo": "Capsula articolare del ginocchio SN", "regione": "Modulo Addomino-Pelvi-Crurale SN", "modulo": "Modulo Addomino-Pelvi-Crurale SN", "ancoraggio": "nodo_master"}
+
+[A] ASSESSMENT — problemi clinici (VAS medio: 5)
+  - P1 [1/attuale] Anca e coscia: Limitazioni nella mobilità dell' e del ginocchio, difficoltà nella completa estensione e rotazione.
+  - P2 [1/attuale] difficoltà nella completa estensione e rotazione
+  - P3 [1/attuale] Limitazione mobilità anca e ginocchio (estensione e rotazione).
+  - P4 [1/attuale] Limitazione funzionale in seduta — Limitazione mobilità anca e ginocchio (estensione e rotazione)
+  - P5 [1/attuale] Limitazione funzionale in seduta — Tono muscolare spalla (M.gastrocnemio (capo mediale) DX
+  - P6 [1/attuale] M.gastrocnemio (capo mediale) SN
+  - P7 [2/pregresso] Ernia inguinale bilaterale operata in giovane età
+  - P8 [2/pregresso] Da anamnesi patologica (SOAP S): Anamnesi patologica e comorbidità:
+  - P9 [2/pregresso] Da anamnesi patologica (SOAP S): Gamba sinistra leggermente più corta dell'altra (diagnosticata in passato)
+
+[A] ASSESSMENT — ipotesi diagnostiche
+  - [Ipotesi di lavoro — confidenza bassa] Sollecitazione biomeccanica cronica su stazioni coxo-femorali e catena assiale
+  - Ruolo dell'alluce rigido come causa primaria del dolore plantare e dell'infiammazione.
+  - Correlazione tra la rigidità dell'alluce e la tensione sull'arco plantare.
+  - Impatto dello schema motorio viziato sulla distribuzione del carico e sull'insorgenza dei sintomi.
+  - Contributo della rigidità muscolare e articolare alla sintomatologia generale.
+  - Possibile influenza di fattori sistemici (emicrania, endometriosi) sul quadro muscoloscheletrico.
+
+[P] PLAN — raccomandazioni
+  - Continuare stretching muscolatura posteriore polpaccio e anca.
+  - Continuare con plantari, segnalando al podologo necessità di scarico zona alluce.
+  - Evitare uso tacchi per un periodo.
+  - Iniziare esercizi specifici per elasticità alluce (una volta ridotta infiammazione).
+  - Lavoro su respirazione diaframmatica (4 sec inspirazione, 6 sec espirazione) quotidianamente.
+  - Trattamento con onde d'urto, che ha peggiorato la situazione.
+  - comparsa di dolore al ginocchio e al polpaccio), antidolorifici (Brufen), specialista (con manipolazione del bacino e scrocchi), onde d'urto (che hanno peggiorato la situazione), laser e plantari su misura (che hanno aumentato il dolore). Attualmente cammina prevalentemente
+  - Trattamento con onde d'urto
+
+========================================================================
+CODICI rilevati (considerati validi): 7  [standard]
+========================================================================
+  - [ICD (nosologico)] ME82 | Anca e coscia: Limitazioni nella mobilità dell' e del ginocchio, difficoltà nella completa estensione e rotazione.
+      tipo=attuale · fonte=tabella_icd_locale · problema_n=1 · VAS=5
+  - [ICF (funzionale)] b7100 | b7100 — Mobilità di una singola articolazione (alluce / 1° raggio). - ['Deficit estensione/rigidità 1° raggio - alluce sinistro.', 'Deficit estensione/rigidità 1° raggio - alluce destro.', 'Limitazione estensione ginocchio.', 'Limitazione
+      tipo=attuale · fonte=icf_terapista · problema_n=3 · VAS=—
+  - [ICF (funzionale)] s75002 | s75002 — Struttura della caviglia e del piede (1° raggio / alluce). - ['Deficit estensione/rigidità 1° raggio - alluce sinistro.', 'Deficit estensione/rigidità 1° raggio - alluce destro.', 'Limitazione estensione ginocchio.', 'Limitazione
+      tipo=attuale · fonte=icf_terapista · problema_n=3 · VAS=—
+  - [ICF (funzionale)] b735 | B735 — Tono muscolare spalla (M.gastrocnemio (capo mediale) DX; M.gastrocnemio (capo mediale) SN, Tc max 2)
+      tipo=attuale · fonte=icf_terapista · problema_n=None · VAS=—
+  - [ICD (nosologico)] N/D | Ernia inguinale bilaterale operata in giovane età
+      tipo=pregresso · fonte=anamnesi_remota_intervento · problema_n=7 · VAS=0
+  - [ICD (nosologico)] N/D | Clinical history: Anamnesi patologica e comorbidità:
+      tipo=pregresso · fonte=anamnesi_patologica_remota · problema_n=8 · VAS=0
+  - [ICD (nosologico)] N/D | Clinical history: Gamba leggermente più corta dell'altra (diagnosticata in passato)
+      tipo=pregresso · fonte=anamnesi_patologica_remota · problema_n=9 · VAS=0

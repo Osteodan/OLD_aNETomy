@@ -1,0 +1,11 @@
+6: Etichetta Tipo: voci P3 (fonte esame/ICF terapista) → «Esame (O)», non «Attuale»
+114: def etichetta_distretto_pdf(key: str) -> str:
+165:         label = etichetta_distretto_pdf(rk)
+313:         f"Solo sintomi e rilievi della seduta attuale ({n_sed} voci).",
+349:     tipo = codice.get("tipo", "attuale")
+377:     # P3 (esame O): non etichettare come «Attuale» sintomo anche se tipo=attuale in griglia.
+382:         fc in ("icf_terapista", "funzionamento_o_a", "esame_obiettivo")
+383:         or amb in ("p3_valutazione_o", "valutazione_o")
+389:             "esame_obiettivo_componente",
+393:         tipo_disp = "Esame (O)"
+397:         tipo_disp = "Esame (O)"

@@ -1,0 +1,82 @@
+# aNETomy Clinic AI - Requirements Completo
+# ✅ Aggiornato gennaio 2025
+
+# Streamlit Core
+streamlit>=1.39.0
+altair>=5.3.0  # Dipendenza Streamlit per grafici
+streamlit-drawable-canvas>=0.9.0,<0.10  # PyPI: ultima serie 0.9.x (0.10 non pubblicata)
+
+# Data Analysis
+pandas>=2.2.0
+numpy>=1.26.0
+scipy>=1.11.0  # Usato in models/hrv_model.py per calcolo parametri spettrali HRV
+openpyxl>=3.1.5  # Usato in models/anatomical_network.py per caricare network.xlsx
+pypdf>=5.0.0  # tools/build_icd11_mms_en_index.py — PDF print WHO → CSV lookup locale
+
+# AI & Machine Learning
+google-generativeai>=0.8.0  # Usato in services/gemini_service.py
+requests>=2.32.4  # Usato per chiamate API esterne (FIX: CVE-2024-35195, CVE-2024-47081)
+# Dettatura Smart — Google Cloud Speech-to-Text (APS centralizzato, opt-in profilo):
+google-cloud-speech>=2.27.0
+# Env: ANETOMY_GCP_STT_ENABLED=1, GOOGLE_APPLICATION_CREDENTIALS=/path/sa.json,
+#      ANETOMY_GCP_STT_LANGUAGE=it-IT, ANETOMY_GCP_STT_PROJECT=… (opz.),
+#      ANETOMY_WEBSPEECH_LEGACY=1 solo se serve ancora Web Speech browser.
+# Opzionale — ASR file legacy / Whisper locale (non path Smart mic):
+#   pip install faster-whisper
+# Alternativa: pip install openai-whisper
+# Env: ANETOMY_COLLOQUIO_ASR_ENGINE=whisper (default), ANETOMY_WHISPER_MODEL=tiny|base|small|medium,
+#      ANETOMY_WHISPER_LANGUAGE=it (forced; never auto), ANETOMY_WHISPER_DEVICE=auto|cpu|cuda
+# Default modello: small (~500MB download una tantum). Override più leggero: ANETOMY_WHISPER_MODEL=base.
+# Prompt clinico IT: ANETOMY_WHISPER_INITIAL_PROMPT (vuoto=off). Chunk live default 60s.
+# Qualità: preferisci faster-whisper. Su CPU small è più lento di base.
+# ffmpeg nel PATH: webm/ogg MediaRecorder → wav 16k mono prima di openai-whisper.
+# faster-whisper  # scommenta o installa a mano per Registra → testo live
+
+# Visualization
+plotly>=5.22.0,<6.0.0  # Usato in ui/dashboard.py e ui/pages_management.py - Bloccato a 5.x per evitare warning deprecation
+matplotlib>=3.9.0  # Usato in ui/dashboard.py come fallback per grafici
+# Kaleido 1.x richiede Plotly 6.1+; con Plotly 5.x usare solo la serie 0.2.x
+kaleido>=0.2.1,<1.0.0  # Export immagini statiche Plotly (PDF dashboard); fallback matplotlib se assente
+
+# Medical & Healthcare
+networkx>=3.3  # Usato in models/anatomical_network.py
+qrcode>=8.0  # Usato in models/pazienti.py per generazione QR code
+Pillow>=11.0.0  # Usato in ui/dashboard.py, ui/pages_management.py per manipolazione immagini
+
+# QR Code Scanner
+# Nota: st.camera_input() è nativo in Streamlit 1.23.0+
+# OpenCV ha supporto nativo per QR code dalla versione 4.x (QRCodeDetector)
+opencv-python>=4.8.0  # Usato in ui/pages.py per decodifica QR code da immagini
+zxing-cpp>=2.2.0  # Barcode 1D/2D + QR da immagine (App Anagrafica — lettore tessera/etichette; portabile Windows)
+rapidocr-onnxruntime>=1.3.0  # OCR locale testo stampato su tessera (App Anagrafica; modelli ONNX inclusi)
+
+# PDF & Reporting
+reportlab>=4.2.0  # Usato in core/pdf_generator_reportlab.py, ui/dashboard.py, ui/pages_management.py
+
+# Utilities
+python-multipart>=0.0.18  # Necessario per upload file in Streamlit (FIX: CVE-2025-54863, CVE-2024-53981)
+json-repair>=0.25.0  # Parsing JSON tollerante da risposte LLM (core/json_utils.py, gemini_service)
+
+# Privacy & NLP - Anonimizzazione Dati
+spacy>=3.7.0  # Usato in core/privacy_anonymizer.py per NLP (anonimizzazione dati)
+# Nota: Dopo installazione, eseguire: python -m spacy download it_core_news_lg
+# Opzionale (testi/trascrizioni in inglese): python -m spacy download en_core_web_sm
+
+# Templating per PDF Legali
+Jinja2>=3.1.6  # Usato in core/pdf_template_helper.py per template HTML->PDF (FIX: CVE-2025-27516)
+
+# HTTP API (migrazione graduale da Streamlit)
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+
+# Security - FASE 0: Sicurezza Critica
+bcrypt>=4.0.1  # Password hashing sicuro (OWASP standard)
+cryptography>=41.0.0  # Crittografia AES per API keys (Fernet)
+toml>=0.10.2  # Lettura file secrets.toml (fallback per ENCRYPTION_KEY)
+
+# Docs / export HTML (strumenti in tools/ se presenti)
+markdown>=3.5.0
+xhtml2pdf>=0.2.13
+
+# XML validation (Sistema TS XSD)
+xmlschema>=3.4.0

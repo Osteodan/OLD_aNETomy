@@ -1,0 +1,103 @@
+{# Andamento: indice di carico (VAS motivo dominante + SCC + PHS) #}
+{% set ad = (timeline.andamento if timeline else {}) or {} %}
+{% set evs = events if events is defined else ((timeline.events if timeline else []) or []) %}
+{% set cols = ad.columns if ad.columns else [] %}
+{% if cols %}
+{% set latest = ad.latest or cols[-1] %}
+{% set delta = (ad.delta or {}).carico %}
+{% set trend = ad.trend or {} %}
+{% set tono = latest.tono or 'na' %}
+<figure class="sedute-chart">
+  <figcaption>
+    <span class="sedute-path-kicker" style="margin:0">Andamento</span>
+    <span class="muted">{{ cols|length }} sedut{{ 'a' if cols|length == 1 else 'e' }} analizzat{{ 'a' if cols|length == 1 else 'e' }}</span>
+  </figcaption>
+  <div class="sedute-chart-how">
+    <p>Il <strong>carico allostatico</strong> è un numero da 0 a 10: quanto il sistema è sotto pressione in quella seduta. Unisce intensità del <strong>motivo dominante</strong> (VAS), complessità (SCC) e salute percepita (PHS).</p>
+    <p><strong>Più è basso, meglio sta.</strong> Verde = leggero · giallo = moderato · rosso = elevato.</p>
+  </div>
+  <div class="sedute-chart-kpis is-single">
+    <div class="sedute-kpi tono-{{ tono }}">
+      <span class="sedute-kpi-k">Carico allostatico</span>
+      <strong>{% if latest.carico is not none %}{{ latest.carico_label or latest.carico }}{% else %}—{% endif %}</strong>
+      {% if latest.tono_label %}
+      <span class="sedute-kpi-band">{{ latest.tono_label }}</span>
+      {% endif %}
+      {% if trend.dir %}
+      <span class="sedute-kpi-delta is-{{ trend.dir }}" title="{{ trend.hint }}">{{ trend.label }}</span>
+      {% endif %}
+      {% if delta and trend.dir %}
+      <span class="sedute-kpi-sep" aria-hidden="true">·</span>
+      <span class="sedute-kpi-delta is-{{ delta.dir }}">ultima {{ delta.label }}</span>
+      {% elif delta %}
+      <span class="sedute-kpi-delta is-{{ delta.dir }}">{{ delta.label }}</span>
+      {% endif %}
+    </div>
+    {% if latest.fonte %}
+    <p class="sedute-kpi-note muted">Ultima analisi{% if latest.n %} · n. {{ latest.n }}{% endif %}{% if latest.label %} · {{ latest.label }}{% endif %} · {{ latest.fonte }}</p>
+    {% endif %}
+  </div>
+  <div class="sedute-trend" role="list">
+    {% for c in cols %}
+    {% set cid = c.cid if c.cid is defined else c.colloquio_id %}
+    {% set ct = c.tono or 'na' %}
+    <button
+      type="button"
+      class="sedute-trend-col tono-{{ ct }}"
+      role="listitem"
+      data-seduta-open="{{ cid }}"
+      data-chart-cid="{{ cid }}"
+      title="Apri seduta {{ c.n }} · {{ c.label or c.data }}"
+    >
+      <span class="sedute-trend-head">
+        <b>n. {{ c.n }}</b>
+        <span>{{ c.label or c.data }}</span>
+      </span>
+      <span class="sedute-meter kind-carico tono-{{ ct }}">
+        <span class="sedute-meter-top">
+          <span>{{ c.tono_label or 'Allostatico' }}</span>
+          <strong>{{ c.carico_label or c.carico }}</strong>
+        </span>
+        <span class="sedute-meter-track" aria-hidden="true">
+          <span class="sedute-meter-fill" style="width: {{ c.meters[0].pct if c.meters else ((c.carico * 10)|round|int) }}%"></span>
+        </span>
+      </span>
+      {% if c.d_carico %}
+      <span class="sedute-trend-delta is-{{ c.d_carico.dir }}">{{ c.d_carico.label }}</span>
+      {% endif %}
+    </button>
+    {% endfor %}
+  </div>
+</figure>
+{% else %}
+  {% set ns = namespace(n=0) %}
+  {% for ev in evs %}
+    {% if ev.carico is not none %}{% set ns.n = ns.n + 1 %}{% endif %}
+  {% endfor %}
+  {% if ns.n %}
+  <figure class="sedute-chart">
+    <figcaption>
+      <span class="sedute-path-kicker" style="margin:0">Andamento</span>
+      <span class="muted">{{ ns.n }} sedut{{ 'a' if ns.n == 1 else 'e' }} analizzat{{ 'a' if ns.n == 1 else 'e' }}</span>
+    </figcaption>
+    <div class="sedute-chart-how">
+      <p>Il <strong>carico allostatico</strong> è un numero da 0 a 10: quanto il sistema è sotto pressione in quella seduta. Unisce intensità del <strong>motivo dominante</strong> (VAS), complessità (SCC) e salute percepita (PHS).</p>
+      <p><strong>Più è basso, meglio sta.</strong> Verde = leggero · giallo = moderato · rosso = elevato.</p>
+    </div>
+    <div class="sedute-trend" role="list">
+      {% for ev in evs|sort(attribute='n') %}
+      {% if ev.carico is not none %}
+      {% set ct = ev.carico_tono or 'na' %}
+      <button type="button" class="sedute-trend-col tono-{{ ct }}" data-seduta-open="{{ ev.colloquio_id }}" data-chart-cid="{{ ev.colloquio_id }}">
+        <span class="sedute-trend-head"><b>n. {{ ev.n }}</b><span>{{ ev.data }}</span></span>
+        <span class="sedute-meter kind-carico tono-{{ ct }}">
+          <span class="sedute-meter-top"><span>{{ ev.tono_label or 'Allostatico' }}</span><strong>{{ ev.carico }}</strong></span>
+          <span class="sedute-meter-track"><span class="sedute-meter-fill" style="width: {{ (ev.carico * 10)|round|int }}%"></span></span>
+        </span>
+      </button>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </figure>
+  {% endif %}
+{% endif %}

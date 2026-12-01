@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report organizzazione prompt (aNETomy)</title>
+    <style>
+        @page { size: A4; margin: 2cm; }
+        body {
+            font-family: 'Segoe UI', 'Calibri', Arial, sans-serif;
+            line-height: 1.5;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            font-size: 10pt;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            page-break-after: avoid;
+            font-size: 20pt;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 22px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 5px;
+            page-break-after: avoid;
+            font-size: 14pt;
+        }
+        h3 { color: #7f8c8d; margin-top: 16px; page-break-after: avoid; font-size: 12pt; }
+        h4 { color: #95a5a6; margin-top: 12px; font-size: 11pt; }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 12px 0;
+            page-break-inside: avoid;
+            font-size: 9pt;
+        }
+        th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; }
+        th { background-color: #3498db; color: white; font-weight: bold; }
+        tr:nth-child(even) { background-color: #f8f9fa; }
+        code { background-color: #f4f4f4; padding: 2px 5px; border-radius: 3px; font-family: Consolas, monospace; font-size: 9pt; }
+        pre { background-color: #f4f4f4; padding: 12px; border-radius: 5px; overflow-x: auto; page-break-inside: avoid; font-size: 8pt; border: 1px solid #ddd; }
+        pre code { background: none; padding: 0; }
+        blockquote { border-left: 4px solid #3498db; margin: 12px 0; padding-left: 16px; color: #555; }
+        ul, ol { margin: 10px 0; padding-left: 28px; }
+        li { margin: 4px 0; }
+        hr { border: none; border-top: 2px solid #ecf0f1; margin: 20px 0; }
+        strong { color: #2c3e50; font-weight: bold; }
+        a { color: #3498db; text-decoration: none; }
+        .page-break { page-break-before: always; }
+        @media print { body { max-width: 100%; padding: 0; } h1, h2, h3 { page-break-after: avoid; } table, pre { page-break-inside: avoid; } }
+    </style>
+</head>
+<body>
+<h1>Report organizzazione prompt – Analisi SOAP / Gemini</h1>
+<p><strong>Scopo:</strong> descrivere in modo strutturato come è organizzato il prompt in <code>services/gemini_service.py</code>, per supportare ottimizzazioni (riduzione lunghezza, ridondanze, velocità) e tracciare le <strong>regole aggiornate</strong> (Subjective evolutivo, checklist, post-process red flag).</p>
+<p><strong>File sorgente principale:</strong> <code>services/gemini_service.py</code><br />
+<strong>Pipeline collegata:</strong> <code>services/analysis_service.py</code> (normalizzazione <code>red_flags</code> + <code>stato_suggerimento</code>)</p>
+<p><strong>Ultimo allineamento al codice:</strong> checklist principale con punto <strong>0</strong> Subjective; PLAN compattato; lint post-output <code>core/soap_subjective_lint.py</code> + <code>GeminiService._notify_subjective_lint</code> (analisi principale ed evolutiva).</p>
+<hr />
+<h2>1. Flussi e assemblaggio</h2>
+<table>
+<thead>
+<tr>
+<th>Flusso</th>
+<th>Variabile prompt</th>
+<th>Assemblaggio finale</th>
+<th>Righe (indicative)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Analisi principale</td>
+<td><code>prompt_completo</code></td>
+<td><code>prompt_con_system = SYSTEM_INSTRUCTIONS + "\n\n" + prompt_completo</code></td>
+<td><code>prompt_completo</code> ~497–819; assemblaggio ~841</td>
+</tr>
+<tr>
+<td>Analisi evolutiva (primo colloquio)</td>
+<td><code>prompt_ottimizzato</code></td>
+<td>Stessa formula con <code>prompt_ottimizzato</code></td>
+<td>ramo <code>if is_primo_colloquio</code> ~1277–1488</td>
+</tr>
+<tr>
+<td>Analisi evolutiva (successivi)</td>
+<td><code>prompt_ottimizzato</code></td>
+<td>Stessa formula; eventuale append red flag automatici</td>
+<td>ramo <code>else</code> ~1491–2536; append ~2538–2544</td>
+</tr>
+<tr>
+<td>Invio API</td>
+<td>—</td>
+<td><code>model.generate_content(prompt_con_system)</code></td>
+<td>principale: cercare <code>generate_content</code> nel ramo analisi principale; evolutivo: stesso pattern nel ramo evolutivo</td>
+</tr>
+</tbody>
+</table>
+<p>Le <strong>SYSTEM_INSTRUCTIONS</strong> (<code>self.SYSTEM_INSTRUCTIONS</code>) sono <strong>~48–65</strong>: inviate una sola volta in testa tramite concatenazione; includono privacy, compiti SOAP/ICD/disfunzioni/red flag e nota <strong>Fase 2</strong> sui motivi di consultazione.</p>
+<hr />
+<h2>2. Analisi principale – Ordine delle sezioni (<code>prompt_completo</code>, ~508–813)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Blocco</th>
+<th>Contenuto sintetico</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><em>(esterno)</em> <code>SYSTEM_INSTRUCTIONS</code></td>
+<td>Ruolo, privacy, compiti, tracciamento motivi</td>
+<td>~48–65</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Apprendimenti (opzionale)</td>
+<td>Esempi da feedback</td>
+<td>Variabile</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Nota privacy + colloquio</td>
+<td>Testo anonimizzato + note operatore</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>COMPITO</td>
+<td>Punti sintetici analisi</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ATTRIBUZIONE ICD-11/ICF</td>
+<td>Fonti valide, eccezioni, esempi, regola d’oro</td>
+<td>Molto verboso</td>
+</tr>
+<tr>
+<td>5</td>
+<td>PHS vs VAS condizione vs VAS dolore</td>
+<td>Tre concetti, trend</td>
+<td>Ripreso anche altrove</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Codici ICD/ICF / OSIICS</td>
+<td>Formato, modalità sportiva</td>
+<td>Via <code>_costruisci_sezione_classificazione</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Problemi clinici</td>
+<td>Priorità 1/2/3</td>
+<td>—</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Collegamento problemi–codici</td>
+<td><code>problema_n</code>, tipo attuale/pregresso</td>
+<td>—</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Anti-ridondanza</td>
+<td>problemi vs ICD vs storia vs ipotesi</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Schema JSON</td>
+<td>analisi_soap + classificazione</td>
+<td>—</td>
+</tr>
+<tr>
+<td>11</td>
+<td>REGOLE CRITICHE PLAN</td>
+<td>Raccomandazioni, esami, terapie, sedute, monitoraggio; “non inventare”; esempi lunghi</td>
+<td>Ripetizioni forti</td>
+</tr>
+<tr>
+<td>12</td>
+<td>CHECKLIST OBBLIGATORIA</td>
+<td>4 gruppi (piano / monitoraggio / terapie / sedute)</td>
+<td><strong>~776</strong>: <strong>nessun</strong> punto “0” Subjective (presente solo nel flusso evolutivo lungo)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>REGOLE IMPORTANTI</td>
+<td>Contesto, codici, lista terapie, reminder</td>
+<td>Ancora ripetizione “non inventare”</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Osservazione:</strong> le regole sul piano sono ripetute in blocchi 11–13. ICD e PHS/VAS restano candidati a condensa (regola d’oro + 1–2 esempi).</p>
+<hr />
+<h2>3. Analisi evolutiva – Varianti di <code>prompt_ottimizzato</code></h2>
+<h3>3A. Primo colloquio (<code>is_primo_colloquio == True</code>) — ~1277–1488</h3>
+<ul>
+<li>Header esplicito “PRIMO COLLOQUIO - NESSUN COLLOQUIO PRECEDENTE”.</li>
+<li>Inseriti: <code>storia_testo</code>, <code>apprendimenti_testo</code>, <code>istruzioni_modalita</code>, colloquio <code>testo_proc</code>, note operatore condizionali.</li>
+<li><strong>SOAP iniziale:</strong> istruzioni per <strong>Subjective</strong> senza riferimenti a colloqui precedenti; enfatizza anche <strong>struttura multi-distretto</strong> (paragrafi con titolo) se compaiono più aree e <strong>non</strong> inserire valutazioni del terapista nel soggettivo (stesso principio dell’evolutivo).</li>
+<li>Schema JSON e classificazione nel corpo del prompt; regole ICD “in coda” al blocco primo colloquio (testo condiviso con evolutivo in parte duplicato).</li>
+</ul>
+<h3>3B. Colloquio evolutivo — ~1491–2536 (+ append opzionale ~2538–2544)</h3>
+<ul>
+<li>Introduzione “analisi evolutiva”, contesto storico, nuovo colloquio.</li>
+<li>Istruzioni lunghe: confronto sintomi, ICD risolti, efficacia, trend conservativo, disfunzioni, mappature nodi/regioni, regole ICD (bruxismo, ecc.), schema JSON finale nel testo.</li>
+</ul>
+<h4>3B.1 Subjective evolutivo — regole <strong>aggiornate</strong> (~2053–2069)</h4>
+<ul>
+<li><strong>Regola “chi parla”:</strong> <code>descrizione_sintomi</code> = <strong>solo</strong> ciò che il <strong>paziente</strong> riferisce. <strong>Vietato</strong> mescolare frasi tipo “Il terapista conferma/valuta…”. Queste vanno in <strong><code>objective.segni_clinici</code></strong> e/o <strong><code>assessment.osservazioni_specifiche</code> / <code>osservazioni_generiche</code></strong>.</li>
+<li><strong>Struttura multi-distretto</strong> (obbligatoria se ≥2 aree sintomatiche o follow-up ripetuti): blocco iniziale benessere (1–2 frasi) → sezioni con <strong>etichette</strong> (es. <code>Ginocchio sx:</code>, <code>Pollice sx:</code>) → ordine per <strong>rilevanza clinica</strong>, non per ordine casuale nel transcript → divieto di “muro di testo” dopo molti colloqui.</li>
+<li>Diari e cronologie <strong>del paziente</strong> restano nel Subjective (sotto il distretto pertinente). Valutazioni del terapista sull’evoluzione → <strong>O/A</strong>, non S.</li>
+</ul>
+<h4>3B.2 Objective (~2070–2080)</h4>
+<ul>
+<li>Estrazione esplicita di osservazioni/valutazioni del <strong>terapista</strong> nei <strong>segni clinici</strong> (coerente con la separazione dal Subjective).</li>
+</ul>
+<h4>3B.3 Template JSON nel prompt — <code>descrizione_sintomi</code> (~2317)</h4>
+<ul>
+<li>Istruzione inline: solo voce paziente, struttura multi-distretto, <strong>no</strong> “Il terapista conferma…”, no paragrafo unico dopo molti colloqui.</li>
+</ul>
+<h4>3B.4 Checklist pre-JSON <strong>evolutiva</strong> — ~2212+</h4>
+<ul>
+<li>Punto <strong>“0. SUBJECTIVE / descrizione_sintomi (EVOLUTIVO)”</strong> ~2216–2219 (solo paziente; ≥2 distretti sezionati; terapista in O/A).</li>
+<li>Poi punti 1–4 su raccomandazioni, monitoraggio, terapie, numero sedute (come nel flusso principale).</li>
+</ul>
+<h3>3C. Red flag automatici dopo costruzione stringa — ~2538–2544</h3>
+<ul>
+<li>Se il detector ha trovato keyword: <code>prompt_ottimizzato += "**RED FLAGS RILEVATI AUTOMATICAMENTE:**" + elenco</code>.</li>
+</ul>
+<hr />
+<h2>4. <code>generation_config</code> e assemblaggio evolutivo</h2>
+<table>
+<thead>
+<tr>
+<th>Parametro</th>
+<th>Valore tipico</th>
+<th>Righe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>temperature</code></td>
+<td>0.1</td>
+<td>~821–826 (principale), ~2552–2557 (evolutivo)</td>
+</tr>
+<tr>
+<td><code>top_p</code></td>
+<td>0.8</td>
+<td>idem</td>
+</tr>
+<tr>
+<td><code>top_k</code></td>
+<td>20</td>
+<td>idem</td>
+</tr>
+<tr>
+<td><code>max_output_tokens</code></td>
+<td>16384</td>
+<td>idem</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>prompt_con_system</code> evolutivo: ~2566.</li>
+</ul>
+<hr />
+<h2>5. Post-output (non modifica il prompt, controlli qualità in UI)</h2>
+<h3>5A. <code>analysis_service.py</code></h3>
+<ul>
+<li><strong>~124–142:</strong> quando si inseriscono in SOAP le <code>red_flags</code> automatiche da <code>risultati</code>, ogni dict ottiene <strong><code>stato_suggerimento</code></strong> predefinito <strong><code>in_attesa</code></strong> se assente (<code>setdefault</code>). Allinea il JSON alla UI dashboard (suggerimenti approvato / rifiutato / in attesa).</li>
+</ul>
+<h3>5B. Lint leggero sul Subjective (<code>core/soap_subjective_lint.py</code>)</h3>
+<ul>
+<li><strong><code>collect_subjective_lint_warnings(soap)</code>:</strong> regex su <code>subjective.descrizione_sintomi</code> per formulazioni plausibilmente in <strong>voce terapista/clinico</strong> (es. «il terapista conferma…»); restituisce messaggi per <strong>warning</strong> (nessun blocco salvataggio).</li>
+<li><strong><code>GeminiService._notify_subjective_lint</code>:</strong> dopo parsing SOAP, prima del messaggio di successo, in <strong>analisi principale</strong> e <strong>analisi evolutiva</strong> (dopo validazione <code>SOAPValidator</code> nel ramo evolutivo): <code>st.warning</code> + <code>logger.warning</code> per ogni messaggio.</li>
+</ul>
+<hr />
+<h2>6. Dove ridurre (per velocità / token) — invariato come obiettivo</h2>
+<table>
+<thead>
+<tr>
+<th>Intervento</th>
+<th>Sezione</th>
+<th>Effetto atteso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eliminare ripetizioni “non inventare”</td>
+<td>REGOLE CRITICHE PLAN + CHECKLIST + REGOLE IMPORTANTI</td>
+<td><strong>Parziale:</strong> sintesi al §3 PLAN + recap breve in REGOLE IMPORTANTI</td>
+</tr>
+<tr>
+<td>Ridurre esempi PLAN</td>
+<td>Due esempi lunghi</td>
+<td><strong>Fatto:</strong> un esempio rapido</td>
+</tr>
+<tr>
+<td>Condensare attribuzione ICD</td>
+<td>Regola d’oro + 1 esempio per lato</td>
+<td>−token</td>
+</tr>
+<tr>
+<td>Condensare PHS/VAS</td>
+<td>Un riepilogo + trend</td>
+<td>−token</td>
+</tr>
+<tr>
+<td>Checklist più corta</td>
+<td>Pochi bullet essenziali</td>
+<td>−token</td>
+</tr>
+<tr>
+<td>Evolutivo: preservazione anamnesi</td>
+<td>Regole numerate + 1 esempio</td>
+<td>−token</td>
+</tr>
+<tr>
+<td>Allineare <strong>due</strong> checklist</td>
+<td>Principale vs evolutivo (punto 0 solo evolutivo)</td>
+<td>Evitare duplicazione o aggiungere punto omologo nel principale se necessario</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. Riferimenti righe sintetici (<code>gemini_service.py</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Righe (circa)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SYSTEM_INSTRUCTIONS</code></td>
+<td>48–65</td>
+</tr>
+<tr>
+<td><code>prompt_completo</code></td>
+<td>508–813</td>
+</tr>
+<tr>
+<td><code>generation_config</code> (principale)</td>
+<td>821–826</td>
+</tr>
+<tr>
+<td><code>prompt_con_system</code> principale</td>
+<td>835</td>
+</tr>
+<tr>
+<td>CHECKLIST principale (pre-JSON)</td>
+<td>~766–798 (incluso punto 0 ~770)</td>
+</tr>
+<tr>
+<td><code>_notify_subjective_lint</code> / lint import</td>
+<td>import ~14; metodo ~156; chiamate ~1067 e ~2966</td>
+</tr>
+<tr>
+<td><code>else: prompt_ottimizzato</code> primo colloquio</td>
+<td>1277–1488</td>
+</tr>
+<tr>
+<td><code>prompt_ottimizzato</code> evolutivo</td>
+<td>1491–2536</td>
+</tr>
+<tr>
+<td>Append red flag automatici</td>
+<td>2538–2544</td>
+</tr>
+<tr>
+<td><code>generation_config</code> evolutivo</td>
+<td>2552–2557</td>
+</tr>
+<tr>
+<td><code>prompt_con_system</code> evolutivo</td>
+<td>2566</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nota:</em> in caso di refactor, rinumerare questa tabella con <code>grep</code> o l’IDE.</p>
+<hr />
+<h2>8. Documenti correlati nel repo</h2>
+<ul>
+<li><strong><code>PROMPT_AI_SUMMARY.md</code>:</strong> riassunto narrativo del contenuto (non mappa righe; può essere meno aggiornato del presente report).</li>
+<li><strong><code>docs/export_html/</code> / <code>docs/export_pdf/</code>:</strong> generati da export; <strong>non</strong> sono fonte di verità se non rigenerati dopo le modifiche al codice o a questo <code>.md</code>.</li>
+</ul>
+<hr />
+<p><em>Report mantenuto per revisione prompt (lunghezza, ridondanze, coerenza S/O/A, tempi di risposta). Aggiornare questa pagina quando si modificano istruzioni in <code>gemini_service.py</code> o merge <code>red_flags</code> in <code>analysis_service.py</code>.</em></p>
+</body>
+</html>

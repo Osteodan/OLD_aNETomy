@@ -1,0 +1,234 @@
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+ANALISI SOAP
+Paziente: —
+Codice: P-11ABCA
+Data colloquio: 07/01/2026 16:30
+Informazioni generali sulla prestazione
+ Tipo documento: Relazione/Referto (SOAP)
+ Setting e durata: Studio | 45 min
+ Specialista: Dr. Daniele Della Posta (Studio Osteodan)
+Metadati prestazione (FSE / documento clinico)
+ Tipo documento: Relazione/Referto (SOAP)
+ Data prestazione: 2026-01-07 16:30:00
+ Setting: Studio
+ Durata (minuti): 45
+ Tecniche / interventi: Tecarterapia
+ Strumenti: N/D
+ Obiettivi: N/D
+ Prossimi passi: Rivalutazione del piede e della faccia tra 15-20 giorni (ogni due settimane inizialmente). ·
+Monitoraggio della parestesia facciale (continua a vedere il medico ogni tre mesi)., Mobilizzazione assistita del
+piede sinistro per allentare la muscolatura del polpaccio e la fascia plantare, ripristinare il movimento di rollio e
+flessione dorsale, Trattamento per migliorare il drenaggio e rilasciare le tensioni nella regione mascellare destra,
+Trattamento per la regione toracica, spalla e cervicale (lato?)
+ Anagrafica estesa nel referto PDF: No
+S — SOGGETTIVO (Anamnesi e sintomatologia)
+Motivo del consulto e sintomatologia attuale
+La paziente riferisce dolore diffuso al piede sinistro, che si manifesta anche lateralmente, superiormente e sul
+dorso, con una localizzazione più intensa sotto il neuroma e la pianta del piede. Questo dolore rende difficile
+cambiare scarpe e impedisce il movimento di flessione dorsale del piede. Il dolore al piede sinistro è
+significativamente più intenso rispetto al destro, dove il dolore è passato dopo un precedente trattamento.
+Riferisce inoltre una parestesia persistente nella zona del massiccio facciale destro da circa tre anni, insorta
+dopo interventi odontoiatrici. Sebbene la parestesia sia migliorata con trattamenti, il miglioramento si è arrestato
+da alcuni mesi. A livello cervicale, lamenta dolore al braccio e alterata sensibilità al terzo dito, sintomi che
+associa a osteofiti ed ernia cervicale, probabilmente legati alla postura o a un incidente pregresso. Riferisce
+anche dolore alla gamba fino al ginocchio durante i movimenti di rotazione del piede e dolore alla spalla (lato?). Il
+dolore al momento di crisi è valutato 10 su 10, mentre oggi è 6 su 10. La salute generale è valutata 8 su 10.
+Riferisce inoltre parestesia/addormentamento della mano (anche notturno / a riposo).
+Storia clinica (anamnesi remota)
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+- Frattura scomposta a scoppio dello scafoide sinistro del piede
+- Eventi infiammatori hanno innescato interventi d'urgenza
+- Artrosi al piede sinistro
+- Necrosi dello scafoide sinistro tarsale
+- Parto abortivo per trisomia 18 (9 anni fa)
+- Seduta corrente: prosecuzione trattamento del quadro noto e valutazione di nuovi sintomi
+Fattori aggravanti
+- Il movimento di flessione dorsale del piede sinistro e la rotazione del piede aggravano il dolore alla gamba fino
+al ginocchio
+Fattori allevianti
+- I trattamenti per la parestesia facciale hanno portato a un miglioramento iniziale
+- Poi stasi
+- Il trattamento per il neuroma destro ha risolto il dolore
+RED FLAGS (segnali da verificare)
+ Infettivo · infezione
+  Stato: in attesa · Gravità: media
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale infettivo: «infezione» emerso in anamnesi — verificare sequele e pertinenza
+rispetto al quadro attuale.
+  Azione raccomandata: Valutazione medica
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+O — OBIETTIVO (Esame obiettivo e segni)
+Limitazioni funzionali osservate in seduta
+- Piede: Difficoltà a camminare bene, impossibilità a cambiare scarpe, impossibilità a eseguire il movimento di
+flessione dorsale del piede sinistro.
+Segni clinici osservati
+Piede sinistra: Dolore alla palpazione sotto il neuroma e sotto il piede sinistro e mancanza di movimento di rollio
+e flessione dorsale del piede sinistro e fascia plantare tesa e cervicale più dotata a sinistra al piede e cervicale
+più dotata a sinistra al piede.
+Spalla: Parestesia nella zona del massiccio facciale destro alla spalla e regione scapolare sinistra contratta e
+spalla e regione scapolare sinistra contratta.
+Dorsale: Regione toracica sinistra contratta.
+Rilevazioni strutturate (palpazione / strumenti)
+Note d'esame (testo — palpazione / test / pattern motorio)
+ Piede sinistra: Dolore alla palpazione sotto il neuroma e sotto il piede sinistro e mancanza di movimento di rollio
+e flessione dorsale del piede sinistro e fascia plantare tesa e cervicale più dotata a sinistra al piede e cervicale
+più dotata a sinistra al piede.
+ Spalla: Parestesia nella zona del massiccio facciale destro alla spalla e regione scapolare sinistra contratta e
+spalla e regione scapolare sinistra contratta.
+ Dorsale: Regione toracica sinistra contratta.
+Disfunzioni somatiche (nodo / TART)
+ Aponeurosi plantare SN (Modulo Podalico-Crurale SN) · Reg. ICD: Modulo Addomino-Pelvi-Crurale SN —
+Severità Tc: 1/3 (TART T=1/A=0/R=0/Te=1 · somma SDSS 2/12) — Stato rilevazione: Automatica
+ Capsula articolare gleno-omerale SN (Modulo Scapolo-Palmare SN) · Reg. ICD: Modulo Scapolo-Palmare
+SN — Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+ Modulo Toraco-Costale Medio (Modulo Toraco-Costale Medio) · Reg. ICD: Modulo Toraco-Costale Medio —
+Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+Riscontri valutativi
+Fattori Rischio: Non specificati
+A — VALUTAZIONE (Inquadramento clinico)
+1. Filo rosso — sintesi interpretativa
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+Dolore diffuso al piede sinistro, che si manifesta anche lateralmente, superiormente e sul dorso, con una
+localizzazione più intensa sotto il neuroma e la pianta del piede. Questo dolore rende difficile cambiare scarpe e
+impedisce il movimento di flessione dorsale del piede. Il dolore al piede sinistro è significativamente più intenso
+rispetto al destro, dove il dolore è passato dopo un precedente trattamento. Segnala inoltre una parestesia
+persistente nella zona del massiccio facciale destro da circa tre anni, insorta dopo interventi odontoiatrici.
+Sebbene la parestesia sia migliorata con trattamenti, il miglioramento si è arrestato da alcuni mesi. A livello
+cervicale, lamenta dolore al braccio e alterata sensibilità al terzo dito, sintomi che associa a osteofiti ed ernia
+cervicale, probabilmente legati alla postura o a un incidente pregresso. Nota anche dolore alla gamba fino al
+ginocchio durante i movimenti di rotazione del piede e dolore alla spalla. Il dolore al momento di crisi è valutato
+10 su 10, mentre oggi è 6 su 10. La salute generale è valutata 8 su 10. Aggiunge parestesia/addormentamento
+della mano (anche notturno / a riposo).
+2. Snapshot rete anatomica
+Nodi con Tc≥1: 3. Pattern: Pattern di rigidità segmentaria con focus su Modulo Occipito-Cervico-Toracico,
+Modulo Addomino-Pelvi-Crurale SN. Moduli critici: Modulo Occipito-Cervico-Toracico, Modulo
+Addomino-Pelvi-Crurale SN, Modulo Scapolo-Palmare SN, Modulo Toraco-Costale Medio.
+3. Dinamica per sistemi funzionali
+Cefalico-cervicale / ATM
+— Cervicale: Limitazione funzionale in seduta — Reperto O: Cervicale: Cervicale più dotata a sinistra
+— Reperto O: Cervicale: Cervicale più dotata a sinistra.
+— sintomi che associa a osteofiti ed ernia cervicale
+Assiale (dorsale-lombare-sacrale)
+— Piede: Limitazione funzionale in seduta — Il dolore al piede sinistro è significativamente più intenso rispetto al
+destro
+— Reperto O: Dorsale: Regione toracica sinistra contratta.
+— frattura scomposta a scoppio dello scafoide del piede sinistra .
+— Eventi infiammatori hanno innescato interventi d'urgenza
+— Piede: Frattura scomposta a scoppio dello scafoide del piede (lato?)
+Comorbidità / sistemico
+— 3 anni fa, in periodo non specificato)
+— Parto abortivo per trisomia 18 (9 anni fa)
+Baseline e comorbidità documentate (non motivo di consulto primario).
+4. Indicatori di carico clinico
+Intensità sintomi (VAS) 6.0/10 | Complessità sistemica (SCC) 67/100 | PHS 8.0/10 | Priorità Ripristino della
+funzionalità del piede sinistro e gestione della parestesia facciale | Urgenza routine
+Certezza globale: basso. Prima visita o filoni clinici ancora da confermare al follow-up.
+Ipotesi di lavoro
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+1. Disfunzione biomeccanica complessa del piede sinistro con sindrome dolorosa regionale e ripercussioni sulla
+postura e sulla catena cinetica ascendente
+2. Neuropatia post-chirurgica o disfunzione somatica della regione mascellare destra
+3. Cervicalgia cronica con radicolopatia C6-C7
+4. 4 nodi con Tc≥1 in rete anatomica — pattern di rigidità multi-distrettuale
+Appendice — mappatura problema_n (ricerca / Codici & VAS)
+ n.1: Piede: Limitazione funzionale in seduta — Il dolore al piede sinistro è significativamente più intenso rispetto
+al destro
+ n.2: Cervicale: Limitazione funzionale in seduta — Reperto O: Cervicale: Cervicale più dotata a sinistra
+ n.3: Reperto O: Cervicale: Cervicale più dotata a sinistra.
+ n.4: Reperto O: Dorsale: Regione toracica sinistra contratta.
+ n.5: sintomi che associa a osteofiti ed ernia cervicale
+ n.6: frattura scomposta a scoppio dello scafoide del piede sinistra.
+Categorizzazione sintomi
+Persistenti
+— Sintomi che associa a osteofiti ed ernia cervicale.
+Phs Fonte Seduta: gemini_soap
+Livello Certezza Globale: basso
+CLASSIFICAZIONE ICD-11 / ICF
+Conteggi: 10 totali · 6 seduta · 4 remoti. «Codici clinici» = solo seduta (attuali / clinicamente attivi); i pregressi a VAS 0 sono in «Anamnesi
+remota — codici». Non confrontare il solo blocco seduta col totale della pagina Codici. Nella sezione seduta i 6 codici sono raggruppati in 4
+blocchi per distretto (non è un elenco 1 riga = 1 codice).
+Codici clinici — seduta (6 di 10)
+Solo sintomi e rilievi della seduta attuale (6 voci). Non è l’elenco completo della pagina Codici. I 4 pregressi a VAS 0 sono sotto in Anamnesi
+remota — codici. Raggruppamento per distretto: 4 blocchi (più codici possono comparire sulla stessa riga).
+1–2. Piede: Il dolore al piede sinistro è significativamente più intenso rispetto al destro (Mobility of joint functions)
+(VAS 0.0/10) · Tipo: Esame (O); Frattura sinistra (VAS 6/10) · Tipo: Pregresso
+2–3. Rachide cervicale: b710: B710 — Limitazione funzionale rachide cervicale (Modulo
+Occipito-Cervico-Toracico, Tc max 1) (sinistra) (Mobility of joint functions) (VAS N/D/10) · Tipo: Esame (O);
+sintomi che associa a osteofiti ed ernia cervicale (VAS 6/10) · Tipo: Attuale
+3. Spalla: b710: B710 — Limitazione funzionale spalla (Capsula articolare gleno-omerale SN, Tc max 1)
+(sinistra) (Mobility of joint functions) (VAS N/D/10) · Tipo: Esame (O)
+4. Rachide dorsale: b710: B710 — Limitazione funzionale rachide dorsale (Modulo Toraco-Costale Medio, Tc
+max 1) (sinistra) (Mobility of joint functions) (VAS N/D/10) · Tipo: Esame (O)
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+Anamnesi remota — codici (4 di 10)
+Baseline / storia (tipo pregresso, VAS 0): 4 voci. Allineata a «Storia clinica (anamnesi remota)» in S; contesto anamnestico, non focus
+primario della seduta.
+7. Eventi infiammatori hanno innescato interventi d'urgenza · Tipo: Pregresso
+9. 3 anni fa, in periodo non specificato) · Tipo: Pregresso
+10. Parto abortivo per trisomia 18 (9 anni fa) · Tipo: Pregresso
+8. Polso: History of left wrist/scaphoid fracture (Fracture of scaphoid/wrist (history)) · Tipo: Pregresso
+P — PIANO (Programma terapeutico)
+Interventi e indicazioni in seduta:
+ Mobilizzazione assistita del piede sinistro per allentare la muscolatura del polpaccio e la fascia plantare,
+ripristinare il movimento di rollio e flessione dorsale (per Reperto: Dorsale: Regione toracica sinistra contratta).
+ Trattamento per migliorare il drenaggio e rilasciare le tensioni nella regione mascellare destra.
+ Trattamento per la regione toracica, spalla e cervicale (lato?) (per sintomi che associa a osteofiti ed ernia
+cervicale).
+Autocura domiciliaria:
+ Esercizi quotidiani per il piede per lavorare nella maniera più efficiente possibile
+Esami da prescrivere o richiedere:
+ Esame del passo con sensori per una valutazione oggettiva dei meccanismi di lavoro del piede
+Monitoraggio e follow-up:
+ Rivalutazione del piede e della faccia tra 15-20 giorni (ogni due settimane inizialmente).
+ Monitoraggio della parestesia facciale (continua a vedere il medico ogni tre mesi).
+■ PRESCRIZIONE FISIOTERAPICA
+Terapie prescritte (questa seduta):
+■ Tecarterapia
+Contatti dello studio
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it

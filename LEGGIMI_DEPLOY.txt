@@ -1,0 +1,53 @@
+aNETomy — aggiornamento VPS Smart / Gate / dettatura / GDPR
+============================================================
+Data pacchetto: 20260930
+
+Questo zip allinea il VPS alla versione locale corrente (sorgente: aNETomy - Copia,
+sincronizzata su aNETomy prima del packaging). Dopo questo deploy, il lavoro nuovo
+sull'agente SOAP continuerà SOLO su "aNETomy - Copia" fino al prossimo sync VPS.
+
+PRIMA DI ESTRARRE
+-----------------
+1. Backup obbligatorio su VPS:
+   - data/*.db (e eventuali backup DB)
+   - .streamlit/secrets.toml / secrets
+   - .env (se presente)
+   - consensi_firmati/ e contratti_firmati/ (non sovrascrivere)
+2. Annota i servizi attivi (Gate / Smart / Clinica Streamlit).
+
+COME AGGIORNARE
+---------------
+1. Estrai questo zip SOPRA la root dell'app sul VPS
+   (es. ~/MiniApp/AI_Clinic oppure ~/MiniApp/aNETomy), overwrite dei path presenti.
+2. NON toccare / NON sostituire: data/*.db, secrets.toml, .env,
+   backups/, consensi_firmati/, contratti_firmati/, .venv
+   (a meno di pip install mirato dopo requirements).
+3. Se requirements.txt è cambiato: attiva il venv e
+   pip install -r requirements.txt
+4. Riavvia i servizi:
+   - Gate (API)
+   - Smart (uvicorn / smart_ui)
+   - Clinica (Streamlit)
+5. Sul browser: hard-refresh di Chrome (Ctrl+F5) sulle pagine Smart.
+
+CONTENUTO (linee Smart / dettatura / codes / UI / GDPR)
+-------------------------------------------------------
+- api/smart_ui/** (router, auth, template, static helpers)
+- application/smart/**
+- core rilevanti: auth, config, gcp_stt, dictation_punctuation, whisper_asr,
+  colloquio_asr, informativa_paziente, database, api_key_manager + eventuali
+  core SOAP/codes allineati in questo sync
+- ui: pages.py, pages_management.py, dashboard.py, page_state.py
+- templates/pdf_legali (informativa / consenso)
+- documenti GDPR: MANUALE_*, GUIDA_*, NOTE_REVISIONE_*, docs/CODE_PRIVACY_*,
+  docs/DPIA_*, docs/SOP_*
+- app.py, requirements.txt (se presenti nel pacchetto)
+- LEGGIMI_DEPLOY.txt (questo file)
+
+Esclusi volutamente: __pycache__, .venv, data/*.db, secrets, test.
+
+DOPO QUESTO DEPLOY
+------------------
+Nuovo lavoro SOAP-agent / pipeline S: solo su Desktop "aNETomy - Copia".
+Non sviluppare feature nuove direttamente sulla cartella aNETomy o sul VPS
+finché non c'è un successivo sync esplicito Copia → aNETomy → VPS.

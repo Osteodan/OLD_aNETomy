@@ -1,0 +1,2 @@
+# Script bash eseguiti sulla VPS: line ending LF (evita errori con CRLF da Windows)
+*.sh text eol=lf

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h1 style="text-align: center; font-size: 16pt; font-weight: bold; margin-bottom: 10px;">CONTRATTO DI SERVIZIO SAAS PER PROGETTO DI RICERCA</h1>
+    <p style="text-align: center; margin-bottom: 10px;">Licenza d'uso piattaforma "aNETomy Clinic AI"</p>
+    <p style="text-align: center; margin-bottom: 20px;">Progetto di Ricerca Scientifica "aNETomy Clinic AI"</p>
+    <p style="font-size: 9pt; color: #444; margin: 14px 0; padding: 10px; background: #f0f9ff; border-left: 3px solid #0369a1;">
+        <strong>Nota (distinzione trattamenti):</strong> Il presente documento riguarda il <strong>progetto di ricerca</strong>. Per le finalità di <strong>gestione amministrativa</strong> (anagrafica identificativa, documenti di incasso, invio dati spese sanitarie e fascicolo sanitario elettronico) si applica quanto descritto nel <em>Manuale Gestione Privacy aNETomy</em>, Sezione <strong>8.4.1</strong>.
+    </p>
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">LE PARTI</h2>
+        
+        <p><strong>FORNITORE (Licenziante):</strong></p>
+        <p><strong>The Anatomical Network APS</strong></p>
+        <p>Via Fermo 2c • 00182 Roma</p>
+        <p>P.IVA: 08832150588</p>
+        <p>Codice Fiscale: 97944890587</p>
+        <p>PEC: theanatomicalnetwork@pec.aruba.it</p>
+        <p>Telefono: +39 0670307188</p>
+        <p>Responsabile Scientifico: Daniele Della Posta</p>
+        
+        <p style="margin-top: 15px;"><strong>CLIENTE (Licenziatario / Ricercatore):</strong></p>
+        <p>{{ cliente.nome_completo }}</p>
+        <p>{{ cliente.indirizzo }}</p>
+        {% if cliente.partita_iva %}<p>P.IVA: {{ cliente.partita_iva }}</p>{% endif %}
+        {% if cliente.codice_fiscale %}<p>Codice Fiscale: {{ cliente.codice_fiscale }}</p>{% endif %}
+        {% if cliente.telefono %}<p>Telefono: {{ cliente.telefono }}</p>{% endif %}
+        {% if cliente.pec %}<p>PEC: {{ cliente.pec }}</p>{% endif %}
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">OGGETTO DEL CONTRATTO</h2>
+        
+        <p><strong>Progetto di Ricerca:</strong> "Sviluppo e validazione di un sistema di intelligenza artificiale per l'analisi standardizzata della valutazione medico/fisioterapica basata sul metodo SOAP e sulla codifica ICD-11, con anonimizzazione local-first dei dati sensibili"</p>
+        
+        <p style="margin-top: 10px; padding: 10px; background-color: #dcfce7; border-left: 3px solid #16a34a; font-weight: bold;">
+            <strong>NATURA DEL PROGETTO:</strong> Questo è un progetto di ricerca scientifica pura (Fase 2: Studio di Validazione Clinica). NON è un prodotto commerciale pronto per l'immissione sul mercato. Il sistema è ESCLUSIVAMENTE per finalità di ricerca scientifica.
+        </p>
+        
+        <p style="margin-top: 15px;"><strong>Oggetto della Licenza:</strong></p>
+        <p>Il Fornitore concede al Cliente, per la durata del presente contratto, una licenza d'uso non esclusiva e non trasferibile della piattaforma software "aNETomy Clinic AI" (di seguito "la Piattaforma"), esclusivamente per le attività del progetto di ricerca sopra indicato.</p>
+        
+        <p style="margin-top: 10px;"><strong>Servizi Forniti dal Fornitore (The Anatomical Network APS):</strong></p>
+        <ul style="margin-left: 30px; margin-top: 10px;">
+            <li>Fornitura in licenza della piattaforma software "aNETomy Clinic AI" (hosting VPS OVH, Roubaix, Francia - UE)</li>
+            <li>Software di anonimizzazione local-first (PrivacyAnonymizer) installato e gestito sulla VPS OVH</li>
+            <li>Istruzioni tecniche complete per la configurazione Google Cloud con Data Residency UE</li>
+            <li>Supporto tecnico per la configurazione e l'utilizzo della piattaforma (per finalità di ricerca)</li>
+            <li>Garanzie tecniche: anonimizzazione locale automatica, sicurezza VPS, conformità GDPR per hosting</li>
+        </ul>
+        
+        <p style="margin-top: 15px; padding: 10px; background-color: #fef3c7; border-left: 3px solid #f59e0b; font-weight: bold;">
+            <strong>⚠️ IMPORTANTE - Ruolo del Fornitore:</strong> Il Fornitore fornisce ESCLUSIVAMENTE l'infrastruttura (VPS) e il software di anonimizzazione. Il Fornitore NON tratta dati sanitari dei partecipanti alla ricerca. Il Fornitore NON è responsabile dell'elaborazione AI (che avviene su Google Cloud tramite API Key del Cliente - modello BYOK).
+        </p>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">RUOLO E RESPONSABILITÀ DEL CLIENTE (RICERCATORE)</h2>
+        
+        <p><strong>Il Cliente è l'unico Titolare del Trattamento dei dati dei partecipanti alla ricerca ai sensi del GDPR.</strong></p>
+        
+        <p style="margin-top: 10px;"><strong>Responsabilità del Cliente:</strong></p>
+        <ul style="margin-left: 30px; margin-top: 10px;">
+            <li><strong>Trattamento dati:</strong> Il Cliente è l'unico responsabile del trattamento dei dati sanitari dei partecipanti alla ricerca</li>
+            <li><strong>Consenso informato:</strong> Il Cliente deve ottenere il consenso informato dei partecipanti prima di registrare dati (rispetto protocollo Comitato Etico)</li>
+            <li><strong>Configurazione Google Cloud (BYOK):</strong> Il Cliente utilizza la propria API Key di Google Cloud Vertex AI (modello BYOK - Bring Your Own Key)</li>
+            <li><strong>Data Residency UE:</strong> Il Cliente DEVE configurare correttamente il proprio account Google Cloud per garantire che i dati vengano elaborati ESCLUSIVAMENTE nella regione EU (europe-west3 o europe-west4) seguendo la "Guida Configurazione Google Cloud GDPR" fornita dal Fornitore</li>
+            <li><strong>Validazione obbligatoria (Human-in-the-Loop):</strong> Il Cliente DEVE validare obbligatoriamente tutti i risultati AI prima del salvataggio</li>
+            <li><strong>Rispetto protocollo:</strong> Il Cliente deve utilizzare la piattaforma ESCLUSIVAMENTE per finalità di ricerca scientifica, nel rispetto del protocollo approvato dal Comitato Etico</li>
+            <li><strong>Proprietà account Google Cloud:</strong> L'account Google Cloud è di proprietà e sotto responsabilità ESCLUSIVA del Cliente, non del Fornitore</li>
+        </ul>
+        
+        <p style="margin-top: 15px; padding: 10px; background-color: #fef3c7; border-left: 3px solid #f59e0b; font-weight: bold;">
+            <strong>Separazione Responsabilità:</strong> Il Fornitore è responsabile del <strong>software di anonimizzazione locale sulla VPS</strong> (asset tecnologico fondamentale per il brevetto). Il Cliente (Ricercatore) è responsabile della <strong>propria API Key e della scelta dei server UE</strong> sulla propria console Google Cloud. Il Fornitore fornisce istruzioni tecniche complete e reminder automatici, ma <strong>non può configurare direttamente</strong> l'account Google Cloud del Cliente (limitazione tecnica Google). Il Fornitore <strong>è sollevato da ogni responsabilità</strong> derivante da configurazioni errate della regione di elaborazione da parte del Cliente.
+        </p>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">LIMITAZIONE DI RESPONSABILITÀ</h2>
+        
+        <p><strong>Il Fornitore fornisce ESCLUSIVAMENTE uno strumento software per la ricerca. Il Cliente è responsabile dell'uso corretto della piattaforma e della configurazione BYOK.</strong></p>
+        
+        <p style="margin-top: 10px;">Il Fornitore NON è responsabile di:</p>
+        <ul style="margin-left: 30px; margin-top: 10px;">
+            <li>Elaborazione AI (che avviene su Google Cloud tramite API Key del Cliente)</li>
+            <li>Configurazione account Google Cloud del Cliente</li>
+            <li>Scelta della regione di elaborazione Google Cloud (responsabilità del Cliente)</li>
+            <li>Validazione dei risultati AI (responsabilità obbligatoria del Cliente - human-in-the-loop)</li>
+            <li>Gestione consensi informati dei partecipanti (responsabilità del Cliente)</li>
+            <li>Conformità al protocollo di ricerca (responsabilità del Cliente)</li>
+            <li>Uso della piattaforma per finalità diverse dalla ricerca (proibito)</li>
+        </ul>
+        
+        <p style="margin-top: 15px; padding: 10px; background-color: #fee2e2; border-left: 3px solid #dc2626; font-weight: bold;">
+            <strong>⚠️ DIVIETO ASSOLUTO:</strong> È VIETATO utilizzare la piattaforma per finalità commerciali o di assistenza sanitaria clinica. La piattaforma è ESCLUSIVAMENTE per finalità di ricerca scientifica nel rispetto del protocollo approvato dal Comitato Etico.
+        </p>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">PROPRIETÀ INTELLETTUALE</h2>
+        <p>La piattaforma software "aNETomy Clinic AI", inclusi algoritmi, architetture software, metodologie cliniche e modelli di dati, è di proprietà esclusiva del Fornitore (The Anatomical Network APS) e costituisce patrimonio di know-how di rilevante valore tecnico, scientifico e brevettabile.</p>
+        <p style="margin-top: 10px;">Il software di anonimizzazione local-first (PrivacyAnonymizer) è un asset tecnologico fondamentale e punto chiave per protezione brevettuale.</p>
+        <p style="margin-top: 10px;">Il Cliente non acquisisce alcun diritto di proprietà sulla piattaforma. La licenza è limitata all'uso per finalità di ricerca durante la durata del contratto.</p>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">DURATA E RINNOVO</h2>
+        <p>Il presente contratto ha durata pari a 18 (diciotto) mesi decorrenti dalla data di avvio ufficiale della Fase 2 di validazione clinica, o fino a revoca da parte del Titolare con preavviso di 30 giorni.</p>
+        <p style="margin-top: 10px; padding: 10px; background-color: #dbeafe; border-left: 3px solid #3b82f6;">
+            <strong>Conformità Protocollo:</strong> Il contratto è subordinato al rispetto del protocollo di studio approvato dal Comitato Etico. Eventuali modifiche al protocollo richiedono aggiornamento del presente contratto.
+        </p>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">CONFORMITÀ GDPR E RICERCA</h2>
+        <p><strong>Base Giuridica:</strong> Art. 6(1)(e) GDPR (interesse pubblico - ricerca scientifica), Art. 9(2)(i) GDPR (interessi pubblici nel settore della sanità pubblica - ricerca scientifica), Art. 9(2)(a) GDPR (consenso esplicito per finalità di ricerca).</p>
+        <p style="margin-top: 10px;"><strong>Esenzione AI Act:</strong> Il progetto è esente dall'AI Act ai sensi dell'Art. 2(5) - Ricerca Scientifica.</p>
+        <p style="margin-top: 10px;"><strong>Titolare del Trattamento:</strong> Il Cliente (Ricercatore) è l'unico Titolare del Trattamento dei dati dei partecipanti alla ricerca. Il Fornitore fornisce solo l'infrastruttura e il software di anonimizzazione.</p>
+    </div>
+    
+    <div style="margin-top: 40px;">
+        <p><strong>Firma Fornitore:</strong> The Anatomical Network APS - Dr. Daniele Della Posta, Responsabile Scientifico</p>
+        <p style="margin-top: 10px;">Firma: _________________________ <strong>Data:</strong> ____</p>
+        <p style="margin-top: 20px;"><strong>Firma Cliente (Ricercatore):</strong> _________________________ <strong>Data:</strong> ____</p>
+    </div>
+    
+    <div style="margin-top: 30px; text-align: right; font-style: italic;">
+        <p>Documento generato il {{ data_generazione }}</p>
+    </div>
+</body>
+</html>

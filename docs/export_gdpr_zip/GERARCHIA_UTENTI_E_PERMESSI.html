@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerarchia utenti e permessi - aNETomy</title>
+    <style>
+        @page { size: A4; margin: 2cm; }
+        body {
+            font-family: 'Segoe UI', 'Calibri', Arial, sans-serif;
+            line-height: 1.5;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            font-size: 10pt;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            page-break-after: avoid;
+            font-size: 20pt;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 22px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 5px;
+            page-break-after: avoid;
+            font-size: 14pt;
+        }
+        h3 {
+            color: #7f8c8d;
+            margin-top: 16px;
+            page-break-after: avoid;
+            font-size: 12pt;
+        }
+        h4 {
+            color: #95a5a6;
+            margin-top: 12px;
+            font-size: 11pt;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 12px 0;
+            page-break-inside: avoid;
+            font-size: 9pt;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) { background-color: #f8f9fa; }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 9pt;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 12px;
+            border-radius: 5px;
+            overflow-x: auto;
+            page-break-inside: avoid;
+            font-size: 8pt;
+            border: 1px solid #ddd;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            margin: 12px 0;
+            padding-left: 16px;
+            color: #555;
+        }
+        ul, ol { margin: 10px 0; padding-left: 28px; }
+        li { margin: 4px 0; }
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 20px 0;
+        }
+        strong { color: #2c3e50; font-weight: bold; }
+        a { color: #3498db; text-decoration: none; }
+        .page-break { page-break-before: always; }
+        @media print {
+            body { max-width: 100%; padding: 0; }
+            h1, h2, h3 { page-break-after: avoid; }
+            table, pre { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<h1>👥 GERARCHIA UTENTI E PERMESSI</h1>
+<h2>Sistema aNETomy Clinic AI</h2>
+<p><strong>Versione:</strong> 1.1<br />
+<strong>Data:</strong> 31 Marzo 2026</p>
+<hr />
+<h2>📊 GERARCHIA UTENTI</h2>
+<pre><code>👑 ADMIN
+    ↓
+👨‍⚕️ SUPERVISORE
+    ├─ Consulente Clinico ⭐
+    ├─ Consulente Scientifico
+    ├─ Consulente Marketing
+    └─ Consulente Tecnico
+        ↓
+👤 OPERATORE
+</code></pre>
+<hr />
+<h2>👑 ADMIN (Amministratore)</h2>
+<h3>✅ <strong>Cosa PUÒ fare:</strong></h3>
+<h4><strong>Gestione Utenti</strong></h4>
+<ul>
+<li>✅ <strong>Visualizzare</strong> tutti gli utenti del sistema</li>
+<li>✅ <strong>Creare</strong> nuovi utenti (Admin, Supervisori, Operatori)</li>
+<li>✅ <strong>Modificare</strong> tutti gli utenti (dati, password, stato)</li>
+<li>✅ <strong>Eliminare</strong> utenti</li>
+<li>✅ <strong>Attivare/Disattivare</strong> qualsiasi utente</li>
+<li>✅ <strong>Assegnare tipo_supervisore</strong> ai supervisori</li>
+<li>✅ <strong>Reset password</strong> di qualsiasi utente</li>
+</ul>
+<h4><strong>Gestione Contratti</strong></h4>
+<ul>
+<li>✅ <strong>Visualizzare</strong> tutti i contratti</li>
+<li>✅ <strong>Approvare/Rifiutare</strong> contratti (Co-Sviluppo, NDA)</li>
+<li>✅ <strong>Visualizzare</strong> contratti firmati caricati dagli utenti</li>
+<li>✅ <strong>Gestire</strong> richieste di contratti</li>
+</ul>
+<h4><strong>Gestione Apprendimenti AI</strong></h4>
+<ul>
+<li>✅ <strong>Visualizzare</strong> tutti gli apprendimenti</li>
+<li>✅ <strong>Approvare/Rifiutare</strong> apprendimenti</li>
+<li>✅ <strong>Modificare</strong> apprendimenti (testo, stato)</li>
+<li>✅ <strong>Eliminare</strong> apprendimenti</li>
+<li>✅ <strong>Visualizzare</strong> testo originale (senza scrubbing)</li>
+<li>✅ <strong>Esportare</strong> apprendimenti</li>
+<li>✅ <strong>Visualizzare</strong> statistiche complete</li>
+</ul>
+<h4><strong>Backup e Manutenzione</strong></h4>
+<ul>
+<li>✅ <strong>Creare backup completi</strong> (tutti i dati)</li>
+<li>✅ <strong>Ripristinare backup</strong></li>
+<li>✅ <strong>Pulizia database</strong> (eliminazione dati, reset ID)</li>
+<li>✅ <strong>Visualizzare</strong> log attività di tutti gli utenti</li>
+</ul>
+<h4><strong>Profilo e GDPR</strong></h4>
+<ul>
+<li>✅ <strong>Visualizzare</strong> sezione "👥 Gestione Utenti"</li>
+<li>✅ <strong>Accesso completo</strong> a tutte le tab (Dati Personali, Contratti, GDPR)</li>
+<li>✅ <strong>Modificare</strong> tutti i propri dati</li>
+<li>✅ <strong>Scaricare</strong> tutti i documenti GDPR/Privacy</li>
+</ul>
+<h4><strong>Pazienti e Analisi</strong></h4>
+<ul>
+<li>✅ <strong>Accesso completo</strong> a tutti i pazienti</li>
+<li>✅ <strong>Creare/Modificare/Eliminare</strong> pazienti</li>
+<li>✅ <strong>Visualizzare</strong> tutte le analisi</li>
+<li>✅ <strong>Modificare</strong> analisi SOAP/ICD</li>
+</ul>
+<h3>❌ <strong>Cosa NON può fare:</strong></h3>
+<ul>
+<li>❌ Nessuna limitazione (accesso completo al sistema)</li>
+</ul>
+<hr />
+<h2>👨‍⚕️ SUPERVISORE</h2>
+<h3><strong>Sottoruoli Disponibili:</strong></h3>
+<ol>
+<li><strong>Consulente Clinico</strong> ⭐ (può agire sugli apprendimenti)</li>
+<li><strong>Consulente Scientifico</strong> (solo visualizzazione)</li>
+<li><strong>Consulente Marketing</strong> (solo visualizzazione)</li>
+<li><strong>Consulente Tecnico</strong> (solo visualizzazione)</li>
+</ol>
+<hr />
+<h3>✅ <strong>Cosa PUÒ fare (TUTTI i Supervisori):</strong></h3>
+<h4><strong>Gestione Utenti (Propri Profilo)</strong></h4>
+<ul>
+<li>✅ <strong>Visualizzare</strong> sezione "👤 Il Mio Profilo"</li>
+<li>✅ <strong>Visualizzare</strong> se stesso + operatori che ha creato</li>
+<li>✅ <strong>Modificare</strong> i propri dati personali</li>
+<li>✅ <strong>Modificare</strong> dati degli operatori che ha creato</li>
+<li>❌ <strong>Creare</strong> nuovi operatori (FASE 1: disabilitato, solo admin può creare)</li>
+<li>✅ <strong>Attivare/Disattivare</strong> operatori che ha creato</li>
+<li>✅ <strong>Modificare password</strong> di operatori che ha creato</li>
+<li>✅ <strong>Visualizzare</strong> log attività propri + operatori creati</li>
+</ul>
+<h4><strong>Profilo e GDPR</strong></h4>
+<ul>
+<li>✅ <strong>Accesso completo</strong> a tutte le tab (Dati Personali, Contratti, GDPR)</li>
+<li>✅ <strong>Scaricare</strong> tutti i documenti GDPR/Privacy</li>
+<li>✅ <strong>Visualizzare</strong> Guida Configurazione Google Cloud GDPR</li>
+</ul>
+<h4><strong>Pazienti e Analisi</strong></h4>
+<ul>
+<li>✅ <strong>Accesso completo</strong> a tutti i pazienti</li>
+<li>✅ <strong>Creare/Modificare/Eliminare</strong> pazienti</li>
+<li>✅ <strong>Visualizzare</strong> tutte le analisi</li>
+<li>✅ <strong>Modificare</strong> analisi SOAP/ICD</li>
+</ul>
+<h4><strong>Backup</strong></h4>
+<ul>
+<li>✅ <strong>Creare backup</strong> (solo propri dati + operatori creati)</li>
+<li>✅ <strong>Ripristinare backup</strong></li>
+</ul>
+<h4><strong>Gestione Apprendimenti AI</strong></h4>
+<ul>
+<li>✅ <strong>Visualizzare</strong> tutti gli apprendimenti</li>
+<li>✅ <strong>Visualizzare</strong> statistiche complete</li>
+<li>✅ <strong>Visualizzare</strong> contenuto originale e correzioni</li>
+</ul>
+<hr />
+<h3>⭐ <strong>Cosa PUÒ fare SOLO Consulente Clinico:</strong></h3>
+<h4><strong>Gestione Apprendimenti AI (Azioni)</strong></h4>
+<ul>
+<li>✅ <strong>Approvare/Rifiutare</strong> apprendimenti</li>
+<li>✅ <strong>Modificare</strong> stato apprendimenti (Pending → Approved → Rejected)</li>
+<li>✅ <strong>Modificare</strong> correzioni degli apprendimenti</li>
+<li>✅ <strong>Eliminare</strong> apprendimenti</li>
+<li>✅ <strong>Aggiungere</strong> feedback positivi/negativi</li>
+<li>✅ <strong>Esportare</strong> apprendimenti</li>
+<li>✅ <strong>Visualizzare</strong> testo originale (senza scrubbing)</li>
+</ul>
+<p><strong>Nota:</strong> Il sottoruolo "Consulente Clinico" viene registrato automaticamente come <code>sottoruolo_validatore</code> quando approva un apprendimento.</p>
+<hr />
+<h3>❌ <strong>Cosa NON può fare (TUTTI i Supervisori):</strong></h3>
+<ul>
+<li>❌ <strong>Creare</strong> altri supervisori o admin</li>
+<li>❌ <strong>Creare</strong> operatori (FASE 1: disabilitato, solo admin può creare)</li>
+<li>❌ <strong>Modificare</strong> altri supervisori o admin</li>
+<li>❌ <strong>Eliminare</strong> altri supervisori o admin</li>
+<li>❌ <strong>Visualizzare</strong> tutti gli utenti (solo se stesso + operatori creati)</li>
+<li>❌ <strong>Pulizia database</strong> (solo admin)</li>
+<li>❌ <strong>Visualizzare</strong> log attività di altri supervisori/admin</li>
+</ul>
+<h3>❌ <strong>Cosa NON può fare (Solo Consulenti Scientifico/Marketing/Tecnico):</strong></h3>
+<ul>
+<li>❌ <strong>Approvare/Rifiutare</strong> apprendimenti</li>
+<li>❌ <strong>Modificare</strong> apprendimenti</li>
+<li>❌ <strong>Eliminare</strong> apprendimenti</li>
+<li>❌ <strong>Visualizzare</strong> testo originale senza scrubbing (solo Consulente Clinico e Admin)</li>
+</ul>
+<hr />
+<h2>👤 OPERATORE</h2>
+<h3>✅ <strong>Cosa PUÒ fare:</strong></h3>
+<h4><strong>Gestione Profilo</strong></h4>
+<ul>
+<li>✅ <strong>Visualizzare</strong> sezione "👤 Il Mio Profilo"</li>
+<li>✅ <strong>Modificare</strong> solo i propri dati personali</li>
+<li>✅ <strong>Modificare</strong> la propria password</li>
+<li>✅ <strong>Visualizzare</strong> solo il proprio account</li>
+</ul>
+<h4><strong>Profilo e GDPR</strong></h4>
+<ul>
+<li>✅ <strong>Accesso</strong> a tab "Dati Personali"</li>
+<li>✅ <strong>Accesso</strong> a tab "Contratti" (vuota, per futuri contratti abbonamenti)</li>
+<li>✅ <strong>Accesso</strong> a tab "GDPR e Privacy"</li>
+<li>✅ <strong>Scaricare</strong> documenti GDPR/Privacy</li>
+</ul>
+<h4><strong>Pazienti e Analisi</strong></h4>
+<ul>
+<li>✅ <strong>Visualizzare</strong> solo pazienti a cui ha accesso (come referente o autorizzato)</li>
+<li>✅ <strong>Creare</strong> nuovi pazienti</li>
+<li>✅ <strong>Modificare</strong> pazienti a cui ha accesso</li>
+<li>✅ <strong>Visualizzare</strong> analisi dei propri pazienti</li>
+<li>✅ <strong>Modificare</strong> analisi SOAP/ICD dei propri pazienti</li>
+<li>✅ <strong>Creare</strong> nuovi colloqui</li>
+<li>✅ <strong>Analizzare</strong> colloqui con AI</li>
+</ul>
+<h4><strong>Backup</strong></h4>
+<ul>
+<li>✅ <strong>Creare backup</strong> (solo propri dati)</li>
+<li>✅ <strong>Ripristinare backup</strong></li>
+</ul>
+<h4><strong>Feedback AI</strong></h4>
+<ul>
+<li>✅ <strong>Fornire feedback</strong> durante validazione SOAP/ICD</li>
+<li>✅ <strong>Correggere</strong> analisi AI (feedback salvato come 'Pending')</li>
+</ul>
+<hr />
+<h3>❌ <strong>Cosa NON può fare:</strong></h3>
+<ul>
+<li>❌ <strong>Visualizzare</strong> altri utenti</li>
+<li>❌ <strong>Creare/Modificare/Eliminare</strong> altri utenti</li>
+<li>❌ <strong>Visualizzare</strong> log attività di altri utenti</li>
+<li>❌ <strong>Accedere</strong> a "Gestione Apprendimenti AI"</li>
+<li>❌ <strong>Approvare</strong> apprendimenti (devono essere approvati da Admin o Consulente Clinico)</li>
+<li>❌ <strong>Visualizzare</strong> tutti i pazienti (solo quelli con accesso)</li>
+<li>❌ <strong>Pulizia database</strong></li>
+</ul>
+<hr />
+<h2>📋 TABELLA RIASSUNTIVA PERMESSI</h2>
+<table>
+<thead>
+<tr>
+<th>Funzionalità</th>
+<th>Admin</th>
+<th>Supervisore (Consulente Clinico)</th>
+<th>Supervisore (Altri)</th>
+<th>Operatore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gestione Utenti</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Visualizzare tutti utenti</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Visualizzare se stesso + operatori creati</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Creare Admin/Supervisori</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Creare Operatori</td>
+<td>✅</td>
+<td>❌ (FASE 1)</td>
+<td>❌ (FASE 1)</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Modificare tutti utenti</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Modificare operatori creati</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Modificare se stesso</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Eliminare utenti</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Attivare/Disattivare utenti</td>
+<td>✅</td>
+<td>✅ (solo operatori creati)</td>
+<td>✅ (solo operatori creati)</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Gestione Apprendimenti AI</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Visualizzare apprendimenti</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Approvare/Rifiutare</td>
+<td>✅</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Modificare apprendimenti</td>
+<td>✅</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Eliminare apprendimenti</td>
+<td>✅</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Visualizzare testo originale</td>
+<td>✅</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Gestione Contratti</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Visualizzare tutti contratti</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Approvare/Rifiutare contratti</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Backup</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Creare backup completo</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Creare backup parziale</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Ripristinare backup</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Pulizia database</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Pazienti e Analisi</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Visualizzare tutti pazienti</td>
+<td>✅</td>
+<td>✅ (solo Consulente Clinico)</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Visualizzare pazienti con accesso</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Creare/Modificare/Eliminare pazienti</td>
+<td>✅</td>
+<td>✅ (tutti se Consulente Clinico, altrimenti solo con accesso)</td>
+<td>✅ (solo con accesso)</td>
+<td>✅ (solo con accesso)</td>
+</tr>
+<tr>
+<td>Modificare analisi SOAP/ICD</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅ (solo propri pazienti)</td>
+</tr>
+<tr>
+<td>Fornire feedback AI</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Profilo e GDPR</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Accesso completo tab</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅ (limitato)</td>
+</tr>
+<tr>
+<td>Scaricare documenti GDPR</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Visualizzare Guida Google Cloud</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🔐 REGOLE DI SICUREZZA</h2>
+<h3><strong>Isolamento Dati</strong></h3>
+<ul>
+<li><strong>Operatori</strong>: Vedono solo pazienti a cui hanno accesso (come referente o autorizzato)</li>
+<li><strong>Supervisori Consulente Clinico</strong>: Vedono tutti i pazienti (accesso completo)</li>
+<li><strong>Supervisori (altri)</strong>: Vedono solo pazienti con accesso diretto + pazienti degli operatori creati</li>
+<li><strong>Admin</strong>: Accesso completo a tutto</li>
+</ul>
+<h3><strong>Creazione Utenti</strong></h3>
+<ul>
+<li><strong>Admin</strong>: Può creare qualsiasi tipo di utente</li>
+<li><strong>Supervisore</strong>: ❌ <strong>DISABILITATO in Fase 1</strong> - Non può creare operatori (solo admin)</li>
+<li><strong>Operatore</strong>: Non può creare utenti</li>
+</ul>
+<h3><strong>Modifica Utenti</strong></h3>
+<ul>
+<li><strong>Admin</strong>: Può modificare tutti gli utenti</li>
+<li><strong>Supervisore</strong>: Può modificare se stesso + operatori che ha creato</li>
+<li><strong>Operatore</strong>: Può modificare solo se stesso</li>
+</ul>
+<h3><strong>Apprendimenti AI</strong></h3>
+<ul>
+<li><strong>Tutti gli apprendimenti</strong> vengono salvati come 'Pending' (indipendentemente dal ruolo)</li>
+<li><strong>Solo Admin e Consulente Clinico</strong> possono approvare</li>
+<li><strong>Altri sottoruoli supervisore</strong> possono solo visualizzare</li>
+</ul>
+<h3><strong>Backup</strong></h3>
+<ul>
+<li><strong>Admin</strong>: Backup completo (tutti i dati)</li>
+<li><strong>Supervisore</strong>: Backup parziale (solo propri dati + operatori creati)</li>
+<li><strong>Operatore</strong>: Backup parziale (solo propri dati)</li>
+</ul>
+<hr />
+<h2>📝 NOTE IMPORTANTI</h2>
+<ol>
+<li>
+<p><strong>Struttura Automatica</strong>: ~~Quando un supervisore crea un operatore, la struttura viene automaticamente impostata uguale a quella del supervisore.~~ (FASE 1: I supervisori non possono creare operatori)</p>
+</li>
+<li>
+<p><strong>Apprendimenti AI</strong>: Il sistema di apprendimento richiede approvazione esplicita. Anche se un operatore fornisce feedback, questo deve essere approvato da Admin o Consulente Clinico prima di essere utilizzato dall'AI.</p>
+</li>
+<li>
+<p><strong>Accesso Pazienti</strong>: </p>
+</li>
+<li><strong>Operatori</strong>: Vedono solo i pazienti a cui hanno accesso (come referente o autorizzato)</li>
+<li><strong>Supervisori Consulente Clinico</strong>: Vedono tutti i pazienti (accesso completo)</li>
+<li><strong>Supervisori (altri)</strong>: Vedono solo pazienti con accesso diretto + pazienti degli operatori creati</li>
+<li>
+<p><strong>Admin</strong>: Vedono tutti i pazienti (accesso completo)</p>
+</li>
+<li>
+<p><strong>Tipo Supervisore</strong>: Solo l'Admin può assegnare/modificare il <code>tipo_supervisore</code> di un supervisore. Questo determina i permessi sugli apprendimenti AI.</p>
+</li>
+<li>
+<p><strong>Visualizzazione Testo Originale</strong>: Solo Admin e Consulente Clinico possono visualizzare il testo originale degli apprendimenti senza scrubbing (per revisione efficace).</p>
+</li>
+<li>
+<p><strong>Creazione Operatori (FASE 1)</strong>: In questa fase del progetto di ricerca, la creazione di nuovi operatori è riservata esclusivamente agli amministratori. I supervisori non possono creare operatori.</p>
+</li>
+</ol>
+<hr />
+<p><strong>Fine Documento</strong></p>
+<p><em>Documento aggiornato: 31 Marzo 2026 (v1.1: sezione App Anagrafica TS/FSE/documenti)</em></p>
+</body>
+</html>

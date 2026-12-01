@@ -1,0 +1,395 @@
+{
+  "mapping_nodi_specifici": {
+    "CERVICALE": {
+      "C1": {
+        "termine_colloquio": ["c1", "atlante", "atlas", "prima cervicale"],
+        "nodo_specifico": "C1",
+        "macro_regione": "Colonna cervicale",
+        "nome_completo": "Atlante (C1)",
+        "tipo": "vertebra_cervicale"
+      },
+      "C2": {
+        "termine_colloquio": ["c2", "epistrofeo", "axis", "seconda cervicale"],
+        "nodo_specifico": "C2",
+        "macro_regione": "Colonna cervicale",
+        "nome_completo": "Epistrofeo (C2)",
+        "tipo": "vertebra_cervicale"
+      },
+      "C3": {
+        "termine_colloquio": ["c3", "terza cervicale"],
+        "nodo_specifico": "C3",
+        "macro_regione": "Colonna cervicale",
+        "nome_completo": "C3",
+        "tipo": "vertebra_cervicale"
+      },
+      "C4": {
+        "termine_colloquio": ["c4", "quarta cervicale"],
+        "nodo_specifico": "C4",
+        "macro_regione": "Colonna cervicale",
+        "nome_completo": "C4",
+        "tipo": "vertebra_cervicale"
+      },
+      "C5": {
+        "termine_colloquio": ["c5", "quinta cervicale"],
+        "nodo_specifico": "C5",
+        "macro_regione": "Colonna cervicale",
+        "nome_completo": "C5",
+        "tipo": "vertebra_cervicale"
+      },
+      "C6": {
+        "termine_colloquio": ["c6", "sesta cervicale"],
+        "nodo_specifico": "C6",
+        "macro_regione": "Colonna cervicale",
+        "nome_completo": "C6",
+        "tipo": "vertebra_cervicale"
+      },
+      "C7": {
+        "termine_colloquio": ["c7", "settima cervicale", "vertebra prominente"],
+        "nodo_specifico": "C7",
+        "macro_regione": "Colonna cervicale",
+        "nome_completo": "C7",
+        "tipo": "vertebra_cervicale"
+      }
+    },
+    "DORSALE": {
+      "D1": {
+        "termine_colloquio": ["d1", "prima dorsale", "prima toracica", "t1"],
+        "nodo_specifico": "D1",
+        "macro_regione": "Colonna dorsale",
+        "nome_completo": "D1",
+        "tipo": "vertebra_dorsale"
+      },
+      "D2": {
+        "termine_colloquio": ["d2", "seconda dorsale", "seconda toracica", "t2"],
+        "nodo_specifico": "D2",
+        "macro_regione": "Colonna dorsale",
+        "nome_completo": "D2",
+        "tipo": "vertebra_dorsale"
+      },
+      "D3": {
+        "termine_colloquio": ["d3", "terza dorsale", "terza toracica", "t3"],
+        "nodo_specifico": "D3",
+        "macro_regione": "Colonna dorsale",
+        "nome_completo": "D3",
+        "tipo": "vertebra_dorsale"
+      },
+      "D4": {
+        "termine_colloquio": ["d4", "quarta dorsale", "quarta toracica", "t4"],
+        "nodo_specifico": "D4",
+        "macro_regione": "Colonna dorsale",
+        "nome_completo": "D4",
+        "tipo": "vertebra_dorsale"
+      },
+      "D5": {
+        "termine_colloquio": ["d5", "quinta dorsale", "quinta toracica", "t5"],
+        "nodo_specifico": "D5",
+        "macro_regione": "Colonna dorsale",
+        "nome_completo": "D5",
+        "tipo": "vertebra_dorsale"
+      },
+      "D6": {
+        "termine_colloquio": ["d6", "sesta dorsale", "sesta toracica", "t6"],
+        "nodo_specifico": "D6",
+        "macro_regione": "Colonna dorsale",
+        "nome_completo": "D6",
+        "tipo": "vertebra_dorsale"
+      },
+      "D7": {
+        "termine_colloquio": ["d7", "settima dorsale", "settima toracica", "t7"],
+        "nodo_specifico": "D7",
+        "macro_regione": "Colonna dorsale",
+        "nome_completo": "D7",
+        "tipo": "vertebra_dorsale"
+      },
+      "D8": {
+        "termine_colloquio": ["d8", "ottava dorsale", "ottava toracica", "t8"],
+        "nodo_specifico": "D8",
+        "macro_regione": "Colonna dorsale",
+        "nome_completo": "D8",
+        "tipo": "vertebra_dorsale"
+      },
+      "D9": {
+        "termine_colloquio": ["d9", "nona dorsale", "nona toracica", "t9"],
+        "nodo_specifico": "D9",
+        "macro_regione": "Colonna dorsale",
+        "nome_completo": "D9",
+        "tipo": "vertebra_dorsale"
+      },
+      "D10": {
+        "termine_colloquio": ["d10", "decima dorsale", "decima toracica", "t10"],
+        "nodo_specifico": "D10",
+        "macro_regione": "Colonna dorsale",
+        "nome_completo": "D10",
+        "tipo": "vertebra_dorsale"
+      },
+      "D11": {
+        "termine_colloquio": ["d11", "undicesima dorsale", "undicesima toracica", "t11"],
+        "nodo_specifico": "D11",
+        "macro_regione": "Colonna dorsale",
+        "nome_completo": "D11",
+        "tipo": "vertebra_dorsale"
+      },
+      "D12": {
+        "termine_colloquio": ["d12", "dodicesima dorsale", "dodicesima toracica", "t12"],
+        "nodo_specifico": "D12",
+        "macro_regione": "Colonna dorsale",
+        "nome_completo": "D12",
+        "tipo": "vertebra_dorsale"
+      }
+    },
+    "LOMBARE": {
+      "L1": {
+        "termine_colloquio": ["l1", "prima lombare"],
+        "nodo_specifico": "L1",
+        "macro_regione": "Colonna lombare",
+        "nome_completo": "L1",
+        "tipo": "vertebra_lombare"
+      },
+      "L2": {
+        "termine_colloquio": ["l2", "seconda lombare"],
+        "nodo_specifico": "L2",
+        "macro_regione": "Colonna lombare",
+        "nome_completo": "L2",
+        "tipo": "vertebra_lombare"
+      },
+      "L3": {
+        "termine_colloquio": ["l3", "terza lombare"],
+        "nodo_specifico": "L3",
+        "macro_regione": "Colonna lombare",
+        "nome_completo": "L3",
+        "tipo": "vertebra_lombare"
+      },
+      "L4": {
+        "termine_colloquio": ["l4", "quarta lombare"],
+        "nodo_specifico": "L4",
+        "macro_regione": "Colonna lombare",
+        "nome_completo": "L4",
+        "tipo": "vertebra_lombare"
+      },
+      "L5": {
+        "termine_colloquio": ["l5", "quinta lombare"],
+        "nodo_specifico": "L5",
+        "macro_regione": "Colonna lombare",
+        "nome_completo": "L5",
+        "tipo": "vertebra_lombare"
+      }
+    },
+    "SACRO_COCCIGE": {
+      "Sacro": {
+        "termine_colloquio": ["sacro", "osso sacro", "os sacro", "s1", "s2", "s3", "s4", "s5"],
+        "nodo_specifico": "Sacro",
+        "macro_regione": "Bacino",
+        "nome_completo": "Osso Sacro",
+        "tipo": "osso_pelvico"
+      },
+      "Coccige": {
+        "termine_colloquio": ["coccige", "osso coccige", "coccyx"],
+        "nodo_specifico": "Coccige",
+        "macro_regione": "Bacino",
+        "nome_completo": "Coccige",
+        "tipo": "osso_pelvico"
+      },
+      "S1": {
+        "termine_colloquio": ["s1", "prima sacrale", "primo segmento sacrale"],
+        "nodo_specifico": "S1",
+        "macro_regione": "Bacino",
+        "nome_completo": "S1",
+        "tipo": "segmento_sacrale"
+      },
+      "S2": {
+        "termine_colloquio": ["s2", "seconda sacrale", "secondo segmento sacrale"],
+        "nodo_specifico": "S2",
+        "macro_regione": "Bacino",
+        "nome_completo": "S2",
+        "tipo": "segmento_sacrale"
+      }
+    },
+    "BACINO": {
+      "Pube": {
+        "termine_colloquio": ["pube", "osso pubico", "sinfisi pubica"],
+        "nodo_specifico": "Pube",
+        "macro_regione": "Bacino",
+        "nome_completo": "Pube",
+        "tipo": "osso_pelvico",
+        "bilateralita": true
+      },
+      "Ileo": {
+        "termine_colloquio": ["ileo", "iliaco", "osso iliaco"],
+        "nodo_specifico": "Ileo",
+        "macro_regione": "Bacino",
+        "nome_completo": "Ileo",
+        "tipo": "osso_pelvico",
+        "bilateralita": true
+      },
+      "Ischio": {
+        "termine_colloquio": ["ischio", "ischiatique", "tuberosità ischiatica"],
+        "nodo_specifico": "Ischio",
+        "macro_regione": "Bacino",
+        "nome_completo": "Ischio",
+        "tipo": "osso_pelvico",
+        "bilateralita": true
+      },
+      "Sacro-iliaca": {
+        "termine_colloquio": ["sacro-iliaca", "articolazione sacro-iliaca", "s.i", "si", "sacroiliaca"],
+        "nodo_specifico": "Sacro-iliaca",
+        "macro_regione": "Bacino",
+        "nome_completo": "Articolazione Sacro-iliaca",
+        "tipo": "articolazione",
+        "bilateralita": true
+      }
+    },
+    "CRANIO": {
+      "Osso Frontale": {
+        "termine_colloquio": ["frontale", "osso frontale", "fronte"],
+        "nodo_specifico": "Osso Frontale",
+        "macro_regione": "Cranio",
+        "nome_completo": "Osso Frontale",
+        "tipo": "osso_cranico"
+      },
+      "Osso Occipitale": {
+        "termine_colloquio": ["occipite", "occipitale", "osso occipitale"],
+        "nodo_specifico": "Osso Occipitale",
+        "macro_regione": "Cranio",
+        "nome_completo": "Osso Occipitale",
+        "tipo": "osso_cranico"
+      },
+      "Osso Temporale": {
+        "termine_colloquio": ["temporale", "osso temporale", "temporo"],
+        "nodo_specifico": "Osso Temporale",
+        "macro_regione": "Cranio",
+        "nome_completo": "Osso Temporale",
+        "tipo": "osso_cranico",
+        "bilateralita": true
+      },
+      "Osso Parietale": {
+        "termine_colloquio": ["parietale", "osso parietale"],
+        "nodo_specifico": "Osso Parietale",
+        "macro_regione": "Cranio",
+        "nome_completo": "Osso Parietale",
+        "tipo": "osso_cranico",
+        "bilateralita": true
+      },
+      "Osso Sfenoide": {
+        "termine_colloquio": ["sfenoide", "osso sfenoide"],
+        "nodo_specifico": "Osso Sfenoide",
+        "macro_regione": "Cranio",
+        "nome_completo": "Osso Sfenoide",
+        "tipo": "osso_cranico"
+      },
+      "Osso Etmoide": {
+        "termine_colloquio": ["etmoide", "osso etmoide"],
+        "nodo_specifico": "Osso Etmoide",
+        "macro_regione": "Cranio",
+        "nome_completo": "Osso Etmoide",
+        "tipo": "osso_cranico"
+      }
+    },
+    "ARTO_SUPERIORE": {
+      "Spalla": {
+        "termine_colloquio": ["spalla", "articolazione scapolo-omerale", "gleno-omerale"],
+        "nodo_specifico": "Spalla",
+        "macro_regione": "Arto superiore DX",
+        "nome_completo": "Spalla",
+        "tipo": "articolazione",
+        "bilateralita": true,
+        "default_bilaterale": "DX"
+      },
+      "Gomito": {
+        "termine_colloquio": ["gomito", "articolazione del gomito"],
+        "nodo_specifico": "Gomito",
+        "macro_regione": "Arto superiore DX",
+        "nome_completo": "Gomito",
+        "tipo": "articolazione",
+        "bilateralita": true,
+        "default_bilaterale": "DX"
+      },
+      "Polso": {
+        "termine_colloquio": ["polso", "articolazione del polso", "radiocarpica"],
+        "nodo_specifico": "Polso",
+        "macro_regione": "Arto superiore DX",
+        "nome_completo": "Polso",
+        "tipo": "articolazione",
+        "bilateralita": true,
+        "default_bilaterale": "DX"
+      },
+      "Mano": {
+        "termine_colloquio": ["mano", "articolazioni della mano"],
+        "nodo_specifico": "Mano",
+        "macro_regione": "Arto superiore DX",
+        "nome_completo": "Mano",
+        "tipo": "articolazione",
+        "bilateralita": true,
+        "default_bilaterale": "DX"
+      }
+    },
+    "ARTO_INFERIORE": {
+      "Anca": {
+        "termine_colloquio": ["anca", "articolazione dell'anca", "coxo-femorale", "coxofemorale"],
+        "nodo_specifico": "Anca",
+        "macro_regione": "Arto inferiore DX",
+        "nome_completo": "Anca",
+        "tipo": "articolazione",
+        "bilateralita": true,
+        "default_bilaterale": "DX"
+      },
+      "Ginocchio": {
+        "termine_colloquio": ["ginocchio", "articolazione del ginocchio", "tibio-femorale"],
+        "nodo_specifico": "Ginocchio",
+        "macro_regione": "Arto inferiore DX",
+        "nome_completo": "Ginocchio",
+        "tipo": "articolazione",
+        "bilateralita": true,
+        "default_bilaterale": "DX"
+      },
+      "Caviglia": {
+        "termine_colloquio": ["caviglia", "articolazione della caviglia", "tibio-tarsica", "tibiotarsica"],
+        "nodo_specifico": "Caviglia",
+        "macro_regione": "Arto inferiore DX",
+        "nome_completo": "Caviglia",
+        "tipo": "articolazione",
+        "bilateralita": true,
+        "default_bilaterale": "DX"
+      },
+      "Piede": {
+        "termine_colloquio": ["piede", "articolazioni del piede"],
+        "nodo_specifico": "Piede",
+        "macro_regione": "Arto inferiore DX",
+        "nome_completo": "Piede",
+        "tipo": "articolazione",
+        "bilateralita": true,
+        "default_bilaterale": "DX"
+      }
+    },
+    "TORACE": {
+      "Sterno": {
+        "termine_colloquio": ["sterno", "osso sterno"],
+        "nodo_specifico": "Sterno",
+        "macro_regione": "Torace",
+        "nome_completo": "Osso Sterno",
+        "tipo": "osso_toracico"
+      },
+      "Coste": {
+        "termine_colloquio": ["costa", "coste", "costole", "costola"],
+        "nodo_specifico": "Coste",
+        "macro_regione": "Torace",
+        "nome_completo": "Coste",
+        "tipo": "osso_toracico",
+        "bilateralita": true
+      }
+    }
+  },
+  "pattern_riconoscimento": {
+    "vertebra_singola": {
+      "pattern": "\\b([CDL]\\s*[1-9]|([CDL]|dorso|lombare|cervicale)\\s*(prima|seconda|terza|quarta|quinta|sesta|settima|ottava|nona|decima|undicesima|dodicesima))\\b",
+      "case_insensitive": true
+    },
+    "segmento_multiplo": {
+      "pattern": "\\b(([CDL]\\s*[1-9]\\s*(e|ed|,)\\s*)+[CDL]\\s*[1-9])\\b",
+      "case_insensitive": true
+    },
+    "sacro": {
+      "pattern": "\\b(sacro|osso sacro|s[1-5])\\b",
+      "case_insensitive": true
+    }
+  }
+}

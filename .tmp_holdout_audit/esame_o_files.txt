@@ -1,0 +1,2 @@
+core\codici_pdf_distretto.py
+tests\test_p1_separazione_o.py

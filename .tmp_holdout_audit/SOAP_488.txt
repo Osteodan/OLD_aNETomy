@@ -1,0 +1,184 @@
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+ANALISI SOAP
+Paziente: —
+Codice: P-8F173E
+Data colloquio: 10/04/2026 17:12
+Informazioni generali sulla prestazione
+ Tipo documento: Relazione/Referto (SOAP)
+ Setting e durata: Studio | 45 min
+ Specialista: Dr. Daniele Della Posta (Studio Osteodan)
+Metadati prestazione (FSE / documento clinico)
+ Tipo documento: Relazione/Referto (SOAP)
+ Data prestazione: 2026-04-10 17:12:00
+ Setting: Studio
+ Durata (minuti): 45
+ Tecniche / interventi: N/D
+ Strumenti: N/D
+ Obiettivi: N/D
+ Prossimi passi: Rivalutazione del ritmo cranico tra tre settimane. · Monitoraggio dell'elasticità della zona del
+bacino dopo la rimozione della stomia., Mobilizzazione e dinamizzazione del cranio, Mobilizzazione assistita di
+gambe e braccia, con attenzione alla stomia
+ Anagrafica estesa nel referto PDF: No
+S — SOGGETTIVO (Anamnesi e sintomatologia)
+Motivo del consulto e sintomatologia attuale
+- La paziente si presenta per una valutazione generale e per affrontare le conseguenze degli interventi subiti. -
+Riferisce stanchezza e difficoltà digestive, in particolare stitichezza, che non sono un gonfiore tipico ma una vera
+e propria difficoltà di espulsione delle feci, iniziata circa due-tre mesi prima della diagnosi di giugno scorso. -
+Riferisce inoltre una sensazione di tensione generale nel corpo, aggravata dalla postura che assume
+camminando. - Riferisce inoltre fastidio/dolore alla spalla sinistra.
+Storia clinica (anamnesi remota)
+- Fisioterapia (episodio recente 20 giorni)
+- Il percorso di cure già intrapreso include una TAC
+Fattori aggravanti
+- Prolungata posizione mantenuta a letto post-operatoria
+- Fastidio della cintura di sicurezza con la stomia
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+Fattori allevianti
+- Applicazione di arnica sulla schiena e sulle gambe durante il riposo a letto
+O — OBIETTIVO (Esame obiettivo e segni)
+Segni clinici osservati
+Spalla: Spalla sinistra e braccio e probabilmente a causa di prolungata immobilizzazione post-operatoria e
+difficoltà a guidare a causa del fastidio della cintura con la stomia rigidità della spalla e del braccio.
+Anca: All'anca, le anche si muovono bene Arto superiore: Mobilizzazione delle gambe e delle braccia eseguita
+con cautela Sacro: La zona del bacino necessita di mantenere elasticità.
+Rilevazioni strutturate (palpazione / strumenti)
+Note d'esame (testo — palpazione / test / pattern motorio)
+ Spalla: Spalla sinistra e braccio e probabilmente a causa di prolungata immobilizzazione post-operatoria e
+difficoltà a guidare a causa del fastidio della cintura con la stomia rigidità della spalla e del braccio.
+ Anca: All'anca, le anche si muovono bene Arto superiore: Mobilizzazione delle gambe e delle braccia eseguita
+con cautela Sacro: La zona del bacino necessita di mantenere elasticità.
+Disfunzioni somatiche (nodo / TART)
+ Capsula articolare gleno-omerale SN (Modulo Scapolo-Palmare SN) · Reg. ICD: Modulo Scapolo-Palmare
+SN — Severità Tc: 2/3 (TART T=0/A=0/R=2/Te=1 · somma SDSS 3/12) — Stato rilevazione: Automatica
+ Capsula articolare coxo-femorale DX (Modulo Addomino-Pelvi-Crurale DX) · Reg. ICD: Modulo
+Addomino-Pelvi-Crurale DX — Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+ Capsula articolare coxo-femorale SN (Modulo Addomino-Pelvi-Crurale SN) · Reg. ICD: Modulo
+Addomino-Pelvi-Crurale SN — Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+Riscontri valutativi
+Fattori Rischio: Stato post-chirurgico complesso con stomia temporanea; storia di neoplasia e trattamenti
+invasivi
+A — VALUTAZIONE (Inquadramento clinico)
+1. Filo rosso — sintesi interpretativa
+La paziente si presenta per una valutazione generale e per affrontare le conseguenze degli interventi subiti.
+Segnala inoltre stanchezza e difficoltà digestive, in particolare stitichezza, che non sono un gonfiore tipico ma
+una vera e propria difficoltà di espulsione delle feci, iniziata circa due-tre mesi prima della diagnosi di giugno
+scorso. Nota anche una sensazione di tensione generale nel corpo, aggravata dalla postura che assume
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+camminando. Il percorso di cure già intrapreso include una TAC e fisioterapia (episodio recente 20 giorni). Sul
+piano strutturale emerge impegno multi-distrettuale (6 stazioni con segni di disfunzione). Nella lettura evolutiva,
+rispetto alle sedute precedenti il quadro è ancora in valutazione. Il panorama interpretativo offre al terapista
+queste ipotesi di lavoro da pesare sul quadro della seduta: (1) la rigidità cranica è correlata alla protezione del
+cervello in uno stato di tossicità sistemica (post-chemioterapia e anestesie); (2) 6 nodi con Tc≥1 in rete
+anatomica — pattern di rigidità multi-distrettuale; (3) sollecitazione biomeccanica cronica su stazioni
+coxo-femorali e catena assiale. La più coerente in prima battuta appare la rigidità cranica è correlata alla
+protezione del cervello in uno stato di tossicità sistemica (post-chemioterapia e anestesie).
+2. Snapshot rete anatomica
+Nodi con Tc≥1: 3. Pattern: Pattern di rigidità segmentaria con focus su Modulo Scapolo-Palmare SN, Modulo
+Addomino-Pelvi-Crurale DX. Moduli critici: Modulo Scapolo-Palmare SN, Modulo Addomino-Pelvi-Crurale DX,
+Modulo Addomino-Pelvi-Crurale SN, Modulo Podalico-Crurale DX.
+3. Dinamica per sistemi funzionali
+Assiale (dorsale-lombare-sacrale)
+— Probabilmente a causa di prolungata immobilizzazione post-operatoria e…
+— lombare
+— Piede: Limitazione funzionale in seduta — Limitazione funzionale piede
+— Ha subito un intervento chirurgico per la rimozione del tumore, durante il quale è stata posizionata una stomia,
+che la paziente considera l
+— Durante il quale è stata posizionata una stomia
+Pelvico-coxofemorale
+— Anca: Limitazione funzionale in seduta — Limitazione funzionale anca
+— Reperto O: Anca: Le anche si muovono bene.
+Periferico superiore
+— Spalla: Spalla sinistra e braccio rigidi, probabilmente a causa di prolungata immobilizzazione post-operatoria
+e difficoltà a guidare a caus
+4. Indicatori di carico clinico
+Complessità sistemica (SCC) 64/100 | PHS 5.0/10 | Priorità Normalizzazione del ritmo cranico e mantenimento
+dell'elasticità del bacino; gestione delle tensioni muscolari residue | Urgenza routine
+Certezza globale: basso. Prima visita o filoni clinici ancora da confermare al follow-up.
+Ipotesi di lavoro
+1. La rigidità cranica è correlata alla protezione del cervello in uno stato di tossicità sistemica (post-chemioterapia
+e anestesie)
+2. 6 nodi con Tc≥1 in rete anatomica — pattern di rigidità multi-distrettuale
+3. Sollecitazione biomeccanica cronica su stazioni coxo-femorali e catena assiale
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+Appendice — mappatura problema_n (ricerca / Codici & VAS)
+ n.1: Spalla: Spalla sinistra e braccio rigidi, probabilmente a causa di prolungata immobilizzazione
+post-operatoria e difficoltà a guidare a causa del fastidio della cintura con la stomia rigidità della spalla sinistra e
+ n.2: Probabilmente a causa di prolungata immobilizzazione post-operatoria e…
+ n.3: Anca: Limitazione funzionale in seduta — Limitazione funzionale anca
+ n.6: Piede: Limitazione funzionale in seduta — Limitazione funzionale piede
+ n.8: Ha subito un intervento chirurgico per la rimozione del tumore, durante il quale è stata posizionata una
+stomia, che la paziente considera le abbia salvato la vita e che verrà
+ n.9: Durante il quale è stata posizionata una stomia
+Categorizzazione sintomi
+Phs Fonte Seduta: default
+Livello Certezza Globale: basso
+CLASSIFICAZIONE ICD-11 / ICF
+Conteggi: 8 totali · 6 seduta · 2 remoti. «Codici clinici» = solo seduta (attuali / clinicamente attivi); i pregressi a VAS 0 sono in «Anamnesi
+remota — codici». Non confrontare il solo blocco seduta col totale della pagina Codici. Nella sezione seduta i 6 codici sono raggruppati in 4
+blocchi per distretto (non è un elenco 1 riga = 1 codice).
+Codici clinici — seduta (6 di 8)
+Solo sintomi e rilievi della seduta attuale (6 voci). Non è l’elenco completo della pagina Codici. I 2 pregressi a VAS 0 sono sotto in Anamnesi
+remota — codici. Raggruppamento per distretto: 4 blocchi (più codici possono comparire sulla stessa riga).
+1–2. Spalla: B735 — Tono muscolare spalla sinistra (Muscle tone functions) (VAS N/D/10) · Tipo: Esame (O);
+b710: B710 — Limitazione funzionale spalla (Capsula articolare gleno-omerale SN, Tc max 1) (Mobility of joint
+functions) (VAS N/D/10) · Tipo: Esame (O)
+2–3. Anca: B710 — Limitazione funzionale anca (Capsula articolare coxo-femorale DX; Capsula articolare
+coxo-femorale SN, Tc max 1) (Mobility of joint functions) (VAS N/D/10) · Tipo: Esame (O); b710: B710 —
+Limitazione funzionale anca (Capsula articolare coxo-femorale DX; Capsula articolare coxo-femorale SN, Tc
+max 1) (Mobility of joint functions) (VAS N/D/10) · Tipo: Esame (O)
+4. Rachide lombare: b710: B710 — Limitazione funzionale rachide lombare (Sacro, Tc max 1) (Mobility of joint
+functions) (VAS N/D/10) · Tipo: Esame (O)
+5. Piede: b710: B710 — Limitazione funzionale piede (Modulo Podalico-Crurale DX; Modulo Podalico-Crurale
+SN, Tc max 1) (Mobility of joint functions) (VAS N/D/10) · Tipo: Esame (O)
+Anamnesi remota — codici (2 di 8)
+Baseline / storia (tipo pregresso, VAS 0): 2 voci. Allineata a «Storia clinica (anamnesi remota)» in S; contesto anamnestico, non focus
+primario della seduta.
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+7. Ha subito un intervento chirurgico per la rimozione del tumore, durante il quale è stata posizionata una stomia,
+che la paziente considera le abbia salvato la vita e che verrà · Tipo: Pregresso
+8. In passato, circa quattro anni fa, aveva già effettuato una visita gastroenterologica e una colonscopia interrotta
+per la presenza di polipi e diverticoli · Tipo: Pregresso
+P — PIANO (Programma terapeutico)
+Interventi e indicazioni in seduta:
+ Mobilizzazione e dinamizzazione del cranio.
+ Mobilizzazione assistita di gambe e braccia, con attenzione alla stomia.
+Terapie in corso (prescritte da altri / percorso già avviato):
+ Fisioterapia in corso (altro professionista / percorso già avviato).
+Monitoraggio e follow-up:
+ Rivalutazione del ritmo cranico tra tre settimane.
+ Monitoraggio dell'elasticità della zona del bacino dopo la rimozione della stomia.
+Contatti dello studio
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it

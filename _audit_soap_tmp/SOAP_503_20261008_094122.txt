@@ -1,0 +1,289 @@
+--- PAGE 1 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+08/10/2026
+ANALISI SOAP
+Paziente: —
+Codice: P-E4AB14
+Data colloquio: 26/03/2026 15:00
+Informazioni generali sulla prestazione
+ Tipo documento: Relazione/Referto (SOAP)
+ Setting e durata: Studio | 45 min
+ Specialista: Dr. Daniele Della Posta (Studio Osteodan)
+Metadati prestazione (FSE / documento clinico)
+ Tipo documento: Relazione/Referto (SOAP)
+ Data prestazione: 2026-03-26 15:00:00
+ Setting: Studio
+ Durata (minuti): 45
+ Tecniche / interventi: Esercizi per la colonna vertebrale, evitando manipolazioni dirette., Ginnastica posturale.,
+Camminata con tecnica di oscillazione dell'anca.
+ Strumenti: N/D
+ Obiettivi: N/D
+ Prossimi passi: Prossima seduta tra 10 giorni. · Valutazione della possibilità di integrare un trattamento per il
+trigemino e il sistema nervoso., Mobilizzazione delle strutture periferiche (mani e piedi), Lavoro sulla colonna
+vertebrale, Esercizi di estensione del ginocchio, Mobilizzazione del gomito, Esercizi di torsione del ginocchio,
+Mobilizzazione del polso, Esercizi di estensione del braccio, Esercizi di rotazione del tronco, Stretching della
+fascia profonda dei muscoli scaleni, Esercizi per la mobilità della mandibola (apertura e chiusura della bocca),
+Mobilizzazione del nervo trigemino, Lavoro sulla rigidità sacrale
+ Anagrafica estesa nel referto PDF: No
+S — SOGGETTIVO (Anamnesi e sintomatologia)
+Motivo del consulto e sintomatologia attuale
+Con dolori alla notte, quindi cervicale movimento della testa molto limitato Da quanto tempo da tempo e a un
+anno e mezzo che ci combatto ortopedici, ma ha iniziato anche con lenta riduzione dei movimenti del capo. Gli fa
+male. Ha preso antinfiammatori però il movimento è andato sempre più a ridursi. Riferisce inoltre anca sinistra
+meno elastica/dolorosa in scendere dall'auto come passeggero (compenso/ADL), non come motivo dominante
+della visita. Al ginocchio destro persiste un fastidio/dolorabilità residua. Dolore dorso-lombare riferito, migliora in
+estensione. Fastidio/difficoltà nella masticazione di cibi duri (impianti dentali riferiti).
+Parestesia/addormentamento della mano sinistra (anche notturno / a riposo). Fastidio/dolore alla spalla destra.
+Percorso di cure già intrapreso: valutazione ortopedica, RM, TAC, infiltrazioni, fisioterapia, osteopata (episodio
+recente ~10 giorni).
+Storia clinica (anamnesi remota)
+
+--- PAGE 2 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+08/10/2026
+- Distacco epifisario del radio in età minorile
+- Frattura/spaccatura della testa dell'omero sinistro dopo incidente automobilistico in adolescenza
+- Lesione al polso sinistro (scafoide sinistro) in età minorile
+- Incidente in moto a 17 anni con commozione cerebrale
+- Trauma cranio-facciale da incidente in moto a 17 anni
+- Coxartrosi diagnosticata tra i 50 e i 70 anni, con protesi all'anca sinistra a 60 anni
+- Trauma cranico
+- Intervento spalla destra per distacco/ricostruzione tendini
+- Operazione al gomito destro per distacco dei tendini
+- Pulizia artroscopica del gomito destro per epicondilite destro
+- Quello destro di meno perché è stato operato
+- Questo è quello operata sui tendini
+- Bulldog (per diabete)
+- Ipercolesterolemia
+- Metformina per Diabete (valori glicemici intorno a 120)
+- Naso rotto e che ci ho avuto però ematoma intradurale extradurale è stato un sotto osservazione
+- Osteopata (episodio recente circa 10 giorni fa)
+- PSA riferito intorno a 7/8 in controllo urologico
+- Cardioaspirina per Calcificazioni coronariche/arterie cardiache riferite, senza intervento per Ipertensione
+- Terapia farmacologica per pressione arteriosa
+Fattori aggravanti
+- Movimento della testa
+- Dolore notturno
+- Stare fermo
+- Camminare con anche rigide
+- Correre
+Fattori allevianti
+- Estensione del collo
+- Riposo
+- Nuoto (potenzialmente)
+- Camminare con movimento di oscillazione dell'anca
+RED FLAGS (segnali da verificare)
+ Infettivo · rossore
+  Stato: in attesa · Gravità: media
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale infettivo: «rossore» emerso in anamnesi — verificare sequele e pertinenza
+rispetto al quadro attuale.
+
+--- PAGE 3 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+08/10/2026
+  Azione raccomandata: Valutazione medica
+
+--- PAGE 4 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+08/10/2026
+O — OBIETTIVO (Esame obiettivo e segni)
+Limitazioni funzionali osservate in seduta
+- Sacro: trigemino, possibile irritazione del nervo pesato, rigidità sacrale, limitazione nei movimenti delle spalle,
+rigidità della colonna vertebrale.
+- Gomito: Movimento del gomito destro limitato.
+- Polso: Movimento del polso sinistro limitato.
+- Anca: Mobilità dell'anca sinistra ridotta e meno elastica rispetto alla destra.
+- ATM / trigemino: Limitazione marcata del movimento del capo.
+- ATM / trigemino: Difficoltà a scendere dall'auto (soprattutto a sinistra).
+- Gomito: Ridotta mobilità del gomito sinistro.
+Segni clinici osservati
+ATM / trigemino: Tensione a livello del trigemino e difficoltà nella masticazione e rigidità muscolare diffusa,
+Possibile irritazione del nervo pesato.
+Anca sinistra: All Anca, mobilità dell.
+Sacro: Rigidità sacrale.
+Rilevazioni strutturate (palpazione / strumenti)
+Note d'esame (testo — palpazione / test / pattern motorio)
+ ATM / trigemino: Tensione a livello del trigemino e difficoltà nella masticazione e rigidità muscolare diffusa,
+Possibile irritazione del nervo pesato.
+ Anca sinistra: All Anca, mobilità dell.
+ Sacro: Rigidità sacrale.
+Disfunzioni somatiche (nodo / TART)
+ Capsula articolare temporomandibolare DX (Modulo Cranio-Facciale) · Reg. ICD: Modulo Cranio-Facciale
+— Severità Tc: 2/3 (TART T=1/A=0/R=2/Te=0 · somma SDSS 3/12) — Stato rilevazione: Automatica
+ Capsula articolare temporomandibolare SN (Modulo Cranio-Facciale) · Reg. ICD: Modulo Cranio-Facciale
+— Severità Tc: 2/3 (TART T=1/A=0/R=2/Te=0 · somma SDSS 3/12) — Stato rilevazione: Automatica
+ Capsula articolare coxo-femorale SN (Modulo Addomino-Pelvi-Crurale SN) · Reg. ICD: Modulo
+Addomino-Pelvi-Crurale SN — Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+ Sacro (Modulo Costo-Toraco-Lombare) · Reg. ICD: Modulo Costo-Toraco-Lombare — Severità Tc: 2/3 (TART
+T=0/A=0/R=2/Te=0 · somma SDSS 2/12) — Stato rilevazione: Automatica
+ Capsula articolare gleno-omerale DX (Modulo Scapolo-Palmare DX) · Reg. ICD: Modulo Scapolo-Palmare
+DX — Severità Tc: 1/3 (TART T=0/A=0/R=1/Te=0 · somma SDSS 1/12) — Stato rilevazione: Automatica
+ Capsula articolare gleno-omerale SN (Modulo Scapolo-Palmare SN) · Reg. ICD: Modulo Scapolo-Palmare
+SN — Severità Tc: 1/3 (TART T=0/A=0/R=1/Te=0 · somma SDSS 1/12) — Stato rilevazione: Automatica
+ Capsula articolare del gomito DX (Modulo Scapolo-Palmare DX) · Reg. ICD: Modulo Scapolo-Palmare DX —
+Severità Tc: 1/3 (TART T=0/A=0/R=1/Te=0 · somma SDSS 1/12) — Stato rilevazione: Automatica
+
+--- PAGE 5 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+08/10/2026
+ Scafoide SN (Modulo Scapolo-Palmare SN) · Reg. ICD: Modulo Scapolo-Palmare SN — Severità Tc: 1/3
+(TART T=0/A=0/R=1/Te=0 · somma SDSS 1/12) — Stato rilevazione: Automatica
+ Capsula articolare del gomito SN (Modulo Scapolo-Palmare SN) · Reg. ICD: Modulo Scapolo-Palmare SN —
+Severità Tc: 1/3 (TART T=0/A=0/R=1/Te=0 · somma SDSS 1/12) — Stato rilevazione: Automatica
+Riscontri valutativi
+Fattori Rischio: Età avanzata, storia di traumi multipli, diabete, ipertensione, ipercolesterolemia, stile di vita
+sedentario (lavoro al computer), possibile infiammazione dentale
+A — VALUTAZIONE (Inquadramento clinico)
+1. Filo rosso — sintesi interpretativa
+Quadro di accesso: con dolori alla notte, quindi cervicale movimento della testa molto limitato Da quanto tempo
+da tempo e a un anno e mezzo che ci combatto ortopedici, ma ha iniziato anche con lenta riduzione dei
+movimenti del capo. Gli fa male. In concomitante riferisce anca sinistra meno elastica/dolorosa in scendere
+dall'auto come passeggero (compenso/ADL), non come motivo dominante della visita. In sintesi interpretativa:
+quadro multi-distrettuale con spalla e componente cervico-cranio-mandibolare documentate in S; percorso di
+cure già intrapreso (fisioterapia, ortopedico e imaging); anamnesi remota rilevante: frattura/spaccatura della testa
+dell'omero dopo incidente automobilistico in adolescenza; all'esame obiettivo reperti su ATM/mandibola, rachide
+lombare, spalla e anca/coxo-femorale; Sospetta rigidità cervicale multifattoriale con possibile coinvolgimento del
+trigemino e delle strutture cranio-cervicali. La sintomatologia lombare e dell'anca potrebbe essere correlata a
+disfunzioni posturali e traumi pregressi; all'esame obiettivo reperti assiali (Sacro); anamnesi positiva per
+frattura/spaccatura della testa dell'omero dopo incidente automobilistico in adolescenza. Classificazione
+ICD/ICF: 22 voci in codifica.
+Appendice — mappatura problema_n (ricerca / Codici & VAS)
+ n.1: Rigidità cervicale di origine multifattoriale (traumatica, artrosica, neuro-infiammatoria)
+ n.2: Sindrome del trigemino con possibile correlazione a problemi dentali e traumi cranici pregressi
+ n.3: Disagio lombare legato a rigidità delle anche e della colonna
+ n.5: Stato neuro-infiammatorio cronico
+ n.6: Artrosi coxo-femorale (sinistra protesizzata, destra da valutare)
+ n.7: Tendinopatia/calcificazione al tallone destro
+ n.8: Epicondilite (gomito destro operato)
+ n.9: Dolore/limitazione alla spalla
+ n.10: Disfunzione ATM / bruxismo
+ n.12: Dolore/limitazione ginocchio
+Categorizzazione sintomi
+
+--- PAGE 6 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+08/10/2026
+Phs Fonte Seduta: gemini_soap
+Osservazioni specifiche:
+ - Spalla: dolore/limitazione; reperti O su spalla in seduta.
+ - Cervicale / vestibolare: sintomi cervicali/cervico-craniali riferiti.
+ - ATM/mandibola: discomfort ATM/masticazione; reperti O su ATM/mandibola.
+ - Rachide lombare: dolore/limitazione funzionale attestata in S.
+ - Arto superiore/parestesie: sintomi riferiti in S.
+ - APR: frattura/spaccatura della testa dell'omero dopo incidente automobilistico in adolescenza (lato?)
+(contesto, non focus primario se remoto).
+Livello Certezza Globale: basso
+CLASSIFICAZIONE ICD-11 / ICF
+Conteggi: 22 totali · 7 seduta · 15 remoti. «Codici clinici» = solo seduta (attuali / clinicamente attivi); i pregressi a VAS 0 sono in «Anamnesi
+remota — codici». Non confrontare il solo blocco seduta col totale della pagina Codici.
+Codici clinici — seduta (7 di 22)
+Solo sintomi e rilievi della seduta attuale (7 voci). Non è l’elenco completo della pagina Codici. I 15 pregressi a VAS 0 sono sotto in Anamnesi
+remota — codici.
+5. Lamenta fastidio nella masticazione (VAS 3.5/10) · Tipo: Attuale
+6. Il tallone destro presenta una calcificazione (VAS N/D/10) · Tipo: Attuale
+1. Rachide cervicale: Cervicalgia (VAS 9.0/10) · Tipo: Attuale
+2. Ginocchio: Dolore ginocchio riferito (VAS 3.5/10) · Tipo: Esame (O)
+3. Polso: Dolore mano/polso sinistro riferito (VAS 9.0/10) · Tipo: Attuale
+4. Anca: Limitazione/dolore anca (VAS 3.5/10) · Tipo: Attuale
+7. Gomito: Il gomito destro è stato operato per epicondilite (Lateral epicondylitis of elbow) (VAS N/D/10) · Tipo:
+Pregresso
+Anamnesi remota — codici (15 di 22)
+Baseline / storia (tipo pregresso, VAS 0): 15 voci. Allineata a «Storia clinica (anamnesi remota)» in S; contesto anamnestico, non focus
+primario della seduta.
+8. History of fracture of left humerus (Fracture of left humerus (history)) · Tipo: Pregresso
+9. History of epiphyseal injury of radius (Epiphyseal injury of radius (history)) · Tipo: Pregresso
+10. History of craniofacial trauma / concussion (Craniofacial trauma or concussion (history)) · Tipo: Pregresso
+11. History of nasal fracture (Nasal fracture (history)) · Tipo: Pregresso
+
+--- PAGE 7 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+08/10/2026
+13. History of abdominal surgery (Abdominal surgery (history)) · Tipo: Pregresso
+14. Raised prostate specific antigen / prostate enlargement (Raised PSA / prostate enlargement) · Tipo:
+Pregresso
+15. Coronary artery calcification · Tipo: Pregresso
+16. Hypertension · Tipo: Pregresso
+17. Hypercholesterolaemia · Tipo: Pregresso
+18. Diabetes mellitus · Tipo: Pregresso
+21. Quello destro di meno perché è stato operato · Tipo: Pregresso
+22. Questo è quello operata sui tendini · Tipo: Pregresso
+12. Spalla: History of right shoulder tendon surgery (Right shoulder tendon surgery (history)) · Tipo: Pregresso
+19–20. Anca: Hip osteoarthritis (Osteoarthritis of hip) · Tipo: Pregresso; History of left hip
+arthroplasty/intervention (Left hip intervention / arthroplasty (history)) · Tipo: Pregresso
+P — PIANO (Programma terapeutico)
+Interventi e indicazioni in seduta:
+ Mobilizzazione delle strutture periferiche (mani e piedi).
+ Lavoro sulla colonna vertebrale.
+ Esercizi di estensione del ginocchio (per il Dolore/limitazione ginocchio).
+ Mobilizzazione del gomito.
+ Esercizi di torsione del ginocchio (per il Dolore/limitazione ginocchio).
+ Mobilizzazione del polso.
+ Esercizi di estensione del braccio.
+ Esercizi di rotazione del tronco.
+ Stretching della fascia profonda dei muscoli scaleni.
+ Esercizi per la mobilità della mandibola (apertura e chiusura della bocca) (per Disfunzione ATM / bruxismo).
+ Mobilizzazione del nervo trigemino.
+ Lavoro sulla rigidità sacrale.
+Terapie in corso (prescritte da altri / percorso già avviato):
+ Fisioterapia in corso (altro professionista / percorso già avviato).
+Autocura domiciliaria:
+ Esercizi di mobilità per le anche, con focus sull Apertura e sull. Oscillazione
+ Esercizi per migliorare la flessibilità degli adduttori e dei muscoli profondi dell'anca
+ Esercizi per la colonna vertebrale, evitando manipolazioni dirette
+
+--- PAGE 8 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+08/10/2026
+ Esercizi di respirazione e allungamento
+ Ginnastica posturale
+ Camminata con tecnica di oscillazione dell'anca
+ Esercizi per rinforzare i muscoli del collo (come indicato dal precedente terapista)
+Esami da prescrivere o richiedere:
+ Valutazione da un terapista del dolore (ex allievo del terapista attuale) per modulare il sistema nervoso
+Monitoraggio e follow-up:
+ Prossima seduta tra 10 giorni.
+ Valutazione della possibilità di integrare un trattamento per il trigemino e il sistema nervoso.
+■ PRESCRIZIONE FISIOTERAPICA
+Terapie prescritte (questa seduta):
+■ Esercizi per la colonna vertebrale, evitando manipolazioni dirette.
+■ Ginnastica posturale.
+■ Camminata con tecnica di oscillazione dell'anca.
+Contatti dello studio
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it

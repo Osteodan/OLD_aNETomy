@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guida TS e FSE anagrafica - aNETomy</title>
+    <style>
+        @page { size: A4; margin: 2cm; }
+        body {
+            font-family: 'Segoe UI', 'Calibri', Arial, sans-serif;
+            line-height: 1.5;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            font-size: 10pt;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            page-break-after: avoid;
+            font-size: 20pt;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 22px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 5px;
+            page-break-after: avoid;
+            font-size: 14pt;
+        }
+        h3 {
+            color: #7f8c8d;
+            margin-top: 16px;
+            page-break-after: avoid;
+            font-size: 12pt;
+        }
+        h4 {
+            color: #95a5a6;
+            margin-top: 12px;
+            font-size: 11pt;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 12px 0;
+            page-break-inside: avoid;
+            font-size: 9pt;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) { background-color: #f8f9fa; }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 9pt;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 12px;
+            border-radius: 5px;
+            overflow-x: auto;
+            page-break-inside: avoid;
+            font-size: 8pt;
+            border: 1px solid #ddd;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            margin: 12px 0;
+            padding-left: 16px;
+            color: #555;
+        }
+        ul, ol { margin: 10px 0; padding-left: 28px; }
+        li { margin: 4px 0; }
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 20px 0;
+        }
+        strong { color: #2c3e50; font-weight: bold; }
+        a { color: #3498db; text-decoration: none; }
+        .page-break { page-break-before: always; }
+        @media print {
+            body { max-width: 100%; padding: 0; }
+            h1, h2, h3 { page-break-after: avoid; }
+            table, pre { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<h1>Guida: Sistema TS (spese sanitarie) e Sistema FSE (Fascicolo sanitario elettronico)</h1>
+<p>Documento di riferimento per operatori che usano <strong>App Anagrafica</strong>. Non sostituisce normativa, circolari o indicazioni del commercialista / del fornitore del portale regionale.</p>
+<hr />
+<h2>1. Sistema TS — Spese sanitarie (730 precompilato)</h2>
+<h3>Scopo</h3>
+<p>Preparare <strong>dati strutturati</strong> sulle spese sanitarie già fatturate in app, in vista della trasmissione al <strong>Sistema TS</strong> (dati utilizzabili per il <strong>730 precompilato</strong> del cittadino). L’app <strong>non</strong> sostituisce il portale ufficiale di invio: si usa la <strong>coda</strong> e l’<strong>export XML</strong> secondo la procedura in vigore.</p>
+<h3>Prerequisiti</h3>
+<ul>
+<li>Fatture/ricevute <strong>registrate nel registro</strong> (sezione <strong>Fatturazione</strong>) con numero, data e importi corretti.</li>
+<li><strong>P.IVA dell’erogatore</strong> compilata nel <strong>profilo utente</strong> (o in configurazione), necessaria per generare l’XML di export.</li>
+</ul>
+<h3>Tab «Prepara da fatture»</h3>
+<table>
+<thead>
+<tr>
+<th>Voce</th>
+<th>Uso pratico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data fattura</strong></td>
+<td>Seleziona il <strong>giorno</strong> delle fatture da includere. Vengono elencate solo le fatture con <code>data_fattura</code> uguale a quella data, per i pazienti a cui hai accesso.</td>
+</tr>
+<tr>
+<td><strong>Pagamento tracciato</strong></td>
+<td>Indica se il pagamento rientra tra quelli <strong>tracciabili</strong> ai fini delle detrazioni (es. pagamenti elettronici identificabili). Valorizzazione richiesta dal tracciato.</td>
+</tr>
+<tr>
+<td><strong>Opposizione paziente</strong></td>
+<td>Attiva se il paziente si <strong>oppone</strong> alla trasmissione dei dati al Sistema TS (art. 3 D.M. 31/07/2015 e successive indicazioni).</td>
+</tr>
+<tr>
+<td><strong>Tipo spesa (TS)</strong></td>
+<td>Codice di <strong>tipo spesa</strong> previsto dal tracciato (es. <strong>SR</strong> per molte prestazioni sanitarie). La scelta dipende dalla <strong>natura della prestazione</strong> e dalla documentazione AdE/TS: in dubbio chiedi al commercialista.</td>
+</tr>
+<tr>
+<td><strong>Natura IVA (se IVA 0)</strong></td>
+<td>Con aliquota IVA zero, va indicata la <strong>natura</strong> (es. <strong>N2.2</strong> in regime forfettario). Deve essere coerente con fattura e regime.</td>
+</tr>
+<tr>
+<td><strong>Dispositivo</strong></td>
+<td>Numero <strong>1–999</strong> richiesto dal tracciato nel documento fiscale (riferimento a terminale / numerazione documento).</td>
+</tr>
+</tbody>
+</table>
+<p>Dopo aver impostato i campi, usa <strong>Crea/aggiorna righe TS</strong>: per ogni fattura del giorno viene creata (o aggiornata) una riga in coda. Se la riga esisteva già per quella fattura, si aggiornano i campi sopra senza duplicare il record.</p>
+<h3>Tab «Coda invii TS»</h3>
+<ul>
+<li>Visualizza lo <strong>stato</strong> di ogni riga (es. <strong>DA_INVIARE</strong>, <strong>INVIATO</strong>, <strong>ERRORE</strong>).</li>
+<li>Con righe <strong>DA_INVIARE</strong>, puoi <strong>scaricare l’XML</strong> per il caricamento sul canale previsto (validazione XSD opzionale).  </li>
+<li>Filtra per stato, limita le righe e, in export, puoi limitarti alle sole <strong>DA_INVIARE</strong>.</li>
+</ul>
+<h3>Messaggio «Nessuna fattura trovata per la data selezionata»</h3>
+<p>Non ci sono fatture nel registro con quella <strong>data</strong> (o non per i pazienti visibili). Registra una fattura in <strong>Fatturazione</strong> o cambia data.</p>
+<hr />
+<h2>2. Sistema FSE — Fascicolo sanitario elettronico</h2>
+<h3>Scopo</h3>
+<p>La <strong>coda FSE</strong> raccoglie i <strong>documenti</strong> prodotti in <strong>App Clinica</strong> e inviati in Anagrafica per la gestione dell’invio al <strong>Fascicolo sanitario elettronico</strong> (regionali: es. <strong>Lazio</strong> con flusso manuale tramite portale). L’invio <strong>effettivo</strong> al FSE avviene <strong>fuori dall’app</strong> (portale regionale, firma, ecc.); qui tracci <strong>stato</strong>, <strong>note</strong>, <strong>ricevute</strong> e <strong>PDF</strong> da scaricare.</p>
+<h3>Stati principali</h3>
+<table>
+<thead>
+<tr>
+<th>Stato</th>
+<th>Significato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DA_INVIARE</strong></td>
+<td>Documento in attesa di essere inviato al FSE (secondo procedura manuale).</td>
+</tr>
+<tr>
+<td><strong>INVIATO_MANUALE</strong></td>
+<td>Hai completato l’invio sul portale e hai <strong>confermato</strong> in app (eventualmente con ricevuta allegata).</td>
+</tr>
+<tr>
+<td><strong>ERRORE</strong></td>
+<td>Segnalazione di un problema (es. da gestire in follow-up).</td>
+</tr>
+</tbody>
+</table>
+<h3>Colonne utili</h3>
+<ul>
+<li><strong>Tipo documento</strong>, <strong>Data prestazione</strong>, <strong>Scadenza (5gg)</strong> — riferimenti temporali e di tipo documento.</li>
+<li><strong>Ricevuta</strong> — file allegato dopo l’upload sul portale (tracciabilità).</li>
+</ul>
+<h3>Flusso tipico (es. Regione Lazio)</h3>
+<ol>
+<li>Seleziona un documento dalla tabella (vedi <strong>ID</strong>).</li>
+<li><strong>Scarica il PDF</strong> dalla sezione dettaglio.</li>
+<li>Apponi <strong>firma digitale PAdES</strong> al PDF con il tuo strumento (ArubaSign, Dike, Infocert, ecc.).</li>
+<li>Accedi al <strong>portale FSE</strong> della regione (link in app nella sezione invio) e carica il file secondo le istruzioni del portale.</li>
+<li>Conserva <strong>protocollo / ricevuta</strong> del portale.</li>
+<li>In app: inserisci <strong>note</strong> (es. protocollo), allega la <strong>ricevuta</strong> se disponibile, poi <strong>Marca INVIATO (manuale)</strong>.</li>
+</ol>
+<h3>Automazione assistita (ZIP)</h3>
+<p>Per più documenti nella stessa <strong>data prestazione</strong>: puoi generare un <strong>ZIP</strong> con i PDF e un <strong>manifest.csv</strong>, caricare sul portale in blocco (se consentito), poi <strong>marcare in blocco</strong> come inviato e allegare una ricevuta comune.</p>
+<h3>Limitazioni</h3>
+<ul>
+<li>L’app <strong>non</strong> invia in automatico al FSE nazionale/regionale: resta <strong>manuale</strong> salvo integrazioni future.</li>
+<li>Regole di <strong>conservazione</strong>, <strong>formato</strong> e <strong>tempistiche</strong> sono quelle del <strong>portale regionale</strong> e della normativa vigente.</li>
+</ul>
+<hr />
+<h2>3. Dove chiedere conferma</h2>
+<ul>
+<li><strong>TS</strong>: tipi spesa, natura IVA, opposizione, tracciabilità pagamenti → <strong>commercialista</strong> o documentazione ufficiale AdE / Sistema TS.</li>
+<li><strong>FSE</strong>: requisiti di upload, firma, tempi → <strong>portale regionale</strong> e policy della struttura.</li>
+</ul>
+<hr />
+<p><em>Ultimo aggiornamento: struttura allineata alle schermate Anagrafica (coda TS / coda FSE).</em></p>
+</body>
+</html>

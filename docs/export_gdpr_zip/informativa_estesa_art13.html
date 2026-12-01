@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h1 style="text-align: center; font-size: 18pt; font-weight: bold; margin-bottom: 10px;">INFORMATIVA PER PARTECIPANTI ALLA RICERCA</h1>
+    <p style="text-align: center; margin-bottom: 10px;">ai sensi dell'Art. 13 del Regolamento UE 2016/679 (GDPR)</p>
+    <p style="text-align: center; margin-bottom: 10px;">Progetto di Ricerca Scientifica "aNETomy Clinic AI"</p>
+    <p style="text-align: center; margin-bottom: 20px;">Trattamento Dati Sanitari mediante Intelligenza Artificiale per Finalità di Ricerca</p>
+    
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">1. Titolare del Trattamento</h2>
+        <p><strong>Titolare:</strong> The Anatomical Network APS, rappresentata dal Dr. Daniele Della Posta.</p>
+        <p>{{ titolare.nome_completo }}</p>
+        <p>{{ titolare.indirizzo }}</p>
+        {% if titolare.partita_iva %}<p>P.IVA: {{ titolare.partita_iva }}</p>{% endif %}
+        {% if titolare.codice_fiscale %}<p>Codice Fiscale: {{ titolare.codice_fiscale }}</p>{% endif %}
+        {% if titolare.telefono %}<p>Telefono: {{ titolare.telefono }}</p>{% endif %}
+        {% if titolare.email %}<p>Email: {{ titolare.email }}</p>{% endif %}
+        {% if titolare.pec %}<p>PEC: {{ titolare.pec }}</p>{% endif %}
+        {% if titolare.codice_destinatario %}<p>Codice Destinatario: {{ titolare.codice_destinatario }}</p>{% endif %}
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">2. Finalità del Trattamento - RICERCA SCIENTIFICA</h2>
+        <p><strong>IMPORTANTE:</strong> I dati vengono trattati ESCLUSIVAMENTE per finalità di ricerca scientifica. Il progetto NON ha finalità di assistenza sanitaria clinica o commerciale.</p>
+        <p>Finalità specifiche del progetto di ricerca:</p>
+        <ul>
+            <li>Sviluppo e validazione di un sistema AI per l'analisi standardizzata di valutazioni SOAP (Soggettivo, Oggettivo, Analisi, Piano)</li>
+            <li>Validazione accuratezza generazione codici diagnostici ICD-11</li>
+            <li>Validazione efficacia algoritmo anonimizzazione local-first</li>
+            <li>Studio efficacia validazione umana obbligatoria (human-in-the-loop)</li>
+            <li>Creazione dataset anonimizzato per future ricerche</li>
+            <li>Pubblicazione risultati in riviste scientifiche (dati anonimizzati)</li>
+        </ul>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">3. Base Giuridica - RICERCA SCIENTIFICA</h2>
+        <p><strong>Art. 6(1)(e) GDPR</strong> - Interesse pubblico (ricerca scientifica)</p>
+        <p><strong>Art. 9(2)(i) GDPR</strong> - Interessi pubblici nel settore della sanità pubblica (ricerca scientifica)</p>
+        <p><strong>Art. 9(2)(a) GDPR</strong> - Consenso esplicito per finalità di ricerca scientifica</p>
+        <p style="margin-top: 10px; padding: 10px; background-color: #dbeafe; border-left: 3px solid #3b82f6;">
+            <strong>Progetto approvato dal Comitato Etico:</strong> Il presente progetto di ricerca è stato approvato dal Comitato Etico [Nome Comitato, Numero Protocollo - da compilare].
+        </p>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">4. Dati Trattati</h2>
+        <p>Dati anagrafici, dati sanitari e clinici (anamnesi, esame obiettivo, diagnosi, prescrizioni), dati antropometrici, necessari per la partecipazione alla ricerca scientifica secondo quanto descritto nelle sezioni precedenti.</p>
+        <p><strong>Nota:</strong> ove il partecipante intrattenga anche un rapporto amministrativo o fiscale con il professionista o lo studio (ad esempio fatturazione, adempimenti connessi al Sistema Tessera Sanitaria o al Fascicolo Sanitario Elettronico, secondo normativa applicabile), possono applicarsi <strong>trattamenti e informative distinti</strong> forniti dallo studio per quelle finalità; essi non sostituiscono la presente informativa dedicata al <strong>progetto di ricerca</strong>. Riferimento operativo: <em>Manuale di Gestione Privacy</em> (Sez. 8.4.1).</p>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">5. Anonimizzazione Local-First</h2>
+        <p style="font-weight: bold; color: #dc2626; padding: 10px; background-color: #fef2f2; border-left: 3px solid #dc2626;">
+            <strong>IMPORTANTE:</strong> I dati sanitari vengono anonimizzati <strong>localmente sulla VPS (server OVH in UE)</strong> mediante software proprietario di anonimizzazione gestito da The Anatomical Network APS (Titolare del Trattamento) prima di essere inviati a servizi AI esterni. Questo significa che: (1) I dati identificativi (nomi, indirizzi, telefoni, email, codice fiscale) vengono rimossi automaticamente; (2) Le date vengono convertite in riferimenti relativi (es: '33 anni fa'); (3) Solo dati anonimizzati vengono inviati a Google Gemini API; (4) I dati identificativi NON vengono mai condivisi con servizi esterni. <strong>Il software di anonimizzazione locale è un asset tecnologico fondamentale gestito dal Titolare del Trattamento (The Anatomical Network APS) come parte della propria infrastruttura tecnica.</strong>
+        </p>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">6. Conservazione - RICERCA SCIENTIFICA</h2>
+        <p><strong>Dati Identificativi:</strong> Conservati per durata progetto di ricerca + 5 anni (max) per eventuali analisi post-hoc. Dati identificativi anonimizzati il prima possibile dopo fine progetto.</p>
+        <p><strong>Dati Anonimizzati:</strong> Possono essere conservati indefinitamente per finalità di ricerca scientifica futura, purché completamente anonimizzati e non re-identificabili.</p>
+        <p><strong>Diritto di Ritiro:</strong> Il partecipante può ritirarsi dalla ricerca in qualsiasi momento. I dati già anonimizzati possono essere conservati se necessari per la ricerca.</p>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">7. Diritti dell'Interessato</h2>
+        <p>Il partecipante alla ricerca ha diritto di accesso (Art. 15), rettifica (Art. 16), cancellazione (Art. 17 - con limitazioni per ricerca), limitazione (Art. 18), portabilità (Art. 20), e <strong>ritiro dalla ricerca</strong> in qualsiasi momento. Il diritto di opposizione (Art. 21) non è applicabile se il trattamento è necessario per finalità di ricerca scientifica (Art. 21(6) GDPR).</p>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">8. Trasferimenti Dati e Modello BYOK (Bring Your Own Key)</h2>
+        <p>            <strong>Flusso Elaborazione AI:</strong> (1) Raccolta dati dalla valutazione SOAP; (2) <strong>Anonimizzazione locale automatica sulla VPS OVH</strong> mediante software proprietario gestito da The Anatomical Network APS (Titolare del Trattamento) - rimozione PII prima dell'invio (asset tecnologico fondamentale per il brevetto); (3) Invio dati anonimizzati a Google Gemini API tramite API Key personale del Ricercatore/Fisioterapista (modello BYOK); (4) Elaborazione AI per analisi SOAP e codifica ICD-11; (5) Restituzione risultati anonimizzati; (6) Audit log senza conservazione contenuti.</p>
+        <p style="margin-top: 10px;"><strong>Modello BYOK (Bring Your Own Key):</strong> Il sistema utilizza un modello "Bring Your Own Key" (BYOK), dove il ricercatore/fisioterapista utilizza la propria API Key di Google Cloud Vertex AI. <strong>L'account Google Cloud è di proprietà e sotto la responsabilità del Ricercatore</strong>, non dell'APS (The Anatomical Network APS). Il Ricercatore è responsabile di configurare correttamente il proprio account Google Cloud per garantire che i dati vengano elaborati esclusivamente nella regione EU (europe-west3 o europe-west4) seguendo la "Guida Configurazione Google Cloud GDPR" fornita dall'APS. L'APS fornisce il software di anonimizzazione locale sulla VPS e istruzioni tecniche, ma non può configurare direttamente l'account Google Cloud del Ricercatore (limitazione tecnica Google).</p>
+        <p style="margin-top: 10px; padding: 10px; background-color: #fef3c7; border-left: 3px solid #f59e0b;">
+            <strong>Trasferimento Dati:</strong> I dati anonimizzati vengono inviati <strong>all'account Google Cloud personale del Ricercatore</strong> tramite API Key dedicata. <strong>Il calcolo IA avviene nel progetto Google Cloud personale del ricercatore/fisioterapista</strong>. L'elaborazione avviene nella regione UE configurata dal Ricercatore stesso. I dati identificativi non vengono mai trasferiti. Google conserva i dati anonimizzati per 55 giorni per monitoraggio abusi, secondo policy Google.
+        </p>
+        <p style="margin-top: 10px; padding: 10px; background-color: #e0f2fe; border-left: 3px solid #0284c7;">
+            <strong>Separazione Responsabilità:</strong> L'anonimizzazione dei dati è opera di The Anatomical Network APS (Titolare del Trattamento) mediante software proprietario gestito sulla VPS - punto chiave per il brevetto. Il "motore" del calcolo IA (progetto Google Cloud e API Key) è invece di <strong>proprietà del ricercatore/fisioterapista</strong> che partecipa al progetto come Incaricato del Trattamento (Art. 29 GDPR).
+        </p>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">9. Contatti</h2>
+        <p>Per esercitare i propri diritti o per richiedere informazioni, contattare:</p>
+        <p>{{ titolare.nome_completo }}</p>
+        <p>{{ titolare.indirizzo }}</p>
+        {% if titolare.telefono %}<p>Telefono: {{ titolare.telefono }}</p>{% endif %}
+        {% if titolare.pec %}<p>PEC: {{ titolare.pec }}</p>{% endif %}
+    </div>
+    
+    <div style="margin-top: 30px; text-align: right; font-style: italic;">
+        <p>Documento generato il {{ data_generazione }}</p>
+    </div>
+</body>
+</html>
+
+
+
+
+
+
+

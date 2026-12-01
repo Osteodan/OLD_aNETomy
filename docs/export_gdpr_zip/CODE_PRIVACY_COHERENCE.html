@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coerenza documentazione privacy e codice - aNETomy</title>
+    <style>
+        @page { size: A4; margin: 2cm; }
+        body {
+            font-family: 'Segoe UI', 'Calibri', Arial, sans-serif;
+            line-height: 1.5;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            font-size: 10pt;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            page-break-after: avoid;
+            font-size: 20pt;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 22px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 5px;
+            page-break-after: avoid;
+            font-size: 14pt;
+        }
+        h3 {
+            color: #7f8c8d;
+            margin-top: 16px;
+            page-break-after: avoid;
+            font-size: 12pt;
+        }
+        h4 {
+            color: #95a5a6;
+            margin-top: 12px;
+            font-size: 11pt;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 12px 0;
+            page-break-inside: avoid;
+            font-size: 9pt;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) { background-color: #f8f9fa; }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 9pt;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 12px;
+            border-radius: 5px;
+            overflow-x: auto;
+            page-break-inside: avoid;
+            font-size: 8pt;
+            border: 1px solid #ddd;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            margin: 12px 0;
+            padding-left: 16px;
+            color: #555;
+        }
+        ul, ol { margin: 10px 0; padding-left: 28px; }
+        li { margin: 4px 0; }
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 20px 0;
+        }
+        strong { color: #2c3e50; font-weight: bold; }
+        a { color: #3498db; text-decoration: none; }
+        .page-break { page-break-before: always; }
+        @media print {
+            body { max-width: 100%; padding: 0; }
+            h1, h2, h3 { page-break-after: avoid; }
+            table, pre { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<h1>Coerenza documentazione privacy ↔ codice (aNETomy)</h1>
+<p><strong>Scopo:</strong> tracciare dove il <strong>Manuale / Guida</strong> trovano riscontro nel <strong>codice</strong> e segnalare eccezioni note. Aggiornare questo file quando cambiano affermazioni di compliance o il flusso software.</p>
+<p><strong>Ultimo allineamento:</strong> maggio 2026 (Manuale v2.5: Gemini come ETL cognitico; validazione <strong>dati estratti</strong> in <code>ui/dashboard.py</code>; rigenerare <code>docs/export_html/</code> e pacchetti ZIP GDPR se pubblicate copie statiche).</p>
+<hr />
+<h2>1. Consenso GDPR prima dell’AI (Fase 2)</h2>
+<table>
+<thead>
+<tr>
+<th>Affermazione documentale</th>
+<th>Implementazione</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blocco analisi SOAP/Gemini senza consenso valido (Fase 2)</td>
+<td><code>services/gemini_service.py</code> (<code>analizza_con_gemini_intelligente</code>, <code>analizza_con_gemini_evolutivo</code>): <code>ConsentManager.verifica_consenso_ai</code> + <code>Config.VERSIONE_INFORMATIVA_PRIVACY</code></td>
+<td>Fase letta da <code>AuthManager.get_user_fase_progetto</code> per <strong>tutti</strong> i ruoli</td>
+</tr>
+<tr>
+<td>Stesso gate in UI «salva + analizza»</td>
+<td><code>reingegnerizzazione_v2/ui/analysis_prechecks.py</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Estrazione AI da immagini (ematochimici / referti)</td>
+<td><code>ui/dashboard.py</code> → <code>assert_gemini_consent_ui</code> prima di <code>genai.configure</code></td>
+<td>Richiede <code>paziente_id</code> in Fase 2</td>
+</tr>
+<tr>
+<td>Flag + tabella consensi</td>
+<td><code>models/pazienti.py</code> (<code>_ensure_consensi_pazienti_per_ai</code>), <code>core/privacy_anonymizer.py</code> (<code>ConsentManager</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td>Checkbox consenso prima salvataggio clinico</td>
+<td><code>ui/pages.py</code> (Fase 2, tutti i ruoli)</td>
+<td></td>
+</tr>
+<tr>
+<td>Versione informativa</td>
+<td><code>core/config.py</code> → <code>VERSIONE_INFORMATIVA_PRIVACY</code></td>
+<td>Allineare al PDF consegnato (cfr. <code>docs/SOP_AGGIORNAMENTO_INFORMATIVA_VERSIONE.md</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Eccezioni / attenzioni</strong></p>
+<ul>
+<li><strong><code>services/who_service.py</code></strong>: traduzione termini con Gemini <strong>senza</strong> <code>paziente_id</code> — solo stringhe generiche da dizionario/query; non tratta dossier clinico. Se in futuro collegaste query a dati identificativi, rieseguire valutazione e gate.</li>
+<li><strong>Script CLI</strong> (<code>tools/batch_analizza_colloqui_paziente.py</code>, ecc.): possono bypassare UI; uso solo in ambienti controllati; non sostenere in audit «solo ciò che lo script fa in produzione» senza policy scritta.</li>
+</ul>
+<hr />
+<h2>2. API Key (BYOK) e separazione dal contenuto clinico</h2>
+<table>
+<thead>
+<tr>
+<th>Affermazione</th>
+<th>Implementazione</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chiave memorizzata in modo sicuro sul profilo</td>
+<td><code>core/auth.py</code> → <code>salva_api_key_utente</code> / <code>get_api_key_utente</code> con <code>CryptoManager</code> (Fernet)</td>
+<td>Non è base64 in chiaro per i record nuovi</td>
+</tr>
+<tr>
+<td>Chiave <strong>non</strong> è il campo <code>analisi_soap</code> / JSON clinico</td>
+<td><code>models/analisi.py</code> — risposta in <code>analisi_soap</code>, <code>codici_icd</code>; percorso principale <code>salva_analisi_colloquio</code> senza includere la secret key</td>
+<td>Colonna legacy <code>api_key_hash</code> può esistere per percorsi <code>salva_analisi</code> / batch: deve contenere solo <strong>etichetta o hash</strong>, mai la chiave in chiaro</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2a. Ruolo AI vs algoritmi deterministici</h2>
+<table>
+<thead>
+<tr>
+<th>Affermazione documentale</th>
+<th>Implementazione</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemini come <strong>ETL cognitico</strong> (non decisore)</td>
+<td><code>services/gemini_service.py</code> — output strutturato (SOAP/JSON) come <em>proposta</em></td>
+<td>System instructions + flusso Step 1 / Step 2</td>
+</tr>
+<tr>
+<td><strong>Validazione dati estratti</strong> (HITL) prima di uso esteso in statistiche</td>
+<td><code>ui/dashboard.py</code> → <code>_mostra_validazione_analisi</code>; campi <code>validato_da_user_id</code>, <code>data_validazione</code> su <code>analisi</code></td>
+<td>La checkbox esplicita conferma su estrazione + uso in elaborazioni deterministiche</td>
+</tr>
+<tr>
+<td>Statistiche / simulazioni locali</td>
+<td>Es. <code>simulate_ptf_diffusion</code>, complexity dashboard, <code>SOAPValidator</code>, pipeline ICD in <code>core/</code> e <code>features/</code></td>
+<td>Non invocano Gemini; operano su dati in DB / sessione</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Anonimizzazione prima dell’invio a Gemini (SOAP / testo)</h2>
+<table>
+<thead>
+<tr>
+<th>Affermazione</th>
+<th>Implementazione</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PrivacyAnonymizer prima della chiamata</td>
+<td><code>services/gemini_service.py</code> (dopo gate consenso), <code>models/colloqui.py</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Vision (immagini)</td>
+<td>Prompt vieta PII; <strong>non</strong> passa dal PrivacyAnonymizer testuale — il rischio è mitigato da prompt + filtri post-risposta in <code>dashboard.py</code></td>
+<td>Documentare come «de-identificazione per prompt + post-filter», non come anonimizzazione algoritmica PII su immagine</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. Audit log API (senza contenuto clinico)</h2>
+<table>
+<thead>
+<tr>
+<th>Affermazione</th>
+<th>Implementazione</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tabella <code>audit_log_api</code> con token/costi, senza testo colloquio</td>
+<td><code>core/privacy_anonymizer.py</code> → <code>AuditLogger.log_api_call</code></td>
+<td>Campo <code>errori</code> è JSON di messaggi errore: in teoria potrebbe contenere frammenti se l’API restituisce testo sensibile in errore — rischio residuo basso</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. Residenza dati / endpoint UE</h2>
+<table>
+<thead>
+<tr>
+<th>Affermazione</th>
+<th>Implementazione</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manuale §26.2: <strong>non</strong> c’è enforcement codice dell’endpoint EU</td>
+<td><code>services/gemini_service.py</code> usa <code>genai.configure(api_key=...)</code> senza forzatura endpoint</td>
+<td>Coerente con la documentazione che dice che la conformità EU dipende dalla <strong>Console Google</strong> del titolare</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Ruoli admin (Fase 2)</h2>
+<table>
+<thead>
+<tr>
+<th>Affermazione</th>
+<th>Implementazione</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consenso pre-AI anche per admin</td>
+<td><code>gemini_service</code>, <code>pages</code>, <code>pazienti</code>, <code>dashboard</code> + gate centralizzato</td>
+<td>Admin in <strong>Fase 1</strong> non richiede consenso (sandbox)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. Verifica «100%+» sul repo (cosa è automatizzabile)</h2>
+<table>
+<thead>
+<tr>
+<th>Controllo</th>
+<th>Stato</th>
+<th>Come</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elenco esaustivo dei file applicativi che chiamano <code>genai.configure</code> / <code>GenerativeModel(</code></td>
+<td><strong>OK</strong> (aprile 2026)</td>
+<td><code>python tools/verify_privacy_external_ai_inventory.py</code> — esce con codice 0 se nessun nuovo <code>.py</code> (fuori <code>venv/</code>, <code>.git/</code>, <code>tools/</code>) introduce chiamate non in allowlist. La cartella <code>tools/</code> è esclusa dalla scansione: gli script devono delegare a <code>services/</code> (cfr. §1 eccezione CLI).</td>
+</tr>
+<tr>
+<td>Consenso runtime, anonimizzazione, BYOK su DB reale</td>
+<td>Non automatizzabile nel solo repo</td>
+<td>Test manuali / staging, registro trattamenti, CE definitivo.</td>
+</tr>
+<tr>
+<td>Residenza / processing location Google</td>
+<td>Non nel codice</td>
+<td>Console Google del titolare (cfr. §5).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Manutenzione</h2>
+<p>Dopo ogni modifica a: <code>gemini_service.py</code>, <code>dashboard.py</code>, <code>who_service.py</code>, <code>privacy_anonymizer.py</code>, <code>auth.py</code>, <code>ConsentManager</code>, aggiornare questa matrice, il <strong>Manuale §27.2</strong> se cambiano file «verificati», e l’allowlist in <code>tools/verify_privacy_external_ai_inventory.py</code> se si aggiunge un nuovo punto di integrazione Gemini.</p>
+</body>
+</html>

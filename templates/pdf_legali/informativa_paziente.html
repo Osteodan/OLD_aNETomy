@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Informativa privacy unificata – aNETomy Clinic AI</title>
+</head>
+<body>
+    <h1 style="text-align: center; font-size: 18pt; font-weight: bold; margin-bottom: 8px;">
+        INFORMATIVA PRIVACY UNIFICATA
+    </h1>
+    <p style="text-align: center; margin-bottom: 8px;">per i Pazienti di aNETomy Clinic AI (Art. 13 GDPR)</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 10pt; color: #444;">
+        Versione {{ versione_informativa }}
+    </p>
+
+    <div style="margin-top: 16px; margin-bottom: 20px; padding: 12px; border: 1px solid #ccc; border-radius: 6px;">
+        <p style="font-weight: bold; margin-bottom: 8px;">Contatti operativi del professionista / studio (integrare)</p>
+        <p><strong>Titolare (testo informativa):</strong> {{ titolare.nome_completo }}</p>
+        <p>{{ titolare.indirizzo }}</p>
+        {% if titolare.partita_iva %}<p>P.IVA: {{ titolare.partita_iva }}</p>{% endif %}
+        {% if titolare.codice_fiscale %}<p>Codice Fiscale: {{ titolare.codice_fiscale }}</p>{% endif %}
+        {% if titolare.telefono %}<p>Telefono: {{ titolare.telefono }}</p>{% endif %}
+        {% if titolare.email %}<p>Email: {{ titolare.email }}</p>{% endif %}
+        {% if titolare.pec %}<p>PEC: {{ titolare.pec }}</p>{% endif %}
+        {% if titolare.codice_destinatario %}<p>Codice Destinatario: {{ titolare.codice_destinatario }}</p>{% endif %}
+    </div>
+
+    {% for s in sezioni_unificate %}
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">{{ s.titolo }}</h2>
+        <p style="text-align: justify; white-space: pre-wrap;">{{ s.testo }}</p>
+    </div>
+    {% endfor %}
+
+    <div style="margin-top: 30px; text-align: right; font-style: italic;">
+        <p>Documento informativa privacy unificata – Versione {{ versione_informativa }} – generato il {{ data_generazione }}</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,326 @@
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+ANALISI SOAP
+Paziente: —
+Codice: P-DFE9C6
+Data colloquio: 06/10/2026 13:30
+Informazioni generali sulla prestazione
+ Tipo documento: Relazione/Referto (SOAP)
+ Setting e durata: Studio | 45 min
+ Specialista: Dr. Daniele Della Posta (Studio Osteodan)
+Metadati prestazione (FSE / documento clinico)
+ Tipo documento: Relazione/Referto (SOAP)
+ Data prestazione: 2026-10-06 13:30:00
+ Setting: Studio
+ Durata (minuti): 45
+ Tecniche / interventi: N/D
+ Strumenti: N/D
+ Obiettivi: N/D
+ Prossimi passi: La paziente dovrà portare il bite alla prossima seduta per una valutazione. · La necessità di
+ripetere la RM encefalo per il conflitto neurovascolare., Trattamento della mandibola per rialzare la muscolatura e
+riequilibrare la dimensione verticale, Ribilanciamento della posizione della spalla sinistra per evitare il conflitto
+subacromiale, Mobilizzazione assistita della spalla sinistra, del gomito e del polso per migliorare la centratura
+articolare, Mobilizzazione assistita del ginocchio destro e sinistro per migliorare l'estensione, Trattamento dei
+polpacci per ridurre la tensione, Trattamento del collo per migliorare la mobilità e ridurre la tensione
+ Anagrafica estesa nel referto PDF: No
+S — SOGGETTIVO (Anamnesi e sintomatologia)
+Motivo del consulto e sintomatologia attuale
+La paziente riferisce come motivo di consulto principale un dolore o fastidio alla spalla bilaterale, presente da
+quest'estate, che non si risolve nonostante gli esercizi. Il dolore si manifesta in particolare quando si spoglia e si
+irradia fino al collo. In passato, la spalla sinistra era stata bloccata e non riusciva ad alzare il braccio bilaterale.
+Attualmente, lamenta anche dolori diffusi e un malessere generale. Riferisce acufeni presenti da 14 anni, ora più
+acuti, che ritiene di natura osteoarticolare, correlati a una malocclusione. Ha episodi di vertigini iniziati 6 anni fa,
+poi 3 anni fa, l'anno scorso e a marzo di quest'anno, che le sono stati attribuiti a un conflitto tra un'arteria e il
+nervo acustico. Descrive anche parestesie, in particolare una sensazione prolungata dopo un'estrazione dentale.
+A volte avverte dolore alla gamba sinistra, non costante, localizzato sotto il ginocchio bilaterale, all'interno del
+ginocchio e sulla parte superiore. Riferisce bruciore alla schiena, nella zona scapolare sinistra, quando sta in
+piedi a lavare i piatti. Sente una tensione costante che le provoca ansia, manifestata anche con un movimento
+involontario del piede, e percepisce che questa tensione influisce sulla sua voce e sul diaframma quando canta.
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+Storia clinica (anamnesi remota)
+- Trauma/contusione spalla in occasione di incidente
+- Trauma cranico minore
+- Configurando una sindrome da conflitto subacromiale alla spalla sinistra
+- Due anni fa ha subito un colpo di frusta
+- Fisioterapia per la spalla
+- Trent'anni fa ha subito una miomectomia a cielo aperto
+- Un'ernia discale paramediana bilaterale a livello C4-C5 con compressione del sacco durale e delle radici
+nervose ventrali di destra e sinistra
+- Una RM cervicale e spalla sinistra ha confermato l'abolizione della lordosi cervicale e la disidratazione dei
+dischi intersomatici
+- La paziente assume un farmaco antipertensivo per ipertensione arteriosa
+- Presenta malocclusione e utilizza un bite
+Fattori aggravanti
+- Il dolore alla spalla bilaterale è aggravato quando si spoglia
+- Il dolore alla schiena si manifesta stando in piedi a lavare i piatti
+- La paziente riferisce che non stare attenta alla postura sul divano può peggiorare i sintomi
+Fattori allevianti
+- Il cortisone ha alleviato immediatamente gli episodi di vertigine
+Medicazioni Attuali
+La paziente assume un farmaco antipertensivo, vitamina C, vitamina D e altri integratori
+RED FLAGS (segnali da verificare)
+ Neurologico · intestino
+  Stato: in attesa · Gravità: alta
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale neurologico: «intestino» emerso in anamnesi — verificare sequele e
+pertinenza rispetto al quadro attuale.
+  Azione raccomandata: Valutazione medica urgente
+ Neurologico · parestesie
+  Stato: in attesa · Gravità: alta
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale neurologico: «parestesie» emerso in anamnesi — verificare sequele e
+pertinenza rispetto al quadro attuale.
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+  Passaggio nel colloquio: «…di quest'anno, che le sono stati attribuiti a un conflitto tra un'arteria e il nervo
+acustico. Descrive anche parestesie, in particolare una sensazione prolungata dopo un'estrazione dentale. A
+volte avverte dolore alla»
+  Azione raccomandata: Valutazione medica urgente
+ Sistemico · malessere generale
+  Stato: in attesa · Gravità: media
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale sistemico: «malessere generale» emerso in anamnesi — verificare sequele e
+pertinenza rispetto al quadro attuale.
+  Passaggio nel colloquio: «…stata bloccata e non riusciva ad alzare il braccio bilaterale. Attualmente, lamenta
+anche dolori diffusi e un malessere generale. Riferisce acufeni presenti da 14 anni, ora più acuti, che ritiene di
+natura osteoarticola»
+  Azione raccomandata: Valutazione medica
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+O — OBIETTIVO (Esame obiettivo e segni)
+Limitazioni funzionali osservate in seduta
+- ATM / trigemino: Resistenza all'apertura della bocca sinistra.
+- Ginocchio: La mobilità in estensione dei ginocchi è limitata.
+Segni clinici osservati
+Piede: Al piede, presenza di un movimento ansioso del piede e la paziente mostra un gesto ansioso con il piede
+e il dolore alla schiena si presenta stando in piedi a lavare i piatti.
+ATM / trigemino: Dolore alla palpazione bilaterale e all'interno della bocca e resistenza all e apertura della bocca
+sinistra.
+Spalla: Alla spalla, la paziente presenta una leggera indolenzimento alla palpazione del punto acromiale sinistro
+e della zona scapolare sinistra e il test di Neer è positivo per la spalla sinistra e con smorfia di dolore sopra la
+clavicola sinistra e indicativo di conflitto subacromiale e la paziente resiste ma con poca forza e attualmente e il
+dolore alla spalla sinistra si manifesta quando si spoglia e il dolore alla spalla sinistra si manifesta quando si
+spoglia.
+Anca: Manca ancora un po alla completa estensione.
+Polso / mano bilaterale: Polso alla mano e il polso non lavora bene e l'articolazione non è centrata.
+Rilevazioni strutturate (palpazione / strumenti)
+Note d'esame (testo — palpazione / test / pattern motorio)
+ Piede: Al piede, presenza di un movimento ansioso del piede e la paziente mostra un gesto ansioso con il
+piede e il dolore alla schiena si presenta stando in piedi a lavare i piatti.
+ ATM / trigemino: Dolore alla palpazione bilaterale e all'interno della bocca e resistenza all e apertura della
+bocca sinistra.
+ Spalla: Alla spalla, la paziente presenta una leggera indolenzimento alla palpazione del punto acromiale
+sinistro e della zona scapolare sinistra e il test di Neer è positivo per la spalla sinistra e con smorfia di dolore
+sopra la clavicola sinistra e indicativo di conflitto subacromiale e la paziente resiste ma con poca forza e
+attualmente e il dolore alla spalla sinistra si manifesta quando si spoglia e il dolore alla spalla sinistra si manifesta
+quando si spoglia.
+ Anca: Manca ancora un po alla completa estensione.
+ Polso / mano bilaterale: Polso alla mano e il polso non lavora bene e l'articolazione non è centrata.
+Disfunzioni somatiche (nodo / TART)
+ Modulo Podalico-Crurale DX (Modulo Podalico-Crurale DX) · Reg. ICD: Modulo Podalico-Crurale DX —
+Severità Tc: 1/3 (TART T=0/A=0/R=0/Te=1 · somma SDSS 1/12) — Stato rilevazione: Automatica
+ Modulo Podalico-Crurale SN (Modulo Podalico-Crurale SN) · Reg. ICD: Modulo Podalico-Crurale SN —
+Severità Tc: 1/3 (TART T=0/A=0/R=0/Te=1 · somma SDSS 1/12) — Stato rilevazione: Automatica
+ Capsula articolare temporomandibolare DX (Modulo Cranio-Facciale) · Reg. ICD: Modulo Cranio-Facciale
+— Severità Tc: 2/3 (TART T=0/A=0/R=2/Te=1 · somma SDSS 3/12) — Stato rilevazione: Automatica
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+ Capsula articolare temporomandibolare SN (Modulo Cranio-Facciale) · Reg. ICD: Modulo Cranio-Facciale
+— Severità Tc: 2/3 (TART T=0/A=0/R=2/Te=1 · somma SDSS 3/12) — Stato rilevazione: Automatica
+ Capsula articolare gleno-omerale SN (Modulo Scapolo-Palmare SN) · Reg. ICD: Modulo Scapolo-Palmare
+SN — Severità Tc: 1/3 (TART T=0/A=0/R=1/Te=1 · somma SDSS 2/12) — Stato rilevazione: Automatica
+ Capsula articolare coxo-femorale DX (Modulo Addomino-Pelvi-Crurale DX) · Reg. ICD: Modulo
+Addomino-Pelvi-Crurale DX — Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+ Capsula articolare coxo-femorale SN (Modulo Addomino-Pelvi-Crurale SN) · Reg. ICD: Modulo
+Addomino-Pelvi-Crurale SN — Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+ Scafoide DX (Modulo Scapolo-Palmare DX) · Reg. ICD: Modulo Scapolo-Palmare DX — Severità Tc: 1/3
+(somma SDSS 1/12) — Stato rilevazione: Automatica
+ Scafoide SN (Modulo Scapolo-Palmare SN) · Reg. ICD: Modulo Scapolo-Palmare SN — Severità Tc: 1/3
+(somma SDSS 1/12) — Stato rilevazione: Automatica
+ Capsula articolare del ginocchio DX (Modulo Addomino-Pelvi-Crurale DX) · Reg. ICD: Modulo
+Addomino-Pelvi-Crurale DX — Severità Tc: 1/3 (TART T=0/A=0/R=1/Te=0 · somma SDSS 1/12) — Stato
+rilevazione: Automatica
+ Capsula articolare del ginocchio SN (Modulo Addomino-Pelvi-Crurale SN) · Reg. ICD: Modulo
+Addomino-Pelvi-Crurale SN — Severità Tc: 1/3 (TART T=0/A=0/R=1/Te=0 · somma SDSS 1/12) — Stato
+rilevazione: Automatica
+Riscontri valutativi
+Fattori Rischio: La paziente presenta una rotazione del bacino di 3 gradi verso sinistra, un angolo di valgismo
+del ginocchio sinistro di 9 gradi (rispetto a 6 gradi a destra), spalle ruotate e arrotondate, con la spalla sinistra più
+alta, ed è presente una cifosi cervicale blanda con perdita della verticalità. Questi elementi indicano uno
+squilibrio posturale generale
+A — VALUTAZIONE (Inquadramento clinico)
+1. Filo rosso — sintesi interpretativa
+Rispetto alle sedute precedenti, in passato, la spalla sinistra era stata bloccata e non riusciva ad alzare il braccio
+bilaterale. Principale un dolore o fastidio alla spalla bilaterale, presente da quest'estate, che non si risolve
+nonostante gli esercizi. Il dolore si manifesta in particolare quando si spoglia e si irradia fino al collo. Attualmente,
+lamenta anche dolori diffusi e un malessere generale. Acufeni presenti da 14 anni, ora più acuti, che ritiene di
+natura osteoarticolare, correlati a una malocclusione. Ha episodi di vertigini iniziati 6 anni fa, poi 3 anni fa, lanno
+scorso e a marzo di questanno, che le sono stati attribuiti a un conflitto tra un'arteria e il nervo acustico.
+Parestesie, in particolare una sensazione prolungata dopo un'estrazione dentale. A volte avverte dolore alla
+gamba sinistra, non costante, localizzato sotto il ginocchio bilaterale, all'interno del ginocchio e sulla parte
+superiore. Bruciore alla schiena, nella zona scapolare sinistra, quando sta in piedi a lavare i piatti; inoltre sente
+una tensione costante che le provoca ansia, manifestata anche con un movimento involontario del piede, e
+percepisce che questa tensione influisce sulla sua voce e sul diaframma quando canta. Nella lettura evolutiva,
+rispetto alle sedute precedenti il quadro è ancora in valutazione. Il panorama interpretativo offre al terapista
+queste ipotesi di lavoro da pesare sul quadro della seduta: (1) disfunzione dell'articolazione
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+temporo-mandibolare (ATM) correlata a malocclusione e tensione cervicale; (2) sindrome cervico-brachiale
+sinistra secondaria a discopatia cervicale; (3) squilibrio posturale generale con rotazione pelvica, valgismo del
+ginocchio, asimmetria delle spalle e alterazioni della curva cervicale. La più coerente in prima battuta appare
+disfunzione dell'articolazione temporo-mandibolare (ATM) correlata a malocclusione e tensione cervicale.
+2. Snapshot rete anatomica
+Nodi con Tc≥1: 11. Pattern: Rigidità multi-distrettuale con focus su Modulo Cranio-Facciale, Modulo
+Scapolo-Palmare SN. Moduli critici: Modulo Cranio-Facciale, Modulo Scapolo-Palmare SN, Modulo
+Podalico-Crurale DX, Modulo Podalico-Crurale SN.
+3. Dinamica per sistemi funzionali
+Cefalico-cervicale / ATM
+— Reperto O: ATM / trigemino: Dolore alla palpazione bilaterale e all'interno della bocca; Resistenza all'apertura
+della bocca
+Assiale (dorsale-lombare-sacrale)
+— Resistenza all'apertura della…
+— Riferisce bruciore alla schiena
+— Trent'anni fa ha subito una miomectomia a cielo aperto
+— Trauma cranico minore
+Periferico superiore
+— Trauma/contusione spalla in occasione di incidente
+Periferico inferiore
+— Reperto O: Ginocchio sinistro: La mobilità in estensione dei ginocchi è limitata.
+— Ginocchio: Localizzato sotto il ginocchio bilaterale
+Comorbidità / sistemico
+— La paziente assume un farmaco antipertensivo per ipertensione arteriosa
+— Due anni fa ha subito un colpo di frusta
+Baseline e comorbidità documentate (non motivo di consulto primario).
+4. Indicatori di carico clinico
+Intensità sintomi (VAS) 3.5/10 | Complessità sistemica (SCC) 64/100 | PHS 5.0/10 | Priorità La priorità è il
+trattamento del dolore e della disfunzione della spalla sinistra, la gestione della tensione cervicale e della
+disfunzione ATM, e l'indirizzamento dello squilibrio posturale generale per prevenire recidive e migliorare la
+qualità di vita della paziente | Urgenza routine
+Certezza globale: basso. Prima visita o filoni clinici ancora da confermare al follow-up.
+Ipotesi di lavoro
+1. Sindrome da conflitto subacromiale della spalla sinistra
+2. Disfunzione dell'articolazione temporo-mandibolare (ATM) correlata a malocclusione e tensione cervicale
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+3. Sindrome cervico-brachiale sinistra secondaria a discopatia cervicale
+4. Squilibrio posturale generale con rotazione pelvica, valgismo del ginocchio, asimmetria delle spalle e
+alterazioni della curva cervicale
+Appendice — mappatura problema_n (ricerca / Codici & VAS)
+ n.2: Reperto O: ATM / trigemino: Dolore alla palpazione bilaterale e all'interno della bocca; Resistenza
+all'apertura della bocca
+ n.3: Resistenza all'apertura della…
+ n.4: Reperto O: Ginocchio sinistro: La mobilità in estensione dei ginocchi è limitata.
+ n.5: Riferisce bruciore alla schiena
+ n.13: Trent'anni fa ha subito una miomectomia a cielo aperto
+ n.14: Trauma cranico minore
+Categorizzazione sintomi
+Persistenti
+— Riferisce bruciore alla schiena.
+— Al ginocchio, localizzato sotto il ginocchio bilaterale.
+— Alla spalla, la spalla sinistra era stata bloccata e non riusciva ad alzare il braccio bilaterale.
+— Lati a una malocclusione.
+— Al piede, manifestata anche con un movimento involontario del piede.
+Phs Fonte Seduta: default
+Livello Certezza Globale: basso
+CLASSIFICAZIONE ICD-11 / ICF
+Conteggi: 14 totali · 9 seduta · 5 remoti. «Codici clinici» = solo seduta (attuali / clinicamente attivi); i pregressi a VAS 0 sono in «Anamnesi
+remota — codici». Non confrontare il solo blocco seduta col totale della pagina Codici. Nella sezione seduta i 9 codici sono raggruppati in 7
+blocchi per distretto (non è un elenco 1 riga = 1 codice).
+Codici clinici — seduta (9 di 14)
+Solo sintomi e rilievi della seduta attuale (9 voci). Non è l’elenco completo della pagina Codici. I 5 pregressi a VAS 0 sono sotto in Anamnesi
+remota — codici. Raggruppamento per distretto: 7 blocchi (più codici possono comparire sulla stessa riga).
+1–2. Ginocchio: b710: B710 — Mobilità articolare ginocchio sinistra (Ginocchio sinistro: La mobilità in
+estensione dei ginocchi è limitata) (Mobility of joint functions) (VAS N/D/10) · Tipo: Attuale; localizzato sotto il
+ginocchio bilaterale (VAS 3.5/10) · Tipo: Attuale
+2. ATM / mandibola: b280: B280 — Dolore alla palpazione atm / mandibola (Sensation of pain) (VAS 3.5/10) ·
+Tipo: Attuale
+3. Polso: b710: B710 — Limitazione funzionale polso (Scafoide DX; Scafoide SN, Tc max 1) (Mobility of joint
+functions) (VAS N/D/10) · Tipo: Attuale
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+4–5. Rachide cervicale: Dolore/limitazione cervicale (VAS 3.5/10) · Tipo: Attuale; Instabilità/sballo vestibolare
+(VAS N/D/10) · Tipo: Attuale
+5. Rachide dorsale: Dolore alla schiena/dorsale (VAS 3.5/10) · Tipo: Attuale
+7. Spalla: Dolore/limitazione spalla (VAS 3.5/10) · Tipo: Attuale
+9. Piede: manifestata anche con un movimento involontario del piede (VAS N/D/10) · Tipo: Attuale
+Anamnesi remota — codici (5 di 14)
+Baseline / storia (tipo pregresso, VAS 0): 5 voci. Allineata a «Storia clinica (anamnesi remota)» in S; contesto anamnestico, non focus
+primario della seduta.
+10. Trent'anni fa ha subito una miomectomia a cielo aperto (Dentofacial parafunctional disorder / bruxism
+(history)) · Tipo: Pregresso
+11. History of craniofacial trauma / concussion (Craniofacial trauma or concussion (history)) · Tipo: Pregresso
+12. Due anni fa ha subito un colpo di frusta · Tipo: Pregresso
+14. Hypertension · Tipo: Pregresso
+13. Spalla: History of shoulder trauma/contusion (Shoulder trauma or contusion (history)) · Tipo: Pregresso
+P — PIANO (Programma terapeutico)
+Interventi e indicazioni in seduta:
+ Trattamento della mandibola per rialzare la muscolatura e riequilibrare la dimensione verticale (per trigemino).
+ Ribilanciamento della posizione della spalla sinistra per evitare il conflitto subacromiale (per Trauma/contusione
+spalla in occasione di incidente).
+ Mobilizzazione assistita della spalla sinistra, del gomito e del polso per migliorare la centratura articolare (per
+Trauma/contusione spalla in occasione di incidente).
+ Mobilizzazione assistita del ginocchio destro e sinistro per migliorare l'estensione (per Ginocchio: Localizzato
+sotto il ginocchio bilaterale).
+ Trattamento dei polpacci per ridurre la tensione.
+ Trattamento del collo per migliorare la mobilità e ridurre la tensione (per collo).
+Terapie in corso (prescritte da altri / percorso già avviato):
+ Fisioterapia in corso (altro professionista / percorso già avviato).
+Autocura domiciliaria:
+ Esercizio di rotazione delle mani con estensione del torace e della schiena per liberare il diaframma e lavorare
+sulla gabbia toracica, da eseguire più volte al giorno
+Monitoraggio e follow-up:
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+ La paziente dovrà portare il bite alla prossima seduta per una valutazione.
+ La necessità di ripetere la RM encefalo per il conflitto neurovascolare.
+Contatti dello studio
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it

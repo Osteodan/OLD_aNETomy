@@ -1,0 +1,332 @@
+{# Pannello testo seduta selezionata. Richiede: selected, quadro, list_href #}
+{% set sel = selected or {} %}
+{% set profilo_txt = (sel.profilo or '')|replace('🆕 ', '')|replace('🆕', '') %}
+{% set kind = sel.kind or 'session' %}
+{% set d = sel.data or '' %}
+<article class="sedute-picked stato-{{ sel.stato }}" id="seduta-aperta">
+  <div class="sedute-picked-meta">
+    <span class="sedute-picked-n">Seduta {{ sel.n }}</span>
+    {% if d|length >= 10 and d[4] == '-' %}
+    <time class="sedute-date" datetime="{{ d[:10] }}">{{ d[8:10] }}.{{ d[5:7] }}.{{ d[0:4] }}</time>
+    {% else %}
+    <time class="sedute-date">{{ d or '—' }}</time>
+    {% endif %}
+    <span class="sedute-node-stato">{{ sel.stato_label }}</span>
+  </div>
+  <div class="sedute-picked-body">
+    <div class="sedute-node-head">
+      <span class="sedute-node-ico kind-{{ kind }}" title="{{ sel.kind_label or 'Seduta' }}">
+        {% include "sedute_kind_icon.html" %}
+      </span>
+      {% if 'nuovo filo' in profilo_txt|lower %}
+      <span class="badge-new">NEW</span>
+      {% endif %}
+      <strong>{{ profilo_txt }}</strong>
+    </div>
+
+    {% if quadro and (quadro.scheda and quadro.scheda.has_content) %}
+      {% set scheda = quadro.scheda %}
+      <div class="sedute-full">
+        {% if panel_nav is defined and panel_nav %}
+          {% set seduta_nav = panel_nav %}
+        {% endif %}
+        {% if qm is defined and qm %}
+          {% set rf_href = '/smart/sedute/' ~ sel.colloquio_id ~ '?edit=1#rf-section' %}
+          {% if seduta is not defined or not seduta %}
+            {% set seduta = {'paziente_id': sel.paziente_id or (pcode if pcode is defined else ''), 'colloquio_id': sel.colloquio_id} %}
+          {% endif %}
+          {% include '_smart_codes_synth.html' %}
+        {% elif panel_nav is defined and panel_nav %}
+          {% include '_seduta_step_nav.html' %}
+        {% endif %}
+        <div class="no-print smart-report-head">
+          <h3 class="smart-report-title">Riassunto clinico</h3>
+          {% if sel.stato == 'analizzata' and sel.colloquio_id %}
+          <div class="smart-report-toolbar action-toolbar" role="toolbar" aria-label="Azioni report">
+            <div class="action-group" data-group="documenti">
+              <span class="action-group__label">Documenti</span>
+              <div class="action-group__row">
+                <a class="btn-role btn-role-secondary btn-role-sm" href="/smart/sedute/{{ sel.colloquio_id }}/report.pdf" target="_blank" rel="noopener"
+                   title="Nota breve PDF da inviare a un collega">Nota PDF</a>
+                <a class="btn-role btn-role-secondary btn-role-sm" href="/smart/sedute/{{ sel.colloquio_id }}/relazione-clinica.pdf" target="_blank" rel="noopener"
+                   title="Relazione clinica PDF per richieste assicurative e usi formali">Relazione clinica</a>
+              </div>
+            </div>
+            <div class="action-group" data-group="testo">
+              <span class="action-group__label">Testo</span>
+              <div class="action-group__row">
+                <button type="button" class="btn-role btn-role-secondary btn-role-sm js-copia-nota-collega"
+                  data-url="/smart/sedute/{{ sel.colloquio_id }}/report.txt"
+                  title="Copia testo breve da incollare in chat/mail">Copia testo</button>
+              </div>
+            </div>
+            <div class="action-group" data-group="modifica">
+              <span class="action-group__label">Modifica</span>
+              <div class="action-group__row">
+                <a class="btn-role btn-role-primary btn-role-sm js-sedute-modifica" href="/smart/sedute/{{ sel.colloquio_id }}?edit=1">Modifica report</a>
+                <form method="post" action="/smart/sedute/{{ sel.colloquio_id }}/scheda/rigenera" class="smart-report-form"
+                  onsubmit="if(window.anetomyShowAnalisiOverlay){window.anetomyShowAnalisiOverlay({title:'Rigenero scheda Smart',msg:'Step 4: reinterpretazione della SOAP. Di solito <strong>10–40 secondi</strong>.'});}">
+                  <button type="submit" class="btn-role btn-role-secondary btn-role-sm">Rigenera scheda</button>
+                </form>
+              </div>
+            </div>
+            <div class="action-group action-group--danger" data-group="pericolo">
+              <span class="action-group__label">Pericolo</span>
+              <div class="action-group__row">
+                <form
+                  method="post"
+                  action="/smart/sedute/{{ sel.colloquio_id }}/analisi/elimina"
+                  class="js-confirm-delete-analisi smart-report-form"
+                  data-msg-single="Eliminare l'unica analisi di questa seduta? SOAP e scheda Smart verranno rimossi; la seduta torna in attesa e potrai rianalizzare."
+                  data-msg-multiple="Eliminare l'analisi corrente? Resta visibile l'analisi precedente della stessa seduta."
+                >
+                  {% if sel.analisi_id %}
+                  <input type="hidden" name="analisi_id" value="{{ sel.analisi_id }}"/>
+                  {% endif %}
+                  {% if list_href %}
+                  <input type="hidden" name="next" value="{{ list_href }}"/>
+                  {% endif %}
+                  <button
+                    type="submit"
+                    class="btn-role btn-role-danger btn-role-sm"
+                    data-analisi-count="1"
+                  >Elimina analisi</button>
+                </form>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+        <h3 class="print-only" style="display:none;margin:0 0 0.25rem">aNETomy Smart — Sintesi clinica</h3>
+        <p class="print-only" style="display:none;margin:0 0 0.65rem;color:#64748b;font-size:0.92rem">
+          {% set _pid = (paziente.id if paziente is defined and paziente and paziente.id else (pcode if pcode is defined else none)) %}
+          {% set _plabel = paziente_ui_label if paziente_ui_label is defined and paziente_ui_label else _pid %}
+          Paziente: {% if _plabel %}{{ _plabel }}{% else %}—{% endif %}
+          {% if d %} · Seduta {{ d }}{% endif %}
+        </p>
+        {% if scheda.quadro_clinico %}
+        <div class="ops-block">
+          <div class="ops-label">Quadro clinico</div>
+          <p class="ops-text">{{ scheda.quadro_clinico }}</p>
+        </div>
+        {% endif %}
+        {% if scheda.andamento_sintomi %}
+        <div class="ops-block">
+          <div class="ops-label">{% if scheda.percorso_n_prior %}Andamento sintomi · filo rosso{% else %}Presentazione sintomatica{% endif %}</div>
+          <p class="ops-text">{{ scheda.andamento_sintomi }}</p>
+        </div>
+        {% endif %}
+        {% set rf_items = scheda.red_flags_items if scheda.red_flags_items else [] %}
+        {% if rf_items or scheda.red_flags %}
+        <div class="ops-block ops-warn">
+          <div class="ops-label">Red flags · azione</div>
+          <!-- rf-azioni-chiare-v2 -->
+          <div class="ops-rf-stack">
+            {% if rf_items %}
+              {% for it in rf_items %}
+              <div class="ops-rf-item">
+                <div class="ops-rf-segnale">{{ it.segnale }}</div>
+                {% if it.azione %}
+                <div class="ops-rf-azione"><strong>Azione:</strong> {{ it.azione|clarify_rf_azione }}</div>
+                {% endif %}
+              </div>
+              {% endfor %}
+            {% else %}
+              {% for it in scheda.red_flags %}
+              {% set parts = it.split('—', 1) %}
+              <div class="ops-rf-item">
+                <div class="ops-rf-segnale">{{ parts[0]|trim }}</div>
+                {% if parts|length > 1 and parts[1]|trim %}
+                <div class="ops-rf-azione"><strong>Azione:</strong> {{ parts[1]|trim|replace('Azione:', '')|replace('azione:', '')|trim|clarify_rf_azione }}</div>
+                {% endif %}
+              </div>
+              {% endfor %}
+            {% endif %}
+          </div>
+        </div>
+        {% endif %}
+        {% if soap_red_flags_cards or (quadro and quadro.red_flags_cards) %}
+        {% set rf_cards = soap_red_flags_cards if soap_red_flags_cards else quadro.red_flags_cards %}
+        <details class="ops-block ops-warn" style="padding:0.65rem 0.75rem">
+          <summary style="cursor:pointer;font-weight:600">
+            Red flags · dettaglio ({{ rf_cards|length }})
+          </summary>
+          <div style="display:flex;flex-direction:column;gap:0.55rem;margin-top:0.55rem">
+            {% for card in rf_cards %}
+            <div style="border:1px solid rgba(185,28,28,0.25);border-radius:8px;padding:0.5rem 0.65rem;background:rgba(185,28,28,0.05)">
+              <div style="font-weight:600">{{ loop.index }}. {{ card.title }}
+                <span class="meta" style="font-weight:400"> · {{ card.stato }} · {{ card.gravita }}</span>
+              </div>
+              {% if card.motivo %}<div style="margin-top:0.3rem;font-size:0.9rem"><strong>Motivo</strong> · {{ card.motivo }}</div>{% endif %}
+              {% if card.azione %}<div style="margin-top:0.3rem;font-size:0.9rem"><strong>Azione</strong> · {{ card.azione|clarify_rf_azione }}</div>{% endif %}
+            </div>
+            {% endfor %}
+          </div>
+        </details>
+        {% endif %}
+        {% if scheda.yellow_flags %}
+        <div class="ops-block ops-warn">
+          <div class="ops-label">Yellow flags</div>
+          <ul class="ops-list">{% for it in scheda.yellow_flags %}<li>{{ it }}</li>{% endfor %}</ul>
+        </div>
+        {% endif %}
+        {% if scheda.interpretazione %}
+        <div class="ops-block">
+          <div class="ops-label">Interpretazione</div>
+          <p class="ops-text">{{ scheda.interpretazione }}</p>
+        </div>
+        {% endif %}
+        {% if scheda.piano %}
+        <div class="ops-block">
+          <div class="ops-label">Piano</div>
+          <p class="ops-text" style="white-space:pre-wrap">{{ scheda.piano }}</p>
+        </div>
+        {% endif %}
+      </div>
+    {% elif quadro and quadro.has_content %}
+      {% if quadro.valutazione %}
+      <div class="sedute-full">
+        <div class="no-print smart-report-head">
+          <h3 class="smart-report-title">A · Valutazione</h3>
+          {% if sel.stato == 'analizzata' and sel.colloquio_id %}
+          <div class="smart-report-toolbar action-toolbar" role="toolbar" aria-label="Azioni valutazione">
+            <div class="action-group" data-group="modifica">
+              <span class="action-group__label">Modifica</span>
+              <div class="action-group__row">
+                <a class="btn-role btn-role-primary btn-role-sm js-sedute-modifica" href="/smart/sedute/{{ sel.colloquio_id }}?edit=1">Modifica report</a>
+              </div>
+            </div>
+            <div class="action-group action-group--danger" data-group="pericolo">
+              <span class="action-group__label">Pericolo</span>
+              <div class="action-group__row">
+                <form
+                  method="post"
+                  action="/smart/sedute/{{ sel.colloquio_id }}/analisi/elimina"
+                  class="js-confirm-delete-analisi smart-report-form"
+                  data-msg-single="Eliminare l'unica analisi di questa seduta? SOAP e scheda Smart verranno rimossi; la seduta torna in attesa e potrai rianalizzare."
+                  data-msg-multiple="Eliminare l'analisi corrente? Resta visibile l'analisi precedente della stessa seduta."
+                >
+                  {% if sel.analisi_id %}
+                  <input type="hidden" name="analisi_id" value="{{ sel.analisi_id }}"/>
+                  {% endif %}
+                  {% if list_href %}
+                  <input type="hidden" name="next" value="{{ list_href }}"/>
+                  {% endif %}
+                  <button
+                    type="submit"
+                    class="btn-role btn-role-danger btn-role-sm"
+                    data-analisi-count="1"
+                  >Elimina analisi</button>
+                </form>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+        {% for block in quadro.valutazione %}
+        <div class="ops-block {% if block.tone == 'warn' %}ops-warn{% endif %}">
+          <div class="ops-label">{{ block.label }}</div>
+          {% if block.text %}<p class="ops-text">{{ block.text }}</p>{% endif %}
+          {% if block.points %}
+          <ul class="ops-list">
+            {% for it in block.points %}<li>{{ it }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% if quadro.osservazioni %}
+      <div class="sedute-full">
+        <h3>O · Osservazioni</h3>
+        {% for block in quadro.osservazioni %}
+        <div class="ops-block">
+          <div class="ops-label">{{ block.label }}</div>
+          {% if block.text %}<p class="ops-text">{{ block.text }}</p>{% endif %}
+          {% if block.points %}
+          <ul class="ops-list">
+            {% for it in block.points %}<li>{{ it }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% if quadro.azione_groups %}
+      <div class="sedute-full">
+        <h3>P · Piano</h3>
+        {% for g in quadro.azione_groups %}
+        <div class="ops-azione-group kind-{{ g.kind }}">
+          <div class="ops-azione-kind">{{ g.title }}</div>
+          <ul class="ops-list">
+            {% for it in g.points %}<li>{{ it }}</li>{% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% elif sel.stato != 'analizzata' %}
+    <p class="sedute-node-preview">Seduta ancora da completare. Apri con Riprendi per confermare il profilo, eventualmente aggiungere note, e analizzare.</p>
+    {% else %}
+    <p class="sedute-node-preview">Testo clinico non ancora disponibile.</p>
+    {% endif %}
+
+    <p class="sedute-picked-actions no-print">
+      <button type="button" class="btn-role btn-role-ghost btn-role-sm js-sedute-close">Chiudi seduta</button>
+      {% if sel.stato == 'analizzata' and sel.colloquio_id and not (quadro and quadro.scheda and quadro.scheda.has_content) %}
+      <a class="btn-role btn-role-secondary btn-role-sm" href="/smart/sedute/{{ sel.colloquio_id }}/report.pdf" target="_blank" rel="noopener" title="Nota breve PDF da inviare a un collega">Nota PDF</a>
+      <a class="btn-role btn-role-secondary btn-role-sm" href="/smart/sedute/{{ sel.colloquio_id }}/relazione-clinica.pdf" target="_blank" rel="noopener" title="Relazione clinica PDF per richieste assicurative e usi formali">Relazione clinica</a>
+      <button type="button" class="btn-role btn-role-secondary btn-role-sm js-copia-nota-collega"
+        data-url="/smart/sedute/{{ sel.colloquio_id }}/report.txt"
+        title="Copia testo breve da incollare in chat/mail">Copia testo</button>
+      <a class="btn-role btn-role-primary btn-role-sm js-sedute-modifica" href="/smart/sedute/{{ sel.colloquio_id }}?edit=1">Modifica report</a>
+      {% elif sel.stato != 'analizzata' %}
+      <a class="btn-role btn-role-primary btn-role-sm" href="{{ sel.href }}">Riprendi</a>
+      {% endif %}
+    </p>
+  </div>
+</article>
+<script>
+(function () {
+  function bindCopia() {
+    document.querySelectorAll(".js-copia-nota-collega").forEach(function (btn) {
+      if (btn.dataset.boundCopia) return;
+      btn.dataset.boundCopia = "1";
+      btn.addEventListener("click", function () {
+        var url = btn.getAttribute("data-url");
+        if (!url) return;
+        var prev = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Copio…";
+        fetch(url, { credentials: "same-origin" })
+          .then(function (r) {
+            if (!r.ok) throw new Error("fetch");
+            return r.text();
+          })
+          .then(function (text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              return navigator.clipboard.writeText(text).then(function () { return true; });
+            }
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            return true;
+          })
+          .then(function () {
+            btn.textContent = "Copiato ✓";
+            setTimeout(function () { btn.textContent = prev; btn.disabled = false; }, 1600);
+          })
+          .catch(function () {
+            btn.textContent = "Errore";
+            setTimeout(function () { btn.textContent = prev; btn.disabled = false; }, 1600);
+            window.open(url, "_blank", "noopener");
+          });
+      });
+    });
+  }
+  bindCopia();
+})();
+</script>

@@ -1,0 +1,274 @@
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+ANALISI SOAP
+Paziente: —
+Codice: P-A4E76C
+Data colloquio: 10/06/2026 14:30
+Informazioni generali sulla prestazione
+ Tipo documento: Relazione/Referto (SOAP)
+ Setting e durata: Studio | 45 min
+ Specialista: Dr. Daniele Della Posta (Studio Osteodan)
+Metadati prestazione (FSE / documento clinico)
+ Tipo documento: Relazione/Referto (SOAP)
+ Data prestazione: 2026-06-10 14:30:00
+ Setting: Studio
+ Durata (minuti): 45
+ Tecniche / interventi: Onde d'urto (EMS) — 1 sedute, Esercizi semplici per tonificare il muscolo trasverso
+dell'addome (posturale). — 1 sedute
+ Strumenti: N/D
+ Obiettivi: N/D
+ Prossimi passi: Rivalutazione tra 3-4 settimane., Mobilizzazione e scarico delle tensioni profonde a livello
+cervicale, lombare e maxillo-mandibolare, Lavoro specifico sulla regione maxillo-mandibolare sinistra, Onde
+d'urto sul primo raggio / MTP
+ Anagrafica estesa nel referto PDF: No
+S — SOGGETTIVO (Anamnesi e sintomatologia)
+Motivo del consulto e sintomatologia attuale
+- Il paziente riferisce di essere venuto per un quadro sintomatologico complesso insorto due anni fa a seguito di
+un incidente automobilistico. - La cervicalgia, definita cronica su base discogenica da un fisiatra, si manifesta con
+dolore fortissimo al collo subito dopo l'incidente, con una sensazione di intorpidimento sul lato destro e un
+fastidio costante a sinistra. doppiaggio. - La lombalgia si presenta con una sensazione di blocco nella zona del
+sacro, mobilità ridotta a livello lombosacrale e difficoltà ad alzarsi dal divano, con un dolore localizzato sulla parte
+destra della colonna vertebrale. - Il piede destro, in particolare l'alluce, è gonfio e dolente, impedendo al paziente
+di caricare correttamente il peso e alterando la deambulazione. - Il dolore si manifesta quando tira fuori o flette il
+dito, e il primo metatarso risulta bloccato. - La tensione mandibolare è evidente con la lingua piena di tagli,
+indicando bruxismo notturno, e difficoltà nell'apertura della bocca. - Il paziente riferisce inoltre che le ginocchia si
+gonfiano se prova a correre e che non riesce più a praticare pugilato a causa della ridotta mobilità della schiena.
+- Riferisce inoltre parestesia/addormentamento della mano (anche notturno / a riposo).
+Storia clinica (anamnesi remota)
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+- Fisioterapia
+- Ha notato un peggioramento generale nonostante le recenti sedute
+- Percorso di cure già intrapreso: RM, fisioterapia
+Anamnesi patologica e comorbidità:
+- Frattura radio-ulna del braccio sinistro da bambino
+- Distorsione di caviglia sinistra in giovane età adulta
+- Incidente automobilistico pregresso (maggio 2022): Ha subito un colpo di frusta
+- Trauma/contusione spalla in occasione di incidente
+- Intervento al nervo ulnare pregresso per parestesie alle dita
+- Digrignamento / bruxismo con tentativo di bite
+Fattori aggravanti
+- Il caldo pesante aggrava il mal di testa
+- Movimenti come piegarsi per prendere oggetti sotto il divano o correre aggravano la sintomatologia lombare e
+alle ginocchia
+- Lo stress legato al lavoro di doppiaggio influisce sulla capacità di articolare la lingua
+Fattori allevianti
+- Gli esercizi di respirazione e i trattamenti fisioterapici (come quelli ricevuti l'anno scorso) hanno mostrato un
+miglioramento del mal di schiena
+RED FLAGS (segnali da verificare)
+ Neurologico · intestino
+  Stato: in attesa · Gravità: media
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale neurologico: «intestino» emerso in anamnesi — verificare sequele e
+pertinenza rispetto al quadro attuale.
+  Azione raccomandata: Valutazione clinica prioritaria
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+O — OBIETTIVO (Esame obiettivo e segni)
+Limitazioni funzionali osservate in seduta
+- Mandibola: Dolore all'apertura della bocca (a sinistra).
+- Piede destra: Difficoltà a sollevare la gamba mantenendo un oggetto immaginario in equilibrio sulla pianta del
+piede, con il lato destro che mostra un movimento meno controllato e una minore tenuta al piede.
+- Piede: Difficoltà a caricare il peso sul piede.
+Segni clinici osservati
+Piede destro: Gonfio e bluastro e dolore alla palpazione dell'articolazione del primo metatarso e il primo
+metatarso risulta restrizione (Grado 3).
+Spalla (lato?): Dolore alla spalla durante il movimento di rotazione interna verso la faccia.
+Ginocchia: La parte posteriore del ginocchio non è molto mobile durante l'estensione.
+Polso / mano: Polso alla mano, dolore quando si tira fuori o flette il dito.
+Rilevazioni strutturate (palpazione / strumenti)
+Note d'esame (testo — palpazione / test / pattern motorio)
+ Piede destro: Gonfio e bluastro e dolore alla palpazione dell'articolazione del primo metatarso e il primo
+metatarso risulta restrizione (Grado 3).
+ Spalla (lato?): Dolore alla spalla durante il movimento di rotazione interna verso la faccia.
+ Ginocchia: La parte posteriore del ginocchio non è molto mobile durante l'estensione.
+ Polso / mano: Polso alla mano, dolore quando si tira fuori o flette il dito.
+Disfunzioni somatiche (nodo / TART)
+ Capsula articolare metatarso-falangea dell'alluce DX (Modulo Podalico-Crurale DX) · Reg. ICD: Modulo
+Podalico-Crurale DX — Severità Tc: 3/3 (somma SDSS 3/12) — Stato rilevazione: Automatica
+ Capsula articolare metatarso-falangea dell'alluce SN (Modulo Podalico-Crurale SN) · Reg. ICD: Modulo
+Podalico-Crurale SN — Severità Tc: 3/3 (somma SDSS 3/12) — Stato rilevazione: Automatica
+ Capsula articolare gleno-omerale DX (Modulo Scapolo-Palmare DX) · Reg. ICD: Modulo Scapolo-Palmare
+DX — Severità Tc: 1/3 (TART T=0/A=0/R=0/Te=1 · somma SDSS 1/12) — Stato rilevazione: Automatica
+ Capsula articolare gleno-omerale SN (Modulo Scapolo-Palmare SN) · Reg. ICD: Modulo Scapolo-Palmare
+SN — Severità Tc: 1/3 (TART T=0/A=0/R=0/Te=1 · somma SDSS 1/12) — Stato rilevazione: Automatica
+ Capsula articolare del ginocchio DX (Modulo Addomino-Pelvi-Crurale DX) · Reg. ICD: Modulo
+Addomino-Pelvi-Crurale DX — Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+ Capsula articolare del ginocchio SN (Modulo Addomino-Pelvi-Crurale SN) · Reg. ICD: Modulo
+Addomino-Pelvi-Crurale SN — Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+ Scafoide DX (Modulo Scapolo-Palmare DX) · Reg. ICD: Modulo Scapolo-Palmare DX — Severità Tc: 1/3
+(TART T=0/A=0/R=0/Te=1 · somma SDSS 1/12) — Stato rilevazione: Automatica
+ Scafoide SN (Modulo Scapolo-Palmare SN) · Reg. ICD: Modulo Scapolo-Palmare SN — Severità Tc: 1/3
+(TART T=0/A=0/R=0/Te=1 · somma SDSS 1/12) — Stato rilevazione: Automatica
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+ Capsula articolare temporomandibolare SN (Modulo Cranio-Facciale) · Reg. ICD: Modulo Cranio-Facciale
+— Severità Tc: 1/3 (TART T=0/A=0/R=0/Te=1 · somma SDSS 1/12) — Stato rilevazione: Automatica
+ Aponeurosi plantare DX (Modulo Podalico-Crurale DX) · Reg. ICD: Modulo Addomino-Pelvi-Crurale DX —
+Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+ Modulo Podalico-Crurale (Modulo Podalico-Crurale) · Reg. ICD: Modulo Podalico-Crurale — Severità Tc: 1/3
+(somma SDSS 1/12) — Stato rilevazione: Automatica
+Riscontri valutativi
+Fattori Rischio: Ipermobilità articolare a livello di polsi, ginocchia e dita
+A — VALUTAZIONE (Inquadramento clinico)
+1. Filo rosso — sintesi interpretativa
+Di essere venuto per un quadro sintomatologico complesso insorto due anni fa a seguito di un incidente
+automobilistico. Attualmente lamenta dolore lombare e cervicale, difficoltà di movimento, mal di testa, problemi al
+piede destro e tensione mandibolare. La cervicalgia, definita cronica su base discogenica da un fisiatra, si
+manifesta con dolore fortissimo al collo subito dopo l'incidente, con una sensazione di intorpidimento sul lato
+destro e un fastidio costante a sinistra. Anche mal di testa tutte le sere, specialmente con il caldo estivo, e
+difficoltà ad articolare la lingua, che influisce sul suo lavoro di doppiaggio. La lombalgia si presenta con una
+sensazione di blocco nella zona del sacro, mobilità ridotta a livello lombosacrale e difficoltà ad alzarsi dal divano,
+con un dolore localizzato sulla parte destra della colonna vertebrale. Il piede destro, in particolare l'alluce, è
+gonfio e dolente, impedendo al paziente di caricare correttamente il peso e alterando la deambulazione. Il dolore
+si manifesta quando tira fuori o flette il dito, e il primo metatarso risulta bloccato. La tensione mandibolare è
+evidente con la lingua piena di tagli, indicando bruxismo notturno, e difficoltà nell'apertura della bocca. Inoltre
+che le ginocchia si gonfiano se prova a correre e che non riesce più a praticare pugilato a causa della ridotta
+mobilità della schiena. Ha notato un peggioramento generale nonostante le recenti sedute di fisioterapia.
+Segnala inoltre parestesia/addormentamento della mano (anche notturno / a riposo). Percorso di cure già
+intrapreso: RM, fisioterapia.
+2. Snapshot rete anatomica
+Nodi con Tc≥1: 11. Pattern: Rigidità multi-distrettuale con focus su Modulo Occipito-Cervico-Toracico, Modulo
+Costo-Toraco-Lombare. Moduli critici: Modulo Occipito-Cervico-Toracico, Modulo Costo-Toraco-Lombare,
+Modulo Scapolo-Palmare DX, Modulo Scapolo-Palmare SN.
+3. Dinamica per sistemi funzionali
+Cefalico-cervicale / ATM
+— ATM / trigemino: La tensione mandibolare è evidente con la lingua piena di tagli
+— Reperto O: Cervicale: scaleni in tensione alla palpazione.
+Assiale (dorsale-lombare-sacrale)
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+— Piede destro: Gonfio e bluastro e dolore alla palpazione dell'articolazione del primo metatarso e il primo
+metatarso risulta restrizione (Gr
+— La lombalgia si presenta con una sensazione di blocco nella zona del sacro
+— Mano: * Gennaio 2022: Sottoposto a intervento chirurgico sul nervo ulnare (mano ) per parestesie alle dita e
+caduta di oggetti
+— Con recupero della sensibilità
+— * Frattura radio-ulna del braccio destro da bambino, ingessata male, che ha lasciato il braccio storto
+Periferico superiore
+— Reperto O: Polso / mano: Dolore quando si tira fuori o flette il dito.
+— trauma/contusione alla spalla e al dito del piede
+Periferico inferiore
+— Reperto O: Ginocchia: La parte posteriore del ginocchio non è molto mobile durante l'estensione.
+Comorbidità / sistemico
+— Digrignamento / bruxismo con tentativo di bite
+Baseline e comorbidità documentate (non motivo di consulto primario).
+4. Indicatori di carico clinico
+Intensità sintomi (VAS) 8.2/10 | Complessità sistemica (SCC) 72/100 | PHS 7.0/10 | Priorità La priorità clinica è la
+gestione del dolore e il ripristino della funzionalità lombare e cervicale, la risoluzione della sintomatologia al piede
+destro e la riduzione delle tensioni maxillo-mandibolari, considerando l'impatto sulla qualità di vita e sul lavoro del
+paziente | Urgenza routine
+Certezza globale: basso. Prima visita o filoni clinici ancora da confermare al follow-up.
+Ipotesi di lavoro
+1. Tensione meningea sul lato sinistro
+2. 7 nodi con Tc≥1 in rete anatomica — pattern di rigidità multi-distrettuale
+Appendice — mappatura problema_n (ricerca / Codici & VAS)
+ n.1: ATM / trigemino: La tensione mandibolare è evidente con la lingua piena di tagli
+ n.2: Reperto O: Polso / mano: Dolore quando si tira fuori o flette il dito.
+ n.3: Piede destro: Gonfio e bluastro e dolore alla palpazione dell'articolazione del primo metatarso e il primo
+metatarso risulta restrizione (Grado 3).
+ n.4: Reperto O: Cervicale: scaleni in tensione alla palpazione.
+ n.7: Reperto O: Ginocchia: La parte posteriore del ginocchio non è molto mobile durante l'estensione.
+ n.8: La lombalgia si presenta con una sensazione di blocco nella zona del sacro
+Categorizzazione sintomi
+Persistenti
+— ATM / trigemino: La tensione mandibolare è evidente con la lingua piena di tagli.
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+— Sacro: La lombalgia si presenta con una sensazione di blocco nell'a zona del sacro.
+— Al piede, ha consultato un fisiatra che ha diagnosticato capsulite del primo dito del piede destro.
+Phs Fonte Seduta: gemini_soap
+Livello Certezza Globale: basso
+CLASSIFICAZIONE ICD-11 / ICF
+Conteggi: 14 totali · 7 seduta · 7 remoti. «Codici clinici» = solo seduta (attuali / clinicamente attivi); i pregressi a VAS 0 sono in «Anamnesi
+remota — codici». Non confrontare il solo blocco seduta col totale della pagina Codici. Nella sezione seduta i 7 codici sono raggruppati in 5
+blocchi per distretto (non è un elenco 1 riga = 1 codice).
+Codici clinici — seduta (7 di 14)
+Solo sintomi e rilievi della seduta attuale (7 voci). Non è l’elenco completo della pagina Codici. I 7 pregressi a VAS 0 sono sotto in Anamnesi
+remota — codici. Raggruppamento per distretto: 5 blocchi (più codici possono comparire sulla stessa riga).
+1–2. ATM / mandibola: b280: B280 — Dolore alla palpazione atm / mandibola sinistra (Mandibola: Dolore
+all'apertura della bocca (a sinistra)) (Sensation of pain) (VAS 9.0/10) · Tipo: Attuale; La tensione mandibolare è
+evidente con la lingua piena di tagli (VAS N/D/10) · Tipo: Attuale
+2–3. Piede: b710: B710 — Mobilità articolare piede destra (Capsula articolare metatarso-falangea dell'alluce DX;
+Capsula articolare metatarso-falangea dell'alluce SN, Tc max 3) (Mobility of joint functions) (VAS 9.0/10) · Tipo:
+Attuale; Capsulite 1° dito piede destro (VAS 7/10) · Tipo: Attuale
+3. Rachide cervicale: B735 — Tono muscolare rachide cervicale (M.scaleno medio DX; M.scaleno medio SN,
+Tc max 2) (Muscle tone functions) (VAS 9.0/10) · Tipo: Attuale
+4. Ginocchio: b710: B710 — Mobilità articolare ginocchio (Capsula articolare del ginocchio DX; Capsula
+articolare del ginocchio SN, Tc max 1) (Mobility of joint functions) (VAS N/D/10) · Tipo: Attuale
+5. Rachide lombare: Lombalgia (VAS 7/10) · Tipo: Attuale
+Anamnesi remota — codici (7 di 14)
+Baseline / storia (tipo pregresso, VAS 0): 7 voci. Allineata a «Storia clinica (anamnesi remota)» in S; contesto anamnestico, non focus
+primario della seduta.
+9. Bruxism / teeth grinding (history) (Dentofacial parafunctional disorder / bruxism (history)) · Tipo: Pregresso
+10. History of radius/ulna fracture (Radius and/or ulna fracture (history)) · Tipo: Pregresso
+12. Storia recente del problema attuale / iter già svolto: Due anni fa (maggio 2022) ha subito un incidente
+automobilistico che ha causato un colpo di frusta con movimenti laterali · Tipo: Pregresso
+13. Incidente automobilistico pregresso (maggio 2022): Ha subito un colpo di frusta · Tipo: Pregresso
+8. Polso: History of ulnar nerve surgery (Ulnar nerve surgical intervention (history)) · Tipo: Pregresso
+11. Caviglia: History of ankle sprain (Ankle sprain (history)) · Tipo: Pregresso
+
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+14. Spalla: History of shoulder trauma/contusion (Shoulder trauma or contusion (history)) · Tipo: Pregresso
+P — PIANO (Programma terapeutico)
+Interventi e indicazioni in seduta:
+ Mobilizzazione e scarico delle tensioni profonde a livello cervicale, lombare e maxillo-mandibolare (per
+trigemino).
+ Lavoro specifico sulla regione maxillo-mandibolare sinistra (per trigemino).
+ Onde d'urto sul primo raggio / MTP.
+Terapie in corso (prescritte da altri / percorso già avviato):
+ Fisioterapia in corso (altro professionista / percorso già avviato).
+Autocura domiciliaria:
+ Esercizi semplici per tonificare il muscolo trasverso dell'addome (posturale)
+ Continuare gli esercizi di respirazione
+ Esercizi di respirazione diaframmatica/costale
+ Massaggio leggero consentito
+ Continuare gli esercizi domiciliari concordati
+Esami da prescrivere o richiedere:
+ Risonanza magnetica della colonna lombare
+Monitoraggio e follow-up:
+ Rivalutazione tra 3-4 settimane.
+■ PRESCRIZIONE FISIOTERAPICA
+Terapie prescritte (questa seduta):
+■ Onde d'urto (EMS) — 1 sedute
+■ Esercizi semplici per tonificare il muscolo trasverso dell'addome (posturale). — 1 sedute
+Contatti dello studio
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it

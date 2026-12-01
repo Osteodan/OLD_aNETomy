@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report allineamento EDPB ricerca - aNETomy</title>
+    <style>
+        @page { size: A4; margin: 2cm; }
+        body {
+            font-family: 'Segoe UI', 'Calibri', Arial, sans-serif;
+            line-height: 1.5;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            font-size: 10pt;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            page-break-after: avoid;
+            font-size: 20pt;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 22px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 5px;
+            page-break-after: avoid;
+            font-size: 14pt;
+        }
+        h3 {
+            color: #7f8c8d;
+            margin-top: 16px;
+            page-break-after: avoid;
+            font-size: 12pt;
+        }
+        h4 {
+            color: #95a5a6;
+            margin-top: 12px;
+            font-size: 11pt;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 12px 0;
+            page-break-inside: avoid;
+            font-size: 9pt;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) { background-color: #f8f9fa; }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 9pt;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 12px;
+            border-radius: 5px;
+            overflow-x: auto;
+            page-break-inside: avoid;
+            font-size: 8pt;
+            border: 1px solid #ddd;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            margin: 12px 0;
+            padding-left: 16px;
+            color: #555;
+        }
+        ul, ol { margin: 10px 0; padding-left: 28px; }
+        li { margin: 4px 0; }
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 20px 0;
+        }
+        strong { color: #2c3e50; font-weight: bold; }
+        a { color: #3498db; text-decoration: none; }
+        .page-break { page-break-before: always; }
+        @media print {
+            body { max-width: 100%; padding: 0; }
+            h1, h2, h3 { page-break-after: avoid; }
+            table, pre { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<h1>Report di allineamento alle EDPB Guidelines 1/2026 (ricerca scientifica)</h1>
+<p><strong>Progetto:</strong> aNETomy Clinic AI — The Anatomical Network APS<br />
+<strong>Riferimento normativo:</strong> <a href="https://www.edpb.europa.eu/system/files/2026-04/edpb_guidelines_202601_scientificresearch_en.pdf">EDPB Guidelines 1/2026</a> — PDF locale: <code>docs/edpb_guidelines_202601_scientificresearch_en.pdf</code><br />
+<strong>Documenti correlati:</strong> <code>docs/MAPPING_EDPB_202601_ANETOMY.md</code>, Manuale Privacy, <code>GUIDA_SINTETICA_GDPR_ANETOMY.md</code>, <code>docs/AUDIT_READINESS.md</code></p>
+<p><strong>Nota legale:</strong> questo report è <strong>descrittivo e organizzativo</strong>. Non costituisce audit di conformità legale né sostituisce il parere del DPO o del legale.</p>
+<hr />
+<h2>1. Sintesi esecutiva</h2>
+<table>
+<thead>
+<tr>
+<th>Valutazione globale</th>
+<th><strong>Allineamento sostanziale con margini di governance</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Il progetto risulta <strong>coerente con l’impostazione delle linee EDPB</strong> su ricerca e GDPR: finalità di ricerca documentate, basi giuridiche su dati particolari (Art. 9), misure tecniche forti (anonimizzazione pre-cloud, consenso versionato prima dell’AI, human-in-the-loop, DPIA e sicurezza descritte nel manuale).</p>
+<p>I <strong>gap</strong> individuati non sono necessariamente «violazioni», ma <strong>aree dove un ispettore o un revisore</strong> potrebbe chiedere: <em>«dove sta scritto? chi ha deciso? come lo dimostrate?»</em>. Chiudere questi gap significa passare da un allineamento <strong>qualitativo buono</strong> a un allineamento <strong>dimostrabile</strong> sotto stress di audit.</p>
+<hr />
+<h2>2. Cosa intendiamo per «GAP» in questo report</h2>
+<table>
+<thead>
+<tr>
+<th>Termine</th>
+<th>Significato qui</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GAP</strong></td>
+<td>Mancanza o debolezza di <strong>tracciabilità documentale</strong>, <strong>policy esplicita</strong>, o <strong>chiarezza di ruoli</strong> rispetto a un punto delle Guidelines — non sempre assenza di misura tecnica.</td>
+</tr>
+<tr>
+<td><strong>Rischio</strong></td>
+<td>Se emerge contestazione (interessato, Garante, partner), senza evidenza scritta la posizione è più difficile da difendere.</td>
+</tr>
+<tr>
+<td><strong>Azione</strong></td>
+<td>Completare documenti, procedure, contratti o test — spesso a basso costo tecnico, alto valore di compliance.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Spiegazione approfondita dei singoli GAP</h2>
+<h3>GAP A — Dimostrabilità «ricerca scientifica genuina» (EDPB §2, sei fattori)</h3>
+<p><strong>Cosa chiede l’EDPB:</strong> per applicare le regole «ricerca» del GDPR il trattamento deve essere <strong>genuinamente</strong> finalizzato a ricerca scientifica (metodo, standard etici, verificabilità, autonomia dei ricercatori, obiettivi chiari, contributo alla conoscenza).</p>
+<p><strong>Perché è un gap:</strong> Il manuale descrive bene il contesto, ma l’<strong>EDPB e il Garante</strong> si aspettano che la prova principale sia <strong>fuori dal software</strong>: protocollo di studio, <strong>parere favorevole del Comitato Etico</strong>, eventuali condizioni CE.</p>
+<p><strong>Cosa fare:</strong> Archiviare (e versionare) <strong>protocollo + approvazione CE + eventuali emendamenti</strong>; opzionale ma utile: una pagina nel fascicolo privacy che elenca i sei fattori e rimanda ai paragrafi del protocollo che li soddisfano.</p>
+<hr />
+<h3>GAP B — Finalità multiple (ricerca vs TS / FSE / anagrafica) e Art. 5 / Art. 30</h3>
+<p><strong>Cosa chiede l’EDPB:</strong> limitazione delle finalità; compatibilità del riuso; chiarezza se i dati servono a più finalità.</p>
+<p><strong>Perché è un gap:</strong> La vostra <strong>guida sintetica</strong> dice già che TS, FSE e anagrafica comportano finalità <strong>diverse</strong> dalla sola ricerca. Se il <strong>registro dei trattamenti</strong> o le <strong>informative</strong> coprono solo la ricerca, c’è <strong>disallineamento dichiarazione ↔ realtà operativa</strong>.</p>
+<p><strong>Cosa fare:</strong> Registro Art. 30 con <strong>voci o sezioni distinte</strong> (o allegati) per ogni finalità; informative (o moduli) coerenti; evitare funzioni attive in produzione senza finalità registrata.</p>
+<hr />
+<h3>GAP C — Broad consent / dynamic consent (EDPB §4.1.2)</h3>
+<p><strong>Cosa chiede l’EDPB:</strong> se le finalità non sono note in anticipo, si può parlare di <strong>broad consent</strong> solo con <strong>garanzie aggiuntive</strong> e standard etici; in alternativa <strong>dynamic consent</strong> (rinnovi per progetto) o combinazione.</p>
+<p><strong>Perché è un gap:</strong> Il sistema ha <strong>consenso per tipo + versione informativa</strong> (<code>consensi_pazienti</code>) — approccio <strong>specifico e tracciabile</strong>, molto positivo. Il gap è <strong>solo valutativo</strong>: se il protocollo prevede <strong>più sotto-studi</strong> o riusi imprevedibili, il DPO deve confermare se il modello attuale basta o serve esplicitare <strong>dynamic</strong> / <strong>broad</strong> + salvaguardie come da §4.1.2.</p>
+<p><strong>Cosa fare:</strong> Una nota scritta (1–2 pagine) firmata da responsabile/DPO: «Per il protocollo X usiamo [modello]; rispetto a EDPB §4.1.2 le salvaguardie sono: …».</p>
+<hr />
+<h3>GAP D — Separazione consenso GDPR vs consenso etico CE (EDPB §4.1.3)</h3>
+<p><strong>Cosa chiede l’EDPB:</strong> distinzione tra consenso <strong>privacy</strong> e consensi/obblighi previsti da <strong>norme etiche o di ricerca</strong> (non sempre coincidenti).</p>
+<p><strong>Perché è un gap:</strong> Se nei processi interni si usa un’unica «scheda consenso» senza distinguere, in audit si crea confusione su <strong>quale consenso</strong> copre cosa.</p>
+<p><strong>Cosa fare:</strong> In SOP o checklist: due checkbox distinte (CE vs privacy), riferimenti a moduli diversi, chi conserva l’originale.</p>
+<hr />
+<h3>GAP E — Legittimo interesse (Art. 6(1)(f)) dove applicabile</h3>
+<p><strong>Cosa chiede l’EDPB:</strong> se si usa LI, il <strong>bilanciamento</strong> deve essere documentato (interesse legittimo vs diritti dell’interessato).</p>
+<p><strong>Perché è un gap:</strong> Il manuale cita esempi (es. dati non sanitari su professionisti). Se in produzione si usa davvero LI, serve <strong>Testo di bilanciamento</strong> (anche tabella) allegato al registro.</p>
+<p><strong>Cosa fare:</strong> Solo dove usate LI: documento «LIA» sintetico + retention.</p>
+<hr />
+<h3>GAP F — Trasparenza nel tempo e Art. 13–14 (EDPB §5)</h3>
+<p><strong>Cosa chiede l’EDPB:</strong> informare per <strong>tutta</strong> la durata del trattamento; aggiornare se cambiano finalità o destinatari rilevanti.</p>
+<p><strong>Perché è un gap:</strong> Avete già <strong>versione informativa</strong> nel DB — ottimo per <strong>rinnovi</strong>. Manca spesso la <strong>procedura operativa</strong>: chi invia l’aggiornamento, entro quanto, come si riacquisisce consenso se serve.</p>
+<p><strong>Cosa fare:</strong> SOP «cambio versione informativa» + template email/lettera al partecipante.</p>
+<hr />
+<h3>GAP G — Art. 14 (dati non raccolti direttamente dall’interessato)</h3>
+<p><strong>Cosa chiede l’EDPB:</strong> informativa anche quando i dati arrivano da terzi, salvo eccezioni strette.</p>
+<p><strong>Perché è un gap:</strong> Bridge anagrafica / import possono attivare <strong>Art. 14</strong> se l’interessato non è stato informato alla fonte.</p>
+<p><strong>Cosa fare:</strong> Mappa flussi «origine dati» → per ognuno: informativa Art. 13 o 14 + eccezione motivata se usata.</p>
+<hr />
+<h3>GAP H — Ruoli e richieste degli interessati verso il cloud (processor / BYOK)</h3>
+<p><strong>Cosa chiede l’EDPB:</strong> anche i <strong>processor</strong> possono dover collaborare alla trasparenza; va chiarita la <strong>ripartizione</strong> con il titolare.</p>
+<p><strong>Perché è un gap:</strong> Con <strong>BYOK</strong> gran parte della configurazione è sul ricercatore; chi risponde all’accesso Art. 15 sui log lato Google va <strong>scritto</strong> (nomina / accordo / FAQ interna).</p>
+<p><strong>Cosa fare:</strong> Clausola o allegato tecnico: «Richieste diritti relative a … si gestiscono così …».</p>
+<hr />
+<h3>GAP I — Eccezioni diritti (cancellazione / opposizione) in ricerca (EDPB §6)</h3>
+<p><strong>Cosa chiede l’EDPB:</strong> le eccezioni (es. Art. 17(3)) valgono solo se la cancellazione <strong>rende impossibile o pregiudica seriamente</strong> la ricerca <strong>e</strong> ci sono <strong>garanzie appropriate</strong>.</p>
+<p><strong>Perché è un gap:</strong> Il manuale/guida lo spiegano; serve <strong>coerenza operativa</strong> nelle risposte scritte agli interessati (template legalmente rivisti).</p>
+<p><strong>Cosa fare:</strong> Template risposta «richiesta cancellazione in studio di ricerca» con riferimenti normativi e tempi.</p>
+<hr />
+<h3>GAP J — Joint controllers vs soli responsabili Art. 28 (EDPB §7)</h3>
+<p><strong>Cosa chiede l’EDPB:</strong> in partnership pubblico-privato o protocolli multi-soggetto, può emergere <strong>contitolarità</strong> (decidono insieme finalità/mezzi).</p>
+<p><strong>Aggiornamento progetto (v2.4 manuale):</strong> <strong>The Anatomical Network APS</strong> è l’<strong>unico capofila</strong> decisionale sul trattamento nella piattaforma di ricerca descritta; collaboratori e partner <strong>non</strong> hanno potere decisionale su finalità/mezzi (schema <strong>Art. 28</strong> o mandati, non <strong>Art. 26</strong> salvo futuri accordi scritti espliciti).</p>
+<p><strong>Cosa fare:</strong> Revisione legale <strong>solo se</strong> cambiano accordi e un ente esterno acquisisce potere di <strong>co-decisione</strong> sul trattamento.</p>
+<hr />
+<h3>GAP K — Dati genetici / biometrici (EDPB §8.4)</h3>
+<p><strong>Cosa chiede l’EDPB:</strong> misure rafforzate dove si trattano tali categorie.</p>
+<p><strong>Aggiornamento progetto:</strong> <strong>Nessun dato genetico</strong>; <strong>sì</strong> a segnali da strumentazione (postura, miotonometria, gait, HRV, ecc.) che possono rientrare in <strong>dati biometrici</strong> / sanitari particolari — ora esplicitati in <strong>Manuale §5.3.1</strong> e <strong>§13.4 DPIA</strong>.</p>
+<p><strong>Cosa fare:</strong> Mantenere il DPIA allineato a elenco strumenti e flussi di conservazione.</p>
+<hr />
+<h3>GAP L — Account <strong>admin</strong> e controllo consenso pre-AI <em>(chiusura tecnica)</em></h3>
+<p><strong>Cosa chiede l’EDPB (implicito via accountability Art. 5(2), 24):</strong> le misure devono essere <strong>effettive</strong>; eccezioni devono essere <strong>governate</strong>.</p>
+<p><strong>Aggiornamento (Manuale v2.4 + codice):</strong> il gate <code>verifica_consenso_ai</code> e la <strong>checkbox consenso</strong> in acquisizione clinica valgono <strong>anche per <code>admin</code></strong> in Fase 2; <code>docs/AUDIT_READINESS.md</code> aggiornato.</p>
+<p><strong>Cosa fare:</strong> Continuare a <strong>limitare</strong> gli account admin e documentare chi li detiene in produzione.</p>
+<hr />
+<h3>GAP M — Retention effettiva vs manuale <em>(parzialmente chiuso in documentazione)</em></h3>
+<p><strong>Cosa chiede l’EDPB:</strong> conservazione limitata nel tempo; per ricerca possibile prolungamento ma <strong>motivato</strong>.</p>
+<p><strong>Verifica svolta:</strong> il manuale conteneva tensioni (tabella 18–24 mesi vs backup 30 giorni vs audit 3 anni). Con <strong>Manuale v2.4 §8.1</strong> + <strong>§8.1.1</strong> si chiarisce che <strong>30 giorni</strong> è retention delle <strong>copie di backup VPS</strong>, non del DB di produzione; audit API <strong>3 anni</strong>; fiscale <strong>10 anni</strong> dove applicabile.</p>
+<p><strong>Cosa fare:</strong> Allineare <strong>cron</strong> server e <strong>registro Art. 30</strong> ai valori reali e annotare revisioni.</p>
+<hr />
+<h2>4. Scorecard di allineamento (per area EDPB)</h2>
+<p>Legenda: <strong>●●●</strong> forte | <strong>●●○</strong> adeguato, azioni di chiarezza consigliate | <strong>●○○</strong> da completare | <strong>○</strong> non applicabile / da verificare</p>
+<table>
+<thead>
+<tr>
+<th>Area Guidelines</th>
+<th>Allineamento</th>
+<th>Commento breve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§1 Introduzione (diritti + Art. 89)</td>
+<td><strong>●●●</strong></td>
+<td>Manuale e DPIA coprono il bilanciamento.</td>
+</tr>
+<tr>
+<td>§2 Ambito «ricerca scientifica»</td>
+<td><strong>●●○</strong></td>
+<td>Narrativa solida; <strong>GAP A</strong> su evidenze CE/protocollo.</td>
+</tr>
+<tr>
+<td>§3 Principi Art. 5 (finalità, conservazione)</td>
+<td><strong>●●○</strong></td>
+<td><strong>GAP B, M</strong> su multi-finalità e retention operativa.</td>
+</tr>
+<tr>
+<td>§4 Liceità Art. 6–9</td>
+<td><strong>●●○</strong></td>
+<td>Consenso/versione in codice solido; <strong>GAP C, D, E</strong> su modelli di consenso e LI.</td>
+</tr>
+<tr>
+<td>§5 Trasparenza Art. 12–14</td>
+<td><strong>●●○</strong></td>
+<td>Informative presenti; <strong>GAP F, G, H</strong> su processi e Art. 14 / cloud.</td>
+</tr>
+<tr>
+<td>§6 Diritti interessati</td>
+<td><strong>●●○</strong></td>
+<td>Documentazione diritti; <strong>GAP I</strong> su template operativi.</td>
+</tr>
+<tr>
+<td>§7 Ruoli titolare / responsabile / contitolarità</td>
+<td><strong>●●●</strong></td>
+<td>APS capofila unico; Art. 28 per partner; nessuna contitolarità salvo accordi futuri.</td>
+</tr>
+<tr>
+<td>§8 Salvaguardie Art. 89 (DPIA, anon, sicurezza)</td>
+<td><strong>●●●</strong></td>
+<td>Anonimizzazione, audit, backup; biometrici/genetici chiariti in manuale §5.3.1 / §13.4.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Media ponderata (giudizio qualitativo):</strong> tra <strong>●●○</strong> e <strong>●●●</strong> — cioè <strong>allineamento buono</strong>, con <strong>azioni di governance</strong> per rendere l’allineamento <strong>provabile</strong> e robusto sotto audit.</p>
+<hr />
+<h2>5. Priorità consigliate (ordine pratico)</h2>
+<ol>
+<li><strong>GAP B</strong> — Registro Art. 30 fuori linea: usare <strong>Manuale §18.9</strong> come bozza per il trattamento TS/FSE/fatturazione paziente.  </li>
+<li><strong>GAP A</strong> — Fascicolo CE quando individuato; intanto <strong>disegno studio</strong> + traccia ricerca CE in corso (già in manuale intestazione).  </li>
+<li><strong>GAP F</strong> — Procedura versione informativa: <strong><code>docs/SOP_AGGIORNAMENTO_INFORMATIVA_VERSIONE.md</code></strong>.  </li>
+<li><strong>GAP I + G + H</strong> — Template risposte diritti + Art. 14 + BYOK (Manuale §14.2).  </li>
+<li><strong>GAP C, E</strong> — backlog DPO/legale.</li>
+</ol>
+<hr />
+<h2>6. Riferimenti</h2>
+<ul>
+<li>Mapping dettagliato: <code>docs/MAPPING_EDPB_202601_ANETOMY.md</code>  </li>
+<li>Checklist audit: <code>docs/AUDIT_READINESS.md</code>  </li>
+<li>PDF EDPB: <code>docs/edpb_guidelines_202601_scientificresearch_en.pdf</code>  </li>
+<li>SOP aggiornamento informativa: <code>docs/SOP_AGGIORNAMENTO_INFORMATIVA_VERSIONE.md</code></li>
+</ul>
+<hr />
+<h2>7. FAQ — chiarimenti sui gap (E, G, I)</h2>
+<h3>E) «Legittimo interesse» (Art. 6(1)(f)) — a cosa si riferiva il gap?</h3>
+<p>Solo per trattamenti dove <strong>non</strong> usate né consenso né contratto né obbligo di legge, ma un <strong>interesse legittimo</strong> vostro o di un terzo (es. alcune attività amministrative lievi, sicurezza rete, <strong>non</strong> il nucleo sanitario-ricerca). Il GDPR impone un <strong>test di bilanciamento</strong> scritto: perché l’interesse è legittimo, perché prevale (o non prevale) sui diritti dell’interessato, alternative meno invasive. Se <strong>non</strong> usate mai il 6(1)(f), il gap <strong>non vi riguarda</strong>.</p>
+<h3>G) Esempio pratico Art. 14 (dati non raccolti direttamente dall’interessato)</h3>
+<p><strong>Scenario:</strong> il paziente viene registrato dall’<strong>App Anagrafica</strong> dello studio con dati minimi; il <strong>codice P-</strong> arriva in <strong>App Clinica</strong> via bridge. Il paziente non ha aperto lui la Clinica: i dati clinici successivi sono comunque su di lui. Se per quel canale <strong>non</strong> è già stata data un’informativa che copre anche l’uso in Clinica/TS/FSE, può scattare l’obbligo di <strong>Art. 14</strong> (o informativa equivalente al primo contatto), salvo eccezioni. <strong>Azione:</strong> per ogni flusso «chi inserisce cosa, da dove» tenere un foglio <strong>origine → base giuridica → informativa</strong>.</p>
+<h3>I) «Risposte coerenti riviste dal legale» — che significa?</h3>
+<p>Quando un partecipante chiede <strong>cancellazione</strong> o <strong>opposizione</strong>, la legge prevede <strong>motivazioni</strong> e talvolta <strong>eccezioni</strong> in ambito ricerca (es. Art. 17(3) GDPR). «Coerenti» = la risposta dice la <strong>stessa cosa</strong> che manuale, protocollo e registro dicono (stessi tempi, stesse finalità). «Riviste dal legale» = un avvocato/DPO controlla che la lettera citi gli articoli giusti e non prometta l’impossibile. Non è un obbligo di software: è <strong>modello di lettera</strong> + formazione operatori.</p>
+<p><strong>Versione report:</strong> 1.1 — aprile 2026 (allineamento Manuale v2.4 e chiusura L/M documentale)</p>
+</body>
+</html>

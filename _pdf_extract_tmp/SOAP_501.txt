@@ -1,0 +1,262 @@
+--- page 1/7 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+08/10/2026
+ANALISI SOAP
+Paziente: —
+Codice: P-DB11B9
+Codice fiscale: CCL**********01P
+Data colloquio: 16/07/2026 16:00
+Informazioni generali sulla prestazione
+ Tipo documento: Relazione/Referto (SOAP)
+ Setting e durata: Studio | 45 min
+ Specialista: Dr. Daniele Della Posta (Studio Osteodan)
+Metadati prestazione (FSE / documento clinico)
+ Tipo documento: Relazione/Referto (SOAP)
+ Data prestazione: 2026-07-16 16:00:00
+ Setting: Studio
+ Durata (minuti): 45
+ Tecniche / interventi: N/D
+ Strumenti: N/D
+ Obiettivi: N/D
+ Prossimi passi: da definire con il terapista
+ Anagrafica estesa nel referto PDF: No
+S — SOGGETTIVO (Anamnesi e sintomatologia)
+Motivo del consulto e sintomatologia attuale
+- La paziente riferisce dolore alla spalla destra insorto sollevando un peso, con sospetta problematica pregressa.
+- Dopo la manipolazione, la paziente ha manifestato sintomi vestibolari (vertigini, sensazione di instabilità, ritardo
+visivo, pressione alla testa, sensazione di barcollamento come da ubriaca) che sono durati tre giorni. -
+Successivamente, ha avvertito una sensazione di pressione alla testa, soprattutto serale, e una sensazione di
+instabilità anche da sdraiata. - Recentemente, ha ripreso formicolio diffuso e si sveglia con rigidità. - Riferisce
+anche una sensazione di gonfiore/oppressione addominale e occasionali fitte/indurimento al fianco destro, esiti
+di un trauma pregresso. - Ha avuto un episodio di sensazione di asfissia durante il sonno, seguito da un attacco
+di panico, ma non ricorda altri episodi simili. - Soffre di mal di mare fin dall'infanzia, con problemi neurovegetativi.
+- La masticazione è problematica, con digrignamento e necessità di un bite. - Il sonno non è ristoratore, si sveglia
+stanca. - Riferisce vibrazioni all'orecchio destro. - Ha avuto un trauma cranico in età minore con caduta di testa. -
+Ha subito un trauma da caduta da cavallo circa 2 anni fa, con interessamento del fianco destro e coccige, che ha
+causato fitte dolorose e indurimento, ora quasi spariti. - Ha una diagnosi di protrusioni cervicali e una
+verticalizzazione della cervicale. - Ha avuto un episodio di nevrite diffusa in passato. - Riferisce sensibilità a luci
+forti e monitor. - Ha effettuato una polisonnografia che non ha rilevato apnee notturne, ma la paziente ritiene di
+non aver dormito adeguatamente durante l'esame. - Riferisce inoltre parestesia/addormentamento della mano
+(anche notturno / a riposo). - Onset/peggioramento dopo manipolazione cervicale recente. Riferisce inoltre
+
+--- page 2/7 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+08/10/2026
+dolore dorso-lombare riferito.
+Storia clinica (anamnesi remota)
+- La risonanza magnetica ha evidenziato tendinosi e piccola lesione parcellare della cuffia dei rotatori, con
+omogeneità del sovraspinato nella zona critica
+- E RM spalla destra
+- Un osteopata ha riscontrato una verticalizzazione della cervicale con andamento scorretto, suggerendo
+manipolazioni e esercizi posturali
+Anamnesi patologica e comorbidità:
+- Trauma cranico in età minore con caduta di testa
+Fattori aggravanti
+- Sollevare pesi
+- Sforzi fisici improvvisi
+- Luci forti
+- Monitor
+- Sbalzi di temperatura
+- Rumori improvvisi
+- Movimenti bruschi
+Fattori allevianti
+- Riposo
+- Esercizi di respirazione
+RED FLAGS (segnali da verificare)
+ Neurologico · formicolio
+  Stato: in attesa · Gravità: alta
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale neurologico: «formicolio» emerso in anamnesi — verificare sequele e
+pertinenza rispetto al quadro attuale.
+  Passaggio nel colloquio: «…alla testa, soprattutto serale, e una sensazione di instabilità anche da sdraiata. -
+Recentemente, ha ripreso formicolio diffuso e si sveglia con rigidità. - Riferisce anche una sensazione di
+gonfiore/oppressione addomi»
+  Azione raccomandata: Valutazione medica urgente
+ Neurologico · instabilità
+  Stato: in attesa · Gravità: alta
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+
+--- page 3/7 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+08/10/2026
+  Motivo clinico: Possibile segnale neurologico: «instabilità» emerso in anamnesi — verificare sequele e
+pertinenza rispetto al quadro attuale.
+  Passaggio nel colloquio: «…pregressa. - Dopo la manipolazione, la paziente ha manifestato sintomi vestibolari
+(vertigini, sensazione di instabilità, ritardo visivo, pressione alla testa, sensazione di barcollamento come da
+ubriaca) che sono durat»
+  Azione raccomandata: Valutazione medica urgente
+ Infettivo · calore
+  Stato: in attesa · Gravità: media
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale infettivo: «calore» emerso in anamnesi — verificare sequele e pertinenza
+rispetto al quadro attuale.
+  Azione raccomandata: Valutazione medica
+ Vascolare · freddo
+  Stato: in attesa · Gravità: media
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale vascolare: «freddo» emerso in anamnesi — verificare sequele e pertinenza
+rispetto al quadro attuale.
+  Azione raccomandata: Valutazione clinica prioritaria
+
+--- page 4/7 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+08/10/2026
+O — OBIETTIVO (Esame obiettivo e segni)
+Limitazioni funzionali osservate in seduta
+- Braccio (lato?): Movimenti del braccio limitati e dolorosi.
+- Test di apertura della bocca: dolore e sensazione di tiraggio.
+Segni clinici osservati
+ATM / trigemino: Possibile reattività in area trigeminale.
+Spalla: Verticalizzazione riscontrata e dolore e sensazione di tiraggio alla spalla. Resistenza alla pressione in
+abduzione con pollice verso il basso e fastidio alla spalla destra e dolore sopportabile ma definito alla spalla.
+Dolore alla schiena e alle spalle.
+Anca: All'anca, paziente riferisce sensazione di instabilità e come da ubriaca.
+Addome: Sensazione di gonfiore addominale.
+Orecchio: Vibrazioni all'orecchio destro.
+Rilevazioni strutturate (palpazione / strumenti)
+Note d'esame (testo — palpazione / test / pattern motorio)
+ ATM / trigemino: Possibile reattività in area trigeminale.
+ Spalla: Verticalizzazione riscontrata e dolore e sensazione di tiraggio alla spalla. Resistenza alla pressione in
+abduzione con pollice verso il basso e fastidio alla spalla destra e dolore sopportabile ma definito alla spalla.
+Dolore alla schiena e alle spalle.
+ Anca: All'anca, paziente riferisce sensazione di instabilità e come da ubriaca.
+ Addome: Sensazione di gonfiore addominale.
+ Orecchio: Vibrazioni all'orecchio destro.
+Disfunzioni somatiche (nodo / TART)
+ Capsula articolare temporomandibolare DX (Modulo Cranio-Facciale) · Reg. ICD: Modulo Cranio-Facciale
+— Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+ Capsula articolare temporomandibolare SN (Modulo Cranio-Facciale) · Reg. ICD: Modulo Cranio-Facciale
+— Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+ Capsula articolare gleno-omerale DX (Modulo Scapolo-Palmare DX) · Reg. ICD: Modulo Scapolo-Palmare
+DX — Severità Tc: 2/3 (TART T=0/A=0/R=2/Te=1 · somma SDSS 3/12) — Stato rilevazione: Automatica
+ Modulo Cranio-Facciale (Modulo Cranio-Facciale) · Reg. ICD: Modulo Cranio-Facciale — Severità Tc: 1/3
+(somma SDSS 1/12) — Stato rilevazione: Automatica
+ Modulo Scapolo-Palmare DX (Modulo Scapolo-Palmare DX) · Reg. ICD: Modulo Scapolo-Palmare DX —
+Severità Tc: 1/3 (TART T=0/A=0/R=1/Te=1 · somma SDSS 2/12) — Stato rilevazione: Automatica
+ Modulo Scapolo-Palmare SN (Modulo Scapolo-Palmare SN) · Reg. ICD: Modulo Scapolo-Palmare SN —
+Severità Tc: 1/3 (TART T=0/A=0/R=1/Te=1 · somma SDSS 2/12) — Stato rilevazione: Automatica
+Riscontri valutativi
+
+--- page 5/7 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+08/10/2026
+Fattori Rischio: Disturbi neurovegetativi, bruxismo, possibile instabilità cervicale
+A — VALUTAZIONE (Inquadramento clinico)
+1. Filo rosso — sintesi interpretativa
+Il quadro attuale riguarda si sveglia stanca; Un osteopata ha riscontrato una verticalizzazione della cervicale con
+andamento scorretto; lombosacrale prima della caduta da cavallo. In sintesi interpretativa: contesto di traumi
+cranio-facciali pregressi coerente con il distretto cervico-mandibolare attuale; rete somatica con 4 nodi Tc≥1
+(pattern di rigidità segmentaria con focus su modulo scapolo-palmare dx, modulo cranio-facciale).
+2. Snapshot rete anatomica
+Nodi con Tc≥1: 6. Pattern: Pattern di rigidità segmentaria con focus su Modulo Scapolo-Palmare DX, Modulo
+Cranio-Facciale. Moduli critici: Modulo Scapolo-Palmare DX, Modulo Cranio-Facciale, Modulo Scapolo-Palmare
+SN.
+3. Dinamica per sistemi funzionali
+Cefalico-cervicale / ATM
+— Un osteopata ha riscontrato una verticalizzazione della cervicale con andamento scorretto
+Assiale (dorsale-lombare-sacrale)
+— lombosacrale prima della caduta da cavallo
+— Riferisce inoltre parestesia/addormentamento della mano (anche notturno / a riposo)
+— Mano: Riferisce inoltre parestesia/addormentamento della mano (anche notturno / a riposo)
+— nte ha manifestato sintomi vestibolari (vertigini, sensazione di instabilità, ritardo visivo, pressione alla testa,
+sensazione di barcollame
+— È caduta da cavallo
+Pelvico-coxofemorale
+— si sveglia stanca
+Periferico superiore
+— Referto RM spalla menziona 'viso omogenei sovraspinato nella zona critica del fenomenidendinosi e piccola
+regione parcellare. Distrazione'
+4. Indicatori di carico clinico
+Intensità sintomi (VAS) 7.4/10 | Complessità sistemica (SCC) 70/100 | PHS 5.0/10 | Priorità media | Urgenza
+routine
+Certezza globale: basso. Prima visita o filoni clinici ancora da confermare al follow-up.
+Ipotesi di lavoro
+
+--- page 6/7 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+08/10/2026
+1. Componente cervico-cranio-mandibolare (traumi pregressi + sintomi ATM/masticazione + reperti cervicali in
+O)
+2. Sollecitazione biomeccanica cronica su stazioni coxo-femorali e catena assiale
+Categorizzazione sintomi
+Persistenti
+— Alla spalla, referto RM spalla menziona Viso omogenei sovraspinato nell'a zona critica del fenomenidendinosi
+e piccola regione parcellare.
+— Si sveglia stanca.
+— Un osteopata ha riscontrato una verticalizzazione dell'a cervicale con andamento scorretto.
+— A livello lombare, lombosacrale prima dell'a caduta da cavallo.
+— Alla mano, riferisce inoltre parestesia/addormentamento dell'a mano (anche notturno / a riposo).
+— Nte ha manifestato sintomi vestibolari (vertigini.
+— Sensazione di instabilità.
+— Pressione alla testa.
+— Sensazione di barcollamento come.
+Phs Fonte Seduta: gemini_soap
+Livello Certezza Globale: basso
+CLASSIFICAZIONE ICD-11 / ICF
+Conteggi: 12 totali · 10 seduta · 2 remoti. «Codici clinici» = solo seduta (attuali / clinicamente attivi); i pregressi a VAS 0 sono in «Anamnesi
+remota — codici». Non confrontare il solo blocco seduta col totale della pagina Codici. Nella sezione seduta i 10 codici sono raggruppati in 7
+blocchi per distretto (non è un elenco 1 riga = 1 codice).
+Codici clinici — seduta (10 di 12)
+Solo sintomi e rilievi della seduta attuale (10 voci). Non è l’elenco completo della pagina Codici. I 2 pregressi a VAS 0 sono sotto in Anamnesi
+remota — codici. Raggruppamento per distretto: 7 blocchi (più codici possono comparire sulla stessa riga).
+1–3. Rachide cervicale: b710: B710 — Mobilità articolare rachide cervicale (Test di flessione del collo: dolore e
+sensazione di tiraggio) (Mobility of joint functions) (VAS 9.0/10) · Tipo: Esame (O); Dolore/limitazione cervicale
+(Cervical spine pain) (VAS 9.0/10) · Tipo: Attuale; Instabilità/sballo vestibolare (VAS N/D/10) · Tipo: Attuale
+2. Rachide dorsale: b280: B280 — Dolore alla palpazione rachide dorsale (Dolore alla schiena e alle spalle)
+(Sensation of pain) (VAS N/D/10) · Tipo: Esame (O)
+3–4. Anca: B715 — Stabilità articolare anca (lato?) (Stability of joint functions) (VAS 9.0/10) · Tipo: Esame (O); si
+sveglia stanca (VAS 9.0/10) · Tipo: Attuale
+4. ATM / mandibola: b710: B710 — Limitazione funzionale atm / mandibola (Modulo Cranio-Facciale, Tc max 1)
+(Mobility of joint functions) (VAS N/D/10) · Tipo: Esame (O)
+5. Spalla: Lesione cuffia dei rotatori (Rotator cuff lesion) (Disorders of rotator cuff) (VAS 5/10) · Tipo: Attuale
+
+--- page 7/7 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+08/10/2026
+7. Rachide lombare: lombosacrale prima della caduta da cavallo (VAS N/D/10) · Tipo: Attuale
+8. Polso: Sintomi mano/polso (Tingling fingers or feet or toes) (VAS 3.5/10) · Tipo: Attuale
+Anamnesi remota — codici (2 di 12)
+Baseline / storia (tipo pregresso, VAS 0): 2 voci. Allineata a «Storia clinica (anamnesi remota)» in S; contesto anamnestico, non focus
+primario della seduta.
+11. La paziente ha una storia di nevrite diffusa in età giovanile (20-30 anni) · Tipo: Pregresso
+12. 2 anni fa, è caduta da cavallo, riportando un trauma al fianco destro e al coccige, con conseguenti fitte
+dolorose e indurimento, ora quasi risolti · Tipo: Pregresso
+P — PIANO (Programma terapeutico)
+Terapie in corso (prescritte da altri / percorso già avviato):
+ Fisioterapia in corso (altro professionista / percorso già avviato).
+Autocura domiciliaria:
+ Esercizi di respirazione diaframmatica/costale
+Contatti dello studio
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it

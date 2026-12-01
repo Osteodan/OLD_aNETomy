@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentazione flusso dati - aNETomy</title>
+    <style>
+        @page { size: A4; margin: 2cm; }
+        body {
+            font-family: 'Segoe UI', 'Calibri', Arial, sans-serif;
+            line-height: 1.5;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            font-size: 10pt;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            page-break-after: avoid;
+            font-size: 20pt;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 22px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 5px;
+            page-break-after: avoid;
+            font-size: 14pt;
+        }
+        h3 {
+            color: #7f8c8d;
+            margin-top: 16px;
+            page-break-after: avoid;
+            font-size: 12pt;
+        }
+        h4 {
+            color: #95a5a6;
+            margin-top: 12px;
+            font-size: 11pt;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 12px 0;
+            page-break-inside: avoid;
+            font-size: 9pt;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) { background-color: #f8f9fa; }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 9pt;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 12px;
+            border-radius: 5px;
+            overflow-x: auto;
+            page-break-inside: avoid;
+            font-size: 8pt;
+            border: 1px solid #ddd;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            margin: 12px 0;
+            padding-left: 16px;
+            color: #555;
+        }
+        ul, ol { margin: 10px 0; padding-left: 28px; }
+        li { margin: 4px 0; }
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 20px 0;
+        }
+        strong { color: #2c3e50; font-weight: bold; }
+        a { color: #3498db; text-decoration: none; }
+        .page-break { page-break-before: always; }
+        @media print {
+            body { max-width: 100%; padding: 0; }
+            h1, h2, h3 { page-break-after: avoid; }
+            table, pre { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<h1>Presentazione: organizzazione del flusso dei dati</h1>
+<h2>aNETomy Clinic AI – Supporto alla revisione tecnica del Manuale GDPR</h2>
+<p><strong>Scopo:</strong> Documento descrittivo dell’organizzazione del flusso dei dati e dei ruoli di gestione, da utilizzare per la revisione tecnica del <em>Manuale di Gestione Dati e Privacy</em> (MANUALE_GESTIONE_PRIVACY_ANETOMY.md).</p>
+<p><strong>Data:</strong> Marzo 2026<br />
+<strong>Riferimento:</strong> Progetto di Ricerca Scientifica aNETomy Clinic AI – Fase 2</p>
+<hr />
+<h2>1. Soggetti del trattamento (quadro GDPR)</h2>
+<table>
+<thead>
+<tr>
+<th>Soggetto</th>
+<th>Ruolo GDPR</th>
+<th>Nel progetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The Anatomical Network APS</strong></td>
+<td>Titolare del Trattamento</td>
+<td>Ente capofila; decide finalità e mezzi; gestisce infrastruttura VPS e piattaforma.</td>
+</tr>
+<tr>
+<td><strong>Collaboratori Scientifici</strong> (Prof. Paternostro, J.J.V. Branca – volontari; affiliazione UniFi; nessun accordo con l'Ateneo)</td>
+<td>Responsabili del Trattamento (Art. 28)</td>
+<td>Supervisione metodologica, analisi statistica su dati anonimizzati.</td>
+</tr>
+<tr>
+<td><strong>FIFS</strong> (Dr. Riccardo Torquati, Dr. Andrea Bonetto)</td>
+<td>Responsabile del Trattamento (Art. 28)</td>
+<td>Reclutamento professionisti, coordinamento validazione clinica su dati anonimizzati.</td>
+</tr>
+<tr>
+<td><strong>Utenti della piattaforma</strong> (Admin, Supervisori, Operatori)</td>
+<td>Incaricati del trattamento</td>
+<td>Operano nell’ambito delle istruzioni del Titolare; accesso ai dati limitato da ruoli applicativi.</td>
+</tr>
+</tbody>
+</table>
+<p>Il Manuale GDPR descrive in dettaglio Titolare, Responsabili, Incaricati e le relative nomine (Parte I, Sez. 1).</p>
+<hr />
+<h2>2. Ruoli applicativi nella piattaforma</h2>
+<p>La piattaforma prevede <strong>tre ruoli</strong> principali, con permessi diversi su utenti, pazienti, analisi e funzioni di sistema. Il dettaglio è nel documento <strong>GERARCHIA_UTENTI_E_PERMESSI.md</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Ruolo</th>
+<th>Chi vede i pazienti</th>
+<th>Chi può modificare utenti</th>
+<th>Backup</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Admin</strong></td>
+<td>Tutti i pazienti</td>
+<td>Tutti (crea/modifica/elimina utenti)</td>
+<td>Backup completo</td>
+<td>Gestione tecnica, conformità, manutenzione.</td>
+</tr>
+<tr>
+<td><strong>Supervisore</strong></td>
+<td>In base al sottoruolo: <em>Consulente Clinico</em> vede tutti; gli altri solo pazienti referente/autorizzato o degli operatori creati</td>
+<td>Solo se stesso e operatori creati (se previsto)</td>
+<td>Backup parziale (propri dati + operatori creati)</td>
+<td>Supervisione metodologica, validazione.</td>
+</tr>
+<tr>
+<td><strong>Operatore</strong></td>
+<td>Solo pazienti per cui è <strong>terapista referente</strong> o <strong>autorizzato</strong></td>
+<td>Solo se stesso (profilo/password)</td>
+<td>Backup solo propri dati</td>
+<td>Uso clinico quotidiano; minimizzazione degli accessi.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Assegnazione pazienti:</strong></p>
+<ul>
+<li>Ogni paziente ha un <strong>terapista referente</strong> (<code>pazienti.terapista_referente_id</code>).</li>
+<li>Possono essere aggiunti <strong>operatori autorizzati</strong> per singolo paziente (tabella <code>pazienti_operatori_autorizzati</code>).</li>
+<li>Le query che restituiscono l’elenco pazienti applicano sempre i filtri per ruolo, referente e autorizzazioni (<code>_get_pazienti_accessibili_ids</code> nel modello <code>PazienteModel</code>).</li>
+</ul>
+<hr />
+<h2>3. Flusso end-to-end dei dati</h2>
+<h3>3.1 Dati in ingresso (raccolta)</h3>
+<ol>
+<li>
+<p><strong>Registrazione paziente (flusso corretto)</strong><br />
+   Il ricercatore apre una scheda dell’<strong>App Clinica</strong> per il nuovo paziente e inserisce i <strong>dati antropometrici</strong> tramite dettatura (StT locale) o digitazione; il sistema genera un <strong>ID_Paziente</strong> (es. P999) e associa <code>terapista_referente_id</code> (e opzionalmente operatori autorizzati). Da lì clicca su un bottone per accedere all’<strong>App Anagrafica</strong> separata, dove completa l’acquisizione dei <strong>dati anagrafici</strong> per il riconoscimento e la fatturazione (collegati allo stesso ID_Paziente). Una volta completata la registrazione torna nell’App Clinica.</p>
+</li>
+<li>
+<p><strong>Consenso e firma da portale (opzionale, prima o dopo la visita)</strong><br />
+   L’operatore può inviare al paziente il link del <strong>portale paziente</strong> (es. via messaggio o email, anche prima della visita). Nell’App Anagrafica predispone i consensi per quel paziente (trattamento dati, marketing, ricerca/AI). Il paziente apre il link da smartphone, legge l’<strong>informativa privacy</strong> (Art. 13 GDPR, stessa del template ufficiale e dello zip documentazione), vede i consensi nella sezione <strong>Firma consensi</strong>, conferma e appone la <strong>firma digitale</strong> con il dito. Consensi e firma sono registrati nell’App Anagrafica (tabella <code>consensi_firma</code>); la firma è conservata in formato elettronico. Dalla sezione <strong>Documenti</strong> del portale il paziente può scaricare la copia in PDF dei consensi firmati (senza codice paziente nel documento); nel portale il codice paziente non è mostrato al paziente. In alternativa il consenso può essere raccolto in studio con modulo cartaceo.</p>
+</li>
+<li>
+<p><strong>Colloquio clinico e analisi</strong><br />
+   Tornato nell’App Clinica, il ricercatore inserisce il testo nella <strong>pagina Nuovo Colloquio</strong> (<strong>trascrizione</strong> della seduta e, se serve, <strong>note aggiuntive</strong>). Il testo viene <strong>anonimizzato dal sistema (anonimizzazione local-first) prima di essere registrato nel DB</strong> e prima dell’invio all’AI: solo il testo già anonimizzato viene salvato in <code>colloqui</code> (campo <code>testo_colloquio</code>), collegato a <code>paziente_id</code>. Tale testo è poi la base per realizzare la cartella SOAP tramite analisi AI.</p>
+</li>
+<li>
+<p><strong>Richiesta analisi AI</strong><br />
+   L’utente avvia l’analisi; il sistema legge il testo del colloquio dal DB (già anonimizzato in fase di salvataggio) e lo invia al servizio AI; eventuale ulteriore anonimizzazione è applicata prima dell’invio alle API esterne.</p>
+</li>
+</ol>
+<h3>3.2 Anonimizzazione e invio a servizio esterno</h3>
+<ol>
+<li>
+<p><strong>Anonimizzazione locale (VPS OVH – UE)</strong><br />
+   Il testo del colloquio viene anonimizzato <strong>sulla VPS</strong> con <code>PrivacyAnonymizer</code> (sostituzione PII: nomi, codici fiscali, email, telefoni, indirizzi, date di nascita, ecc.) <strong>prima di essere registrato nel DB</strong>; in <code>colloqui.testo_colloquio</code> è quindi salvata solo la versione già anonimizzata. In fase di invio all’API viene utilizzato il testo così memorizzato (già anonimizzato).</p>
+</li>
+<li>
+<p><strong>Chiamata API Google Gemini</strong><br />
+   Viene inviato solo il testo anonimizzato (BYOK: API Key gestita dall’utente/struttura). La risposta dell’AI (analisi SOAP/ICD) viene ricevuta e salvata in <code>analisi</code> senza essere associata alla API Key nel DB.</p>
+</li>
+</ol>
+<h3>3.3 Storage e utilizzo interno</h3>
+<ol>
+<li>
+<p><strong>Salvataggio analisi</strong><br />
+   La risposta AI viene memorizzata in <code>analisi</code> (es. <code>analisi_soap</code>, campi collegati a <code>colloquio_id</code> e quindi a <code>paziente_id</code>). Il testo del colloquio (già anonimizzato in fase di salvataggio) resta in <code>colloqui</code>; non viene duplicato nella tabella analisi.</p>
+</li>
+<li>
+<p><strong>Accesso ai dati in base al ruolo</strong>  </p>
+</li>
+<li><strong>Operatore:</strong> vede solo pazienti per cui è referente o autorizzato; per essi può vedere colloqui e analisi.  </li>
+<li><strong>Supervisore (non Consulente Clinico):</strong> vede pazienti di cui è referente/autorizzato più pazienti degli operatori che ha creato.  </li>
+<li><strong>Supervisore Consulente Clinico:</strong> vede tutti i pazienti.  </li>
+<li>
+<p><strong>Admin:</strong> vede tutti i pazienti e tutte le analisi.</p>
+</li>
+<li>
+<p><strong>Validazione umana (human-in-the-loop)</strong><br />
+   L’operatore/supervisore può correggere o integrare l’analisi SOAP/ICD; le modifiche vengono salvate e possono alimentare il sistema di apprendimenti (con approvazione da Admin/Consulente Clinico, come da GERARCHIA_UTENTI_E_PERMESSI).</p>
+</li>
+</ol>
+<h3>3.3 Schema di sintesi del flusso operativo (Dettagliato)</h3>
+<p>Il trattamento si articola su <strong>due binari paralleli</strong> che comunicano esclusivamente tramite un sistema di <strong>Tokenizzazione/ID (Bridge)</strong>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Binario Clinico (Analisi AI)</strong></th>
+<th><strong>Binario Anagrafico (Amministrativo)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Input</strong></td>
+<td>Il ricercatore apre una scheda dell’<strong>App Clinica</strong> per il nuovo paziente e inserisce i <strong>dati antropometrici</strong> tramite dettatura (StT locale) o digitazione. Il sistema genera un <strong>ID_Paziente</strong> (es. P999). Da lì clicca su un bottone per accedere all’<strong>App Anagrafica</strong> separata.</td>
+<td>Il ricercatore completa nell’App Anagrafica l’acquisizione dei <strong>dati anagrafici</strong> per il riconoscimento e la fatturazione, collegandoli allo <strong>stesso ID_Paziente</strong> (es. P999) generato nell’App Clinica. Una volta completata la registrazione torna nell’App Clinica.</td>
+</tr>
+<tr>
+<td><strong>Elaborazione / Associazione</strong></td>
+<td>Tornato nell’App Clinica, il ricercatore inserisce il testo nella <strong>pagina Nuovo Colloquio</strong> (trascrizione e note). L’<strong>anonimizzazione local-first</strong> rimuove i riferimenti diretti (PII) <strong>prima del salvataggio sul DB</strong> e <strong>prima dell’invio all’analisi con AI</strong>.</td>
+<td>I dati identificativi (Nome, Cognome, CF) restano nel Database Anagrafico; collegamento con il clinico solo tramite ID_Paziente (Bridge).</td>
+</tr>
+<tr>
+<td><strong>Analisi / Storage</strong></td>
+<td>Google Gemini riceve solo il testo anonimizzato associato a P-999. Il Database Clinico contiene solo note cliniche e ID (nessun dato identificativo).</td>
+<td>Il Database Anagrafico risiede in un file separato (<code>anetomy_anagrafica.db</code>) con crittografia dedicata.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Perché questa versione è migliore:</strong><br />
+- <strong>Segregazione visiva:</strong> Chi legge capisce subito che l'AI (nel Binario Clinico) non ha modo di "vedere" il Database Anagrafico.<br />
+- <strong>Bridge come cerniera:</strong> La comunicazione tra i due binari è mediata dal Bridge, che agisce come "dogana" per i <strong>soli ID</strong> (chiavi alfanumeriche di associazione).<br />
+- <strong>Ruolo del ricercatore:</strong> Il ricercatore è l'unico punto di contatto tra i due binari (è lui che "sa" che P-999 è Mario Rossi), sollevando il sistema da responsabilità su incroci di dati non autorizzati.</p>
+<p><strong>Diagramma di flusso (flusso corretto del lavoro):</strong></p>
+<pre><code>[Utente autenticato]
+        │
+        ▼
+[App Clinica: apre scheda nuovo paziente]
+        │
+        ▼
+[Inserimento dati antropometrici] ◄── dettatura (StT locale) o digitazione
+        │
+        ▼
+[Sistema genera ID_Paziente (es. P999)]
+        │
+        ▼
+[Bottone: accesso all’App Anagrafica separata] ─────────────────────────────┐
+        │                                                                  │
+        │  ┌───────────────────────────────────────────────────────────   │
+        │  │  [App Anagrafica: completamento dati anagrafici              │
+        │  │   per riconoscimento e fatturazione, collegati a P999]      │
+        │  │                          │                                   │
+        │  │                          ▼                                   │
+        │  │  [Registrazione completata → ritorno all’App Clinica] ───────┘
+        │  │
+        ▼  ▼
+[App Clinica: inserimento testo colloquio nella pagina Nuovo Colloquio]
+        │
+        ▼
+[Anonimizzazione local-first] ──► rimuove riferimenti diretti PRIMA del salvataggio in DB e PRIMA dell’invio all’AI
+        │
+        ▼
+[Salvataggio in DB: colloqui (testo_colloquio già anonimizzato, paziente_id)] ──► base per cartella SOAP
+        │
+        ▼
+[Richiesta analisi AI] ──► Lettura testo da DB (già anonimizzato)
+        │
+        ▼
+[Chiamata API Google Gemini] ──► Invio solo testo anonimizzato + ID (BYOK)
+        │
+        ▼
+[Risposta AI] ──► DB: analisi (analisi_soap, colloquio_id) — nessun dato identificativo
+        │
+        ▼
+[Visualizzazione/modifica analisi] ◄── filtro per ruolo + referente + autorizzati
+</code></pre>
+<p><em>Il Binario Anagrafico resta separato: collegamento solo tramite ID_Paziente (Bridge); nessun trasferimento di Nome, Cognome o CF verso il modulo clinico/AI.</em></p>
+<hr />
+<h2>4. Tabelle principali e relazioni (riferimento tecnico)</h2>
+<table>
+<thead>
+<tr>
+<th>Tabella</th>
+<th>Contenuto principale</th>
+<th>Collegamenti</th>
+<th>Note per la privacy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>utenti</strong></td>
+<td>id, username, email, ruolo, creato_da, struttura, tipo_supervisore, …</td>
+<td>creato_da → utenti.id</td>
+<td>Accesso agli elenchi utenti limitato per ruolo (Operatore non vede altri utenti).</td>
+</tr>
+<tr>
+<td><strong>pazienti</strong></td>
+<td>id (codice), terapista_referente_id, creato_da, dati anagrafici opzionali, …</td>
+<td>terapista_referente_id → utenti.id</td>
+<td>Filtro accesso: ruolo + referente + tabella operatori autorizzati.</td>
+</tr>
+<tr>
+<td><strong>pazienti_operatori_autorizzati</strong></td>
+<td>paziente_id, operatore_id</td>
+<td>→ pazienti.id, utenti.id</td>
+<td>Estende l’accesso al paziente oltre al solo referente.</td>
+</tr>
+<tr>
+<td><strong>colloqui</strong></td>
+<td>id, paziente_id, testo_colloquio, …</td>
+<td>paziente_id → pazienti.id</td>
+<td>Testo anonimizzato prima del salvataggio in DB; solo su VPS, mai inviato in chiaro a terzi.</td>
+</tr>
+<tr>
+<td><strong>analisi</strong></td>
+<td>id, colloquio_id, analisi_soap, …</td>
+<td>colloquio_id → colloqui.id</td>
+<td>Risultato AI; collegamento a paziente solo tramite colloquio.</td>
+</tr>
+</tbody>
+</table>
+<p>Altre tabelle (es. <code>sessioni</code>, <code>tracciamento_evolutivo</code>, <code>apprendimenti</code>, contratti, log) sono coerenti con lo stesso modello: accesso legato a utente/ruolo e, dove applicabile, a paziente referente/autorizzato.</p>
+<h3>4.1 App Anagrafica collegata</h3>
+<p>È presente un’<strong>applicazione anagrafica collegata</strong> (App Anagrafica) che gestisce i <strong>dati identificativi</strong> (nome, cognome, codice fiscale, indirizzo, telefono, email, consensi, fatturazione, referti) in un <strong>database separato</strong> (<code>anetomy_anagrafica.db</code>). Il collegamento con l’App Clinica avviene solo tramite il <strong>codice paziente</strong> (<code>P-XXXXXX</code>). L’accesso ai dati nell’App Anagrafica rispetta la <strong>stessa logica</strong> di referente/autorizzato (verifica tramite bridge verso il DB principale: <code>terapista_referente_id</code> e <code>pazienti_operatori_autorizzati</code>). L’App Anagrafica supporta anche <strong>documenti di incasso</strong>, <strong>coda Sistema TS</strong> (spese sanitarie / tracciato 730), <strong>coda Sistema FSE</strong> (fascicolo), <strong>archiviazione ricevute</strong> di invio e tracciamento opposizione TS ove applicabile. Dettaglio privacy e basi giuridiche in <em>MANUALE_GESTIONE_PRIVACY_ANETOMY.md</em> <strong>Sezioni 8.4 e 8.4.1</strong> e in <code>docs/ARCHITETTURA_APP_ANAGRAFICA.md</code>.</p>
+<h3>4.2 Portale Paziente (Addendum C)</h3>
+<p>Il diritto di accesso dell’interessato (Art. 15 GDPR) è garantito tramite un <strong>Portale Paziente</strong> con accesso a tempo limitato:</p>
+<ul>
+<li><strong>Accesso a tempo:</strong> token univoci con scadenza; alla scadenza il link diventa inattivo (minimizzazione dell’esposizione).</li>
+<li><strong>Segregazione:</strong> il portale interagisce con il database anagrafico/documentale ed è isolato dal nucleo di ricerca AI.</li>
+<li><strong>Integrità documenti (Addendum C):</strong> l’integrità dei documenti pubblicati sul Portale Paziente è garantita da sistemi di controllo che <strong>impediscono la modifica del referto una volta pubblicato dal ricercatore</strong>.</li>
+</ul>
+<p>Riferimento: Manuale GDPR Sezione 22.4.4.</p>
+<hr />
+<h2>5. Controlli di accesso implementati</h2>
+<ul>
+<li><strong>Autenticazione:</strong> obbligatoria per ogni uso della piattaforma; gestione sessioni e timeout.</li>
+<li><strong>Autorizzazione:</strong> ogni operazione su pazienti/colloqui/analisi passa dal modello dati che applica <code>_get_pazienti_accessibili_ids</code> (o equivalente) in base a <code>user_id</code>, <code>user_role</code> e sottoruolo.</li>
+<li><strong>Separazione logica:</strong> nessun “tenant” per struttura; isolamento ottenuto con ruoli + terapista referente + operatori autorizzati.</li>
+<li><strong>Log:</strong> accessi e azioni sensibili registrate per audit (estensione e conservazione come da Manuale e normativa).</li>
+<li><strong>Anonimizzazione pre-invio:</strong> obbligatoria prima dell’invio a Google Gemini; nessun invio di testo non anonimizzato a servizi esterni.</li>
+<li><strong>Smarrimento credenziali o dispositivi (SOP-010):</strong> in caso di smarrimento/furto di PC o credenziali, il ricercatore/socio deve <strong>notificare l’APS entro 24 ore</strong>; l’APS revoca il token di accesso e invalida i link del Portale Paziente. Riferimento: Manuale GDPR Sezione 19.8 (SOP-010) e 20.2.</li>
+</ul>
+<hr />
+<h2>6. Conservazione dati (Data Retention)</h2>
+<p>Per ispettori e audit, i periodi di conservazione dichiarati sono (Manuale GDPR Sezione 8.1):</p>
+<table>
+<thead>
+<tr>
+<th>Categoria dati</th>
+<th>Periodo</th>
+<th>Base</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dati clinici (ricerca)</td>
+<td>18–24 mesi</td>
+<td>Durata dello studio di validazione</td>
+</tr>
+<tr>
+<td>Dati anagrafici / Fatturazione</td>
+<td>10 anni</td>
+<td>Obbligo fiscale e contabile</td>
+</tr>
+<tr>
+<td>Log di sistema</td>
+<td>6–12 mesi</td>
+<td>Sicurezza e conformità</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. Allineamento al Manuale GDPR</h2>
+<p>Il <em>Manuale di Gestione Dati e Privacy</em> (MANUALE_GESTIONE_PRIVACY_ANETOMY.md) è stato aggiornato per:</p>
+<ul>
+<li><strong>Sezione 8.3:</strong> descrivere l’architettura degli accessi in base a ruoli e assegnazione pazienti (non più solo “multi-tenant” generico).</li>
+<li><strong>Sezione 10:</strong> introdurre i ruoli applicativi (Admin, Supervisore, Operatore), terapista referente e operatori autorizzati; allineare le “garanzie di isolamento” ai filtri effettivamente implementati nel codice.</li>
+<li><strong>Sezione 27:</strong> includere il documento <strong>GERARCHIA_UTENTI_E_PERMESSI.md</strong> e <strong>docs/ARCHITETTURA_APP_ANAGRAFICA.md</strong> nella documentazione tecnica di riferimento.</li>
+<li><strong>Sezione 8.4 e 8.4.1:</strong> descrivere l’<strong>App Anagrafica collegata</strong>: separazione database clinico/anagrafico, collegamento tramite codice paziente, allineamento degli accessi (referente/autorizzato) tra App Clinica e App Anagrafica; <strong>adempimenti</strong> (documenti incasso, Sistema TS, Sistema FSE, ricevute archiviate).</li>
+<li><strong>Sezione 8.1:</strong> tabella <strong>Data Retention</strong> (dati clinici 18–24 mesi, anagrafici/fatturazione 10 anni, log 6–12 mesi) per riferimento ispettori.</li>
+<li><strong>Sezione 19.8 (SOP-010):</strong> smarrimento credenziali o dispositivi: notifica APS entro 24 ore, revoca token, invalidazione link Portale Paziente; richiamo in Sezione 20 (Data Breach).</li>
+<li><strong>Sezione 22.4.4 (Addendum C):</strong> Portale Paziente – integrità documenti (impossibilità di modifica del referto dopo pubblicazione).</li>
+<li><strong>Informative Art. 13 (template HTML):</strong> nota in sez. «Dati trattati» su eventuali <strong>trattamenti distinti</strong> (studio professionale: TS, FSE, fatturazione), senza sostituire l’informativa dedicata alla ricerca.</li>
+</ul>
+<p>La presente presentazione può essere usata in sede di <strong>revisione tecnica</strong> del Manuale per verificare che:</p>
+<ol>
+<li>I soggetti (Titolare, Responsabili, Incaricati) e i flussi verso Collaboratori Scientifici e FIFS siano correttamente descritti.</li>
+<li>I ruoli della piattaforma e le regole di accesso ai dati siano coerenti con il codice e con il principio di minimizzazione.</li>
+<li>Il flusso dati (raccolta → storage → anonimizzazione → AI → analisi → accesso per ruolo) sia chiaramente rappresentato e allineato alle sezioni del Manuale (architettura, sicurezza, DPIA, registro trattamenti).</li>
+<li>Portale Paziente (integrità documenti), Data Retention e procedura smarrimento credenziali (SOP-010) risultino allineati tra Manuale e presentazione.</li>
+</ol>
+<hr />
+<p><strong>Fine presentazione</strong></p>
+<p><em>Documento predisposto per la revisione tecnica del Manuale GDPR – aNETomy Clinic AI.</em></p>
+</body>
+</html>

@@ -1,0 +1,205 @@
+===== PAGE 1 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+ANALISI SOAP
+Paziente: —
+Codice: P-0C6B1D
+Data colloquio: 21/01/2026 11:30
+Informazioni generali sulla prestazione
+ Tipo documento: Relazione/Referto (SOAP)
+ Setting e durata: Studio | 45 min
+ Specialista: Dr. Daniele Della Posta (Studio Osteodan)
+Metadati prestazione (FSE / documento clinico)
+ Tipo documento: Relazione/Referto (SOAP)
+ Data prestazione: 2026-01-21 11:30:00
+ Setting: Studio
+ Durata (minuti): 45
+ Tecniche / interventi: Ginnastica per il ginocchio (tenerlo in attività)., Meditazione/mindfulness per la gestione
+dello stress e somatizzazione.
+ Strumenti: N/D
+ Obiettivi: N/D
+ Prossimi passi: Tra 3-4 mesi per manutenzione periodica. Se il fastidio persiste, rivalutare tra un mese.,
+Manipolazioni e mobilizzazioni per ripristinare gli equilibri, Normalizzazione del lato destro cranio-cervicale
+ Anagrafica estesa nel referto PDF: No
+S — SOGGETTIVO (Anamnesi e sintomatologia)
+Motivo del consulto e sintomatologia attuale
+- La paziente riferisce dolore e rigidità nella regione lombare destra, insorti il 28 dicembre dopo un massaggio
+forte. - Inizialmente era impossibile accavallare la gamba destra o indossare i calzini. - Questa condizione è
+durata circa un mese, con un dolore attuale valutato in data non specificata. - Il dolore peggiora con la prolungata
+seduta o stazione eretta e migliora con il riposo o camminando. - La paziente avverte fastidio con saltelli e squat
+profondi, tendendo a compensare sulla gamba destra. - Inoltre, il coniuge ha notato un serramento della
+mascella e rumore di digrignamento durante il sonno, fenomeno che si è intensificato dopo le gravidanze e che
+la paziente ha avuto anche in passato, con tentativi di bite non risolutivi. - Parestesia/addormentamento della
+mano (anche notturno / a riposo). - Riferisce inoltre ha ripreso attività sportiva. - Con insorgenza/peggioramento
+al ginocchio legato all'attività. Riferisce inoltre rigidità cervicale.
+Storia clinica (anamnesi remota)
+- Percorso di cure già intrapreso: fisioterapia
+Anamnesi patologica e comorbidità:
+- Intervento chirurgico al ginocchio sinistro (LCA/menisco) per caduta dagli sci circa 4-5 anni
+- Tiroidectomia totale per carcinoma tiroideo (circa 2010)
+
+===== PAGE 2 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+- Euthyrox (in periodo non specificato) per ipotiroidismo
+Fattori aggravanti
+- Tempo umido/coperto per il ginocchio sinistro
+- Prolungata seduta o stazione eretta per la lombare destra
+Fattori allevianti
+- Riposo o camminata per la lombare destra
+
+===== PAGE 3 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+O — OBIETTIVO (Esame obiettivo e segni)
+Segni clinici osservati
+Cervicale: Lato destro cranio-cervicale tendente all'alto, normalizzato durante la seduta.
+Lombare: Dolore alla palpazione in regione iliaca destra e colonna lombare al ginocchio sinistro.
+Ginocchio: Sensazione di Tirare e durante l'estensione del ginocchio sinistro.
+Spalla: Sensazione di fisso esterno nel movimento di apertura del petto spalla.
+Rilevazioni strutturate (palpazione / strumenti)
+Note d'esame (testo — palpazione / test / pattern motorio)
+ Cervicale: Lato destro cranio-cervicale tendente all'alto, normalizzato durante la seduta.
+ Lombare: Dolore alla palpazione in regione iliaca destra e colonna lombare al ginocchio sinistro.
+ Ginocchio: Sensazione di Tirare e durante l'estensione del ginocchio sinistro.
+ Spalla: Sensazione di fisso esterno nel movimento di apertura del petto spalla.
+Disfunzioni somatiche (nodo / TART)
+ Modulo Occipito-Cervico-Toracico (Modulo Occipito-Cervico-Toracico) · Reg. ICD: Modulo
+Occipito-Cervico-Toracico — Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+ L1 (Modulo Costo-Toraco-Lombare) · Reg. ICD: Modulo Costo-Toraco-Lombare — Severità Tc: 1/3 (TART
+T=0/A=0/R=0/Te=1 · somma SDSS 1/12) — Stato rilevazione: Automatica
+ L2 (Modulo Costo-Toraco-Lombare) · Reg. ICD: Modulo Costo-Toraco-Lombare — Severità Tc: 1/3 (TART
+T=0/A=0/R=0/Te=1 · somma SDSS 1/12) — Stato rilevazione: Automatica
+ L3 (Modulo Costo-Toraco-Lombare) · Reg. ICD: Modulo Costo-Toraco-Lombare — Severità Tc: 1/3 (TART
+T=0/A=0/R=0/Te=1 · somma SDSS 1/12) — Stato rilevazione: Automatica
+ L4 (Modulo Costo-Toraco-Lombare) · Reg. ICD: Modulo Costo-Toraco-Lombare — Severità Tc: 1/3 (TART
+T=0/A=0/R=0/Te=1 · somma SDSS 1/12) — Stato rilevazione: Automatica
+ L5 (Modulo Costo-Toraco-Lombare) · Reg. ICD: Modulo Costo-Toraco-Lombare — Severità Tc: 1/3 (TART
+T=0/A=0/R=0/Te=1 · somma SDSS 1/12) — Stato rilevazione: Automatica
+A — VALUTAZIONE (Inquadramento clinico)
+1. Filo rosso — sintesi interpretativa
+Dolore e rigidità nella regione lombare destra, insorti il 28 dicembre dopo un massaggio forte. Inizialmente era
+impossibile accavallare la gamba destra o indossare i calzini. Questa condizione è durata circa un mese, con un
+dolore attuale valutato in data non specificata. Il dolore peggiora con la prolungata seduta o stazione eretta e
+migliora con il riposo o camminando. La paziente avverte fastidio con saltelli e squat profondi, tendendo a
+compensare sulla gamba destra. Segnala inoltre episodi di mal di testa occasionali, non con frequenza mensile
+ma randomica, che a volte richiedono riposo. Inoltre, il coniuge ha notato un serramento della mascella e rumore
+di digrignamento durante il sonno, fenomeno che si è intensificato dopo le gravidanze e che la paziente ha avuto
+
+===== PAGE 4 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+anche in passato, con tentativi di bite non risolutivi. Parestesia/addormentamento della mano (anche notturno / a
+riposo). Percorso di cure già intrapreso: fisioterapia. Nella lettura evolutiva, rispetto alle sedute precedenti il
+quadro è ancora in valutazione. Il panorama interpretativo offre al terapista queste ipotesi di lavoro da pesare sul
+quadro della seduta: (1) contrattura muscolare lombare destra post-traumatica; (2) disfunzione del sistema
+nervoso trigeminale correlata a tensioni cranio-cervicali e somatizzazione; (3) stato costituzionale di
+somatizzazione/scarico emotivo. La più coerente in prima battuta appare contrattura muscolare lombare destra
+post-traumatica. Come filoni di baseline (contesto anamnestico, non motivo primario di questa seduta) restano:
+seguita da trattamento con iodio radioattivo.
+2. Snapshot rete anatomica
+Nodi con Tc≥1: 6. Pattern: Rigidità multi-distrettuale con focus su Modulo Costo-Toraco-Lombare, Modulo
+Occipito-Cervico-Toracico. Moduli critici: Modulo Costo-Toraco-Lombare, Modulo Occipito-Cervico-Toracico.
+3. Dinamica per sistemi funzionali
+Cefalico-cervicale / ATM
+— Reperto O: Cervicale: Lato destro cranio-cervicale tendente all'alto, normalizzato durante la seduta
+Assiale (dorsale-lombare-sacrale)
+— Lombare: Dolore alla palpazione in regione iliaca destra
+— Precedente episodio di lombalgia acuta ("colpo della strega") molti anni fa
+— Tiroidectomia totale in periodo non specificato per carcinoma tiroideo, seguita da trattamento con iodio
+radioattivo
+— Seguita da trattamento con iodio radioattivo
+Periferico inferiore
+— Ginocchio: Il ginocchio sinistro
+— Il ginocchio sinistro
+4. Indicatori di carico clinico
+Intensità sintomi (VAS) 3.5/10 | Complessità sistemica (SCC) 64/100 | PHS 5.0/10 | Priorità Risoluzione della
+lombalgia acuta, ripristino degli equilibri generali, gestione del bruxismo e delle tensioni cranio-cervicali |
+Urgenza routine
+Certezza globale: basso. Prima visita o filoni clinici ancora da confermare al follow-up.
+Ipotesi di lavoro
+1. Contrattura muscolare lombare destra post-traumatica
+2. Disfunzione del sistema nervoso trigeminale correlata a tensioni cranio-cervicali e somatizzazione
+3. Stato costituzionale di somatizzazione/scarico emotivo
+Appendice — mappatura problema_n (ricerca / Codici & VAS)
+ n.1: Lombare: Dolore alla palpazione in regione iliaca destra
+ n.2: Ginocchio: Il ginocchio sinistro
+
+===== PAGE 5 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+ n.3: Reperto O: Cervicale: Lato destro cranio-cervicale tendente all'alto, normalizzato durante la seduta
+ n.5: Precedente episodio di lombalgia acuta ("colpo della strega") molti anni fa
+ n.7: Tiroidectomia totale in periodo non specificato per carcinoma tiroideo, seguita da trattamento con iodio
+radioattivo
+Categorizzazione sintomi
+Persistenti
+— Al ginocchio, il ginocchio sinistro.
+— Precedente episodio di lombalgia acuta (Colpo dell'a strega.) molti anni.
+Phs Fonte Seduta: default
+Livello Certezza Globale: basso
+CLASSIFICAZIONE ICD-11 / ICF
+Conteggi: 6 totali · 5 seduta · 1 remoti. «Codici clinici» = solo seduta (attuali / clinicamente attivi); i pregressi a VAS 0 sono in «Anamnesi
+remota — codici». Non confrontare il solo blocco seduta col totale della pagina Codici. Nella sezione seduta i 5 codici sono raggruppati in 3
+blocchi per distretto (non è un elenco 1 riga = 1 codice).
+Codici clinici — seduta (5 di 6)
+Solo sintomi e rilievi della seduta attuale (5 voci). Non è l’elenco completo della pagina Codici. I 1 pregressi a VAS 0 sono sotto in Anamnesi
+remota — codici. Raggruppamento per distretto: 3 blocchi (più codici possono comparire sulla stessa riga).
+5. Stato post-chirurgico (VAS N/D/10) · Tipo: Pregresso
+1–2. Ginocchio: b710: B710 — Mobilità articolare ginocchio sinistra (Ginocchio: Sensazione di 'tirare' durante
+l'estensione del ginocchio sinistro) (Mobility of joint functions) (VAS N/D/10) · Tipo: Esame (O); Il ginocchio
+sinistro (VAS 3.5/10) · Tipo: Attuale
+2–3. Rachide lombare: B280 — Dolore alla palpazione rachide lombare destra (Sensation of pain) (VAS 3.5/10)
+· Tipo: Esame (O); Lombalgia (VAS 3.5/10) · Tipo: Attuale
+Anamnesi remota — codici (1 di 6)
+Baseline / storia (tipo pregresso, VAS 0): 1 voci. Allineata a «Storia clinica (anamnesi remota)» in S; contesto anamnestico, non focus
+primario della seduta.
+6. Tiroidectomia totale in periodo non specificato per carcinoma tiroideo, seguita da trattamento con iodio
+radioattivo · Tipo: Pregresso
+P — PIANO (Programma terapeutico)
+Interventi e indicazioni in seduta:
+ Manipolazioni e mobilizzazioni per ripristinare gli equilibri.
+
+===== PAGE 6 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+ Normalizzazione del lato destro cranio-cervicale (per collo).
+Autocura domiciliaria:
+ Ginnastica per il ginocchio (tenerlo in attività)
+ Meditazione/mindfulness per la gestione dello stress e somatizzazione
+Monitoraggio e follow-up:
+ Tra 3-4 mesi per manutenzione periodica. Se il fastidio persiste, rivalutare tra un mese.
+■ PRESCRIZIONE FISIOTERAPICA
+Terapie prescritte (questa seduta):
+■ Ginnastica per il ginocchio (tenerlo in attività).
+■ Meditazione/mindfulness per la gestione dello stress e somatizzazione.
+Contatti dello studio
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it

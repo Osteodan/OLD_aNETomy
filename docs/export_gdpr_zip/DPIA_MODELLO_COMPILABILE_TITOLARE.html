@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modello DPIA compilabile (Art. 35) - aNETomy</title>
+    <style>
+        @page { size: A4; margin: 2cm; }
+        body {
+            font-family: 'Segoe UI', 'Calibri', Arial, sans-serif;
+            line-height: 1.5;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            font-size: 10pt;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            page-break-after: avoid;
+            font-size: 20pt;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 22px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 5px;
+            page-break-after: avoid;
+            font-size: 14pt;
+        }
+        h3 {
+            color: #7f8c8d;
+            margin-top: 16px;
+            page-break-after: avoid;
+            font-size: 12pt;
+        }
+        h4 {
+            color: #95a5a6;
+            margin-top: 12px;
+            font-size: 11pt;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 12px 0;
+            page-break-inside: avoid;
+            font-size: 9pt;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) { background-color: #f8f9fa; }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 9pt;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 12px;
+            border-radius: 5px;
+            overflow-x: auto;
+            page-break-inside: avoid;
+            font-size: 8pt;
+            border: 1px solid #ddd;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            margin: 12px 0;
+            padding-left: 16px;
+            color: #555;
+        }
+        ul, ol { margin: 10px 0; padding-left: 28px; }
+        li { margin: 4px 0; }
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 20px 0;
+        }
+        strong { color: #2c3e50; font-weight: bold; }
+        a { color: #3498db; text-decoration: none; }
+        .page-break { page-break-before: always; }
+        @media print {
+            body { max-width: 100%; padding: 0; }
+            h1, h2, h3 { page-break-after: avoid; }
+            table, pre { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<h1>Modello di Data Protection Impact Assessment (DPIA) – Art. 35 GDPR</h1>
+<p><strong>Uso:</strong> compilare tutti i campi tra parentesi quadre <code>[COMPILARE: …]</code> con i dati reali dell’ente e del trattamento. Eliminare le parentesi dopo la compilazione o esportare in PDF/Word per versione firmata.</p>
+<p><strong>Avvertenza:</strong> questo file è un <strong>supporto operativo</strong> e va <strong>revisionato da legale e/o DPO</strong> prima dell’adozione formale. Non sostituisce il registro dei trattamenti (Art. 30) né il parere del Comitato Etico ove applicabile.</p>
+<p><strong>Coerenza interna:</strong> allineare il contenuto a <code>MANUALE_GESTIONE_PRIVACY_ANETOMY.md</code> (in particolare §13 DPIA, §14 BYOK/cloud, §5.3.1 biometrici) e al registro Art. 30.</p>
+<hr />
+<h2>Scheda di controllo versione</h2>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Valore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Versione documento</td>
+<td><code>[COMPILARE: es. 1.0]</code></td>
+</tr>
+<tr>
+<td>Data</td>
+<td><code>[COMPILARE: GG/MM/AAAA]</code></td>
+</tr>
+<tr>
+<td>Prossima revisione</td>
+<td><code>[COMPILARE: data]</code></td>
+</tr>
+<tr>
+<td>Riferimento voce registro Art. 30</td>
+<td><code>[COMPILARE: codice/nome voce]</code></td>
+</tr>
+<tr>
+<td>Titolo progetto / sistema</td>
+<td><code>[COMPILARE: es. aNETomy – nome studio]</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. Identificazione del titolare del trattamento (per questa DPIA)</h2>
+<blockquote>
+<p>Indicare <strong>chi</strong> è titolare <strong>per il trattamento oggetto di questa valutazione</strong> (può essere l’APS, un’altra persona giuridica, o più titolari se contitolarità – da descrivere con precisione).</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ragione sociale / denominazione</td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+<tr>
+<td>Forma giuridica</td>
+<td><code>[COMPILARE: es. APS]</code></td>
+</tr>
+<tr>
+<td>Codice fiscale / P. IVA</td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+<tr>
+<td>Sede legale</td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+<tr>
+<td>PEC / email privacy</td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+<tr>
+<td>Sito web (se pertinente)</td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+<tr>
+<td>Referente privacy (interno)</td>
+<td><code>[COMPILARE: nome, ruolo]</code></td>
+</tr>
+<tr>
+<td>DPO (se nominato) – contatti</td>
+<td><code>[COMPILARE: nome, email, telefono o N/A]</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Descrizione del rapporto con altri soggetti</strong> (se applicabile: professionisti, strutture sanitarie, APS fornitrice software, hosting):</p>
+<p><code>[COMPILARE: testo libero – es. chi è titolare sui dati clinici, chi fornisce solo software, chi è responsabile esterno, eventuale contitolarità e ripartizione]</code> </p>
+<hr />
+<h2>2. Sintesi del trattamento (descrizione generale)</h2>
+<p><strong>2.1 Finalità del trattamento</strong> (elenco puntato, senza genericità vuote):</p>
+<p><code>[COMPILARE: es. gestione partecipanti allo studio; raccolta dati clinici e strumentali; supporto documentazione; uso di strumenti di supporto con AI; fatturazione; …]</code> </p>
+<p><strong>2.2 Base giuridica</strong> (per ciascuna finalità, indicare articolo GDPR e se dati particolari Art. 9):</p>
+<table>
+<thead>
+<tr>
+<th>Finalità</th>
+<th>Base giuridica (Art. 6)</th>
+<th>Dati particolari (Art. 9)</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+<tr>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>2.3 Contesto</strong> (perché nasce il trattamento, pubblico dei destinatari del servizio):</p>
+<p><code>[COMPILARE]</code> </p>
+<p><strong>2.4 Natura del trattamento</strong> (operazioni: raccolta, registrazione, organizzazione, conservazione, consultazione, comunicazione, cancellazione, profilazione, decisioni automatizzate, ecc.):</p>
+<p><code>[COMPILARE]</code> </p>
+<hr />
+<h2>3. Ambito (scope)</h2>
+<p><strong>3.1 Categorie di interessati</strong></p>
+<p><code>[COMPILARE: es. partecipanti alla ricerca / pazienti; operatori sanitari; personale amministrativo; …]</code> </p>
+<p><strong>3.2 Categorie di dati personali</strong></p>
+<p><code>[COMPILARE: es. anagrafica, contatti, codice identificativo studio, cartella clinica, referti, immagini, log di sistema, …]</code> </p>
+<p><strong>3.3 Dati particolari (Art. 9) – dettaglio</strong></p>
+<p><code>[COMPILARE: es. dati relativi alla salute; …]</code> </p>
+<p><strong>3.4 Dati biometrici / segnali fisiologici (Art. 4(14) GDPR ove rilevanti)</strong></p>
+<p>Compilare in coerenza con il manuale progettuale (dichiarazione esplicita obbligatoria in DPIA):</p>
+<ul>
+<li><strong>Trattamento di dati genetici</strong> (Art. 4(13) GDPR): <code>[COMPILARE: SÌ / NO. Se NO, descrivere perché (es. nessuna sequenziazione, nessun marcatori genomici)]</code>  </li>
+<li><strong>Trattamento di dati biometrici o segnali strumentali</strong> (postura, miotonometria, gait, HRV, ecc.): <code>[COMPILARE: SÌ / NO. Se SÌ, elenco preciso di tipologie e modalità di acquisizione]</code>  </li>
+<li><strong>Misure di minimizzazione</strong> per tali dati: <code>[COMPILARE]</code> </li>
+</ul>
+<p><strong>3.5 Volumi indicativi</strong> (ordine di grandezza: numero interessati, crescita prevista, volume storage):</p>
+<p><code>[COMPILARE]</code> </p>
+<p><strong>3.6 Ubicazione geografica dei dati</strong> (server, cloud, sedi di accesso):</p>
+<p><code>[COMPILARE]</code> </p>
+<hr />
+<h2>4. Ciclo di vita e flussi (diagramma narrativo)</h2>
+<p>Descrivere il flusso <strong>dall’ingresso alla cancellazione</strong>: origine dati → dove si salvano → chi accede → a chi vengono comunicati (interno/esterno) → tempi di conservazione → cancellazione/archiviazione.</p>
+<p><code>[COMPILARE: testo e/o riferimento a diagramma allegato]</code> </p>
+<p><strong>Allegati utili (opzionali):</strong> <code>[COMPILARE: elenco allegati: schema di rete, elenco sistemi, …]</code> </p>
+<hr />
+<h2>5. Uso di intelligenza artificiale e fornitori esterni</h2>
+<p><strong>5.1 Per finalità oggetto di questa DPIA si utilizza AI esterna?</strong> <code>[COMPILARE: SÌ / NO]</code>  </p>
+<p>Se <strong>SÌ</strong>, compilare:</p>
+<table>
+<thead>
+<tr>
+<th>Voce</th>
+<th>Dettaglio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fornitore / servizio</td>
+<td><code>[COMPILARE: es. Google Gemini / Vertex AI]</code></td>
+</tr>
+<tr>
+<td>Ruolo GDPR del fornitore</td>
+<td><code>[COMPILARE: es. responsabile del trattamento ai sensi dell’Art. 28 – indicare se conforme al vostro schema BYOK/contratti]</code></td>
+</tr>
+<tr>
+<td>Tipo di dati inviati al fornitore</td>
+<td><code>[COMPILARE: es. testo de-identificato post-anonimizzazione; immagini referti; …]</code></td>
+</tr>
+<tr>
+<td>Misura tecnica pre-invio</td>
+<td><code>[COMPILARE: es. anonimizzazione locale; consenso Fase 2; chiave API del titolare; …]</code></td>
+</tr>
+<tr>
+<td>Regione / residenza dati configurata sul cloud</td>
+<td><code>[COMPILARE: es. EU – indicare regione se nota]</code></td>
+</tr>
+<tr>
+<td>Opzioni privacy console (es. opt-out training, enterprise)</td>
+<td><code>[COMPILARE: cosa è attivo su quale account]</code></td>
+</tr>
+<tr>
+<td>Durata conservazione lato fornitore (se nota da policy/contratto)</td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>5.2 Trasferimenti verso Paesi terzi</strong> (se applicabili):</p>
+<p><code>[COMPILARE: SÌ / NO. Se SÌ: Paese, meccanismo (SCC, decisione di adeguatezza, deroghe Art. 49 se usate), riferimento contrattuale]</code> </p>
+<p><strong>5.3 Altri responsabili del trattamento o sub-responsabili</strong> (hosting, PEC, manutenzione, backup, supporto IT):</p>
+<table>
+<thead>
+<tr>
+<th>Fornitore</th>
+<th>Servizio</th>
+<th>Ruolo (Art. 28 / altro)</th>
+<th>Paese sede / trattamento</th>
+<th>Contratto / DPA (sì/no, data)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+<tr>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Necessità e proporzionalità</h2>
+<p><strong>6.1 Perché il trattamento è necessario</strong> rispetto alle finalità del §2:</p>
+<p><code>[COMPILARE]</code> </p>
+<p><strong>6.2 Perché le soluzioni scelte sono proporzionate</strong> (incluso uso di AI, se presente):</p>
+<p><code>[COMPILARE]</code> </p>
+<p><strong>6.3 Alternative considerate</strong> (es. nessuna AI, AI solo on-prem, riduzione campi, pseudonimizzazione):</p>
+<table>
+<thead>
+<tr>
+<th>Alternativa</th>
+<th>Motivo per cui non è stata scelta / è complementare</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+<tr>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. Valutazione dei rischi per diritti e libertà degli interessati</h2>
+<p>Per <strong>ogni scenario di rischio</strong> significativo, compilare una riga (aggiungere righe se necessario).</p>
+<p><strong>Scala suggerita (adattabile):</strong> probabilità P = bassa / media / alta; gravità G = bassa / media / alta; livello complessivo = <code>[COMPILARE: es. matrice P×G interna]</code>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scenario di rischio</th>
+<th>P</th>
+<th>G</th>
+<th>Diritti/le libertà lese (es. privacy, dignità, discriminazione, cura)</th>
+<th>Misure già in atto</th>
+<th>Misure aggiuntive pianificate</th>
+<th>Responsabile</th>
+<th>Tempistica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Accesso non autorizzato ai dati sanitari</td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Perdita integrità o disponibilità (incidente, ransomware)</td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Comunicazione indebita a fornitore cloud / Paese terzo</td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Errore o bias dell’AI con impatto su assistenza o documentazione</td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Identificazione indiretta dopo pseudonimizzazione/anonimizzazione</td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+<tr>
+<td>R6</td>
+<td><code>[COMPILARE: altro]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>8. Misure tecniche e organizzative (TOM) – inventario</h2>
+<p><strong>8.1 Sicurezza del sistema informativo</strong> (accessi, MFA, aggiornamenti, antivirus, segregazione ambienti):</p>
+<p><code>[COMPILARE]</code> </p>
+<p><strong>8.2 Crittografia</strong> (in transito TLS; a riposo su DB/storage – algoritmi o standard se noti):</p>
+<p><code>[COMPILARE]</code> </p>
+<p><strong>8.3 Backup e ripristino</strong> (frequenza, test di restore, ubicazione):</p>
+<p><code>[COMPILARE]</code> </p>
+<p><strong>8.4 Registrazione accessi / audit</strong> (chi, cosa, conservazione log):</p>
+<p><code>[COMPILARE]</code> </p>
+<p><strong>8.5 Gestione incidenti e violazioni</strong> (Art. 33–34 – canali, tempi, responsabile):</p>
+<p><code>[COMPILARE]</code> </p>
+<p><strong>8.6 Diritti degli interessati</strong> (Art. 15–22 – modalità di richiesta, tempi):</p>
+<p><code>[COMPILARE]</code> </p>
+<p><strong>8.7 Formazione del personale</strong> (argomenti, frequenza, ultima edizione):</p>
+<p><code>[COMPILARE]</code> </p>
+<p><strong>8.8 Conservazione e cancellazione</strong> (per categoria di dato – coerente con policy interna):</p>
+<table>
+<thead>
+<tr>
+<th>Categoria dati</th>
+<th>Base / criterio durata</th>
+<th>Durata / trigger di cancellazione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+<tr>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>9. Residuo rischio e accettabilità</h2>
+<p><strong>9.1 Sintesi del rischio residuo</strong> dopo le misure del §7–8:</p>
+<p><code>[COMPILARE]</code> </p>
+<p><strong>9.2 È accettabile procedere con il trattamento alle condizioni documentate?</strong> <code>[COMPILARE: SÌ / NO / SÌ CON CONDIZIONI – specificare]</code> </p>
+<p><strong>9.3 Condizioni o presupposti</strong> (es. completamento misura X entro data Y):</p>
+<p><code>[COMPILARE]</code> </p>
+<hr />
+<h2>10. Consultazione preventiva (Art. 36 GDPR) e altri pareri</h2>
+<p><strong>10.1 È necessaria consultazione preventiva dell’autorità di controllo?</strong><br />
+<code>[COMPILARE: SÌ / NO – motivazione; se incerto, indicare parere legale richiesto a]</code> </p>
+<p><strong>10.2 Comitato Etico / protocollo di ricerca</strong> (se applicabile – riferimento protocollo, approvazione, condizioni):</p>
+<p><code>[COMPILARE: protocollo n. …, data approvazione CE, … oppure N/A]</code> </p>
+<hr />
+<h2>11. Piano di monitoraggio e revisione</h2>
+<table>
+<thead>
+<tr>
+<th>Attività</th>
+<th>Frequenza</th>
+<th>Responsabile</th>
+<th>Evidenza (documento/registro)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revisione DPIA</td>
+<td><code>[COMPILARE: es. annuale / a cambio fornitore AI]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+<tr>
+<td>Test disaster recovery</td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+<tr>
+<td>Verifica fornitori (DPA, SCC)</td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+<tr>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>12. Approvazione e firme</h2>
+<p>Dichiarazione: il sottoscritto, in qualità di <code>[COMPILARE: ruolo – es. Presidente del C.d.A. / legale rappresentante]</code>, per conto di <code>[COMPILARE: ragione sociale]</code>,<br />
+<strong>approva</strong> la presente DPIA versione <code>[COMPILARE]</code> del <code>[COMPILARE: data]</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Ruolo</th>
+<th>Nome e cognome</th>
+<th>Firma</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><strong><em>_</em></strong><strong><em>_</em></strong>___</td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+<tr>
+<td><code>[COMPILARE]</code></td>
+<td><code>[COMPILARE]</code></td>
+<td><strong><em>_</em></strong><strong><em>_</em></strong>___</td>
+<td><code>[COMPILARE]</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Allegato A – Elenco documenti di supporto (da allegare o indicare dove si trovano)</h2>
+<ul>
+<li><code>[COMPILARE: Registro Art. 30]</code>  </li>
+<li><code>[COMPILARE: Informativa privacy / consensi]</code>  </li>
+<li><code>[COMPILARE: Contratti Art. 28 / DPA fornitori]</code>  </li>
+<li><code>[COMPILARE: Policy sicurezza]</code>  </li>
+<li><code>[COMPILARE: Manuale privacy progetto]</code>  </li>
+<li><code>[COMPILARE: altro]</code>  </li>
+</ul>
+<hr />
+<h2>Allegato B – Sintesi per interessati (opzionale)</h2>
+<p>Testo breve (non sostitutivo dell’informativa) da usare internamente o in appendice al protocollo:</p>
+<p><code>[COMPILARE: max 10–15 righe in linguaggio semplice]</code> </p>
+<hr />
+<p><em>Fine modello.</em></p>
+</body>
+</html>

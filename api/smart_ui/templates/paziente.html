@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% set nav = "paziente" %}
+{% block title %}{{ paziente.id }} — Smart{% endblock %}
+{% block content %}
+<div class="paziente-folder">
+<p class="sub"><a href="/smart/pazienti">← Pazienti</a></p>
+<h1 class="paziente-code">{{ paziente.id }}</h1>
+<p class="sub paziente-meta">
+  {{ paziente.sesso or '—' }}
+  · età {{ paziente.eta or '—' }}
+  · {{ paziente.peso or '—' }} kg
+  · {{ paziente.altezza or '—' }} cm
+  · visita {{ paziente.data_visita or '—' }}
+</p>
+
+{% set pcode = paziente.id %}
+{% set list_href = "/smart/sedute?paziente_id=" ~ (pcode|urlencode) %}
+{% set events = (timeline.events if timeline else []) or [] %}
+{% set next = (timeline.next_step if timeline else {}) or {} %}
+{% set selected_id = none %}
+{% set appt_all = appuntamenti or [] %}
+{% set appt_max = 3 %}
+{% set appt_visible = appt_all[:appt_max] %}
+{% set appt_extra = appt_all|length - appt_visible|length %}
+{% set agenda_paziente_href = "/smart/agenda/paziente/" ~ (pcode|urlencode) %}
+{% set scheda_return = "/smart/pazienti/" ~ pcode %}
+{% set scheda_return_qs = "return_to=" ~ (scheda_return|urlencode) %}
+<details class="card appt-card"{% if not appt_all %} open{% endif %}>
+  <summary class="appt-card-sum">
+    <span class="appt-card-title">Appuntamenti</span>
+    {% if appt_all %}
+    <span class="meta appt-card-preview">
+      Prossimi:
+      {% for a in appt_all[:appt_max] %}
+        {%- set d = a.data or '' -%}
+        {%- if d|length >= 10 -%}{{ d[8:10] }}.{{ d[5:7] }}{%- else -%}{{ d or '—' }}{%- endif -%}
+        {%- if not loop.last %} · {% endif -%}
+      {% endfor %}
+      {%- if appt_extra > 0 %} · +{{ appt_extra }}{% endif %}
+    </span>
+    {% else %}
+    <span class="meta appt-card-preview">Nessuno in agenda</span>
+    {% endif %}
+  </summary>
+  {% if appt_all %}
+  <ul class="list appt-list">
+    {% for a in appt_visible %}
+    {% set d = a.data or '' %}
+    <li>
+      <a class="row appt-row" href="/smart/agenda/{{ a.id }}?{{ scheda_return_qs }}">
+        <span class="appt-line">
+          <span class="code">{% if d|length >= 10 %}{{ d[8:10] }}.{{ d[5:7] }}{% else %}{{ d or '—' }}{% endif %} · {{ a.ora or '—' }}</span>
+          <span class="meta"> · {{ a.durata_minuti or 60 }} min · {{ a.stato.replace('_', ' ') if a.stato else '' }}</span>
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% if appt_extra > 0 %}
+  <p class="appt-more"><a href="{{ agenda_paziente_href }}?{{ scheda_return_qs }}">+{{ appt_extra }} in Agenda</a></p>
+  {% endif %}
+  {% else %}
+  <p class="folder-body appt-empty">Nessun appuntamento futuro.</p>
+  {% endif %}
+  <a class="btn-role btn-role-ghost appt-book" href="/smart/agenda/nuovo?paziente_id={{ pcode|urlencode }}&{{ scheda_return_qs }}">Fissa appuntamento</a>
+</details>
+
+<div class="card smart-ops">
+  <h2>Sedute</h2>
+  {% if events %}
+    {% include "sedute_path_strip.html" %}
+  {% else %}
+    <p class="folder-body" style="margin-bottom:0.65rem">Nessuna seduta ancora.</p>
+    {% set empty_href = next.nuovo_cta_href or next.cta_href or (timeline.nuovo_colloquio_href if timeline else none) %}
+    {% if empty_href %}
+    <a class="btn btn-primary" href="{{ empty_href }}">{{ next.nuovo_cta_label or next.cta_label or 'Nuovo colloquio' }}</a>
+    {% endif %}
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Apri in altre app</h2>
+  <div class="actions" style="padding-bottom:0">
+    <a class="btn btn-secondary" href="/smart/apri/clinica?paziente_id={{ paziente.id|urlencode }}" target="_blank" rel="noopener">Apri Clinica</a>
+    <a class="btn btn-ghost" href="/smart/apri/anagrafica?paziente_id={{ paziente.id|urlencode }}" target="_blank" rel="noopener">Apri Anagrafica</a>
+  </div>
+</div>
+</div>
+{% endblock %}

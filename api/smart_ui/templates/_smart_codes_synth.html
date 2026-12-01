@@ -1,0 +1,878 @@
+{# Card unificata: nav sedute + azioni Codici (MVP Smart).
+   Richiede: qm, seduta, rf_href. Opz.: seduta_nav / timeline.seduta_nav. #}
+{% include '_smart_codes_styles.html' %}
+{% set _cid = (seduta.colloquio_id if seduta and seduta.colloquio_id is defined else 'x') %}
+{% set _modal_exc = 'modal-qe-excursus-' ~ _cid %}
+{% set _modal_phs = 'modal-qe-metrics-' ~ _cid %}
+{% set _modal_grid = 'modal-qe-codes-grid-' ~ _cid %}
+{% set _grid_rows = qm.grid_rows if qm.grid_rows is defined else [] %}
+{% set _grid_n = qm.grid_count if qm.grid_count is defined and qm.grid_count is not none else (_grid_rows|length) %}
+{% set _rf_n = qm.rf_count if qm.rf_count is defined and qm.rf_count else 0 %}
+{% set _has_codes = (_grid_rows or qm.codes) %}
+{% set _show_vas = (qm.trajectory_has and qm.trajectory) or qm.codes %}
+<div class="smart-codes-synth smart-codes-unified no-print" id="smart-codes" aria-label="Navigazione sedute e Codici"
+  data-codes-count="{{ _grid_n }}" data-rf-count="{{ _rf_n }}">
+  {% include '_seduta_step_nav.html' %}
+
+  {% if qm.trajectory_has and qm.trajectory %}
+  <div class="smart-codes-section smart-codes-traj smart-codes-summary" aria-label="Excursus codici percorso">
+    <span class="smart-codes-section-head">
+      Excursus percorso
+      <span class="smart-codes-traj-meta">P1 {{ qm.trajectory_n_p1 or 0 }} · P2 {{ qm.trajectory_n_p2 or 0 }}{% if qm.trajectory_n_ricorrenti %} · {{ qm.trajectory_n_ricorrenti }} ricorrenti{% endif %}</span>
+    </span>
+    {# AC-136: all attuale chips on one scrollable row — no +N truncate #}
+    <div class="smart-codes-chips" role="list" aria-label="Codici attuali (anteprima)">
+      {% set _chip = namespace(att=0) %}
+      {% for t in qm.trajectory %}
+        {% set _on = t.on_this_seduta if t.on_this_seduta is defined else t.in_current %}
+        {% if _on %}
+          {% set _chip.att = _chip.att + 1 %}
+          {% set _vas = t.vas_attuale_label if t.vas_attuale_label is defined else (t.vas_label if t.vas_label is defined else '—') %}
+          <span class="smart-code-chip" role="listitem" title="{{ t.label }} · VAS {{ _vas }}">
+            <span class="smart-code-chip-code">{{ t.codice or '—' }}</span>
+            {% if t.label %}<span class="smart-code-chip-lab">{{ t.label }}</span>{% endif %}
+            <span class="smart-code-chip-vas">{{ _vas }}</span>
+          </span>
+        {% endif %}
+      {% endfor %}
+      {% if _chip.att == 0 and (qm.trajectory_n_ricorrenti or 0) %}
+      <span class="smart-code-chip smart-code-chip-more" role="listitem">{{ qm.trajectory_n_ricorrenti }} ricorrenti</span>
+      {% elif _chip.att == 0 %}
+      <span class="smart-code-chip smart-code-chip-more" role="listitem">{{ qm.trajectory|length }} sul percorso</span>
+      {% endif %}
+    </div>
+  </div>
+  {% elif not _has_codes %}
+  <p class="smart-codes-empty">Nessun codice attuale in questa seduta.</p>
+  {% endif %}
+
+  <div class="smart-codes-summary-actions" role="group" aria-label="Azioni Codici">
+    <button type="button" class="btn-role btn-role-primary btn-role-sm" data-open-modal="{{ _modal_grid }}"
+      data-codes-count-label title="Griglia editabile Codici">
+      Modifica Codici{% if _grid_n %} ({{ _grid_n }}){% endif %}
+    </button>
+    {% if _show_vas %}
+    <button type="button" class="btn-role btn-role-secondary btn-role-sm" data-open-modal="{{ _modal_exc }}"
+      title="{% if qm.trajectory_editable %}Modifica VAS{% else %}Apri griglia Excursus VAS{% endif %}">
+      {% if qm.trajectory_has and qm.trajectory and not qm.trajectory_editable %}Excursus{% else %}Solo VAS{% endif %}
+    </button>
+    {% endif %}
+    <button type="button" class="btn-role btn-role-secondary btn-role-sm" data-open-modal="{{ _modal_phs }}" title="Modifica PHS">
+      PHS {{ qm.phs_label or '—' }}
+    </button>
+    <a class="btn-role btn-role-secondary btn-role-sm" href="{{ rf_href }}" data-rf-count-label>
+      Red flags{% if _rf_n %} ({{ _rf_n }}){% endif %}
+    </a>
+    <a class="btn-role btn-role-ghost smart-codes-clinica-link" href="/smart/apri/clinica?paziente_id={{ seduta.paziente_id|urlencode }}"
+      target="_blank" rel="noopener">Apri in Clinica</a>
+  </div>
+</div>
+
+{% if seduta and seduta.colloquio_id %}
+{# —— Modal PHS —— #}
+<dialog class="smart-qe-modal" id="{{ _modal_phs }}" aria-labelledby="qe-metrics-title-{{ _cid }}">
+  <form method="post" action="/smart/sedute/{{ seduta.colloquio_id }}/quick" class="smart-qe-panel">
+    <input type="hidden" name="quick_edit" value="metrics"/>
+    <h3 id="qe-metrics-title-{{ _cid }}">PHS</h3>
+    <label for="qe_phs_{{ _cid }}">PHS (0–10)</label>
+    <input id="qe_phs_{{ _cid }}" name="qe_phs" type="number" min="0" max="10" step="0.1" value="{{ qm.phs if qm.phs is not none else '' }}" placeholder="es. 5">
+    <div class="smart-qe-actions">
+      <button type="submit" class="btn btn-primary" style="width:auto">Salva</button>
+      <button type="button" class="btn btn-ghost" data-close-modal style="width:auto">Annulla</button>
+    </div>
+  </form>
+</dialog>
+
+{# —— Modal griglia Excursus VAS (compat) —— #}
+<dialog class="smart-qe-modal" id="{{ _modal_exc }}" aria-labelledby="qe-excursus-title-{{ _cid }}">
+  {% if qm.trajectory_editable and qm.trajectory_has and qm.trajectory %}
+  <form method="post" action="/smart/sedute/{{ seduta.colloquio_id }}/quick" class="smart-qe-panel smart-qe-panel-excursus">
+    <input type="hidden" name="quick_edit" value="codici"/>
+    <h3 id="qe-excursus-title-{{ _cid }}">Modifica VAS · Excursus</h3>
+    <div class="smart-codes-grid smart-codes-traj-grid" role="table" aria-label="Traiettoria P1 P2">
+      <span class="smart-codes-grid-head" role="row">
+        <span>Codice</span><span>Strato</span><span title="VAS seduta precedente">VAS prec.</span><span title="VAS seduta attuale">VAS att.</span>
+      </span>
+      {% for t in qm.trajectory %}
+      {% set _on = t.on_this_seduta if t.on_this_seduta is defined else t.in_current %}
+      <span class="smart-code-row smart-code-row-traj{% if _on %} smart-code-row-current{% else %} smart-code-row-hist{% endif %}" role="row"
+        title="{{ t.strato }} · {{ t.label }}{% if t.last_seen and t.last_seen != '—' %} · ultimo {{ t.last_seen }}{% endif %}{% if t.vas_trend_label %} · VAS {{ t.vas_trend_label }}{% endif %}">
+        <span class="smart-code-id">
+          <span class="smart-code-lab-inline">
+            {{ t.codice or '—' }}
+            {% if _on %}<span class="smart-code-badge smart-code-badge-attuale">Attuale</span>{% endif %}
+            {% if t.is_new %}<span class="smart-code-badge smart-code-badge-nuovo">Nuovo</span>{% endif %}
+          </span>
+          <span class="smart-code-lab smart-code-lab-sub">{{ t.label }}</span>
+        </span>
+        <span class="smart-code-strato smart-code-strato-{{ (t.strato or 'p1')|lower }}">{{ t.strato or 'P1' }}</span>
+        <span class="smart-code-vas smart-code-vas-prev" title="VAS seduta precedente">{{ t.vas_prev_label if t.vas_prev_label is defined else '—' }}</span>
+        <span class="smart-code-vas smart-code-vas-att">
+          {% if t.editable and t.edit_idx is not none %}
+          <input class="smart-code-vas-input" type="number" min="0" max="10" step="0.1"
+            name="qe_cod_vas_{{ t.edit_idx }}"
+            value="{{ t.vas_attuale if t.vas_attuale is not none else '' }}"
+            aria-label="VAS attuale {{ t.codice or t.label }}"
+            title="VAS seduta attuale (0–10)">
+          {% elif t.editable and t.stem %}
+          <input class="smart-code-vas-input" type="number" min="0" max="10" step="0.1"
+            name="qe_traj_vas_{{ t.stem }}"
+            value="{{ t.vas_attuale if t.vas_attuale is not none else '' }}"
+            aria-label="VAS attuale {{ t.codice or t.label }}"
+            title="VAS seduta attuale (0–10)">
+          {% else %}
+          {{ t.vas_attuale_label if t.vas_attuale_label is defined else (t.vas_label if t.vas_label is defined else '—') }}
+          {% endif %}
+        </span>
+      </span>
+      {% endfor %}
+    </div>
+    <div class="smart-qe-actions">
+      <button type="submit" class="btn btn-primary" style="width:auto">Salva VAS</button>
+      <button type="button" class="btn btn-ghost" data-close-modal style="width:auto">Chiudi</button>
+      <a class="smart-codes-clinica-link" href="/smart/apri/clinica?paziente_id={{ seduta.paziente_id|urlencode }}" target="_blank" rel="noopener">Apri in Clinica</a>
+    </div>
+  </form>
+  {% elif qm.codes and not (qm.trajectory_has and qm.trajectory) %}
+  <form method="post" action="/smart/sedute/{{ seduta.colloquio_id }}/quick" class="smart-qe-panel">
+    <input type="hidden" name="quick_edit" value="codici"/>
+    <h3 id="qe-excursus-title-{{ _cid }}">Modifica VAS per codice</h3>
+    {% for c in qm.codes %}
+    <label for="qe_cod_vas_{{ _cid }}_{{ c.idx }}">{{ c.codice or '—' }} · {{ c.label }}</label>
+    <input id="qe_cod_vas_{{ _cid }}_{{ c.idx }}" name="qe_cod_vas_{{ c.idx }}" type="number" min="0" max="10" step="0.1"
+      value="{{ c.vas if c.vas is not none else '' }}" placeholder="VAS">
+    {% endfor %}
+    <div class="smart-qe-actions">
+      <button type="submit" class="btn btn-primary" style="width:auto">Salva</button>
+      <button type="button" class="btn btn-ghost" data-close-modal style="width:auto">Chiudi</button>
+      <a class="smart-codes-clinica-link" href="/smart/apri/clinica?paziente_id={{ seduta.paziente_id|urlencode }}" target="_blank" rel="noopener">Apri in Clinica</a>
+    </div>
+  </form>
+  {% else %}
+  <div class="smart-qe-panel smart-qe-panel-excursus">
+    <h3 id="qe-excursus-title-{{ _cid }}">Excursus percorso</h3>
+    {% if qm.trajectory_has and qm.trajectory %}
+    <div class="smart-codes-grid smart-codes-traj-grid" role="table" aria-label="Traiettoria P1 P2">
+      <span class="smart-codes-grid-head" role="row">
+        <span>Codice</span><span>Strato</span><span title="VAS seduta precedente">VAS prec.</span><span title="VAS seduta attuale">VAS att.</span>
+      </span>
+      {% for t in qm.trajectory %}
+      {% set _on = t.on_this_seduta if t.on_this_seduta is defined else t.in_current %}
+      <span class="smart-code-row smart-code-row-traj{% if _on %} smart-code-row-current{% else %} smart-code-row-hist{% endif %}" role="row">
+        <span class="smart-code-id">
+          <span class="smart-code-lab-inline">
+            {{ t.codice or '—' }}
+            {% if _on %}<span class="smart-code-badge smart-code-badge-attuale">Attuale</span>{% endif %}
+            {% if t.is_new %}<span class="smart-code-badge smart-code-badge-nuovo">Nuovo</span>{% endif %}
+          </span>
+          <span class="smart-code-lab smart-code-lab-sub">{{ t.label }}</span>
+        </span>
+        <span class="smart-code-strato smart-code-strato-{{ (t.strato or 'p1')|lower }}">{{ t.strato or 'P1' }}</span>
+        <span class="smart-code-vas">{{ t.vas_prev_label if t.vas_prev_label is defined else '—' }}</span>
+        <span class="smart-code-vas">{{ t.vas_attuale_label if t.vas_attuale_label is defined else (t.vas_label if t.vas_label is defined else '—') }}</span>
+      </span>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="sub">Nessun codice in Excursus.</p>
+    {% endif %}
+    <div class="smart-qe-actions">
+      <button type="button" class="btn btn-ghost" data-close-modal style="width:auto">Chiudi</button>
+      <a class="smart-codes-clinica-link" href="/smart/apri/clinica?paziente_id={{ seduta.paziente_id|urlencode }}" target="_blank" rel="noopener">Apri in Clinica</a>
+    </div>
+  </div>
+  {% endif %}
+</dialog>
+
+{# —— Modal griglia editabile Codici (MVP) —— #}
+<dialog class="smart-qe-modal" id="{{ _modal_grid }}" aria-labelledby="qe-codes-grid-title-{{ _cid }}">
+  <div class="smart-qe-panel smart-qe-panel-codes-grid" data-codes-grid
+       data-colloquio-id="{{ seduta.colloquio_id }}"
+       data-save-url="/smart/sedute/{{ seduta.colloquio_id }}/codici/griglia"
+       data-who-search-url="/smart/sedute/{{ seduta.colloquio_id }}/codici/who-search">
+    <h3 id="qe-codes-grid-title-{{ _cid }}">Codici · griglia</h3>
+    <p class="hint" style="margin-top:0">
+      Clic su <strong>Codice</strong> → cerca WHO ICD/ICF · digita a mano · <kbd>Tab</kbd> · <strong>Salva tutto</strong>.
+    </p>
+    <div class="smart-codes-edit-scroll">
+      <div class="smart-codes-grid smart-codes-edit-grid" role="table" aria-label="Griglia codici editabile" data-codes-grid-body>
+        <span class="smart-codes-grid-head" role="row">
+          <span>Stato</span>
+          <span>Codice</span>
+          <span>Descrizione / Termine WHO</span>
+          <span>Ambito</span>
+          <span>Tipo</span>
+          <span>Lato</span>
+          <span>VAS</span>
+          <span></span>
+        </span>
+        {% for r in _grid_rows %}
+        <span class="smart-code-row smart-code-row-edit" role="row" data-grid-row
+          data-stato="{{ r.stato or 'da_verificare' }}">
+          <input type="hidden" data-f="idx" value="{{ r.idx if r.idx is not none else '' }}">
+          <input type="hidden" data-f="termine_who" value="{{ r.termine_who or '' }}">
+          <input type="hidden" data-f="verificato_who" value="{{ '1' if r.verificato_who else '' }}">
+          <input type="hidden" data-f="confermato" value="{{ '1' if r.confermato or r.stato == 'confermato' else '' }}">
+          <span class="smart-code-stato" data-stato-badge title="{{ r.stato_label or r.stato or '' }}">{{ r.stato_label or 'Da verif' }}</span>
+          <span class="smart-code-code-wrap">
+            <input class="smart-code-cell smart-code-cell-codice" data-f="codice" type="text"
+              value="{{ r.codice or '' }}" aria-label="Codice — clic per ricerca WHO"
+              placeholder="es. ME84.2" autocomplete="off" data-who-code>
+            <button type="button" class="smart-code-who-btn" data-who-open title="Cerca WHO ICD/ICF" aria-label="Cerca WHO">⌕</button>
+          </span>
+          <input class="smart-code-cell smart-code-cell-desc" data-f="descrizione" type="text"
+            value="{{ r.descrizione or '' }}" aria-label="Descrizione / Termine WHO" placeholder="Condizione o termine WHO" autocomplete="off">
+          <select class="smart-code-cell" data-f="ambito" aria-label="Ambito">
+            <option value="P1" {% if r.ambito == 'P1' %}selected{% endif %}>P1</option>
+            <option value="P2" {% if r.ambito == 'P2' %}selected{% endif %}>P2</option>
+            <option value="P3" {% if r.ambito == 'P3' %}selected{% endif %}>P3</option>
+          </select>
+          <select class="smart-code-cell" data-f="tipo" aria-label="Tipo seduta">
+            <option value="attuale" {% if r.tipo == 'attuale' %}selected{% endif %}>Seduta</option>
+            <option value="pregresso" {% if r.tipo == 'pregresso' %}selected{% endif %}>Pregresso</option>
+            <option value="valutazione_o" {% if r.tipo == 'valutazione_o' %}selected{% endif %}>Esame O</option>
+          </select>
+          <select class="smart-code-cell" data-f="lato" aria-label="Lateralità">
+            <option value="" {% if not r.lato %}selected{% endif %}>—</option>
+            <option value="destra" {% if r.lato == 'destra' %}selected{% endif %}>Dx</option>
+            <option value="sinistra" {% if r.lato == 'sinistra' %}selected{% endif %}>Sx</option>
+            <option value="bilaterale" {% if r.lato == 'bilaterale' %}selected{% endif %}>Bilat.</option>
+          </select>
+          <input class="smart-code-cell smart-code-vas-input" data-f="vas" type="number" min="0" max="10" step="0.1"
+            value="{{ r.vas if r.vas is not none else '' }}" aria-label="VAS" placeholder="—">
+          <button type="button" class="smart-code-row-del" data-del-row title="Elimina riga" aria-label="Elimina">×</button>
+        </span>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="smart-who-popover" data-who-popover hidden role="dialog" aria-label="Ricerca WHO ICD/ICF">
+      <div class="smart-who-popover-head">
+        <input type="search" class="smart-who-q" data-who-q placeholder="Cerca codice o termine…" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="smart-who-act" data-who-nd title="Imposta N/D">N/D</button>
+        <button type="button" class="smart-who-act" data-who-close title="Chiudi">×</button>
+      </div>
+      <ul class="smart-who-list" data-who-list role="listbox" aria-label="Risultati WHO"></ul>
+      <p class="smart-who-meta" data-who-meta></p>
+    </div>
+    <template data-codes-row-tpl>
+      <span class="smart-code-row smart-code-row-edit" role="row" data-grid-row data-stato="da_verificare">
+        <input type="hidden" data-f="idx" value="">
+        <input type="hidden" data-f="termine_who" value="">
+        <input type="hidden" data-f="verificato_who" value="">
+        <input type="hidden" data-f="confermato" value="">
+        <span class="smart-code-stato" data-stato-badge title="Da verif">Da verif</span>
+        <span class="smart-code-code-wrap">
+          <input class="smart-code-cell smart-code-cell-codice" data-f="codice" type="text" value=""
+            aria-label="Codice — clic per ricerca WHO" placeholder="es. ME84.2" autocomplete="off" data-who-code>
+          <button type="button" class="smart-code-who-btn" data-who-open title="Cerca WHO ICD/ICF" aria-label="Cerca WHO">⌕</button>
+        </span>
+        <input class="smart-code-cell smart-code-cell-desc" data-f="descrizione" type="text" value="" aria-label="Descrizione / Termine WHO" placeholder="Condizione o termine WHO" autocomplete="off">
+        <select class="smart-code-cell" data-f="ambito" aria-label="Ambito">
+          <option value="P1" selected>P1</option>
+          <option value="P2">P2</option>
+          <option value="P3">P3</option>
+        </select>
+        <select class="smart-code-cell" data-f="tipo" aria-label="Tipo seduta">
+          <option value="attuale" selected>Seduta</option>
+          <option value="pregresso">Pregresso</option>
+          <option value="valutazione_o">Esame O</option>
+        </select>
+        <select class="smart-code-cell" data-f="lato" aria-label="Lateralità">
+          <option value="" selected>—</option>
+          <option value="destra">Dx</option>
+          <option value="sinistra">Sx</option>
+          <option value="bilaterale">Bilat.</option>
+        </select>
+        <input class="smart-code-cell smart-code-vas-input" data-f="vas" type="number" min="0" max="10" step="0.1" value="" aria-label="VAS" placeholder="—">
+        <button type="button" class="smart-code-row-del" data-del-row title="Elimina riga" aria-label="Elimina">×</button>
+      </span>
+    </template>
+    <p class="smart-codes-grid-status" data-codes-grid-status aria-live="polite"></p>
+    <div class="smart-qe-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" data-codes-save>Salva tutto</button>
+      <button type="button" class="btn btn-secondary" style="width:auto" data-codes-add>+ Riga</button>
+      <button type="button" class="btn btn-ghost" style="width:auto" data-codes-integra title="Integra P1 mancanti dai sintomi S">Riempi da S</button>
+      <button type="button" class="btn btn-ghost" data-close-modal style="width:auto">Chiudi</button>
+      <a class="smart-codes-clinica-link" href="/smart/apri/clinica?paziente_id={{ seduta.paziente_id|urlencode }}" target="_blank" rel="noopener">Apri in Clinica</a>
+    </div>
+  </div>
+</dialog>
+{% endif %}
+
+<script>
+(function () {
+  if (!window.__anetomySmartQeModalBound) {
+    window.__anetomySmartQeModalBound = true;
+    function openModal(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (typeof el.showModal === "function") {
+        try { el.showModal(); } catch (e) { el.classList.add("is-open"); el.setAttribute("open", ""); }
+      } else {
+        el.classList.add("is-open");
+        el.setAttribute("open", "");
+      }
+    }
+    function closeModal(el) {
+      if (!el) return;
+      if (typeof el.close === "function") {
+        try { el.close(); } catch (e) { el.classList.remove("is-open"); el.removeAttribute("open"); }
+      } else {
+        el.classList.remove("is-open");
+        el.removeAttribute("open");
+      }
+    }
+    document.addEventListener("click", function (ev) {
+      var openBtn = ev.target && ev.target.closest && ev.target.closest("[data-open-modal]");
+      if (openBtn) {
+        ev.preventDefault();
+        openModal(openBtn.getAttribute("data-open-modal"));
+        return;
+      }
+      var closeBtn = ev.target && ev.target.closest && ev.target.closest("[data-close-modal]");
+      if (closeBtn) {
+        ev.preventDefault();
+        closeModal(closeBtn.closest("dialog"));
+        return;
+      }
+      if (ev.target && ev.target.classList && ev.target.classList.contains("smart-qe-modal")) {
+        closeModal(ev.target);
+      }
+    });
+  }
+
+  function fmtCountLabel(base, n) {
+    n = parseInt(n, 10);
+    if (!isFinite(n) || n < 0) n = 0;
+    return n > 0 ? (base + " (" + n + ")") : base;
+  }
+
+  window.anetomyUpdateCodesCountLabels = function (n) {
+    n = parseInt(n, 10);
+    if (!isFinite(n) || n < 0) n = 0;
+    document.querySelectorAll("[data-codes-count-label]").forEach(function (el) {
+      var base = el.classList.contains("seduta-mobile-dock-primary") ? "Codici" : "Modifica Codici";
+      el.textContent = fmtCountLabel(base, n);
+    });
+    document.querySelectorAll("[data-codes-voci-meta]").forEach(function (el) {
+      el.textContent = n + " voci";
+    });
+    document.querySelectorAll("#smart-codes[data-codes-count], .smart-codes-synth[data-codes-count]").forEach(function (el) {
+      el.setAttribute("data-codes-count", String(n));
+    });
+  };
+
+  window.anetomyUpdateRfCountLabels = function (n) {
+    n = parseInt(n, 10);
+    if (!isFinite(n) || n < 0) n = 0;
+    document.querySelectorAll("[data-rf-count-label]").forEach(function (el) {
+      el.textContent = fmtCountLabel("Red flags", n);
+    });
+    document.querySelectorAll("#smart-codes[data-rf-count], .smart-codes-synth[data-rf-count]").forEach(function (el) {
+      el.setAttribute("data-rf-count", String(n));
+    });
+  };
+
+  if (window.__anetomySmartCodesGridBound) return;
+  window.__anetomySmartCodesGridBound = true;
+
+  function statoLabel(st) {
+    if (st === "confermato") return "Confermato";
+    if (st === "auto") return "Automatico";
+    return "Da verif";
+  }
+
+  function syncStatoBadge(row) {
+    if (!row) return;
+    var st = row.getAttribute("data-stato") || "da_verificare";
+    var badge = row.querySelector("[data-stato-badge]");
+    if (badge) {
+      badge.textContent = statoLabel(st);
+      badge.title = statoLabel(st);
+    }
+  }
+
+  function setRowWhoFlags(row, opts) {
+    opts = opts || {};
+    function setf(f, v) {
+      var el = row.querySelector('[data-f="' + f + '"]');
+      if (el) el.value = v == null ? "" : String(v);
+    }
+    if (opts.codice != null) setf("codice", opts.codice);
+    if (opts.descrizione != null) setf("descrizione", opts.descrizione);
+    if (opts.termine_who != null) setf("termine_who", opts.termine_who);
+    if (opts.verificato_who != null) setf("verificato_who", opts.verificato_who ? "1" : "");
+    if (opts.confermato != null) setf("confermato", opts.confermato ? "1" : "");
+    if (opts.stato) row.setAttribute("data-stato", opts.stato);
+    syncStatoBadge(row);
+  }
+
+  function collectRows(panel) {
+    var body = panel.querySelector("[data-codes-grid-body]");
+    if (!body) return [];
+    var rows = [];
+    body.querySelectorAll("[data-grid-row]").forEach(function (row) {
+      if (row.getAttribute("data-deleted") === "1") {
+        var idxDel = row.querySelector('[data-f="idx"]');
+        var idxV = idxDel ? String(idxDel.value || "").trim() : "";
+        if (idxV !== "") {
+          rows.push({
+            idx: parseInt(idxV, 10),
+            codice: "",
+            descrizione: "",
+            ambito: "P1",
+            tipo: "attuale",
+            lato: "",
+            vas: null,
+            elimina: true
+          });
+        }
+        return;
+      }
+      function val(f) {
+        var el = row.querySelector('[data-f="' + f + '"]');
+        return el ? String(el.value || "").trim() : "";
+      }
+      var idxRaw = val("idx");
+      var codice = val("codice");
+      var desc = val("descrizione");
+      var vasRaw = val("vas");
+      if (!idxRaw && !codice && !desc && !vasRaw) return;
+      var conf = val("confermato") === "1" || row.getAttribute("data-stato") === "confermato";
+      var ver = val("verificato_who") === "1";
+      rows.push({
+        idx: idxRaw === "" ? null : parseInt(idxRaw, 10),
+        codice: codice,
+        descrizione: desc,
+        termine_who: val("termine_who") || desc,
+        ambito: val("ambito") || "P1",
+        tipo: val("tipo") || "attuale",
+        lato: val("lato"),
+        vas: vasRaw === "" ? null : vasRaw,
+        verificato_who: ver,
+        confermato: conf,
+        stato: row.getAttribute("data-stato") || (conf ? "confermato" : (ver ? "auto" : "da_verificare")),
+        elimina: false
+      });
+    });
+    return rows;
+  }
+
+  function setStatus(panel, msg, isErr) {
+    var el = panel.querySelector("[data-codes-grid-status]");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.classList.toggle("is-err", !!isErr);
+  }
+
+  function rebuildRows(panel, rows) {
+    var body = panel.querySelector("[data-codes-grid-body]");
+    var tpl = panel.querySelector("[data-codes-row-tpl]");
+    if (!body || !tpl) return;
+    body.querySelectorAll("[data-grid-row]").forEach(function (n) { n.remove(); });
+    (rows || []).forEach(function (r) {
+      var node = tpl.content.cloneNode(true);
+      var row = node.querySelector("[data-grid-row]");
+      function setf(f, v) {
+        var el = row.querySelector('[data-f="' + f + '"]');
+        if (el) el.value = v == null ? "" : String(v);
+      }
+      setf("idx", r.idx);
+      setf("codice", r.codice);
+      setf("descrizione", r.descrizione);
+      setf("termine_who", r.termine_who || "");
+      setf("verificato_who", r.verificato_who ? "1" : "");
+      setf("confermato", (r.confermato || r.stato === "confermato") ? "1" : "");
+      setf("ambito", r.ambito || "P1");
+      setf("tipo", r.tipo || "attuale");
+      setf("lato", r.lato || "");
+      setf("vas", r.vas);
+      row.setAttribute("data-stato", r.stato || "da_verificare");
+      syncStatoBadge(row);
+      body.appendChild(node);
+    });
+  }
+
+  async function saveGrid(panel, opts) {
+    opts = opts || {};
+    var url = panel.getAttribute("data-save-url");
+    if (!url) return;
+    setStatus(panel, "Salvataggio…", false);
+    var payload = opts.integra
+      ? { integra_da_s: true, rows: [] }
+      : { rows: collectRows(panel) };
+    try {
+      var res = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload),
+        credentials: "same-origin"
+      });
+      var data = await res.json().catch(function () { return {}; });
+      if (!res.ok || !data.ok) {
+        setStatus(panel, (data && data.error) || ("Errore " + res.status), true);
+        return;
+      }
+      if (data.rows) rebuildRows(panel, data.rows);
+      var nCodes = (typeof data.grid_count === "number")
+        ? data.grid_count
+        : (typeof data.codes_count === "number" ? data.codes_count : ((data.rows || []).length));
+      if (typeof window.anetomyUpdateCodesCountLabels === "function") {
+        window.anetomyUpdateCodesCountLabels(nCodes);
+      }
+      setStatus(panel, "Salvato · " + nCodes + " voci.", false);
+      // Hash-only assign non ricarica la pagina: forza reload per chip/excursus.
+      if (!opts.noReload) {
+        window.setTimeout(function () {
+          try {
+            var base = window.location.pathname + (window.location.search || "");
+            if (window.history && window.history.replaceState) {
+              window.history.replaceState(null, "", base + "#smart-codes");
+            }
+          } catch (e) {}
+          window.location.reload();
+        }, 450);
+      }
+    } catch (e) {
+      setStatus(panel, "Rete/errore: " + (e && e.message ? e.message : e), true);
+    }
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var panel = t.closest("[data-codes-grid]");
+    if (!panel) return;
+    if (t.closest("[data-del-row]")) {
+      ev.preventDefault();
+      var row = t.closest("[data-grid-row]");
+      if (!row) return;
+      var idxEl = row.querySelector('[data-f="idx"]');
+      if (idxEl && String(idxEl.value || "").trim() !== "") {
+        row.setAttribute("data-deleted", "1");
+        row.classList.add("is-deleted");
+        row.style.opacity = "0.35";
+        row.style.textDecoration = "line-through";
+      } else {
+        row.remove();
+      }
+      setStatus(panel, "Riga marcata per eliminazione — Salva tutto per confermare.", false);
+      return;
+    }
+    if (t.closest("[data-codes-add]")) {
+      ev.preventDefault();
+      var body = panel.querySelector("[data-codes-grid-body]");
+      var tpl = panel.querySelector("[data-codes-row-tpl]");
+      if (body && tpl) body.appendChild(tpl.content.cloneNode(true));
+      return;
+    }
+    if (t.closest("[data-codes-save]")) {
+      ev.preventDefault();
+      saveGrid(panel, {});
+      return;
+    }
+    if (t.closest("[data-codes-integra]")) {
+      ev.preventDefault();
+      saveGrid(panel, { integra: true });
+      return;
+    }
+  });
+
+  // Sync ambito ↔ tipo (P1=seduta, P2=pregresso, P3=esame)
+  document.addEventListener("change", function (ev) {
+    var el = ev.target;
+    if (!el || !el.matches) return;
+    var row = el.closest("[data-grid-row]");
+    if (!row) return;
+    if (el.getAttribute("data-f") === "ambito") {
+      var tipo = row.querySelector('[data-f="tipo"]');
+      if (!tipo) return;
+      if (el.value === "P1") tipo.value = "attuale";
+      else if (el.value === "P2") tipo.value = "pregresso";
+      else if (el.value === "P3") tipo.value = "valutazione_o";
+    } else if (el.getAttribute("data-f") === "tipo") {
+      var amb = row.querySelector('[data-f="ambito"]');
+      if (!amb) return;
+      if (el.value === "attuale") amb.value = "P1";
+      else if (el.value === "pregresso") amb.value = "P2";
+      else if (el.value === "valutazione_o") amb.value = "P3";
+    }
+  });
+
+  /* —— Popover ricerca WHO su cella Codice —— */
+  var whoState = { panel: null, row: null, timer: null, seq: 0, active: -1 };
+
+  function whoPopover(panel) {
+    return panel ? panel.querySelector("[data-who-popover]") : null;
+  }
+
+  function closeWhoPopover() {
+    if (!whoState.panel) return;
+    var pop = whoPopover(whoState.panel);
+    if (pop) {
+      pop.hidden = true;
+      pop.classList.remove("is-open");
+    }
+    whoState.row = null;
+    whoState.active = -1;
+    if (whoState.timer) {
+      clearTimeout(whoState.timer);
+      whoState.timer = null;
+    }
+  }
+
+  function positionWhoPopover(panel, anchor) {
+    var pop = whoPopover(panel);
+    if (!pop || !anchor) return;
+    var aRect = anchor.getBoundingClientRect();
+    var maxW = Math.min(320, window.innerWidth - 16);
+    var left = Math.min(aRect.left, window.innerWidth - maxW - 8);
+    left = Math.max(8, left);
+    var top = aRect.bottom + 4;
+    var approxH = Math.min(window.innerHeight * 0.45, 280);
+    if (top + approxH > window.innerHeight - 8) {
+      top = Math.max(8, aRect.top - approxH - 4);
+    }
+    pop.style.top = top + "px";
+    pop.style.left = left + "px";
+    pop.style.width = maxW + "px";
+  }
+
+  function openWhoPopover(panel, row) {
+    var pop = whoPopover(panel);
+    var codeEl = row && row.querySelector("[data-who-code]");
+    if (!pop || !codeEl) return;
+    whoState.panel = panel;
+    whoState.row = row;
+    whoState.active = -1;
+    pop.hidden = false;
+    pop.classList.add("is-open");
+    positionWhoPopover(panel, codeEl.closest(".smart-code-code-wrap") || codeEl);
+    var qEl = pop.querySelector("[data-who-q]");
+    var seed = "";
+    var descEl = row.querySelector('[data-f="descrizione"]');
+    var codeVal = String(codeEl.value || "").trim();
+    if (codeVal && !/^(n\/?d|—|-)$/i.test(codeVal)) seed = codeVal;
+    else if (descEl) seed = String(descEl.value || "").trim();
+    if (qEl) {
+      qEl.value = seed;
+      qEl.focus();
+      qEl.select();
+    }
+    var list = pop.querySelector("[data-who-list]");
+    if (list) list.innerHTML = "";
+    var meta = pop.querySelector("[data-who-meta]");
+    if (meta) meta.textContent = seed.length >= 2 ? "Cerca…" : "Digita almeno 2 caratteri.";
+    if (seed.length >= 2) runWhoSearch(panel, seed);
+  }
+
+  function renderWhoResults(panel, results, msg) {
+    var pop = whoPopover(panel);
+    if (!pop) return;
+    var list = pop.querySelector("[data-who-list]");
+    var meta = pop.querySelector("[data-who-meta]");
+    if (!list) return;
+    list.innerHTML = "";
+    whoState.active = -1;
+    (results || []).forEach(function (r, i) {
+      var li = document.createElement("li");
+      li.className = "smart-who-item";
+      li.setAttribute("role", "option");
+      li.setAttribute("data-who-idx", String(i));
+      li.innerHTML =
+        "<span class=\"smart-who-code\">" + escapeHtml(r.codice || "") + "</span>" +
+        "<span class=\"smart-who-desc\">" + escapeHtml(r.descrizione || "") + "</span>" +
+        "<span class=\"smart-who-fonte\">" + escapeHtml(r.asse || "") + (r.fonte ? " · " + escapeHtml(r.fonte) : "") + "</span>";
+      li.addEventListener("click", function () {
+        applyWhoResult(panel, r);
+      });
+      list.appendChild(li);
+    });
+    if (meta) {
+      meta.textContent = msg || ((results && results.length) ? (results.length + " risultati") : "Nessun risultato");
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  async function runWhoSearch(panel, q) {
+    var url = panel.getAttribute("data-who-search-url");
+    if (!url) return;
+    var seq = ++whoState.seq;
+    var meta = whoPopover(panel) && whoPopover(panel).querySelector("[data-who-meta]");
+    if (meta) meta.textContent = "Cerca…";
+    try {
+      var res = await fetch(url + "?q=" + encodeURIComponent(q) + "&limit=16", {
+        method: "GET",
+        headers: { "Accept": "application/json" },
+        credentials: "same-origin"
+      });
+      var data = await res.json().catch(function () { return {}; });
+      if (seq !== whoState.seq) return;
+      if (!res.ok || data.ok === false) {
+        renderWhoResults(panel, [], (data && data.error) || ("Errore " + res.status));
+        return;
+      }
+      renderWhoResults(panel, data.results || [], "");
+    } catch (e) {
+      if (seq !== whoState.seq) return;
+      renderWhoResults(panel, [], "Rete: " + (e && e.message ? e.message : e));
+    }
+  }
+
+  function applyWhoResult(panel, r) {
+    var row = whoState.row;
+    if (!row || !r) return;
+    var code = String(r.codice || "").trim();
+    var desc = String(r.descrizione || "").trim();
+    setRowWhoFlags(row, {
+      codice: code,
+      descrizione: desc,
+      termine_who: desc,
+      verificato_who: true,
+      confermato: true,
+      stato: "confermato"
+    });
+    closeWhoPopover();
+    setStatus(panel, "Codice " + code + " applicato · stato Confermato. Salva tutto per sincronizzare.", false);
+    var next = row.querySelector('[data-f="descrizione"]');
+    if (next) next.focus();
+  }
+
+  function applyWhoNd(panel) {
+    var row = whoState.row;
+    if (!row) return;
+    setRowWhoFlags(row, {
+      codice: "N/D",
+      descrizione: null,
+      termine_who: "",
+      verificato_who: false,
+      confermato: false,
+      stato: "da_verificare"
+    });
+    closeWhoPopover();
+    setStatus(panel, "Codice impostato a N/D. Salva tutto per sincronizzare.", false);
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var inPop = t.closest("[data-who-popover]");
+    var openBtn = t.closest("[data-who-open]");
+    var panel = t.closest("[data-codes-grid]");
+    if (whoState.panel && whoPopover(whoState.panel) && !whoPopover(whoState.panel).hidden) {
+      if (!inPop && !openBtn && !t.closest("[data-who-code]")) {
+        closeWhoPopover();
+      }
+    }
+    if (!panel) return;
+    if (t.closest("[data-who-close]")) {
+      ev.preventDefault();
+      closeWhoPopover();
+      return;
+    }
+    if (t.closest("[data-who-nd]")) {
+      ev.preventDefault();
+      applyWhoNd(panel);
+      return;
+    }
+    if (openBtn) {
+      ev.preventDefault();
+      var row = openBtn.closest("[data-grid-row]");
+      if (row) openWhoPopover(panel, row);
+    }
+  });
+
+  document.addEventListener("focusin", function (ev) {
+    var el = ev.target;
+    if (!el || !el.matches || !el.matches("[data-who-code]")) return;
+    var panel = el.closest("[data-codes-grid]");
+    var row = el.closest("[data-grid-row]");
+    if (!panel || !row) return;
+    // Focus + codice vuoto/N/D → apri ricerca; altrimenti resta editabile a mano
+    var v = String(el.value || "").trim();
+    if (!v || /^(n\/?d|—|-)$/i.test(v)) {
+      openWhoPopover(panel, row);
+    }
+  });
+
+  document.addEventListener("dblclick", function (ev) {
+    var el = ev.target;
+    if (!el || !el.closest) return;
+    var code = el.closest("[data-who-code]");
+    if (!code) return;
+    var panel = code.closest("[data-codes-grid]");
+    var row = code.closest("[data-grid-row]");
+    if (panel && row) {
+      ev.preventDefault();
+      openWhoPopover(panel, row);
+    }
+  });
+
+  document.addEventListener("input", function (ev) {
+    var el = ev.target;
+    if (!el || !el.matches) return;
+    if (el.matches("[data-who-q]")) {
+      var panel = el.closest("[data-codes-grid]");
+      if (!panel) return;
+      var q = String(el.value || "").trim();
+      if (whoState.timer) clearTimeout(whoState.timer);
+      whoState.timer = setTimeout(function () {
+        if (q.length < 2) {
+          renderWhoResults(panel, [], "Digita almeno 2 caratteri.");
+          return;
+        }
+        runWhoSearch(panel, q);
+      }, 280);
+      return;
+    }
+    if (el.matches('[data-f="codice"]')) {
+      var row = el.closest("[data-grid-row]");
+      if (!row) return;
+      // Edit manuale: togli conferma finché non si riapplica da WHO
+      setRowWhoFlags(row, {
+        verificato_who: false,
+        confermato: false,
+        stato: "da_verificare",
+        termine_who: ""
+      });
+    }
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    var panel = whoState.panel;
+    var pop = panel && whoPopover(panel);
+    if (!pop || pop.hidden) return;
+    if (ev.key === "Escape") {
+      ev.preventDefault();
+      closeWhoPopover();
+      return;
+    }
+    var items = pop.querySelectorAll(".smart-who-item");
+    if (!items.length) return;
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+      ev.preventDefault();
+      var dir = ev.key === "ArrowDown" ? 1 : -1;
+      whoState.active = Math.max(0, Math.min(items.length - 1, (whoState.active < 0 ? 0 : whoState.active) + dir));
+      items.forEach(function (it, i) {
+        it.classList.toggle("is-active", i === whoState.active);
+      });
+      items[whoState.active].scrollIntoView({ block: "nearest" });
+      return;
+    }
+    if (ev.key === "Enter" && whoState.active >= 0 && items[whoState.active]) {
+      ev.preventDefault();
+      items[whoState.active].click();
+    }
+  });
+})();
+</script>

@@ -1,0 +1,221 @@
+===== PAGE 1 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+ANALISI SOAP
+Paziente: —
+Codice: P-11ABCA
+Data colloquio: 07/01/2026 16:30
+Informazioni generali sulla prestazione
+ Tipo documento: Relazione/Referto (SOAP)
+ Setting e durata: Studio | 45 min
+ Specialista: Dr. Daniele Della Posta (Studio Osteodan)
+Metadati prestazione (FSE / documento clinico)
+ Tipo documento: Relazione/Referto (SOAP)
+ Data prestazione: 2026-01-07 16:30:00
+ Setting: Studio
+ Durata (minuti): 45
+ Tecniche / interventi: Tecarterapia
+ Strumenti: N/D
+ Obiettivi: N/D
+ Prossimi passi: Rivalutazione tra 15-20 giorni (2-3 settimane) per il piede e il volto. · Per il piede, si prevedono
+3-4 sedute iniziali di ripristino, seguite da controlli ogni 3-4 mesi. · Per il volto, si stimano un paio di sedute.,
+Mobilizzazione assistita del piede sinistro, della gamba, della mano, della regione cervicale, della regione
+toracica e della regione facciale destra, con particolare attenzione al drenaggio della regione mascellare e al
+bilanciamento delle suture craniche
+ Anagrafica estesa nel referto PDF: No
+S — SOGGETTIVO (Anamnesi e sintomatologia)
+Motivo del consulto e sintomatologia attuale
+- La paziente riferisce dolore al piede sinistro, attualmente diffuso e diverso dal precedente, che rende difficile
+camminare e cambiare scarpe, con un movimento specifico impossibile. - Presenta inoltre parestesia nella
+regione facciale destra, che sebbene migliorata, si è stabilizzata negli ultimi mesi. - A livello cervicale sinistro,
+lamenta dolore e una ridotta sensibilità al terzo dito della mano, con episodi di dolore al braccio. - Riferisce anche
+dolore alla gamba (lato?), esteso fino al ginocchio, che si manifesta durante specifici movimenti di spinta o
+rotazione.
+Storia clinica (anamnesi remota)
+- Il percorso di cure già intrapreso include valutazioni ortopediche, risonanze magnetiche, fisioterapia e
+trattamenti osteopatici, con un episodio recente circa 20 giorni fa per il piede e trattamenti trimestrali per la
+parestesia facciale
+Anamnesi patologica e comorbidità:
+- Frattura scomposta a scoppio dello scafoide sinistro del piede
+
+===== PAGE 2 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+- 9 anni fa (2017)
+- Ha sviluppato due osteofiti e un'ernia discale (con coinvolgimento della radice C6-C7)
+- Ma si è optato per un trattamento conservativo con l'attuale osteopata (altro centro)
+RED FLAGS (segnali da verificare)
+ Infettivo · infezione
+  Stato: in attesa · Gravità: media
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale infettivo: «infezione» emerso in anamnesi — verificare sequele e pertinenza
+rispetto al quadro attuale.
+  Azione raccomandata: Valutazione medica
+
+===== PAGE 3 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+O — OBIETTIVO (Esame obiettivo e segni)
+Limitazioni funzionali osservate in seduta
+- Cervicale: limitazione ROM.
+- Ginocchio: limitazione funzionale.
+Segni clinici osservati
+Piede: Il piede sinistro mostra una ridotta flessibilità e una limitazione del movimento di rollio e con dolore
+localizzato sotto il neuroma e sotto il piede e il movimento specifico del piede sinistro è impossibile, La cervicale
+presenta una maggiore rotazione a sinistra al piede e indicando una tensione della fascia laterale.
+Ginocchio: La gamba presenta dolore sulla parte esterna fino al ginocchio durante i movimenti di spinta e
+rotazione.
+Dorsale: La regione toracica sinistra e la regione scapolare sinistra appaiono contratte.
+Rilevazioni strutturate (palpazione / strumenti)
+Note d'esame (testo — palpazione / test / pattern motorio)
+ Piede: Il piede sinistro mostra una ridotta flessibilità e una limitazione del movimento di rollio e con dolore
+localizzato sotto il neuroma e sotto il piede e il movimento specifico del piede sinistro è impossibile, La cervicale
+presenta una maggiore rotazione a sinistra al piede e indicando una tensione della fascia laterale.
+ Ginocchio: La gamba presenta dolore sulla parte esterna fino al ginocchio durante i movimenti di spinta e
+rotazione.
+ Dorsale: La regione toracica sinistra e la regione scapolare sinistra appaiono contratte.
+Disfunzioni somatiche (nodo / TART)
+ Aponeurosi plantare SN (Modulo Podalico-Crurale SN) · Reg. ICD: Modulo Addomino-Pelvi-Crurale SN —
+Severità Tc: 1/3 (TART T=0/A=0/R=1/Te=1 · somma SDSS 2/12) — Stato rilevazione: Automatica
+ C1 (Modulo Occipito-Cervico-Toracico) · Reg. ICD: — — Severità Tc: 1/3 (somma SDSS 1/12) — Stato
+rilevazione: Automatica
+ C2 (Modulo Occipito-Cervico-Toracico) · Reg. ICD: — — Severità Tc: 1/3 (somma SDSS 1/12) — Stato
+rilevazione: Automatica
+ C3 (Modulo Occipito-Cervico-Toracico) · Reg. ICD: — — Severità Tc: 1/3 (somma SDSS 1/12) — Stato
+rilevazione: Automatica
+ C4 (Modulo Occipito-Cervico-Toracico) · Reg. ICD: — — Severità Tc: 1/3 (somma SDSS 1/12) — Stato
+rilevazione: Automatica
+ C5 (Modulo Occipito-Cervico-Toracico) · Reg. ICD: — — Severità Tc: 1/3 (somma SDSS 1/12) — Stato
+rilevazione: Automatica
+ C6 (Modulo Occipito-Cervico-Toracico) · Reg. ICD: — — Severità Tc: 1/3 (somma SDSS 1/12) — Stato
+rilevazione: Automatica
+ C7 (Modulo Occipito-Cervico-Toracico) · Reg. ICD: — — Severità Tc: 1/3 (somma SDSS 1/12) — Stato
+rilevazione: Automatica
+
+===== PAGE 4 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+ Fascia cervicale profonda (Modulo Occipito-Cervico-Toracico) · Reg. ICD: Modulo Occipito-Cervico-Toracico
+— Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+ Capsula articolare del ginocchio DX (Modulo Addomino-Pelvi-Crurale DX) · Reg. ICD: Modulo
+Addomino-Pelvi-Crurale DX — Severità Tc: 1/3 (TART T=0/A=0/R=0/Te=1 · somma SDSS 1/12) — Stato
+rilevazione: Automatica
+ Capsula articolare del ginocchio SN (Modulo Addomino-Pelvi-Crurale SN) · Reg. ICD: Modulo
+Addomino-Pelvi-Crurale SN — Severità Tc: 1/3 (TART T=0/A=0/R=0/Te=1 · somma SDSS 1/12) — Stato
+rilevazione: Automatica
+ Modulo Toraco-Costale Medio (Modulo Toraco-Costale Medio) · Reg. ICD: Modulo Toraco-Costale Medio —
+Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+A — VALUTAZIONE (Inquadramento clinico)
+1. Filo rosso — sintesi interpretativa
+Dolore al piede sinistro, attualmente diffuso e diverso dal precedente, che rende difficile camminare e cambiare
+scarpe, con un movimento specifico impossibile. Presenta inoltre parestesia nella regione facciale destra, che
+sebbene migliorata, si è stabilizzata negli ultimi mesi. A livello cervicale sinistro, lamenta dolore e una ridotta
+sensibilità al terzo dito della mano, con episodi di dolore al braccio. Segnala inoltre dolore alla gamba, esteso
+fino al ginocchio, che si manifesta durante specifici movimenti di spinta o rotazione. Il percorso di cure già
+intrapreso include valutazioni ortopediche, risonanze magnetiche, fisioterapia e trattamenti osteopatici, con un
+episodio recente circa 20 giorni fa per il piede e trattamenti trimestrali per la parestesia facciale. Nella lettura
+evolutiva, rispetto alle sedute precedenti il quadro è ancora in valutazione. Il panorama interpretativo offre al
+terapista queste ipotesi di lavoro da pesare sul quadro della seduta: (1) disfunzione biomeccanica del piede
+sinistro post-traumatica e post-chirurgica con componente neuropatica (neuroma di Morton) e fasciale; (2)
+disfunzione cranio-facciale con alterato drenaggio e parestesia post-chirurgica; (3) disfunzione cervicale con
+radicolopatia e componente posturale. La più coerente in prima battuta appare disfunzione biomeccanica del
+piede sinistro post-traumatica e post-chirurgica con componente neuropatica (neuroma di Morton) e fasciale.
+2. Snapshot rete anatomica
+Nodi con Tc≥1: 12. Pattern: Rigidità multi-distrettuale con focus su Modulo Occipito-Cervico-Toracico, Modulo
+Addomino-Pelvi-Crurale SN. Moduli critici: Modulo Occipito-Cervico-Toracico, Modulo Addomino-Pelvi-Crurale
+SN, Modulo Podalico-Crurale SN, Modulo Addomino-Pelvi-Crurale DX.
+3. Dinamica per sistemi funzionali
+Cefalico-cervicale / ATM
+— Reperto O: Cervicale: La cervicale presenta una maggiore rotazione a sinistra.
+— A livello cervicale sinistro
+Assiale (dorsale-lombare-sacrale)
+— Reperto O: Dorsale: La regione toracica sinistra e la regione scapolare sinistra appaiono contratte.
+— subendo una frattura scomposta a scoppio dello scafoide del piede sinistra
+
+===== PAGE 5 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+Periferico inferiore
+— Ginocchio: Esteso fino al ginocchio
+4. Indicatori di carico clinico
+Complessità sistemica (SCC) 56/100 | PHS 8.0/10 | Priorità Ripristino della funzionalità del piede sinistro e
+miglioramento del drenaggio e della parestesia facciale | Urgenza routine
+Certezza globale: basso. Prima visita o filoni clinici ancora da confermare al follow-up.
+Ipotesi di lavoro
+1. Disfunzione biomeccanica del piede sinistro post-traumatica e post-chirurgica con componente neuropatica
+(neuroma di Morton) e fasciale
+2. Disfunzione cranio-facciale con alterato drenaggio e parestesia post-chirurgica
+3. Disfunzione cervicale con radicolopatia e componente posturale
+Appendice — mappatura problema_n (ricerca / Codici & VAS)
+ n.1: Reperto O: Cervicale: La cervicale presenta una maggiore rotazione a sinistra.
+ n.2: Ginocchio: Esteso fino al ginocchio
+ n.3: Reperto O: Dorsale: La regione toracica sinistra e la regione scapolare sinistra appaiono contratte.
+ n.4: A livello cervicale sinistro
+ n.5: subendo una frattura scomposta a scoppio dello scafoide del piede sinistra
+Categorizzazione sintomi
+Persistenti
+— Al ginocchio, esteso fino al ginocchio.
+Phs Fonte Seduta: gemini_soap
+Livello Certezza Globale: basso
+CLASSIFICAZIONE ICD-11 / ICF
+Conteggi: 5 totali · 5 seduta · 0 remoti. «Codici clinici» = solo seduta (attuali / clinicamente attivi); i pregressi a VAS 0 sono in «Anamnesi
+remota — codici». Non confrontare il solo blocco seduta col totale della pagina Codici.
+Codici clinici — seduta (5 di 5)
+Solo sintomi e rilievi della seduta attuale (5 voci). Non è l’elenco completo della pagina Codici.
+1. Piede: b710: B710 — Mobilità articolare rachide cervicale sinistra (Cervicale: La cervicale presenta una
+maggiore rotazione a sinistra) (Mobility of joint functions) (VAS N/D/10) · Tipo: Esame (O)
+2. Rachide dorsale: b710: B710 — Limitazione funzionale rachide dorsale (Modulo Toraco-Costale Medio, Tc
+max 1) (sinistra) (Mobility of joint functions) (VAS N/D/10) · Tipo: Esame (O)
+
+===== PAGE 6 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+07/10/2026
+3. Gamba: A livello cervicale sinistro (VAS 0.0/10) · Tipo: Attuale
+4. Ginocchio: esteso fino al ginocchio (VAS 0.0/10) · Tipo: Attuale
+5. Polso: Frattura sinistra (VAS N/D/10) · Tipo: Pregresso
+P — PIANO (Programma terapeutico)
+Interventi e indicazioni in seduta:
+ Mobilizzazione assistita del piede sinistro, della gamba, della mano, della regione cervicale, della regione
+toracica e della regione facciale destra, con particolare attenzione al drenaggio della regione mascellare e al
+bilanciamento delle suture craniche (per A livello cervicale sinistro).
+Autocura domiciliaria:
+ Impostazione di esercizi quotidiani per il piede da eseguire a casa, con supervisione iniziale
+Esami da prescrivere o richiedere:
+ Esame del passo con sensori per una valutazione oggettiva dei meccanismi di lavoro del piede
+Monitoraggio e follow-up:
+ Rivalutazione tra 15-20 giorni (2-3 settimane) per il piede e il volto.
+ Per il piede, si prevedono 3-4 sedute iniziali di ripristino, seguite da controlli ogni 3-4 mesi.
+ Per il volto, si stimano un paio di sedute.
+■ PRESCRIZIONE FISIOTERAPICA
+Terapie prescritte (questa seduta):
+■ Tecarterapia
+Contatti dello studio
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it

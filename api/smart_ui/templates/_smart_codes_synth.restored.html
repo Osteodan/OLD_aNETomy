@@ -1,0 +1,504 @@
+{# Sintesi Excursus + griglia editabile Codici (MVP Smart).
+   Richiede: qm, seduta, rf_href. #}
+{% include '_smart_codes_styles.html' %}
+{% set _cid = (seduta.colloquio_id if seduta and seduta.colloquio_id is defined else 'x') %}
+{% set _modal_exc = 'modal-qe-excursus-' ~ _cid %}
+{% set _modal_phs = 'modal-qe-metrics-' ~ _cid %}
+{% set _modal_grid = 'modal-qe-codes-grid-' ~ _cid %}
+{% set _grid_rows = qm.grid_rows if qm.grid_rows is defined else [] %}
+<div class="smart-codes-synth no-print" id="smart-codes" aria-label="Codici e VAS">
+  {% if qm.trajectory_has and qm.trajectory %}
+  <div class="smart-codes-section smart-codes-traj smart-codes-summary" aria-label="Excursus codici percorso">
+    <span class="smart-codes-section-head">
+      Excursus percorso
+      <span class="smart-codes-traj-meta">P1 {{ qm.trajectory_n_p1 or 0 }} · P2 {{ qm.trajectory_n_p2 or 0 }}{% if qm.trajectory_n_ricorrenti %} · {{ qm.trajectory_n_ricorrenti }} ricorrenti{% endif %}</span>
+    </span>
+    {# AC-136: all attuale chips on one scrollable row — no +N truncate #}
+    <div class="smart-codes-chips" role="list" aria-label="Codici attuali (anteprima)">
+      {% set _chip = namespace(att=0) %}
+      {% for t in qm.trajectory %}
+        {% set _on = t.on_this_seduta if t.on_this_seduta is defined else t.in_current %}
+        {% if _on %}
+          {% set _chip.att = _chip.att + 1 %}
+          {% set _vas = t.vas_attuale_label if t.vas_attuale_label is defined else (t.vas_label if t.vas_label is defined else '—') %}
+          <span class="smart-code-chip" role="listitem" title="{{ t.label }} · VAS {{ _vas }}">
+            <span class="smart-code-chip-code">{{ t.codice or '—' }}</span>
+            {% if t.label %}<span class="smart-code-chip-lab">{{ t.label }}</span>{% endif %}
+            <span class="smart-code-chip-vas">{{ _vas }}</span>
+          </span>
+        {% endif %}
+      {% endfor %}
+      {% if _chip.att == 0 and (qm.trajectory_n_ricorrenti or 0) %}
+      <span class="smart-code-chip smart-code-chip-more" role="listitem">{{ qm.trajectory_n_ricorrenti }} ricorrenti</span>
+      {% elif _chip.att == 0 %}
+      <span class="smart-code-chip smart-code-chip-more" role="listitem">{{ qm.trajectory|length }} sul percorso</span>
+      {% endif %}
+    </div>
+    <div class="smart-codes-summary-actions" role="group" aria-label="Azioni Codici">
+      <button type="button" class="btn-role btn-role-primary btn-role-sm" data-open-modal="{{ _modal_grid }}" title="Griglia editabile Codici">
+        Modifica Codici{% if qm.grid_count %} ({{ qm.grid_count }}){% elif _grid_rows %} ({{ _grid_rows|length }}){% endif %}
+      </button>
+      <button type="button" class="btn-role btn-role-secondary btn-role-sm" data-open-modal="{{ _modal_exc }}" title="Apri griglia Excursus VAS">
+        {% if qm.trajectory_editable %}Solo VAS{% else %}Excursus{% endif %}
+      </button>
+      <button type="button" class="btn-role btn-role-secondary btn-role-sm" data-open-modal="{{ _modal_phs }}" title="Modifica PHS">
+        PHS {{ qm.phs_label or '—' }}
+      </button>
+      <a class="btn-role btn-role-secondary btn-role-sm" href="{{ rf_href }}">Red flags{% if qm.rf_count %} ({{ qm.rf_count }}){% endif %}</a>
+      <a class="btn-role btn-role-ghost smart-codes-clinica-link" href="/smart/apri/clinica?paziente_id={{ seduta.paziente_id|urlencode }}"
+        target="_blank" rel="noopener">Apri in Clinica</a>
+    </div>
+  </div>
+  {% else %}
+  {% if _grid_rows or qm.codes %}
+  <div class="smart-codes-section smart-codes-summary" aria-label="Codici seduta">
+    <span class="smart-codes-section-head">
+      Codici seduta
+      <span class="smart-codes-traj-meta">{{ qm.grid_count or _grid_rows|length or qm.codes_count or 0 }} voci</span>
+    </span>
+  </div>
+  {% else %}
+  <p class="smart-codes-empty">Nessun codice attuale in questa seduta. Usa «Modifica Codici» o «Riempi da S».</p>
+  {% endif %}
+  <div class="smart-codes-summary-actions" role="group" aria-label="Azioni Codici">
+    <button type="button" class="btn-role btn-role-primary btn-role-sm" data-open-modal="{{ _modal_grid }}" title="Griglia editabile Codici">
+      Modifica Codici{% if qm.grid_count %} ({{ qm.grid_count }}){% elif _grid_rows %} ({{ _grid_rows|length }}){% endif %}
+    </button>
+    {% if qm.codes %}
+    <button type="button" class="btn-role btn-role-secondary btn-role-sm" data-open-modal="{{ _modal_exc }}" title="Modifica VAS">
+      Solo VAS
+    </button>
+    {% endif %}
+    <button type="button" class="btn-role btn-role-secondary btn-role-sm" data-open-modal="{{ _modal_phs }}" title="Modifica PHS">
+      PHS {{ qm.phs_label or '—' }}
+    </button>
+    <a class="btn-role btn-role-secondary btn-role-sm" href="{{ rf_href }}">Red flags{% if qm.rf_count %} ({{ qm.rf_count }}){% endif %}</a>
+    <a class="btn-role btn-role-ghost smart-codes-clinica-link" href="/smart/apri/clinica?paziente_id={{ seduta.paziente_id|urlencode }}"
+      target="_blank" rel="noopener">Apri in Clinica</a>
+  </div>
+  {% endif %}
+</div>
+
+{% if seduta and seduta.colloquio_id %}
+{# —— Modal PHS —— #}
+<dialog class="smart-qe-modal" id="{{ _modal_phs }}" aria-labelledby="qe-metrics-title-{{ _cid }}">
+  <form method="post" action="/smart/sedute/{{ seduta.colloquio_id }}/quick" class="smart-qe-panel">
+    <input type="hidden" name="quick_edit" value="metrics"/>
+    <h3 id="qe-metrics-title-{{ _cid }}">PHS</h3>
+    <p class="hint" style="margin-top:0">Salute percepita (0–10). Il VAS sta nella griglia codici, non in prosa.</p>
+    <label for="qe_phs_{{ _cid }}">PHS (0–10)</label>
+    <input id="qe_phs_{{ _cid }}" name="qe_phs" type="number" min="0" max="10" step="0.1" value="{{ qm.phs if qm.phs is not none else '' }}" placeholder="es. 5">
+    <div class="smart-qe-actions">
+      <button type="submit" class="btn btn-primary" style="width:auto">Salva</button>
+      <button type="button" class="btn btn-ghost" data-close-modal style="width:auto">Annulla</button>
+    </div>
+  </form>
+</dialog>
+
+{# —— Modal griglia Excursus VAS (compat) —— #}
+<dialog class="smart-qe-modal" id="{{ _modal_exc }}" aria-labelledby="qe-excursus-title-{{ _cid }}">
+  {% if qm.trajectory_editable and qm.trajectory_has and qm.trajectory %}
+  <form method="post" action="/smart/sedute/{{ seduta.colloquio_id }}/quick" class="smart-qe-panel smart-qe-panel-excursus">
+    <input type="hidden" name="quick_edit" value="codici"/>
+    <h3 id="qe-excursus-title-{{ _cid }}">Modifica VAS · Excursus</h3>
+    <p class="hint" style="margin-top:0">VAS prec. sola lettura · VAS att. (0–10) aggiorna anche Clinica.</p>
+    <div class="smart-codes-grid smart-codes-traj-grid" role="table" aria-label="Traiettoria P1 P2">
+      <span class="smart-codes-grid-head" role="row">
+        <span>Codice</span><span>Strato</span><span title="VAS seduta precedente">VAS prec.</span><span title="VAS seduta attuale">VAS att.</span>
+      </span>
+      {% for t in qm.trajectory %}
+      {% set _on = t.on_this_seduta if t.on_this_seduta is defined else t.in_current %}
+      <span class="smart-code-row smart-code-row-traj{% if _on %} smart-code-row-current{% else %} smart-code-row-hist{% endif %}" role="row"
+        title="{{ t.strato }} · {{ t.label }}{% if t.last_seen and t.last_seen != '—' %} · ultimo {{ t.last_seen }}{% endif %}{% if t.vas_trend_label %} · VAS {{ t.vas_trend_label }}{% endif %}">
+        <span class="smart-code-id">
+          <span class="smart-code-lab-inline">
+            {{ t.codice or '—' }}
+            {% if _on %}<span class="smart-code-badge smart-code-badge-attuale">Attuale</span>{% endif %}
+            {% if t.is_new %}<span class="smart-code-badge smart-code-badge-nuovo">Nuovo</span>{% endif %}
+          </span>
+          <span class="smart-code-lab smart-code-lab-sub">{{ t.label }}</span>
+        </span>
+        <span class="smart-code-strato smart-code-strato-{{ (t.strato or 'p1')|lower }}">{{ t.strato or 'P1' }}</span>
+        <span class="smart-code-vas smart-code-vas-prev" title="VAS seduta precedente">{{ t.vas_prev_label if t.vas_prev_label is defined else '—' }}</span>
+        <span class="smart-code-vas smart-code-vas-att">
+          {% if t.editable and t.edit_idx is not none %}
+          <input class="smart-code-vas-input" type="number" min="0" max="10" step="0.1"
+            name="qe_cod_vas_{{ t.edit_idx }}"
+            value="{{ t.vas_attuale if t.vas_attuale is not none else '' }}"
+            aria-label="VAS attuale {{ t.codice or t.label }}"
+            title="VAS seduta attuale (0–10)">
+          {% elif t.editable and t.stem %}
+          <input class="smart-code-vas-input" type="number" min="0" max="10" step="0.1"
+            name="qe_traj_vas_{{ t.stem }}"
+            value="{{ t.vas_attuale if t.vas_attuale is not none else '' }}"
+            aria-label="VAS attuale {{ t.codice or t.label }}"
+            title="VAS seduta attuale (0–10)">
+          {% else %}
+          {{ t.vas_attuale_label if t.vas_attuale_label is defined else (t.vas_label if t.vas_label is defined else '—') }}
+          {% endif %}
+        </span>
+      </span>
+      {% endfor %}
+    </div>
+    <div class="smart-qe-actions">
+      <button type="submit" class="btn btn-primary" style="width:auto">Salva VAS</button>
+      <button type="button" class="btn btn-ghost" data-close-modal style="width:auto">Chiudi</button>
+      <a class="smart-codes-clinica-link" href="/smart/apri/clinica?paziente_id={{ seduta.paziente_id|urlencode }}" target="_blank" rel="noopener">Apri in Clinica</a>
+    </div>
+  </form>
+  {% elif qm.codes and not (qm.trajectory_has and qm.trajectory) %}
+  <form method="post" action="/smart/sedute/{{ seduta.colloquio_id }}/quick" class="smart-qe-panel">
+    <input type="hidden" name="quick_edit" value="codici"/>
+    <h3 id="qe-excursus-title-{{ _cid }}">Modifica VAS per codice</h3>
+    <p class="hint" style="margin-top:0">Aggiorna l’intensità (0–10) per ogni condizione attuale.</p>
+    {% for c in qm.codes %}
+    <label for="qe_cod_vas_{{ _cid }}_{{ c.idx }}">{{ c.codice or '—' }} · {{ c.label }}</label>
+    <input id="qe_cod_vas_{{ _cid }}_{{ c.idx }}" name="qe_cod_vas_{{ c.idx }}" type="number" min="0" max="10" step="0.1"
+      value="{{ c.vas if c.vas is not none else '' }}" placeholder="VAS">
+    {% endfor %}
+    <div class="smart-qe-actions">
+      <button type="submit" class="btn btn-primary" style="width:auto">Salva</button>
+      <button type="button" class="btn btn-ghost" data-close-modal style="width:auto">Chiudi</button>
+      <a class="smart-codes-clinica-link" href="/smart/apri/clinica?paziente_id={{ seduta.paziente_id|urlencode }}" target="_blank" rel="noopener">Apri in Clinica</a>
+    </div>
+  </form>
+  {% else %}
+  <div class="smart-qe-panel smart-qe-panel-excursus">
+    <h3 id="qe-excursus-title-{{ _cid }}">Excursus percorso</h3>
+    <p class="hint" style="margin-top:0">VAS prec. = stessa condizione nella seduta precedente · Nuovo = prima apparizione.</p>
+    {% if qm.trajectory_has and qm.trajectory %}
+    <div class="smart-codes-grid smart-codes-traj-grid" role="table" aria-label="Traiettoria P1 P2">
+      <span class="smart-codes-grid-head" role="row">
+        <span>Codice</span><span>Strato</span><span title="VAS seduta precedente">VAS prec.</span><span title="VAS seduta attuale">VAS att.</span>
+      </span>
+      {% for t in qm.trajectory %}
+      {% set _on = t.on_this_seduta if t.on_this_seduta is defined else t.in_current %}
+      <span class="smart-code-row smart-code-row-traj{% if _on %} smart-code-row-current{% else %} smart-code-row-hist{% endif %}" role="row">
+        <span class="smart-code-id">
+          <span class="smart-code-lab-inline">{{ t.codice or '—' }}</span>
+          <span class="smart-code-lab smart-code-lab-sub">{{ t.label }}</span>
+        </span>
+        <span class="smart-code-strato smart-code-strato-{{ (t.strato or 'p1')|lower }}">{{ t.strato or 'P1' }}</span>
+        <span class="smart-code-vas">{{ t.vas_prev_label if t.vas_prev_label is defined else '—' }}</span>
+        <span class="smart-code-vas">{{ t.vas_attuale_label if t.vas_attuale_label is defined else (t.vas_label if t.vas_label is defined else '—') }}</span>
+      </span>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="sub">Nessun codice in Excursus. Usa «Modifica Codici» per la griglia completa.</p>
+    {% endif %}
+    <div class="smart-qe-actions">
+      <button type="button" class="btn btn-ghost" data-close-modal style="width:auto">Chiudi</button>
+      <a class="smart-codes-clinica-link" href="/smart/apri/clinica?paziente_id={{ seduta.paziente_id|urlencode }}" target="_blank" rel="noopener">Apri in Clinica</a>
+    </div>
+  </div>
+  {% endif %}
+</dialog>
+
+{# —— Modal griglia editabile Codici (MVP) —— #}
+<dialog class="smart-qe-modal" id="{{ _modal_grid }}" aria-labelledby="qe-codes-grid-title-{{ _cid }}">
+  <div class="smart-qe-panel smart-qe-panel-codes-grid" data-codes-grid
+       data-colloquio-id="{{ seduta.colloquio_id }}"
+       data-save-url="/smart/sedute/{{ seduta.colloquio_id }}/codici/griglia">
+    <h3 id="qe-codes-grid-title-{{ _cid }}">Codici · griglia</h3>
+    <p class="hint" style="margin-top:0">
+      Modifica inline codice, descrizione, ambito (P1/P2/P3), seduta/pregresso, lato e VAS.
+      <kbd>Tab</kbd> tra celle · <strong>Salva tutto</strong> in un colpo (anche Clinica).
+    </p>
+    <div class="smart-codes-edit-scroll">
+      <div class="smart-codes-grid smart-codes-edit-grid" role="table" aria-label="Griglia codici editabile" data-codes-grid-body>
+        <span class="smart-codes-grid-head" role="row">
+          <span>Codice</span>
+          <span>Descrizione</span>
+          <span>Ambito</span>
+          <span>Tipo</span>
+          <span>Lato</span>
+          <span>VAS</span>
+          <span></span>
+        </span>
+        {% for r in _grid_rows %}
+        <span class="smart-code-row smart-code-row-edit" role="row" data-grid-row>
+          <input type="hidden" data-f="idx" value="{{ r.idx if r.idx is not none else '' }}">
+          <input class="smart-code-cell" data-f="codice" type="text" value="{{ r.codice or '' }}"
+            aria-label="Codice" placeholder="es. ME84.2" autocomplete="off">
+          <input class="smart-code-cell smart-code-cell-desc" data-f="descrizione" type="text"
+            value="{{ r.descrizione or '' }}" aria-label="Descrizione" placeholder="Condizione" autocomplete="off">
+          <select class="smart-code-cell" data-f="ambito" aria-label="Ambito">
+            <option value="P1" {% if r.ambito == 'P1' %}selected{% endif %}>P1</option>
+            <option value="P2" {% if r.ambito == 'P2' %}selected{% endif %}>P2</option>
+            <option value="P3" {% if r.ambito == 'P3' %}selected{% endif %}>P3</option>
+          </select>
+          <select class="smart-code-cell" data-f="tipo" aria-label="Tipo seduta">
+            <option value="attuale" {% if r.tipo == 'attuale' %}selected{% endif %}>Seduta</option>
+            <option value="pregresso" {% if r.tipo == 'pregresso' %}selected{% endif %}>Pregresso</option>
+            <option value="valutazione_o" {% if r.tipo == 'valutazione_o' %}selected{% endif %}>Esame O</option>
+          </select>
+          <select class="smart-code-cell" data-f="lato" aria-label="Lateralità">
+            <option value="" {% if not r.lato %}selected{% endif %}>—</option>
+            <option value="destra" {% if r.lato == 'destra' %}selected{% endif %}>Dx</option>
+            <option value="sinistra" {% if r.lato == 'sinistra' %}selected{% endif %}>Sx</option>
+            <option value="bilaterale" {% if r.lato == 'bilaterale' %}selected{% endif %}>Bilat.</option>
+          </select>
+          <input class="smart-code-cell smart-code-vas-input" data-f="vas" type="number" min="0" max="10" step="0.1"
+            value="{{ r.vas if r.vas is not none else '' }}" aria-label="VAS" placeholder="—">
+          <button type="button" class="smart-code-row-del" data-del-row title="Elimina riga" aria-label="Elimina">×</button>
+        </span>
+        {% endfor %}
+      </div>
+    </div>
+    <template data-codes-row-tpl>
+      <span class="smart-code-row smart-code-row-edit" role="row" data-grid-row>
+        <input type="hidden" data-f="idx" value="">
+        <input class="smart-code-cell" data-f="codice" type="text" value="" aria-label="Codice" placeholder="es. ME84.2" autocomplete="off">
+        <input class="smart-code-cell smart-code-cell-desc" data-f="descrizione" type="text" value="" aria-label="Descrizione" placeholder="Condizione" autocomplete="off">
+        <select class="smart-code-cell" data-f="ambito" aria-label="Ambito">
+          <option value="P1" selected>P1</option>
+          <option value="P2">P2</option>
+          <option value="P3">P3</option>
+        </select>
+        <select class="smart-code-cell" data-f="tipo" aria-label="Tipo seduta">
+          <option value="attuale" selected>Seduta</option>
+          <option value="pregresso">Pregresso</option>
+          <option value="valutazione_o">Esame O</option>
+        </select>
+        <select class="smart-code-cell" data-f="lato" aria-label="Lateralità">
+          <option value="" selected>—</option>
+          <option value="destra">Dx</option>
+          <option value="sinistra">Sx</option>
+          <option value="bilaterale">Bilat.</option>
+        </select>
+        <input class="smart-code-cell smart-code-vas-input" data-f="vas" type="number" min="0" max="10" step="0.1" value="" aria-label="VAS" placeholder="—">
+        <button type="button" class="smart-code-row-del" data-del-row title="Elimina riga" aria-label="Elimina">×</button>
+      </span>
+    </template>
+    <p class="smart-codes-grid-status" data-codes-grid-status aria-live="polite"></p>
+    <div class="smart-qe-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" data-codes-save>Salva tutto</button>
+      <button type="button" class="btn btn-secondary" style="width:auto" data-codes-add>+ Riga</button>
+      <button type="button" class="btn btn-ghost" style="width:auto" data-codes-integra title="Integra P1 mancanti dai sintomi S">Riempi da S</button>
+      <button type="button" class="btn btn-ghost" data-close-modal style="width:auto">Chiudi</button>
+      <a class="smart-codes-clinica-link" href="/smart/apri/clinica?paziente_id={{ seduta.paziente_id|urlencode }}" target="_blank" rel="noopener">Apri in Clinica</a>
+    </div>
+  </div>
+</dialog>
+{% endif %}
+
+<script>
+(function () {
+  if (!window.__anetomySmartQeModalBound) {
+    window.__anetomySmartQeModalBound = true;
+    function openModal(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (typeof el.showModal === "function") {
+        try { el.showModal(); } catch (e) { el.classList.add("is-open"); el.setAttribute("open", ""); }
+      } else {
+        el.classList.add("is-open");
+        el.setAttribute("open", "");
+      }
+    }
+    function closeModal(el) {
+      if (!el) return;
+      if (typeof el.close === "function") {
+        try { el.close(); } catch (e) { el.classList.remove("is-open"); el.removeAttribute("open"); }
+      } else {
+        el.classList.remove("is-open");
+        el.removeAttribute("open");
+      }
+    }
+    document.addEventListener("click", function (ev) {
+      var openBtn = ev.target && ev.target.closest && ev.target.closest("[data-open-modal]");
+      if (openBtn) {
+        ev.preventDefault();
+        openModal(openBtn.getAttribute("data-open-modal"));
+        return;
+      }
+      var closeBtn = ev.target && ev.target.closest && ev.target.closest("[data-close-modal]");
+      if (closeBtn) {
+        ev.preventDefault();
+        closeModal(closeBtn.closest("dialog"));
+        return;
+      }
+      if (ev.target && ev.target.classList && ev.target.classList.contains("smart-qe-modal")) {
+        closeModal(ev.target);
+      }
+    });
+  }
+
+  if (window.__anetomySmartCodesGridBound) return;
+  window.__anetomySmartCodesGridBound = true;
+
+  function collectRows(panel) {
+    var body = panel.querySelector("[data-codes-grid-body]");
+    if (!body) return [];
+    var rows = [];
+    body.querySelectorAll("[data-grid-row]").forEach(function (row) {
+      if (row.getAttribute("data-deleted") === "1") {
+        var idxDel = row.querySelector('[data-f="idx"]');
+        var idxV = idxDel ? String(idxDel.value || "").trim() : "";
+        if (idxV !== "") {
+          rows.push({
+            idx: parseInt(idxV, 10),
+            codice: "",
+            descrizione: "",
+            ambito: "P1",
+            tipo: "attuale",
+            lato: "",
+            vas: null,
+            elimina: true
+          });
+        }
+        return;
+      }
+      function val(f) {
+        var el = row.querySelector('[data-f="' + f + '"]');
+        return el ? String(el.value || "").trim() : "";
+      }
+      var idxRaw = val("idx");
+      var codice = val("codice");
+      var desc = val("descrizione");
+      var vasRaw = val("vas");
+      if (!idxRaw && !codice && !desc && !vasRaw) return;
+      rows.push({
+        idx: idxRaw === "" ? null : parseInt(idxRaw, 10),
+        codice: codice,
+        descrizione: desc,
+        ambito: val("ambito") || "P1",
+        tipo: val("tipo") || "attuale",
+        lato: val("lato"),
+        vas: vasRaw === "" ? null : vasRaw,
+        elimina: false
+      });
+    });
+    return rows;
+  }
+
+  function setStatus(panel, msg, isErr) {
+    var el = panel.querySelector("[data-codes-grid-status]");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.classList.toggle("is-err", !!isErr);
+  }
+
+  function rebuildRows(panel, rows) {
+    var body = panel.querySelector("[data-codes-grid-body]");
+    var tpl = panel.querySelector("[data-codes-row-tpl]");
+    if (!body || !tpl) return;
+    body.querySelectorAll("[data-grid-row]").forEach(function (n) { n.remove(); });
+    (rows || []).forEach(function (r) {
+      var node = tpl.content.cloneNode(true);
+      var row = node.querySelector("[data-grid-row]");
+      function setf(f, v) {
+        var el = row.querySelector('[data-f="' + f + '"]');
+        if (el) el.value = v == null ? "" : String(v);
+      }
+      setf("idx", r.idx);
+      setf("codice", r.codice);
+      setf("descrizione", r.descrizione);
+      setf("ambito", r.ambito || "P1");
+      setf("tipo", r.tipo || "attuale");
+      setf("lato", r.lato || "");
+      setf("vas", r.vas);
+      body.appendChild(node);
+    });
+  }
+
+  async function saveGrid(panel, opts) {
+    opts = opts || {};
+    var url = panel.getAttribute("data-save-url");
+    if (!url) return;
+    setStatus(panel, "Salvataggio…", false);
+    var payload = opts.integra
+      ? { integra_da_s: true, rows: [] }
+      : { rows: collectRows(panel) };
+    try {
+      var res = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload),
+        credentials: "same-origin"
+      });
+      var data = await res.json().catch(function () { return {}; });
+      if (!res.ok || !data.ok) {
+        setStatus(panel, (data && data.error) || ("Errore " + res.status), true);
+        return;
+      }
+      if (data.rows) rebuildRows(panel, data.rows);
+      setStatus(panel, "Salvato · " + (data.codes_count || 0) + " voci (anche Clinica).", false);
+      // Refresh leggero anteprima chips senza perdere scroll: reload ancorato
+      if (!opts.noReload) {
+        window.setTimeout(function () {
+          var dest = window.location.pathname + "?ok=saved#smart-codes";
+          window.location.assign(dest);
+        }, 450);
+      }
+    } catch (e) {
+      setStatus(panel, "Rete/errore: " + (e && e.message ? e.message : e), true);
+    }
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var panel = t.closest("[data-codes-grid]");
+    if (!panel) return;
+    if (t.closest("[data-del-row]")) {
+      ev.preventDefault();
+      var row = t.closest("[data-grid-row]");
+      if (!row) return;
+      var idxEl = row.querySelector('[data-f="idx"]');
+      if (idxEl && String(idxEl.value || "").trim() !== "") {
+        row.setAttribute("data-deleted", "1");
+        row.classList.add("is-deleted");
+        row.style.opacity = "0.35";
+        row.style.textDecoration = "line-through";
+      } else {
+        row.remove();
+      }
+      setStatus(panel, "Riga marcata per eliminazione — Salva tutto per confermare.", false);
+      return;
+    }
+    if (t.closest("[data-codes-add]")) {
+      ev.preventDefault();
+      var body = panel.querySelector("[data-codes-grid-body]");
+      var tpl = panel.querySelector("[data-codes-row-tpl]");
+      if (body && tpl) body.appendChild(tpl.content.cloneNode(true));
+      return;
+    }
+    if (t.closest("[data-codes-save]")) {
+      ev.preventDefault();
+      saveGrid(panel, {});
+      return;
+    }
+    if (t.closest("[data-codes-integra]")) {
+      ev.preventDefault();
+      saveGrid(panel, { integra: true });
+      return;
+    }
+  });
+
+  // Sync ambito ↔ tipo (P1=seduta, P2=pregresso, P3=esame)
+  document.addEventListener("change", function (ev) {
+    var el = ev.target;
+    if (!el || !el.matches) return;
+    var row = el.closest("[data-grid-row]");
+    if (!row) return;
+    if (el.getAttribute("data-f") === "ambito") {
+      var tipo = row.querySelector('[data-f="tipo"]');
+      if (!tipo) return;
+      if (el.value === "P1") tipo.value = "attuale";
+      else if (el.value === "P2") tipo.value = "pregresso";
+      else if (el.value === "P3") tipo.value = "valutazione_o";
+    } else if (el.getAttribute("data-f") === "tipo") {
+      var amb = row.querySelector('[data-f="ambito"]');
+      if (!amb) return;
+      if (el.value === "attuale") amb.value = "P1";
+      else if (el.value === "pregresso") amb.value = "P2";
+      else if (el.value === "valutazione_o") amb.value = "P3";
+    }
+  });
+})();
+</script>

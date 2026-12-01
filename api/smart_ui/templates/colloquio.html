@@ -1,0 +1,1091 @@
+{% extends "base.html" %}
+{% set nav = "colloquio" %}
+{% block title %}Nuovo colloquio — Smart{% endblock %}
+{% block content %}
+<p class="sub"><a href="/smart/pazienti/{{ paziente.id }}">← {{ paziente.id or 'Paziente' }}</a></p>
+<h1>Nuovo colloquio</h1>
+<p class="actions" style="margin:0.5rem 0 1rem">
+  <a class="btn btn-ghost" href="/smart/apri/clinica?paziente_id={{ paziente.id|urlencode }}" target="_blank" rel="noopener">Apri Clinica</a>
+  <a class="btn btn-ghost" href="/smart/apri/anagrafica?paziente_id={{ paziente.id|urlencode }}" target="_blank" rel="noopener">Apri Anagrafica</a>
+</p>
+
+<div class="card">
+  <form
+    method="post"
+    action="/smart/pazienti/{{ paziente.id }}/colloquio"
+    enctype="multipart/form-data"
+    id="form-colloquio"
+    data-analisi
+    data-analisi-if="#analizza_subito"
+    data-analisi-title="Preparazione in corso"
+    data-analisi-msg="Salvataggio colloquio e apertura conferma profilo. L’analisi AI parte solo dopo la conferma (di solito <strong>1–3 minuti</strong>)."
+    data-analisi-btn="Preparazione…"
+  >
+    <div class="form-row-2">
+      <div>
+        <label for="data_colloquio">Data colloquio</label>
+        <input
+          id="data_colloquio"
+          name="data_colloquio"
+          type="date"
+          required
+          value="{{ data_colloquio or '' }}"
+        />
+      </div>
+      <div>
+        <label for="ora_colloquio">Ora</label>
+        <input
+          id="ora_colloquio"
+          name="ora_colloquio"
+          type="time"
+          required
+          step="900"
+          value="{{ ora_colloquio or '' }}"
+        />
+      </div>
+    </div>
+    {# Nessuna UI modo: default colloquio (o valore passato dal server). #}
+    <input type="hidden" name="acquisizione_modo" id="acquisizione_modo" value="{{ acquisizione_modo|default('colloquio') }}" />
+    <input type="hidden" name="acquisizione_segmenti_json" id="acquisizione_segmenti_json" value="[]" />
+
+    <label for="file_trascrizione">{{ text_upload_label|default('File trascrizione testo (opz.)') }}</label>
+    <input
+      id="file_trascrizione"
+      name="file_trascrizione"
+      type="file"
+      accept="{{ text_upload_accept|default('.txt,.md,.srt,.vtt,.webvtt,text/plain') }}"
+    />
+    <p class="hint">{{ text_upload_help|default('Solo testo: .txt, .md, .srt, .vtt. Max 2 MB. Non archiviato.') }}</p>
+
+    <label for="testo_colloquio">Testo seduta (box unico)</label>
+    <div class="card" style="margin:0.35rem 0 0.65rem; padding:0.75rem 0.9rem; border:1px solid var(--border, #c9d2e0); border-radius:8px; background:transparent; box-shadow:none" data-stt-mode="{{ stt_mode|default('none') }}">
+      {% if dettatura_cloud_show or webspeech_legacy_show %}
+      <p class="dictation-toolbar actions">
+        <button type="button" class="btn btn-secondary btn-dict" id="btn-session-start" title="Avvia sessione e abilita comandi vocali">▶ Sessione</button>
+        <button type="button" class="btn primary btn-dict" id="btn-dictation" title="Registra / dettatura">🎤 Registra</button>
+        <button type="button" class="btn btn-ghost btn-dict" id="btn-dictation-stop" disabled title="Pausa microfono">⏸ Pausa</button>
+        <button type="button" class="btn btn-secondary btn-dict" id="btn-punctuate" title="Solo punteggiatura e maiuscole sul testo (o selezione)">✦ Puntegg.</button>
+        <span class="hint" id="dictation-status" aria-live="polite">{% if dettatura_cloud_show %}Pronto — scegli modo, poi Sessione{% else %}Pronto — Web Speech; scegli modo, poi Sessione{% endif %}</span>
+      </p>
+      <p class="hint" id="dictation-interim" style="margin:0.35rem 0 0; opacity:0.72; min-height:1.2em; font-style:italic" aria-live="polite"></p>
+      <p class="hint" id="dictation-error" style="color:#b00020; margin:0.25rem 0 0" aria-live="assertive"></p>
+      {% if dettatura_cloud_show %}
+      <p class="hint" style="margin:0.45rem 0 0">
+        Dettatura cloud (Google Cloud Speech-to-Text) gestita da
+        <strong>The Anatomical Network APS</strong>: l’audio del microfono è inviato a chunk
+        al backend aNETomy e trascritto lato server; le credenziali Google restano sul server APS
+        (non nel browser). Nessun file audio di sessione viene archiviato in aNETomy.
+        Il <strong>testo</strong> finisce nel campo sotto e, al salvataggio, passa dall’anonimizzazione come oggi.
+        <strong>Punteggiatura:</strong> di’ «punto», «virgola», «a capo»…; allo Stop (se manca la punteggiatura)
+        viene applicata una correzione leggera automatica.
+      </p>
+      {% else %}
+      <p class="hint" style="margin:0.45rem 0 0">
+        Prova locale con Web Speech del browser (Chrome consigliato). In produzione APS userà
+        Google Cloud STT centralizzato. <strong>Privacy:</strong> il browser può inviare l’audio
+        a un servizio cloud. <strong>Punteggiatura:</strong> di’ «punto», «virgola», «a capo»…;
+        allo Stop (se manca) correzione leggera automatica.
+        {% if dettatura_adesione_pending_service %}
+        Adesione cloud salvata — il mic APS si attiverà quando GCP sarà configurato sul server.
+        {% endif %}
+      </p>
+      {% endif %}
+      {% else %}
+      <p class="hint" style="margin:0" id="dictation-status">
+        Dettatura cloud: adesione da
+        <a href="/smart/preferenze">Preferenze → Dettatura cloud</a> (quota mensile APS).
+        Qui puoi solo digitare o incollare il testo.
+      </p>
+      <p class="dictation-toolbar actions">
+        <button type="button" class="btn btn-secondary btn-dict" id="btn-punctuate" title="Solo punteggiatura e maiuscole sul testo (o selezione)">✦ Puntegg.</button>
+      </p>
+      <p class="hint" id="dictation-error" style="color:#b00020; margin:0.25rem 0 0" aria-live="assertive"></p>
+      <p class="hint" id="dictation-interim" style="display:none" aria-hidden="true"></p>
+      {% endif %}
+    </div>
+    <textarea id="testo_colloquio" name="testo_colloquio"
+      placeholder="Box unico: colloquio o referto terapista{% if dettatura_cloud_show or webspeech_legacy_show %}. Mic-on → segmento clinico (O){% endif %}…">{{ testo or '' }}</textarea>
+    <details style="margin:0 0 1rem" open>
+      <summary class="hint" style="cursor:pointer"><strong>Note / reinterpretazione clinico</strong> (opz.)</summary>
+      <label for="note_operatore">Note operatore</label>
+      <textarea id="note_operatore" name="note_operatore" style="min-height:110px"
+        placeholder="Osservazioni, ipotesi, piano…">{{ note or '' }}</textarea>
+    </details>
+
+    <div class="check">
+      <input type="checkbox" id="analizza_subito" name="analizza_subito" value="1" checked/>
+      <label for="analizza_subito" style="margin:0">Procedi all’analisi</label>
+    </div>
+    <button type="submit" class="primary" id="btn-salva-analizza">Salva e continua</button>
+    <p class="hint">Di solito <strong>1–3 minuti</strong> dopo la conferma profilo. Non chiudere la pagina.</p>
+  </form>
+</div>
+<script>
+(function () {
+  var area = document.getElementById("testo_colloquio");
+  var input = document.getElementById("file_trascrizione");
+  if (input && area) {
+    input.addEventListener("change", function () {
+      var f = input.files && input.files[0];
+      if (!f) return;
+      var name = (f.name || "").toLowerCase();
+      if (!/\.(txt|md|srt|vtt|webvtt)$/.test(name)) {
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function () {
+        area.value = String(reader.result || "");
+      };
+      reader.readAsText(f);
+    });
+  }
+
+  /* ---- Spoken punctuation + light Italian punctuator
+     Specchio di core/dictation_punctuation.py (stesse regole). ---- */
+  var SPOKEN_CMDS = [
+    [/punto\s+e\s+virgola/gi, ";"],
+    [/punto\s+interrogativo/gi, "?"],
+    [/punto\s+esclamativo/gi, "!"],
+    [/due\s+punti/gi, ":"],
+    [/nuova\s+riga/gi, "\n"],
+    [/a\s+capo/gi, "\n"],
+    [/virgola/gi, ","],
+    [/punto/gi, "."]
+  ];
+  var SENTENCE_CUES =
+    "poi|quindi|per[oò]|comunque|allora|inoltre|adesso|ok|okay|infatti|tuttavia";
+
+  function _wbReplace(src, re, repl) {
+    /* Word-boundary safe: non mangiare «appunto», «puntuale», … */
+    var out = "";
+    var last = 0;
+    var m;
+    var flags = re.flags.indexOf("g") >= 0 ? re.flags : re.flags + "g";
+    var r = new RegExp(re.source, flags);
+    while ((m = r.exec(src)) !== null) {
+      var start = m.index;
+      var end = start + m[0].length;
+      var before = start > 0 ? src.charAt(start - 1) : "";
+      var after = end < src.length ? src.charAt(end) : "";
+      if (/[\wÀ-ÿ]/i.test(before) || /[\wÀ-ÿ]/i.test(after)) {
+        continue;
+      }
+      out += src.slice(last, start) + repl;
+      last = end;
+    }
+    out += src.slice(last);
+    return out;
+  }
+
+  function protectAcqMarkers(text) {
+    /* Evita che spazio-dopo-':' spezzi ⟦mic:clinico_o⟧ → ⟦mic: clinico_o⟧ */
+    var held = [];
+    var out = String(text || "").replace(/⟦[^⟧]*⟧/g, function (m) {
+      held.push(m);
+      return "\0ACQ" + (held.length - 1) + "\0";
+    });
+    return { text: out, held: held };
+  }
+  function restoreAcqMarkers(text, held) {
+    var out = String(text || "");
+    for (var i = 0; i < (held || []).length; i++) {
+      out = out.split("\0ACQ" + i + "\0").join(held[i]);
+    }
+    return out;
+  }
+
+  function applySpokenPunctuationCommands(text) {
+    if (!text) return text || "";
+    var prot = protectAcqMarkers(text);
+    var out = prot.text;
+    for (var i = 0; i < SPOKEN_CMDS.length; i++) {
+      out = _wbReplace(out, SPOKEN_CMDS[i][0], SPOKEN_CMDS[i][1]);
+    }
+    out = out.replace(/\s+([.,;:!?])/g, "$1");
+    out = out.replace(/([.,;:!?])(?=[^\s\n.,;:!?])/g, "$1 ");
+    out = out.replace(/[^\S\n]+/g, " ");
+    out = out.replace(/ *\n */g, "\n");
+    return restoreAcqMarkers(out, prot.held);
+  }
+
+  function hasStrongPunct(text) {
+    return /[.!?]/.test(text || "");
+  }
+
+  function lightItalianPunctuate(text, force) {
+    if (!text || !String(text).trim()) return text || "";
+    var t = String(text).replace(/\r\n/g, "\n");
+    var prot = protectAcqMarkers(t);
+    t = prot.text;
+    /* applySpoken… già protegge; qui i tag sono placeholder → no doppio danno */
+    t = applySpokenPunctuationCommands(t);
+    var insertPeriods = force || !hasStrongPunct(t);
+    if (insertPeriods) {
+      var cueRe = new RegExp(
+        "([a-zàèéìòù])\\s+(" + SENTENCE_CUES + ")\\b",
+        "gi"
+      );
+      t = t.replace(cueRe, function (_m, prev, cue) {
+        return prev + ". " + cue;
+      });
+    }
+    t = t.replace(/([.!?])([A-ZÀÈÉÌÒÙa-zàèéìòù])/g, "$1 $2");
+    t = t.replace(/([,;:])([^\s\d\n])/g, "$1 $2");
+    t = t.replace(/[^\S\n]{2,}/g, " ");
+    t = t.replace(/ +([,.;:!?])/g, "$1");
+    t = t.replace(/([.!?]){2,}/g, "$1");
+    t = t.replace(/([.!?]\s+)([a-zàèéìòù])/g, function (_m, a, b) {
+      return a + b.toUpperCase();
+    });
+    t = t.replace(/(^|\n)([a-zàèéìòù])/g, function (_m, a, b) {
+      return a + b.toUpperCase();
+    });
+    t = t.trim();
+    if (t && t.charAt(0).toLowerCase() === t.charAt(0) && /[a-zàèéìòù]/.test(t.charAt(0))) {
+      t = t.charAt(0).toUpperCase() + t.slice(1);
+    }
+    return restoreAcqMarkers(t, prot.held);
+  }
+
+  /* Espone per test manuali in console */
+  window.__anetomyDictationPunct = {
+    applySpokenPunctuationCommands: applySpokenPunctuationCommands,
+    lightItalianPunctuate: lightItalianPunctuate
+  };
+
+  var MIC_OPEN = "⟦mic:clinico_o⟧";
+  var MIC_CLOSE = "⟦/mic⟧";
+  var sessionStarted = false;
+  var micCaptureOn = false;
+  var micOpenPending = false;
+  var segMetaEl = document.getElementById("acquisizione_segmenti_json");
+  var modoHidden = document.getElementById("acquisizione_modo");
+  var btnSession = document.getElementById("btn-session-start");
+
+  function getAcqModo() {
+    return (modoHidden && modoHidden.value) || "colloquio";
+  }
+  function readSegMeta() {
+    try {
+      var raw = segMetaEl ? segMetaEl.value : "[]";
+      var data = JSON.parse(raw || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch (e) {
+      return [];
+    }
+  }
+  function writeSegMeta(arr) {
+    if (segMetaEl) segMetaEl.value = JSON.stringify(arr || []);
+  }
+  function pushSegMeta(start, end, text) {
+    var arr = readSegMeta();
+    arr.push({
+      source_segment: "clinico_o",
+      start: start,
+      end: end,
+      text: String(text || "").slice(0, 500)
+    });
+    writeSegMeta(arr);
+  }
+  function matchVoiceCmd(utterance) {
+    var t = String(utterance || "").replace(/\s+/g, " ").trim().toLowerCase();
+    t = t.replace(/[.!?…,;:]+$/, "").trim();
+    if (!t || t.length > 48) return null;
+    if (t === "registra" || t === "riprendi" || t.indexOf("registra") === 0 || t.indexOf("riprendi") === 0) {
+      return "registra";
+    }
+    if (
+      t === "pausa" ||
+      t === "stop" ||
+      t === "ferma" ||
+      t.indexOf("pausa") === 0 ||
+      t.indexOf("stop registrazione") === 0 ||
+      t.indexOf("ferma registrazione") === 0
+    ) {
+      return "pausa";
+    }
+    return null;
+  }
+  function ensureSessionStarted() {
+    if (sessionStarted) return;
+    sessionStarted = true;
+    if (btnSession) {
+      btnSession.disabled = true;
+      btnSession.textContent = "▶ Attiva";
+      btnSession.title = "Sessione attiva";
+    }
+  }
+  function closeMicSegmentIfOpen() {
+    if (!area || !micOpenPending) return;
+    var cur = area.value || "";
+    if (cur.indexOf(MIC_OPEN) >= 0 && cur.indexOf(MIC_CLOSE) < 0) {
+      area.value = cur.replace(/\s+$/, "") + MIC_CLOSE;
+    } else if (cur.lastIndexOf(MIC_OPEN) > cur.lastIndexOf(MIC_CLOSE)) {
+      area.value = cur.replace(/\s+$/, "") + MIC_CLOSE;
+    }
+    micOpenPending = false;
+  }
+  function appendMicClinico(t) {
+    if (!area || !(t || "").trim()) return;
+    ensureSessionStarted();
+    var add = String(t).replace(/^\s+/, "").replace(/\s+$/, "");
+    if (!add) return;
+    var cur = area.value || "";
+    var start;
+    var chunk;
+    if (!micOpenPending) {
+      chunk = MIC_OPEN + add;
+      micOpenPending = true;
+      if (!cur) {
+        start = 0;
+        area.value = chunk;
+      } else {
+        start = cur.replace(/\s+$/, "").length + 1;
+        area.value = cur.replace(/\s+$/, "") + "\n" + chunk;
+      }
+    } else {
+      start = cur.length;
+      if (/\s$/.test(cur)) {
+        area.value = cur + add;
+      } else {
+        area.value = cur + " " + add;
+      }
+      chunk = add;
+    }
+    var end = (area.value || "").length;
+    pushSegMeta(start, end, add);
+    try {
+      area.focus();
+      area.scrollTop = area.scrollHeight;
+    } catch (e) {}
+  }
+  function appendToArea(t, sep) {
+    /* Compat: testo da mic → sempre segmento clinico_o (anche durante flush stop GCP). */
+    if (micCaptureOn || dictWant || chunkStopping) {
+      appendMicClinico(t);
+      return;
+    }
+    if (!area || !(t || "").trim()) return;
+    var cur = area.value || "";
+    var add = String(t).replace(/^\s+/, "").replace(/\s+$/, "");
+    if (!add) return;
+    if (!cur) {
+      area.value = add;
+    } else if (sep === "\n") {
+      area.value = cur.replace(/\s+$/, "") + "\n" + add;
+    } else if (/\s$/.test(cur)) {
+      area.value = cur + add;
+    } else {
+      area.value = cur + " " + add;
+    }
+    try {
+      area.focus();
+      area.scrollTop = area.scrollHeight;
+    } catch (e) {}
+  }
+
+  /* ---- Dictation: GCP STT chunks (default) or Web Speech legacy ---- */
+  var btnDict = document.getElementById("btn-dictation");
+  var btnDictStop = document.getElementById("btn-dictation-stop");
+  var btnPunct = document.getElementById("btn-punctuate");
+  var dictStatus = document.getElementById("dictation-status");
+  var dictInterim = document.getElementById("dictation-interim");
+  var dictError = document.getElementById("dictation-error");
+  var USE_GCP = {{ "true" if dettatura_cloud_show else "false" }};
+  var USE_LEGACY = {{ "true" if webspeech_legacy_show else "false" }};
+  var STT_URL = "/smart/pazienti/{{ paziente.id|urlencode }}/colloquio/stt/chunk";
+  var CHUNK_MS = Math.max(1200, Math.min({{ dettatura_chunk_ms|default(2000) }}, 8000));
+  var MAX_STT_INFLIGHT = 2;
+
+  var dictWant = false;
+  var dictChars = 0;
+  var sessionStartLen = 0;
+  var dictRec = null;
+  var dictRestartTimer = null;
+  var dictStarting = false;
+  var lastFinalNorm = "";
+  var lastInterim = "";
+  var mediaStream = null;
+  var mediaRecorder = null;
+  var chunkRotateTimer = null;
+  var chunkRotating = false;
+  var chunkStopping = false;
+  var chunkIndex = 0;
+  var chunkInflight = 0;
+  var chunkQueue = [];
+  var chunkPending = {};
+  var nextAppendIdx = 1;
+  var DICT_FATAL = {
+    "not-allowed": 1,
+    "service-not-allowed": 1,
+    "audio-capture": 1
+  };
+
+  function setDictStatus(msg) {
+    if (dictStatus) dictStatus.textContent = msg || "";
+  }
+  function setDictError(msg) {
+    if (dictError) dictError.textContent = msg || "";
+  }
+  function setDictInterim(msg) {
+    if (dictInterim) dictInterim.textContent = msg || "";
+  }
+  function listeningLabel(standby) {
+    var base = standby ? "In ascolto (standby)" : "In ascolto…";
+    return base + (dictChars ? (" · " + dictChars + " car.") : "");
+  }
+  function stopDictationUI() {
+    dictWant = false;
+    micCaptureOn = false;
+    closeMicSegmentIfOpen();
+    if (dictRestartTimer) {
+      clearTimeout(dictRestartTimer);
+      dictRestartTimer = null;
+    }
+    dictStarting = false;
+    if (btnDict) {
+      btnDict.disabled = false;
+      btnDict.textContent = "🎤 Registra";
+      btnDict.title = "Registra / dettatura";
+    }
+    if (btnDictStop) btnDictStop.disabled = true;
+    setDictInterim("");
+  }
+  function punctuateSessionSpan() {
+    if (!area) return;
+    var cur = area.value || "";
+    var start = Math.max(0, Math.min(sessionStartLen, cur.length));
+    var prefix = cur.slice(0, start);
+    var span = cur.slice(start);
+    if (!span.trim()) return;
+    var cleaned = lightItalianPunctuate(span, false);
+    if (cleaned === span) return;
+    area.value = prefix + cleaned;
+    try {
+      area.focus();
+      area.scrollTop = area.scrollHeight;
+    } catch (e) {}
+  }
+  function applyPunctuateButton() {
+    if (!area) return;
+    var start = area.selectionStart;
+    var end = area.selectionEnd;
+    var cur = area.value || "";
+    if (typeof start === "number" && typeof end === "number" && end > start) {
+      var mid = cur.slice(start, end);
+      var fixed = lightItalianPunctuate(mid, true);
+      area.value = cur.slice(0, start) + fixed + cur.slice(end);
+      try {
+        area.setSelectionRange(start, start + fixed.length);
+      } catch (e) {}
+      setDictStatus("Punteggiatura applicata alla selezione.");
+    } else {
+      area.value = lightItalianPunctuate(cur, true);
+      setDictStatus("Punteggiatura applicata a tutto il testo.");
+    }
+  }
+
+  /* ---- GCP MediaRecorder chunks ---- */
+  function pickMime() {
+    var cands = [
+      "audio/webm;codecs=opus",
+      "audio/webm",
+      "audio/ogg;codecs=opus"
+    ];
+    if (!window.MediaRecorder) return "";
+    for (var i = 0; i < cands.length; i++) {
+      try {
+        if (MediaRecorder.isTypeSupported(cands[i])) return cands[i];
+      } catch (e) {}
+    }
+    return "";
+  }
+  function clearChunkRotateTimer() {
+    if (chunkRotateTimer) {
+      clearTimeout(chunkRotateTimer);
+      chunkRotateTimer = null;
+    }
+  }
+  function applyGcpTranscript(t) {
+    var mapped = applySpokenPunctuationCommands(t);
+    var vcmdGcp = matchVoiceCmd(mapped);
+    if (vcmdGcp === "pausa") {
+      setDictStatus("Pausa (comando vocale).");
+      stopDictation();
+      return;
+    }
+    if (vcmdGcp === "registra") {
+      setDictStatus("Registrazione attiva.");
+      return;
+    }
+    appendToArea(mapped, " ");
+    dictChars += mapped.replace(/\s+/g, " ").trim().length;
+    setDictError("");
+  }
+  function flushOrderedChunkResults() {
+    while (Object.prototype.hasOwnProperty.call(chunkPending, nextAppendIdx)) {
+      var t = chunkPending[nextAppendIdx];
+      delete chunkPending[nextAppendIdx];
+      nextAppendIdx += 1;
+      if (t) applyGcpTranscript(t);
+    }
+    if (dictWant) {
+      var backlog = chunkQueue.length + chunkInflight;
+      setDictInterim(backlog ? ("Trascrizione… (" + backlog + " in coda)") : "");
+      setDictStatus(listeningLabel(false));
+    } else if (!chunkQueue.length && chunkInflight === 0) {
+      setDictInterim("");
+    }
+  }
+  function sendSttChunk(item) {
+    chunkInflight += 1;
+    var fd = new FormData();
+    fd.append("file_audio", item.blob, item.name);
+    fd.append("chunk_index", String(item.idx));
+    setDictInterim("Trascrizione chunk " + item.idx + "…");
+    fetch(STT_URL, { method: "POST", body: fd, credentials: "same-origin" })
+      .then(function (r) {
+        return r.json().then(function (j) {
+          return { okHttp: r.ok, status: r.status, j: j || {} };
+        });
+      })
+      .then(function (res) {
+        chunkInflight = Math.max(0, chunkInflight - 1);
+        if (!res.okHttp || res.j.ok === false) {
+          var err =
+            (res.j && res.j.error) ||
+            ("Errore STT HTTP " + res.status);
+          setDictError(err);
+          chunkPending[item.idx] = "";
+        } else {
+          chunkPending[item.idx] = (res.j.text || "").trim();
+        }
+        flushOrderedChunkResults();
+        drainChunkQueue();
+        maybeFinishGcpStop();
+      })
+      .catch(function (e) {
+        chunkInflight = Math.max(0, chunkInflight - 1);
+        setDictError("Rete STT: " + (e && e.message ? e.message : e));
+        chunkPending[item.idx] = "";
+        flushOrderedChunkResults();
+        drainChunkQueue();
+        maybeFinishGcpStop();
+      });
+  }
+  function drainChunkQueue() {
+    while (chunkInflight < MAX_STT_INFLIGHT && chunkQueue.length) {
+      sendSttChunk(chunkQueue.shift());
+    }
+  }
+  function enqueueBlob(blob) {
+    if (!blob || !blob.size) return;
+    chunkIndex += 1;
+    var ext = (blob.type || "").indexOf("ogg") >= 0 ? "ogg" : "webm";
+    chunkQueue.push({
+      blob: blob,
+      idx: chunkIndex,
+      name: "chunk-" + chunkIndex + "." + ext
+    });
+    drainChunkQueue();
+  }
+  function scheduleChunkRotate() {
+    clearChunkRotateTimer();
+    if (!dictWant || chunkStopping) return;
+    chunkRotateTimer = setTimeout(function () {
+      chunkRotateTimer = null;
+      if (!dictWant || chunkStopping) return;
+      if (!mediaRecorder || mediaRecorder.state !== "recording") return;
+      chunkRotating = true;
+      try {
+        mediaRecorder.stop();
+      } catch (e) {
+        chunkRotating = false;
+        scheduleChunkRotate();
+      }
+    }, CHUNK_MS);
+  }
+  function startRecorderSegment() {
+    if (!dictWant || !mediaStream || chunkStopping) return;
+    var mime = pickMime();
+    try {
+      mediaRecorder = mime
+        ? new MediaRecorder(mediaStream, { mimeType: mime })
+        : new MediaRecorder(mediaStream);
+    } catch (e) {
+      mediaRecorder = new MediaRecorder(mediaStream);
+    }
+    mediaRecorder.ondataavailable = function (ev) {
+      if (ev && ev.data) enqueueBlob(ev.data);
+    };
+    mediaRecorder.onerror = function () {
+      setDictError("Errore registrazione microfono.");
+      stopGcpDictation();
+    };
+    mediaRecorder.onstop = function () {
+      mediaRecorder = null;
+      if (chunkStopping) {
+        maybeFinishGcpStop();
+        return;
+      }
+      if (dictWant && chunkRotating) {
+        chunkRotating = false;
+        startRecorderSegment();
+      }
+    };
+    try {
+      // Un blob WebM completo per segmento (timeslice spezza header → STT vuoto).
+      mediaRecorder.start();
+    } catch (e2) {
+      setDictError("Impossibile avviare MediaRecorder.");
+      stopGcpDictation();
+      return;
+    }
+    scheduleChunkRotate();
+  }
+  function stopGcpTracks(keepStream) {
+    clearChunkRotateTimer();
+    chunkRotating = false;
+    if (mediaRecorder) {
+      try {
+        if (mediaRecorder.state !== "inactive") mediaRecorder.stop();
+      } catch (e) {}
+      mediaRecorder = null;
+    }
+    if (!keepStream && mediaStream) {
+      try {
+        mediaStream.getTracks().forEach(function (t) {
+          t.stop();
+        });
+      } catch (e2) {}
+      mediaStream = null;
+    }
+  }
+  function maybeFinishGcpStop() {
+    if (!chunkStopping) return;
+    if (chunkQueue.length || chunkInflight > 0) return;
+    if (mediaRecorder && mediaRecorder.state !== "inactive") return;
+    chunkStopping = false;
+    stopGcpTracks(false);
+    punctuateSessionSpan();
+    micCaptureOn = false;
+    closeMicSegmentIfOpen();
+    stopDictationUI();
+    setDictStatus(
+      dictChars
+        ? ("Stop. Testo aggiornato sotto (" + dictChars + " car.).")
+        : "Stop."
+    );
+    if (sessionStarted) startVoiceCommandListener();
+  }
+  function stopGcpDictation() {
+    dictWant = false;
+    clearChunkRotateTimer();
+    chunkRotating = false;
+    chunkStopping = true;
+    var hadRecorder = !!(mediaRecorder && mediaRecorder.state === "recording");
+    if (hadRecorder) {
+      try {
+        // ondataavailable → onstop → maybeFinishGcpStop (non chiudere prima del blob finale).
+        mediaRecorder.stop();
+      } catch (e) {
+        stopGcpTracks(false);
+        maybeFinishGcpStop();
+      }
+    } else {
+      stopGcpTracks(false);
+      maybeFinishGcpStop();
+    }
+    setTimeout(function () {
+      if (!chunkStopping) return;
+      chunkQueue = [];
+      chunkInflight = 0;
+      chunkPending = {};
+      maybeFinishGcpStop();
+    }, 12000);
+  }
+  function startGcpDictation() {
+    setDictError("");
+    setDictInterim("");
+    if (!area) {
+      setDictError("Campo testo colloquio non trovato.");
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setDictError("Microfono non disponibile in questo browser.");
+      return;
+    }
+    if (!window.MediaRecorder) {
+      setDictError("MediaRecorder assente: aggiorna il browser.");
+      return;
+    }
+    dictWant = true;
+    chunkStopping = false;
+    chunkRotating = false;
+    dictChars = 0;
+    chunkIndex = 0;
+    chunkQueue = [];
+    chunkPending = {};
+    nextAppendIdx = 1;
+    chunkInflight = 0;
+    clearChunkRotateTimer();
+    sessionStartLen = (area.value || "").length;
+    navigator.mediaDevices
+      .getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+          channelCount: 1
+        }
+      })
+      .then(function (stream) {
+        if (!dictWant) {
+          stream.getTracks().forEach(function (t) {
+            t.stop();
+          });
+          return;
+        }
+        mediaStream = stream;
+        startRecorderSegment();
+        if (btnDict) {
+          btnDict.disabled = true;
+          btnDict.textContent = "🎤 On";
+        }
+        if (btnDictStop) btnDictStop.disabled = false;
+        setDictStatus("In ascolto… (cloud APS)");
+      })
+      .catch(function (e) {
+        dictWant = false;
+        stopDictationUI();
+        setDictError(
+          "Permesso microfono negato o non disponibile: " +
+            (e && e.message ? e.message : e)
+        );
+      });
+  }
+
+  /* ---- Web Speech legacy (hidden flag) ---- */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function clearDictRestart() {
+    if (dictRestartTimer) {
+      clearTimeout(dictRestartTimer);
+      dictRestartTimer = null;
+    }
+  }
+  function isAlreadyStartedErr(e) {
+    if (!e) return false;
+    if (e.name === "InvalidStateError") return true;
+    var msg = String(e.message || e);
+    return /already started|InvalidStateError/i.test(msg);
+  }
+  function commitPendingInterim() {
+    var piece = (lastInterim || "").replace(/\s+/g, " ").trim();
+    lastInterim = "";
+    if (!piece) return;
+    var mapped = applySpokenPunctuationCommands(piece);
+    var norm = mapped.replace(/\s+/g, " ").trim().toLowerCase();
+    if (norm && norm === lastFinalNorm) return;
+    if (norm) lastFinalNorm = norm;
+    var vcmd = matchVoiceCmd(mapped);
+    if (vcmd === "pausa" || vcmd === "registra") return;
+    appendToArea(mapped, " ");
+    dictChars += mapped.replace(/\s+/g, " ").trim().length;
+  }
+  function scheduleDictRestart(fromSilence) {
+    clearDictRestart();
+    if (!dictWant || !dictRec) return;
+    commitPendingInterim();
+    if (fromSilence) {
+      setDictStatus(listeningLabel(true));
+      setDictInterim("");
+      setDictError("");
+    }
+    dictRestartTimer = setTimeout(function () {
+      dictRestartTimer = null;
+      if (!dictWant || !dictRec || dictStarting) return;
+      dictStarting = true;
+      try {
+        dictRec.start();
+        if (dictWant) setDictStatus(listeningLabel(!!fromSilence));
+      } catch (e) {
+        if (!isAlreadyStartedErr(e)) {
+          dictRestartTimer = setTimeout(function () {
+            dictRestartTimer = null;
+            if (dictWant) scheduleDictRestart(true);
+          }, 120);
+        }
+      }
+      dictStarting = false;
+    }, 50);
+  }
+  function dictErrorMessage(code) {
+    var c = String(code || "");
+    if (c === "not-allowed" || c === "service-not-allowed") {
+      return "Permesso microfono negato. Consenti il microfono per questo sito e riprova.";
+    }
+    if (c === "network") {
+      return "Errore di rete del servizio di riconoscimento. Riprovo…";
+    }
+    if (c === "no-speech" || c === "aborted") return "";
+    if (c === "audio-capture") return "Microfono non disponibile o già in uso.";
+    return c ? ("Errore dettatura: " + c) : "Errore dettatura.";
+  }
+  function stopLegacyDictation() {
+    dictWant = false;
+    clearDictRestart();
+    commitPendingInterim();
+    if (dictRec) {
+      try {
+        dictRec.onend = null;
+        dictRec.stop();
+      } catch (e) {}
+      try {
+        dictRec.abort();
+      } catch (e2) {}
+    }
+    punctuateSessionSpan();
+    stopDictationUI();
+    setDictStatus(
+      dictChars
+        ? ("Stop. Testo aggiornato sotto (" + dictChars + " car.).")
+        : "Stop."
+    );
+  }
+  function startLegacyDictation() {
+    setDictError("");
+    setDictInterim("");
+    if (!area) {
+      setDictError("Campo testo colloquio non trovato nella pagina.");
+      return;
+    }
+    if (!SR) {
+      setDictError(
+        "Dettatura legacy non supportata. Usa Chrome oppure digita/incolla."
+      );
+      setDictStatus("Non supportata — prova Chrome");
+      // Non disabilitare Registra in modo permanente (hard refresh / retry).
+      if (btnDict) btnDict.disabled = false;
+      return;
+    }
+    clearDictRestart();
+    dictWant = true;
+    dictChars = 0;
+    lastFinalNorm = "";
+    lastInterim = "";
+    sessionStartLen = (area.value || "").length;
+    if (!dictRec) {
+      dictRec = new SR();
+      dictRec.lang = "it-IT";
+      dictRec.continuous = true;
+      dictRec.interimResults = true;
+      dictRec.maxAlternatives = 1;
+      dictRec.onresult = function (ev) {
+        var interim = "";
+        for (var i = ev.resultIndex; i < ev.results.length; i++) {
+          var r = ev.results[i];
+          var piece = r[0] && r[0].transcript ? r[0].transcript : "";
+          if (!piece) continue;
+          if (r.isFinal) {
+            lastInterim = "";
+            var mapped = applySpokenPunctuationCommands(piece);
+            var norm = mapped.replace(/\s+/g, " ").trim().toLowerCase();
+            if (norm && norm === lastFinalNorm) continue;
+            if (norm) lastFinalNorm = norm;
+            var vcmd = matchVoiceCmd(mapped);
+            if (vcmd === "pausa") {
+              setDictStatus("Pausa (comando vocale).");
+              stopDictation();
+              continue;
+            }
+            if (vcmd === "registra") {
+              /* già in ascolto: ignora eco comando */
+              setDictStatus("Registrazione attiva.");
+              continue;
+            }
+            appendToArea(mapped, " ");
+            dictChars += mapped.replace(/\s+/g, " ").trim().length;
+            setDictError("");
+          } else {
+            interim += piece;
+            lastInterim = piece;
+            var icmd = matchVoiceCmd(piece);
+            if (icmd === "pausa" && dictWant) {
+              setDictStatus("Pausa…");
+            }
+          }
+        }
+        setDictInterim(interim ? ("… " + interim) : "");
+        if (dictWant) setDictStatus(listeningLabel(false));
+      };
+      dictRec.onerror = function (ev) {
+        var code = (ev && ev.error) || "";
+        if (DICT_FATAL[code]) {
+          var msgF = dictErrorMessage(code);
+          if (msgF) setDictError(msgF);
+          dictWant = false;
+          clearDictRestart();
+          stopDictationUI();
+          setDictStatus("Dettatura interrotta");
+          return;
+        }
+        if (code === "no-speech" || code === "aborted") {
+          if (dictWant && code === "no-speech") {
+            setDictStatus(listeningLabel(true));
+            setDictError("");
+          }
+          return;
+        }
+        var msg = dictErrorMessage(code);
+        if (msg) setDictError(msg);
+        if (dictWant) setDictStatus(listeningLabel(true));
+      };
+      dictRec.onend = function () {
+        if (dictWant) {
+          scheduleDictRestart(true);
+          return;
+        }
+        punctuateSessionSpan();
+        stopDictationUI();
+        setDictStatus(
+          dictChars
+            ? ("Terminata. Controlla il testo (" + dictChars + " car.).")
+            : "Terminata."
+        );
+      };
+    }
+    dictStarting = true;
+    try {
+      dictRec.start();
+    } catch (e) {
+      dictStarting = false;
+      if (!(isAlreadyStartedErr(e) && dictWant)) {
+        dictWant = false;
+        stopDictationUI();
+        setDictError(
+          "Impossibile avviare la dettatura: " +
+            (e && e.message ? e.message : e)
+        );
+        return;
+      }
+    }
+    dictStarting = false;
+    if (btnDict) {
+      btnDict.disabled = true;
+      btnDict.textContent = "🎤 On";
+    }
+    if (btnDictStop) btnDictStop.disabled = false;
+    setDictStatus("In ascolto… (legacy Web Speech)");
+  }
+
+  function startDictation() {
+    ensureSessionStarted();
+    // Un solo SpeechRecognition: ferma listener comandi prima del mic (no clash).
+    stopVoiceCommandListener();
+    micCaptureOn = true;
+    if (USE_GCP) return startGcpDictation();
+    if (USE_LEGACY) {
+      startLegacyDictation();
+      if (!dictWant && sessionStarted) startVoiceCommandListener();
+      return;
+    }
+    micCaptureOn = false;
+    closeMicSegmentIfOpen();
+    setDictError("Dettatura non attiva. Vai su Preferenze (quota mensile).");
+    if (sessionStarted) startVoiceCommandListener();
+  }
+  function stopDictation() {
+    if (USE_GCP) {
+      // Stop async: flush ultimo segmento + coda STT; mic markers chiusi in maybeFinishGcpStop.
+      stopGcpDictation();
+      return;
+    }
+    micCaptureOn = false;
+    closeMicSegmentIfOpen();
+    stopLegacyDictation();
+    if (sessionStarted) startVoiceCommandListener();
+  }
+
+  /* Listener comandi vocali idle: «registra»/«pausa» anche con GCP (standby). */
+  var cmdRec = null;
+  var cmdWant = false;
+  function startVoiceCommandListener() {
+    if (!SR || cmdWant || dictWant) return;
+    cmdWant = true;
+    if (!cmdRec) {
+      cmdRec = new SR();
+      cmdRec.lang = "it-IT";
+      cmdRec.continuous = true;
+      cmdRec.interimResults = true;
+      cmdRec.maxAlternatives = 1;
+      cmdRec.onresult = function (ev) {
+        if (dictWant) return;
+        for (var i = ev.resultIndex; i < ev.results.length; i++) {
+          var r = ev.results[i];
+          if (!r.isFinal) continue;
+          var piece = r[0] && r[0].transcript ? r[0].transcript : "";
+          var cmd = matchVoiceCmd(piece);
+          if (cmd === "registra") {
+            setDictStatus("Comando «registra» → avvio cattura.");
+            startDictation();
+            return;
+          }
+        }
+      };
+      cmdRec.onerror = function () { /* ignore standby errors */ };
+      cmdRec.onend = function () {
+        if (cmdWant && sessionStarted && !dictWant) {
+          try { cmdRec.start(); } catch (e) {}
+        }
+      };
+    }
+    try { cmdRec.start(); } catch (e) {}
+  }
+  function stopVoiceCommandListener() {
+    cmdWant = false;
+    if (cmdRec) {
+      try { cmdRec.onend = null; cmdRec.stop(); } catch (e) {}
+    }
+  }
+
+  if (btnSession) {
+    btnSession.addEventListener("click", function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      ensureSessionStarted();
+      try {
+        startVoiceCommandListener();
+      } catch (e) {}
+      setDictStatus(
+        "Sessione attiva (" + getAcqModo() + "). Di’ «registra» / «pausa», oppure usa i pulsanti."
+      );
+      if (!SR && !USE_GCP) {
+        setDictError(
+          "Web Speech assente. I pulsanti Registra/Pausa restano usabili su Chrome/Edge o con Dettatura cloud."
+        );
+      }
+    });
+  }
+  // Sempre bind: dopo hard refresh i bottoni devono rispondere (messaggio se motore assente).
+  if (btnDict) {
+    btnDict.disabled = false;
+    btnDict.addEventListener("click", function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      startDictation();
+    });
+  }
+  if (btnDictStop) {
+    btnDictStop.addEventListener("click", function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      stopDictation();
+    });
+  }
+  if (btnPunct) {
+    btnPunct.addEventListener("click", function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      applyPunctuateButton();
+    });
+  }
+  /* Gap: Clinica Streamlit non usa questo toolbar (vedi docs/ACQUISIZIONE_VOCE.md). */
+})();
+</script>
+{% endblock %}

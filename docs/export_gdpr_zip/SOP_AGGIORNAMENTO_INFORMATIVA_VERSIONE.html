@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOP aggiornamento informativa privacy (versione) - aNETomy</title>
+    <style>
+        @page { size: A4; margin: 2cm; }
+        body {
+            font-family: 'Segoe UI', 'Calibri', Arial, sans-serif;
+            line-height: 1.5;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            font-size: 10pt;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            page-break-after: avoid;
+            font-size: 20pt;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 22px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 5px;
+            page-break-after: avoid;
+            font-size: 14pt;
+        }
+        h3 {
+            color: #7f8c8d;
+            margin-top: 16px;
+            page-break-after: avoid;
+            font-size: 12pt;
+        }
+        h4 {
+            color: #95a5a6;
+            margin-top: 12px;
+            font-size: 11pt;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 12px 0;
+            page-break-inside: avoid;
+            font-size: 9pt;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) { background-color: #f8f9fa; }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 9pt;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 12px;
+            border-radius: 5px;
+            overflow-x: auto;
+            page-break-inside: avoid;
+            font-size: 8pt;
+            border: 1px solid #ddd;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            margin: 12px 0;
+            padding-left: 16px;
+            color: #555;
+        }
+        ul, ol { margin: 10px 0; padding-left: 28px; }
+        li { margin: 4px 0; }
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 20px 0;
+        }
+        strong { color: #2c3e50; font-weight: bold; }
+        a { color: #3498db; text-decoration: none; }
+        .page-break { page-break-before: always; }
+        @media print {
+            body { max-width: 100%; padding: 0; }
+            h1, h2, h3 { page-break-after: avoid; }
+            table, pre { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<h1>SOP — Aggiornamento versione informativa privacy e rinnovo consensi</h1>
+<p><strong>Riferimenti:</strong> Art. 13(4) e 14 GDPR; <code>Config.VERSIONE_INFORMATIVA_PRIVACY</code> nel codice; tabella <code>consensi_pazienti</code> (campo <code>versione_informativa</code>); <code>ConsentManager.verifica_consenso_ai</code> in <code>core/privacy_anonymizer.py</code>.</p>
+<p><strong>Scopo:</strong> quando cambia il testo dell’informativa privacy (o le finalità comunicate agli interessati), garantire <strong>trasparenza</strong>, <strong>tracciabilità</strong> e <strong>coerenza</strong> tra documento consegnato, database e blocco analisi AI.</p>
+<hr />
+<h2>1. Trigger (quando attivare la procedura)</h2>
+<ul>
+<li>Modifica sostanziale dell’informativa partecipanti (nuove finalità, nuovi destinatari, nuovi diritti, tempi di conservazione diversi, ecc.).</li>
+<li>Cambio di fornitore o modalità di trattamento rilevante per l’interessato (es. nuovo sub-responsabile).</li>
+<li>Aggiornamento richiesto da parere legale / Garante / audit interno.</li>
+</ul>
+<p>Modifiche <strong>solo editoriali</strong> (refusi, chiarimenti senza impatto giuridico) possono non richiedere nuovo consenso se il legale lo conferma; resta comunque utile <strong>versionare</strong> il PDF.</p>
+<hr />
+<h2>2. Ruoli</h2>
+<table>
+<thead>
+<tr>
+<th>Ruolo</th>
+<th>Azione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Responsabile scientifico / titolare</strong></td>
+<td>Approva il nuovo testo e la data di efficacia</td>
+</tr>
+<tr>
+<td><strong>Legale / DPO</strong></td>
+<td>Valuta se serve nuovo consenso o solo informativa; redige o valida il testo</td>
+</tr>
+<tr>
+<td><strong>Operatore amministrativo</strong></td>
+<td>Aggiorna <code>VERSIONE_INFORMATIVA_PRIVACY</code> in codice/config dopo rilascio; coordina comunicazioni</td>
+</tr>
+<tr>
+<td><strong>Ricercatori / operatori</strong></td>
+<td>Riacquisiscono consensi dove richiesto; non avviano AI su Fase 2 senza consenso allineato alla versione corrente</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Passi operativi</h2>
+<ol>
+<li><strong>Assegnare un identificativo di versione</strong> (es. <code>2.1</code>, <code>2026-04-18</code>) coerente con <code>Config.VERSIONE_INFORMATIVA_PRIVACY</code>.</li>
+<li><strong>Pubblicare</strong> il nuovo testo (PDF/HTML) e la <strong>data di efficacia</strong>.</li>
+<li><strong>Comunicare</strong> ai partecipanti attivi (email, carta, portale) con riepilogo delle modifiche materiali e allegato nuova informativa.</li>
+<li><strong>Raccogliere</strong> nuovo consenso ove necessario (firma o flusso portale); per l’app clinica, registrare riga in <code>consensi_pazienti</code> con la <strong>nuova</strong> <code>versione_informativa</code> e aggiornare il flag su <code>pazienti</code> se applicabile.</li>
+<li><strong>Aggiornare il codice</strong> (<code>core/config.py</code> o dove è definita <code>VERSIONE_INFORMATIVA_PRIVACY</code>) <strong>solo dopo</strong> che il canale di comunicazione è pronto, per evitare blocchi AI senza possibilità di rinnovo.</li>
+<li><strong>Verificare</strong> con un test (cfr. <code>docs/AUDIT_READINESS.md</code>): paziente Fase 2 con vecchia versione → analisi AI bloccata; dopo rinnovo → OK.</li>
+<li><strong>Annotare</strong> nel registro Art. 30 la modifica (data, versione, motivazione).</li>
+</ol>
+<hr />
+<h2>4. Evidenze per audit</h2>
+<ul>
+<li>Copia archiviata dell’informativa <strong>pre</strong> e <strong>post</strong> modifica.</li>
+<li>Log o elenco delle comunicazioni inviate (data, destinatari se possibile senza violare minimizzazione).</li>
+<li>Export o query su <code>consensi_pazienti</code> per campionamento versioni attive.</li>
+</ul>
+<hr />
+<p><strong>Versione SOP:</strong> 1.0 — aprile 2026</p>
+</body>
+</html>

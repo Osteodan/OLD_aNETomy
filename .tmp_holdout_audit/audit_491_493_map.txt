@@ -1,0 +1,59 @@
+PDF 491: pages=8 chars=17953 -> SOAP_491.txt
+PDF 492: pages=6 chars=12287 -> SOAP_492.txt
+PDF 493: pages=6 chars=11605 -> SOAP_493.txt
+
+===== ANALISI 491 =====
+HIT analisi
+  id: 491
+  colloquio_id: 153
+  paziente_id: 'P-E4AB14'
+  COLLOQUIO=153 burned_colloquio=True
+  PAZIENTE=None burned_paziente=False
+  HOLDOUT_FRESCO=False
+  colloquio_table=colloqui
+    paziente_id='P-E4AB14'
+    testo_colloquio_len=43925
+    testo_colloquio_grezzo_len=43925
+    testo_colloquio_pulito_len=5534
+  PAZIENTE(from colloquio)=P-E4AB14 burned_paziente=False
+  HOLDOUT_FRESCO=False
+  field analisi_soap len=76537
+
+===== ANALISI 492 =====
+HIT analisi
+  id: 492
+  colloquio_id: 213
+  paziente_id: 'P-11ABCA'
+  COLLOQUIO=213 burned_colloquio=False
+  PAZIENTE=None burned_paziente=False
+  HOLDOUT_FRESCO=True
+  colloquio_table=colloqui
+    paziente_id='P-11ABCA'
+    testo_colloquio_len=25464
+    testo_colloquio_grezzo_len=25464
+    testo_colloquio_pulito_len=3953
+  PAZIENTE(from colloquio)=P-11ABCA burned_paziente=False
+  HOLDOUT_FRESCO=True
+  field analisi_soap len=52338
+
+===== ANALISI 493 =====
+HIT analisi
+  id: 493
+  colloquio_id: 159
+  paziente_id: 'P-8F173E'
+  COLLOQUIO=159 burned_colloquio=True
+  PAZIENTE=None burned_paziente=False
+  HOLDOUT_FRESCO=False
+  colloquio_table=colloqui
+    paziente_id='P-8F173E'
+    testo_colloquio_len=31151
+    testo_colloquio_grezzo_len=31151
+    testo_colloquio_pulito_len=3626
+  PAZIENTE(from colloquio)=P-8F173E burned_paziente=False
+  HOLDOUT_FRESCO=False
+  field analisi_soap len=53155
+
+===== SHADOW REPORTS =====
+metrics.jsonl: {"ts": "20261005T164152", "ok": true, "elapsed_ms": 145, "cutover_applied": false, "n_issues": 0, "domains": ["cervicale", "masticazione"], "error": null}
+
+shadow_20261005T164152_1331176d05f7a64b7d49bda8568a4a1d5ad307ab.json: keys=['ok', 'elapsed_ms', 'grezzo_sha1', 'domains', 'gate_metrics', 'issues', 'cutover_applied'] refs={'analisi_id': None, 'colloquio_id': None, 'paziente_id': None, 'grezzo_ref': None, 'ref': None}

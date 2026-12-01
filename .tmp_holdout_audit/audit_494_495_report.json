@@ -1,0 +1,558 @@
+{
+  "494": {
+    "analisi_id": 494,
+    "colloquio_id": 188,
+    "paziente_id": "P-A4E76C",
+    "paziente_codice": "P-A4E76C",
+    "data_analisi": "2026-10-07 20:52:49",
+    "holdout_fresco": false,
+    "burned_colloquio": true,
+    "burned_paziente": false,
+    "counts": {
+      "P1": 3,
+      "P2": 8,
+      "P3": 5,
+      "UNK": 0
+    },
+    "ambito_counter": {
+      "p3_valutazione_o": 5,
+      "p1_attuali": 3,
+      "p2_baseline": 8
+    },
+    "tipo_counter": {
+      "attuale": 8,
+      "pregresso": 8
+    },
+    "s_len": 1505,
+    "s_domains": [
+      "cervicale",
+      "lombare",
+      "spalla",
+      "polso_mano",
+      "ginocchio",
+      "caviglia_piede",
+      "mascella_atm"
+    ],
+    "s_domain_p1_coverage": {
+      "cervicale": {
+        "p1_hits": 1,
+        "ok": true,
+        "examples": [
+          "Cervicalgia"
+        ]
+      },
+      "lombare": {
+        "p1_hits": 1,
+        "ok": true,
+        "examples": [
+          "Lombalgia"
+        ]
+      },
+      "spalla": {
+        "p1_hits": 0,
+        "ok": false,
+        "examples": []
+      },
+      "polso_mano": {
+        "p1_hits": 0,
+        "ok": false,
+        "examples": []
+      },
+      "ginocchio": {
+        "p1_hits": 0,
+        "ok": false,
+        "examples": []
+      },
+      "caviglia_piede": {
+        "p1_hits": 0,
+        "ok": false,
+        "examples": []
+      },
+      "mascella_atm": {
+        "p1_hits": 1,
+        "ok": true,
+        "examples": [
+          "Disfunzione dell'articolazione temporo-mandibolare"
+        ]
+      }
+    },
+    "missing_p1_domains": [
+      "spalla",
+      "polso_mano",
+      "ginocchio",
+      "caviglia_piede"
+    ],
+    "p1_empty": false,
+    "p1_issues": [],
+    "p3_issues": [
+      "tipo_non_esameO: attuale / Attuale — B735 — Tono muscolare rachide lombare destra (Lombare: rigidità (più della cervicale), dolore alla palpazione a destra sulla colonna vertebrale)",
+      "tipo_non_esameO: attuale / Attuale — B280 — Dolore alla palpazione spalla sinistra",
+      "tipo_non_esameO: attuale / Attuale — B710 — Mobilità articolare ginocchio sinistra (Ginocchio: Non molto mobile in estensione. Articolazione temporo-mandibolare: Tensione maxillo-mandibolare sinis…",
+      "tipo_non_esameO: attuale / Attuale — B735 — Tono muscolare atm / mandibola (Capsula articolare temporomandibolare SN, Tc max 1) (sinistra)",
+      "tipo_non_esameO: attuale / Attuale — B710 — Limitazione funzionale rachide dorsale (Modulo Toraco-Costale Medio, Tc max 1)"
+    ],
+    "s_notes": [],
+    "s_preview": "Il paziente riferisce dolore alla schiena, in particolare nella zona lombare, e al collo, con una cervicalgia cronica. Lamenta inoltre dolore al primo dito del piede destro e difficoltà nella masticazione e nell'articolazione della lingua. Due anni fa, a maggio, ha subito un incidente automobilistico che ha causato un forte mal di collo e una sensazione di mal di mare per due settimane, oltre a contusioni alla spalla e al dito del piede. La schiena è bloccata nella zona del sacro, con lombalgia acuta che impedisce attività come il pugilato e rende difficile alzarsi da seduto. Il paziente si sente bloccato e rigido nella parte lombare. La lingua è piena di tagli a causa del bruxismo notturno, per il quale ha ripreso l'uso di un bite. Questo influisce sulla sua capacità di articolare la lin…",
+    "storia_preview": "- Frattura radio-ulna destra da bambino - Distorsione di caviglia sinistra in giovane età adulta - Episodi di mal di mare per due settimane post-incidente - Incidente automobilistico pregresso - Trauma/contusione spalla in occasione di incidente - Intervento al nervo ulnare pregresso per parestesie alle dita - Due anni fa (maggio) - Digrignamento / bruxismo con tentativo di bite",
+    "o_len": 7367,
+    "grezzo_len": 33925,
+    "pdf": {
+      "chars": 17619,
+      "s_block_chars": 3029,
+      "s_block_preview": "(Anamnesi e sintomatologia) Motivo del consulto e sintomatologia attuale - Il paziente riferisce dolore alla schiena, in particolare nella zona lombare, e al collo, con una cervicalgia cronica. - Lamenta inoltre dolore al primo dito del piede destro e difficoltà nella masticazione e nell'articolazione della lingua. - Due anni fa, a maggio, ha subito un incidente automobilistico che ha causato un forte mal di collo e una sensazione di mal di mare per due settimane, oltre a contusioni alla spalla e al dito del piede. - La schiena è bloccata nella zona del sacro, con lombalgia acuta che impedisc…",
+      "dump_markers": true,
+      "stub_like": false,
+      "label_Attuale": 3,
+      "label_Anamnesi": 21,
+      "label_EsameO": 8,
+      "has_P1_header": false,
+      "has_P2_header": true,
+      "has_P3_header": true
+    },
+    "items": {
+      "P1": [
+        {
+          "bucket": "P1",
+          "tipo_pdf": "Attuale",
+          "ambito_ui": "p1_attuali",
+          "tipo": "attuale",
+          "oms_categoria": "p1",
+          "condizione": "Cervicalgia",
+          "descrizione": "",
+          "distretto": "collo",
+          "lateralita": null,
+          "codice": "ME84.0",
+          "codice_icf": null,
+          "fonte_codifica": "sintomi_anamnesi",
+          "motivazione": "ha subito un incidente automobilistico che ha causato un forte mal di collo e una sensazione di mal di mare per due set…"
+        },
+        {
+          "bucket": "P1",
+          "tipo_pdf": "Attuale",
+          "ambito_ui": "p1_attuali",
+          "tipo": "attuale",
+          "oms_categoria": "p1",
+          "condizione": "Disfunzione dell'articolazione temporo-mandibolare",
+          "descrizione": "",
+          "distretto": "atm_trigemino",
+          "lateralita": null,
+          "codice": null,
+          "codice_icf": null,
+          "fonte_codifica": "icf_paziente",
+          "motivazione": "e causa tensione nella regione maxillo-mandibolare sinistra e fastidio all'apertura della bocca"
+        },
+        {
+          "bucket": "P1",
+          "tipo_pdf": "Attuale",
+          "ambito_ui": "p1_attuali",
+          "tipo": "attuale",
+          "oms_categoria": "p1",
+          "condizione": "Lombalgia",
+          "descrizione": "",
+          "distretto": "lombare",
+          "lateralita": null,
+          "codice": null,
+          "codice_icf": null,
+          "fonte_codifica": "sintomi_anamnesi",
+          "motivazione": "con lombalgia acuta che impedisce attività come il pugilato e rende difficile alzarsi da seduto"
+        }
+      ],
+      "P2": [
+        {
+          "bucket": "P2",
+          "tipo_pdf": "Anamnesi remota",
+          "ambito_ui": "p2_baseline",
+          "tipo": "pregresso",
+          "oms_categoria": "p2",
+          "condizione": "Bruxism / teeth grinding (history)",
+          "descrizione": "",
+          "distretto": null,
+          "lateralita": null,
+          "codice": null,
+          "codice_icf": null,
+          "fonte_codifica": "baseline_master",
+          "motivazione": "Da storia clinica (SOAP S): Digrignamento / bruxismo con tentativo di bite"
+        },
+        {
+          "bucket": "P2",
+          "tipo_pdf": "Anamnesi remota",
+          "ambito_ui": "p2_baseline",
+          "tipo": "pregresso",
+          "oms_categoria": "p3",
+          "condizione": "Esiti di frattura radio-ulna",
+          "descrizione": "",
+          "distretto": "Braccio",
+          "lateralita": null,
+          "codice": null,
+          "codice_icf": null,
+          "fonte_codifica": "sintomi_anamnesi",
+          "motivazione": ""
+        },
+        {
+          "bucket": "P2",
+          "tipo_pdf": "Anamnesi remota",
+          "ambito_ui": "p2_baseline",
+          "tipo": "pregresso",
+          "oms_categoria": "p2",
+          "condizione": "Incidente automobilistico pregresso due anni fa (maggio), con colpo di frusta",
+          "descrizione": "",
+          "distretto": null,
+          "lateralita": null,
+          "codice": null,
+          "codice_icf": null,
+          "fonte_codifica": "sintomi_anamnesi",
+          "motivazione": "Da anamnesi patologica (SOAP S): Incidente automobilistico pregresso due anni fa (maggio), con colpo di frusta"
+        },
+        {
+          "bucket": "P2",
+          "tipo_pdf": "Anamnesi remota",
+          "ambito_ui": "p2_baseline",
+          "tipo": "pregresso",
+          "oms_categoria": "p2",
+          "condizione": "Episodi di colite in età infantile",
+          "descrizione": "",
+          "distretto": null,
+          "lateralita": null,
+          "codice": null,
+          "codice_icf": null,
+          "fonte_codifica": "sintomi_anamnesi",
+          "motivazione": "Da anamnesi patologica (SOAP S): Episodi di colite in età infantile"
+        },
+        {
+          "bucket": "P2",
+          "tipo_pdf": "Anamnesi remota",
+          "ambito_ui": "p2_baseline",
+          "tipo": "pregresso",
+          "oms_categoria": "p2",
+          "condizione": "History of ankle sprain",
+          "descrizione": "",
+          "distretto": "caviglia",
+          "lateralita": "sinistra",
+          "codice": "N/D",
+          "codice_icf": null,
+          "fonte_codifica": "baseline_master",
+          "motivazione": "Da storia clinica (SOAP S): Distorsione di caviglia sinistra in giovane età adulta"
+        },
+        {
+          "bucket": "P2",
+          "tipo_pdf": "Anamnesi remota",
+          "ambito_ui": "p2_baseline",
+          "tipo": "pregresso",
+          "oms_categoria": "p2",
+          "condizione": "History of ulnar nerve surgery",
+          "descrizione": "",
+          "distretto": null,
+          "lateralita": null,
+          "codice": null,
+          "codice_icf": null,
+          "fonte_codifica": "baseline_master",
+          "motivazione": "Da storia clinica (SOAP S): Intervento al nervo ulnare pregresso per parestesie alle dita"
+        },
+        {
+          "bucket": "P2",
+          "tipo_pdf": "Anamnesi remota",
+          "ambito_ui": "p2_baseline",
+          "tipo": "pregresso",
+          "oms_categoria": "p2",
+          "condizione": "History of shoulder trauma/contusion",
+          "descrizione": "",
+          "distretto": "spalla",
+          "lateralita": null,
+          "codice": "N/D",
+          "codice_icf": null,
+          "fonte_codifica": "baseline_master",
+          "motivazione": "Da storia clinica (SOAP S): Trauma/contusione spalla sinistra in occasione di incidente"
+        },
+        {
+          "bucket": "P2",
+          "tipo_pdf": "Anamnesi remota",
+          "ambito_ui": "p2_baseline",
+          "tipo": "pregresso",
+          "oms_categoria": "p2",
+          "condizione": "Cervicalgia cronica",
+          "descrizione": "",
+          "distretto": "collo",
+          "lateralita": null,
+          "codice": null,
+          "codice_icf": null,
+          "fonte_codifica": "sintomi_anamnesi",
+          "motivazione": ""
+        }
+      ],
+      "P3": [
+        {
+          "bucket": "P3",
+          "tipo_pdf": "Attuale",
+          "ambito_ui": "p3_valutazione_o",
+          "tipo": "attuale",
+          "oms_categoria": "p3",
+          "condizione": "B735 — Tono muscolare rachide lombare destra (Lombare: rigidità (più della cervicale), dolore alla palpazione a destra sulla colonna vertebrale)",
+          "descrizione": "Muscle tone functions",
+          "distretto": "lombare",
+          "lateralita": "destra",
+          "codice": "b735",
+          "codice_icf": "b735",
+          "fonte_codifica": "icf_terapista",
+          "motivazione": "Reperto O: Rigidità (più della cervicale) e dolore alla palpazione a destra sulla colonna vertebrale."
+        },
+        {
+          "bucket": "P3",
+          "tipo_pdf": "Attuale",
+          "ambito_ui": "p3_valutazione_o",
+          "tipo": "attuale",
+          "oms_categoria": "p3",
+          "condizione": "B280 — Dolore alla palpazione spalla sinistra",
+          "descrizione": "Sensation of pain",
+          "distretto": "spalla",
+          "lateralita": null,
+          "codice": null,
+          "codice_icf": "b280",
+          "fonte_codifica": "icf_terapista",
+          "motivazione": "Reperto O: Spalla sinistra : dolore alla palpazione"
+        },
+        {
+          "bucket": "P3",
+          "tipo_pdf": "Attuale",
+          "ambito_ui": "p3_valutazione_o",
+          "tipo": "attuale",
+          "oms_categoria": "p3",
+          "condizione": "B710 — Mobilità articolare ginocchio sinistra (Ginocchio: Non molto mobile in estensione. Articolazione temporo-mandibolare: Tensione maxillo-mandibolare sinis…",
+          "descrizione": "Mobility of joint functions",
+          "distretto": "piede",
+          "lateralita": "destra",
+          "codice": "b710",
+          "codice_icf": "b710",
+          "fonte_codifica": "icf_terapista",
+          "motivazione": "Reperto O: Cervicale: Sensibile alla palpazione (più a sinistra) e muscolatura laterale (scaleni) molto tesa e mobilità…"
+        },
+        {
+          "bucket": "P3",
+          "tipo_pdf": "Attuale",
+          "ambito_ui": "p3_valutazione_o",
+          "tipo": "attuale",
+          "oms_categoria": "p3",
+          "condizione": "B735 — Tono muscolare atm / mandibola (Capsula articolare temporomandibolare SN, Tc max 1) (sinistra)",
+          "descrizione": "Muscle tone functions",
+          "distretto": "atm",
+          "lateralita": "sinistra",
+          "codice": "b735",
+          "codice_icf": "b735",
+          "fonte_codifica": "icf_terapista",
+          "motivazione": "Reperto O: Articolazione temporo-mandibolare: fastidio all'apertura della bocca, tensione maxillo-mandibolare sinistra."
+        },
+        {
+          "bucket": "P3",
+          "tipo_pdf": "Attuale",
+          "ambito_ui": "p3_valutazione_o",
+          "tipo": "attuale",
+          "oms_categoria": "p3",
+          "condizione": "B710 — Limitazione funzionale rachide dorsale (Modulo Toraco-Costale Medio, Tc max 1)",
+          "descrizione": "Mobility of joint functions",
+          "distretto": "dorsale",
+          "lateralita": null,
+          "codice": "b710",
+          "codice_icf": "b710",
+          "fonte_codifica": "icf_terapista",
+          "motivazione": "Reperto O: Dorsale: Difficoltà a fare pugilato (non può schienarsi), Difficoltà a mantenere la posizione eretta (tremor…"
+        }
+      ],
+      "UNK": []
+    },
+    "reasons": [
+      "BRUCIATO",
+      "domini_S_senza_P1: ['spalla', 'polso_mano', 'ginocchio', 'caviglia_piede']",
+      "P3_impuro: ['tipo_non_esameO: attuale / Attuale — B735 — Tono muscolare rachide lombare destra (Lombare: rigidità (più della cervicale), dolore alla palpazione a destra sulla colonna vertebrale)', 'tipo_non_esameO: attuale / Attuale — B280 — Dolore alla palpazione spalla sinistra', 'tipo_non_esameO: attuale / Attuale — B710 — Mobilità articolare ginocchio sinistra (Ginocchio: Non molto mobile in estensione. Articolazione temporo-mandibolare: Tensione maxillo-mandibolare sinis…']"
+    ],
+    "verdict": "no"
+  },
+  "495": {
+    "analisi_id": 495,
+    "colloquio_id": 190,
+    "paziente_id": "P-0C6B1D",
+    "paziente_codice": "P-0C6B1D",
+    "data_analisi": "2026-10-07 20:54:44",
+    "holdout_fresco": true,
+    "burned_colloquio": false,
+    "burned_paziente": false,
+    "counts": {
+      "P1": 2,
+      "P2": 2,
+      "P3": 2,
+      "UNK": 0
+    },
+    "ambito_counter": {
+      "p3_valutazione_o": 2,
+      "p1_attuali": 2,
+      "p2_baseline": 2
+    },
+    "tipo_counter": {
+      "attuale": 4,
+      "pregresso": 2
+    },
+    "s_len": 913,
+    "s_domains": [
+      "lombare",
+      "polso_mano",
+      "ginocchio",
+      "mascella_atm"
+    ],
+    "s_domain_p1_coverage": {
+      "lombare": {
+        "p1_hits": 1,
+        "ok": true,
+        "examples": [
+          "Lombalgia"
+        ]
+      },
+      "polso_mano": {
+        "p1_hits": 0,
+        "ok": false,
+        "examples": []
+      },
+      "ginocchio": {
+        "p1_hits": 1,
+        "ok": true,
+        "examples": [
+          "Il ginocchio sinistro"
+        ]
+      },
+      "mascella_atm": {
+        "p1_hits": 0,
+        "ok": false,
+        "examples": []
+      }
+    },
+    "missing_p1_domains": [
+      "polso_mano",
+      "mascella_atm"
+    ],
+    "p1_empty": false,
+    "p1_issues": [],
+    "p3_issues": [
+      "tipo_non_esameO: attuale / Attuale — B710 — Mobilità articolare ginocchio sinistra (Ginocchio: Sensazione di 'tirare' durante l'estensione del ginocchio sinistro)",
+      "tipo_non_esameO: attuale / Attuale — B280 — Dolore alla palpazione rachide lombare destra"
+    ],
+    "s_notes": [],
+    "s_preview": "La paziente riferisce dolore e rigidità nella regione lombare destra, insorti il 28 dicembre dopo un massaggio forte. Inizialmente era impossibile accavallare la gamba destra o indossare i calzini. Questa condizione è durata circa un mese, con un dolore attuale valutato in data non specificata. Il dolore peggiora con la prolungata seduta o stazione eretta e migliora con il riposo o camminando. La paziente avverte fastidio con saltelli e squat profondi, tendendo a compensare sulla gamba destra. Inoltre, il coniuge ha notato un serramento della mascella e rumore di digrignamento durante il sonno, fenomeno che si è intensificato dopo le gravidanze e che la paziente ha avuto anche in passato, con tentativi di bite non risolutivi. Parestesia/addormentamento della mano (anche notturno / a ripos…",
+    "storia_preview": "- Intervento chirurgico al ginocchio sinistro (LCA/menisco) per caduta dagli sci circa 4-5 anni - Tiroidectomia totale per carcinoma tiroideo (circa 2010) - Euthyrox (in periodo non specificato) per ipotiroidismo",
+    "o_len": 4205,
+    "grezzo_len": 13475,
+    "pdf": {
+      "chars": 11389,
+      "s_block_chars": 1882,
+      "s_block_preview": "(Anamnesi e sintomatologia) Motivo del consulto e sintomatologia attuale - La paziente riferisce dolore e rigidità nella regione lombare destra, insorti il 28 dicembre dopo un massaggio forte. - Inizialmente era impossibile accavallare la gamba destra o indossare i calzini. - Questa condizione è durata circa un mese, con un dolore attuale valutato in data non specificata. - Il dolore peggiora con la prolungata seduta o stazione eretta e migliora con il riposo o camminando. - La paziente avverte fastidio con saltelli e squat profondi, tendendo a compensare sulla gamba destra. - Inoltre, il con…",
+      "dump_markers": true,
+      "stub_like": false,
+      "label_Attuale": 2,
+      "label_Anamnesi": 10,
+      "label_EsameO": 5,
+      "has_P1_header": false,
+      "has_P2_header": true,
+      "has_P3_header": true
+    },
+    "items": {
+      "P1": [
+        {
+          "bucket": "P1",
+          "tipo_pdf": "Attuale",
+          "ambito_ui": "p1_attuali",
+          "tipo": "attuale",
+          "oms_categoria": "p1",
+          "condizione": "Lombalgia",
+          "descrizione": "Lombalgia",
+          "distretto": "lombare",
+          "lateralita": null,
+          "codice": null,
+          "codice_icf": null,
+          "fonte_codifica": "sintomi_anamnesi",
+          "motivazione": "Precedente episodio di lombalgia acuta (\"colpo della strega\") molti anni fa"
+        },
+        {
+          "bucket": "P1",
+          "tipo_pdf": "Attuale",
+          "ambito_ui": "p1_attuali",
+          "tipo": "attuale",
+          "oms_categoria": "p1",
+          "condizione": "Il ginocchio sinistro",
+          "descrizione": "",
+          "distretto": "ginocchio",
+          "lateralita": "sinistro",
+          "codice": null,
+          "codice_icf": null,
+          "fonte_codifica": "sintomi_anamnesi",
+          "motivazione": "Il ginocchio sinistro"
+        }
+      ],
+      "P2": [
+        {
+          "bucket": "P2",
+          "tipo_pdf": "Anamnesi remota",
+          "ambito_ui": "p2_baseline",
+          "tipo": "pregresso",
+          "oms_categoria": "p2",
+          "condizione": "Stato post-chirurgico",
+          "descrizione": "Stato post-chirurgico",
+          "distretto": "Ginocchio",
+          "lateralita": null,
+          "codice": null,
+          "codice_icf": null,
+          "fonte_codifica": "sintomi_anamnesi",
+          "motivazione": ""
+        },
+        {
+          "bucket": "P2",
+          "tipo_pdf": "Anamnesi remota",
+          "ambito_ui": "p2_baseline",
+          "tipo": "pregresso",
+          "oms_categoria": "p2",
+          "condizione": "Tiroidectomia totale in periodo non specificato per carcinoma tiroideo, seguita da trattamento con iodio radioattivo",
+          "descrizione": "",
+          "distretto": null,
+          "lateralita": null,
+          "codice": null,
+          "codice_icf": null,
+          "fonte_codifica": "sintomi_anamnesi",
+          "motivazione": "Da anamnesi patologica (SOAP S): Tiroidectomia totale in periodo non specificato per carcinoma tiroideo, seguita da tra…"
+        }
+      ],
+      "P3": [
+        {
+          "bucket": "P3",
+          "tipo_pdf": "Attuale",
+          "ambito_ui": "p3_valutazione_o",
+          "tipo": "attuale",
+          "oms_categoria": "p3",
+          "condizione": "B710 — Mobilità articolare ginocchio sinistra (Ginocchio: Sensazione di 'tirare' durante l'estensione del ginocchio sinistro)",
+          "descrizione": "Mobility of joint functions",
+          "distretto": "ginocchio",
+          "lateralita": "sinistro",
+          "codice": "b710",
+          "codice_icf": "b710",
+          "fonte_codifica": "icf_terapista",
+          "motivazione": "Reperto O: Cervicale: Lato destro cranio-cervicale tendente all'alto, normalizzato durante la seduta"
+        },
+        {
+          "bucket": "P3",
+          "tipo_pdf": "Attuale",
+          "ambito_ui": "p3_valutazione_o",
+          "tipo": "attuale",
+          "oms_categoria": "p3",
+          "condizione": "B280 — Dolore alla palpazione rachide lombare destra",
+          "descrizione": "Sensation of pain",
+          "distretto": "lombare",
+          "lateralita": "destra",
+          "codice": null,
+          "codice_icf": "b280",
+          "fonte_codifica": "icf_terapista",
+          "motivazione": "Lombare: Dolore alla palpazione in regione iliaca destra"
+        }
+      ],
+      "UNK": []
+    },
+    "reasons": [
+      "domini_S_senza_P1: ['polso_mano', 'mascella_atm']",
+      "P3_impuro: [\"tipo_non_esameO: attuale / Attuale — B710 — Mobilità articolare ginocchio sinistra (Ginocchio: Sensazione di 'tirare' durante l'estensione del ginocchio sinistro)\", 'tipo_non_esameO: attuale / Attuale — B280 — Dolore alla palpazione rachide lombare destra']"
+    ],
+    "verdict": "parziale"
+  }
+}

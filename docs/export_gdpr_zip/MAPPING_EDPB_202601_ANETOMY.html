@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapping linee guida EDPB - aNETomy</title>
+    <style>
+        @page { size: A4; margin: 2cm; }
+        body {
+            font-family: 'Segoe UI', 'Calibri', Arial, sans-serif;
+            line-height: 1.5;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            font-size: 10pt;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            page-break-after: avoid;
+            font-size: 20pt;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 22px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 5px;
+            page-break-after: avoid;
+            font-size: 14pt;
+        }
+        h3 {
+            color: #7f8c8d;
+            margin-top: 16px;
+            page-break-after: avoid;
+            font-size: 12pt;
+        }
+        h4 {
+            color: #95a5a6;
+            margin-top: 12px;
+            font-size: 11pt;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 12px 0;
+            page-break-inside: avoid;
+            font-size: 9pt;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) { background-color: #f8f9fa; }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 9pt;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 12px;
+            border-radius: 5px;
+            overflow-x: auto;
+            page-break-inside: avoid;
+            font-size: 8pt;
+            border: 1px solid #ddd;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            margin: 12px 0;
+            padding-left: 16px;
+            color: #555;
+        }
+        ul, ol { margin: 10px 0; padding-left: 28px; }
+        li { margin: 4px 0; }
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 20px 0;
+        }
+        strong { color: #2c3e50; font-weight: bold; }
+        a { color: #3498db; text-decoration: none; }
+        .page-break { page-break-before: always; }
+        @media print {
+            body { max-width: 100%; padding: 0; }
+            h1, h2, h3 { page-break-after: avoid; }
+            table, pre { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<h1>Mapping EDPB Guidelines 1/2026 ↔ aNETomy Clinic AI</h1>
+<p><strong>Fonte ufficiale (EN):</strong> <a href="https://www.edpb.europa.eu/system/files/2026-04/edpb_guidelines_202601_scientificresearch_en.pdf">EDPB Guidelines 1/2026 on processing of personal data for scientific research purposes</a> (adottate 15 aprile 2026). Copia locale: <code>docs/edpb_guidelines_202601_scientificresearch_en.pdf</code>.</p>
+<p><strong>Ambito progetto:</strong> documentazione e implementazione software nel repository <strong>aNETomy</strong> (progetto di ricerca The Anatomical Network APS).</p>
+<p><strong>Avvertenza:</strong> questo documento è un <strong>supporto tecnico-organizzativo</strong> per allineare evidenze interne al testo EDPB. <strong>Non</strong> sostituisce parere legale, DPIA, registro Art. 30 o valutazione del Comitato Etico.</p>
+<hr />
+<h2>Legenda colonne «Evidenza aNETomy»</h2>
+<table>
+<thead>
+<tr>
+<th>Prefisso</th>
+<th>Significato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DOC</strong></td>
+<td><code>MANUALE_GESTIONE_PRIVACY_ANETOMY.md</code>, <code>GUIDA_SINTETICA_GDPR_ANETOMY.md</code>, <code>docs/AUDIT_READINESS.md</code>, ecc.</td>
+</tr>
+<tr>
+<td><strong>CODE</strong></td>
+<td>Implementazione in codice (path nel repo)</td>
+</tr>
+<tr>
+<td><strong>GAP</strong></td>
+<td>Azione o chiarimento consigliato</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. Introduction (EDPB §1)</h2>
+<table>
+<thead>
+<tr>
+<th>Temi EDPB</th>
+<th>Evidenza aNETomy</th>
+<th>Note / GAP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ricerca scientifica e diritti fondamentali; salvaguardie Art. 89(1)</td>
+<td><strong>DOC:</strong> Manuale (Parte I: natura ricerca, basi giuridiche Art. 9; Parte III DPIA; Parte V misure tecniche). <strong>DOC:</strong> <code>GUIDA_SINTETICA_GDPR_ANETOMY.md</code> (principi Art. 5).</td>
+<td>Verificare aggiornamento testi se il protocollo CE o le finalità cambiano.</td>
+</tr>
+<tr>
+<td>Complemento diritto nazionale / UE non armonizzato dal GDPR</td>
+<td><strong>DOC:</strong> Manuale richiama normativa ricerca e CE.</td>
+<td>EDPB esclude dettaglio MS law: <strong>GAP</strong> — allineamento esplicito con normativa italiana e provvedimenti CE da mantenere aggiornati.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Scope — «scientific research purposes» (EDPB §2, incl. 2.1–2.3)</h2>
+<table>
+<thead>
+<tr>
+<th>Temi EDPB</th>
+<th>Evidenza aNETomy</th>
+<th>Note / GAP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sei fattori indicativi (metodo, etica, verificabilità, autonomia ricercatori, obiettivi, contributo alla conoscenza)</td>
+<td><strong>DOC:</strong> Manuale descrive protocollo Fase 2, obiettivi O1–O5, supervisione UniFi (contesto pubblicazioni), partner FIFS, <strong>non</strong> prodotto commerciale di mass market.</td>
+<td><strong>GAP:</strong> dimostrabilità «genuinely scientific» = <strong>verbali CE + protocollo firmato</strong> archiviati fuori dal solo repo se non già presenti.</td>
+</tr>
+<tr>
+<td>Infrastrutture dati di ricerca (2.2)</td>
+<td>Piattaforma è <strong>sistema di supporto</strong> a studi clinici controllati, non un repository nazionale aperto.</td>
+<td>Se in futuro si apre a <strong>riusi secondari</strong> multi-progetto, rivalutare accessi, criteri ammissione e <strong>Art. 89</strong> come per infrastrutture EDPB.</td>
+</tr>
+<tr>
+<td>Operazioni accessorie (estrazione, curazione, <strong>anon./pseud.</strong> prima dei progetti) (2.3)</td>
+<td><strong>CODE:</strong> <code>core/privacy_anonymizer.py</code> (<code>PrivacyAnonymizer</code>); uso in <code>services/gemini_service.py</code>, <code>models/colloqui.py</code>. <strong>DOC:</strong> Manuale §15 anonimizzazione, flusso local-first.</td>
+<td>Documentare che l’anonimizzazione pre-invio cloud è <strong>motivata da finalità di ricerca</strong> e proporzionata (coerente con EDPB §2.3 e §8.3).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Data protection principles — Art. 5 (EDPB §3)</h2>
+<table>
+<thead>
+<tr>
+<th>Temi EDPB</th>
+<th>Evidenza aNETomy</th>
+<th>Note / GAP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>3.1 Purpose limitation</strong> (presunzione compatibilità; ulteriore trattamento verso altro titolare)</td>
+<td><strong>DOC:</strong> Registro finalità ricerca; nota guida su <strong>finalità distinte</strong> (TS, FSE, anagrafica) vs sola ricerca.</td>
+<td><strong>GAP:</strong> registro Art. 30 e informative <strong>per finalità</strong> devono coprire ogni trattamento attivo; evitare «scope creep» non documentato.</td>
+</tr>
+<tr>
+<td><strong>3.2 Storage limitation</strong> (conservazione prolungata per ricerca)</td>
+<td><strong>DOC:</strong> Manuale §8 conservazione; guida (conservazione identificativi / post-ricerca).</td>
+<td>Allineare <strong>policy di retention</strong> effettiva su DB e backup a quanto scritto nel manuale e nel protocollo.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. Lawfulness — Art. 6 e 9 (EDPB §4)</h2>
+<table>
+<thead>
+<tr>
+<th>Temi EDPB</th>
+<th>Evidenza aNETomy</th>
+<th>Note / GAP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>4.1 Consent</strong> — libero, specifico; <strong>broad</strong> / <strong>dynamic</strong> consent (4.1.2)</td>
+<td><strong>CODE:</strong> <code>ConsentManager</code> + tabella <code>consensi_pazienti</code> con <code>versione_informativa</code>; <code>verifica_consenso_ai</code> in <code>core/privacy_anonymizer.py</code>; chiamate in <code>services/gemini_service.py</code>. <strong>DOC:</strong> modulo consenso / informativa ricerca.</td>
+<td>Se si adotta <strong>broad consent</strong> per aree di ricerca, EDPB richiede <strong>garanzie aggiuntive</strong> e standard etici: valutare se il modello attuale (consenso per versione informativa + protocollo) è sufficiente o serve <strong>dynamic consent</strong> per sotto-progetti.</td>
+</tr>
+<tr>
+<td><strong>4.1.3</strong> Consenso partecipazione ricerca (etica / non-GDPR)</td>
+<td><strong>DOC:</strong> integrazione con consenso informato CE.</td>
+<td><strong>GAP:</strong> tracciare in audit che il consenso <strong>GDPR</strong> e il consenso <strong>CE</strong> non si confondano (documentazione procedurale).</td>
+</tr>
+<tr>
+<td><strong>4.2</strong> Art. 6(1)(e) interesse pubblico / autorità ufficiale</td>
+<td><strong>DOC:</strong> Manuale menziona contesti di ricerca e partner; verificare se attività rientrano in atti che coprono anche soggetti privati (cfr. EDPB §4.2).</td>
+<td>Valutazione legale caso per caso.</td>
+</tr>
+<tr>
+<td><strong>4.3</strong> Legittimo interesse (6(1)(f))</td>
+<td>Possibile per trattamenti non sanitari (es. anagrafica professionisti FIFS in manuale).</td>
+<td><strong>GAP:</strong> bilanciamento LI documentato dove usato.</td>
+</tr>
+<tr>
+<td><strong>4.4</strong> Categorie particolari — Art. 9 (consenso esplicito 9(2)(a); deroghe 9(2)(g)(i)(j))</td>
+<td><strong>DOC:</strong> Art. 9(2)(a) + 9(2)(i) come basi principali per ricerca sanitaria.</td>
+<td>Confermare con legale che la <strong>combinazione</strong> basi scelta copre ogni flusso (SOAP, AI, export, backup).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. Obligations to inform — Art. 12–14 (EDPB §5)</h2>
+<table>
+<thead>
+<tr>
+<th>Temi EDPB</th>
+<th>Evidenza aNETomy</th>
+<th>Note / GAP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trasparenza per <strong>tutto</strong> il periodo di conservazione; aggiornamenti se il trattamento cambia</td>
+<td><strong>DOC:</strong> Informativa partecipanti; procedure diritti.</td>
+<td><strong>SOP:</strong> <code>docs/SOP_AGGIORNAMENTO_INFORMATIVA_VERSIONE.md</code> (procedura versione informativa + <code>consensi_pazienti</code>).</td>
+</tr>
+<tr>
+<td>Informazione quando i dati <strong>non</strong> sono raccolti direttamente dall’interessato; eccezioni 14(5)</td>
+<td>Dipende da flussi (import, bridge anagrafica). <strong>DOC:</strong> <code>services/anagrafica_bridge.py</code> (sincronizzazioni).</td>
+<td>Verificare <strong>Art. 14</strong> per ogni canale di acquisizione indiretta.</td>
+</tr>
+<tr>
+<td>Ruolo del <strong>processor</strong> nel fornire informazioni</td>
+<td><strong>DOC:</strong> BYOK / Gemini — responsabilità configurazione lato ricercatore.</td>
+<td><strong>GAP:</strong> chiarisce in contratto/nomina chi risponde alle richieste degli interessati per dati trattati dal fornitore cloud.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Data subjects’ rights — Art. 15–21 (EDPB §6)</h2>
+<table>
+<thead>
+<tr>
+<th>Temi EDPB</th>
+<th>Evidenza aNETomy</th>
+<th>Note / GAP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eccezioni <strong>cancellazione</strong> per ricerca (17(3)) se impossibile/serio pregiudizio <strong>e</strong> garanzie appropriate</td>
+<td><strong>DOC:</strong> <code>GUIDA_SINTETICA_GDPR_ANETOMY.md</code> (diritti, limiti su dati anonimizzati); SOP diritti.</td>
+<td>Implementare evidenze operative (risposte a richieste, template) coerenti con eccezioni.</td>
+</tr>
+<tr>
+<td><strong>Opposizione</strong> — limiti per ricerca (Art. 21(6))</td>
+<td><strong>DOC:</strong> Tabella diritti in guida sintetica.</td>
+<td>Allineare risposte scritture interessati al testo EDPB §6.3.</td>
+</tr>
+<tr>
+<td>Diritti di accesso / portabilità</td>
+<td><strong>DOC:</strong> SOP e strumenti export GDPR in <code>docs/export_gdpr_zip/</code>, <code>tools/export_gdpr_docs_html.py</code>.</td>
+<td>Test periodici come in <code>docs/AUDIT_READINESS.md</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. Attribution of responsibility — controller / processor (EDPB §7)</h2>
+<table>
+<thead>
+<tr>
+<th>Temi EDPB</th>
+<th>Evidenza aNETomy</th>
+<th>Note / GAP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ruoli chiari in <strong>protocolli</strong> e <strong>PPP</strong> multi-attore</td>
+<td><strong>DOC:</strong> Manuale §1 (Titolare APS, Responsabili Art. 28 verso partner, incaricati).</td>
+<td><strong>GAP:</strong> se la collaborazione con atenei diventa <strong>joint controllership</strong> (co-determinazione finalità/mezzi), aggiornare analisi: oggi il manuale enfatizza <strong>Art. 28</strong> e collaboratori individuali.</td>
+</tr>
+<tr>
+<td>Processor</td>
+<td>VPS OVH, eventuali fornitori; <strong>DOC:</strong> Parte II manuale.</td>
+<td>Nomine e DPA aggiornate.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>8. Appropriate safeguards — Art. 89(1) (EDPB §8)</h2>
+<table>
+<thead>
+<tr>
+<th>Temi EDPB</th>
+<th>Evidenza aNETomy</th>
+<th>Note / GAP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>8.2</strong> DPIA e analisi del rischio</td>
+<td><strong>DOC:</strong> Manuale Parte III (DPIA ricerca); <code>GUIDA_SINTETICA_GDPR_ANETOMY.md</code>.</td>
+<td>Mantenere DPIA <strong>versionata</strong> con modifiche prodotto (es. nuovi moduli AI).</td>
+</tr>
+<tr>
+<td><strong>8.3</strong> Anonimizzazione e pseudonimizzazione</td>
+<td><strong>CODE:</strong> <code>PrivacyAnonymizer</code>. <strong>DOC:</strong> Manuale §15, flusso pre-Gemini.</td>
+<td>EDPB: usare anon/pseud <strong>finché</strong> le finalità lo consentono; identificativi solo se <strong>strettamente necessario</strong>. Documentare <strong>revisione periodica</strong>.</td>
+</tr>
+<tr>
+<td><strong>8.4</strong> Dati genetici / biometrici</td>
+<td>Valutazione caso per caso su dati effettivamente trattati.</td>
+<td><strong>GAP:</strong> se il perimetro dati include biomarcatori sensibili, mappare esplicitamente a §8.4.</td>
+</tr>
+<tr>
+<td><strong>8.5</strong> Altre misure (sicurezza, formazione, audit)</td>
+<td><strong>DOC:</strong> Parte V, backup GPG, offsite, <code>docs/AUDIT_READINESS.md</code>, <code>docs/BACKUP_CRON_VPS.md</code>. <strong>CODE:</strong> <code>audit_log_api</code>, log consensi.</td>
+<td><strong>GAP:</strong> policy su account <strong>admin</strong> che bypassano il controllo consenso pre-AI (<code>docs/AUDIT_READINESS.md</code>) — definire e allegare evidenza in audit.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Riferimenti incrociati codice (estratti)</h2>
+<p>Gate consenso strutturato e versione informativa:</p>
+<p><code>625:659:c:\Users\sfeno\Desktop\aNETomy\aNETomy\core\privacy_anonymizer.py
+    def verifica_consenso_ai(self, paziente_id: str, versione_informativa_richiesta: str = "1.0") -&gt; bool:
+        """
+        Verifica se il paziente ha dato consenso valido per analisi AI
+        ...
+                cursor.execute('''
+                    SELECT versione_informativa, revocato, data_consenso
+                    FROM consensi_pazienti
+                    WHERE paziente_id = ? AND tipo_consenso = 'dati_sanitari'
+                    AND (revocato IS NULL OR revocato = 0)
+                    ORDER BY data_consenso DESC
+                    LIMIT 1
+                ''', (paziente_id,))
+                ...
+                if versione_consenso != versione_informativa_richiesta:
+                    logger.warning(f"Consenso non aggiornato per paziente {paziente_id}: {versione_consenso} vs {versione_informativa_richiesta}")</code></p>
+<hr />
+<h2>Checklist operativa rapida (post-mapping)</h2>
+<ol>
+<li>Aggiornare <strong>Registro Art. 30</strong> e informative se cambiano finalità (ricerca vs TS/FSE/anagrafica).  </li>
+<li>Completare <strong>evidenze CE</strong> (protocollo, approvazione) per fattori EDPB §2.1.  </li>
+<li>~~Policy admin / consenso pre-AI~~ — <strong>aggiornato (Manuale v2.4 + codice):</strong> anche <code>admin</code> in Fase 2 passa da gate consenso e checkbox; v. <code>docs/AUDIT_READINESS.md</code>.  </li>
+<li>Riesaminare <strong>broad/dynamic consent</strong> vs modello attuale con DPO dopo lettura integrale §4.1.2 delle Guidelines.  </li>
+<li>Rivalutare <strong>joint controllers</strong> solo se un ente acquisisse <strong>co-decisione</strong> sul trattamento (oggi: APS capofila unico, Manuale §1.2.1).  </li>
+</ol>
+<hr />
+<p><strong>Ultimo aggiornamento:</strong> aprile 2026 — mapping rispetto al PDF EDPB in <code>docs/edpb_guidelines_202601_scientificresearch_en.pdf</code> (67 pagine).</p>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Accedi — aNETomy Smart{% endblock %}
+{% block content %}
+<div class="card" style="margin-top:2rem">
+  <h1 class="hero-brand" aria-label="aNETomy Smart">
+    <span class="brand-mark"><span class="brand-lo">a</span><span class="brand-net">NET</span><span class="brand-lo">omy</span></span><span class="brand-suffix">Smart</span>
+  </h1>
+  <p class="sub" style="text-align:center">Percorso essenziale: paziente → colloquio → analisi → SOAP.</p>
+  <form method="post" action="/smart/login" autocomplete="username">
+    <label for="username">Utente</label>
+    <input id="username" name="username" required autocomplete="username"/>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required autocomplete="current-password"/>
+    <div style="height:0.85rem"></div>
+    <button type="submit" class="primary">Entra</button>
+  </form>
+  <p class="hint">Oppure accedi dal gate principale scegliendo «Smart».</p>
+</div>
+{% endblock %}

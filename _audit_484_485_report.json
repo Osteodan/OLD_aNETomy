@@ -1,0 +1,701 @@
+[
+  {
+    "analisi_id": 484,
+    "colloquio_id": 212,
+    "paziente_id": "P-DFE9C6",
+    "data_analisi": "2026-10-07 14:30:52",
+    "data_colloquio": "2026-10-06 13:30:00",
+    "grezzo_len": 28317,
+    "pulito_len": 5837,
+    "s_lens": {
+      "descrizione_sintomi": 1270,
+      "storia_clinica": 680,
+      "aggravanti": 231,
+      "allevianti": 67,
+      "medicazioni": 88,
+      "s_total": 2340
+    },
+    "s_desc": "La paziente riferisce come motivo di consulto principale un dolore o fastidio alla spalla bilaterale, presente da quest'estate, che non si risolve nonostante gli esercizi. Il dolore si manifesta in particolare quando si spoglia e si irradia fino al collo. In passato, la spalla sinistra era stata bloccata e non riusciva ad alzare il braccio bilaterale. Attualmente, lamenta anche dolori diffusi e un malessere generale. Riferisce acufeni presenti da 14 anni, ora più acuti, che ritiene di natura osteoarticolare, correlati a una malocclusione. Ha episodi di vertigini iniziati 6 anni fa, poi 3 anni fa, l'anno scorso e a marzo di quest'anno, che le sono stati attribuiti a un conflitto tra un'arteria e il nervo acustico. Descrive anche parestesie, in particolare una sensazione prolungata dopo un'estrazione dentale. A volte avverte dolore alla gamba sinistra, non costante, localizzato sotto il ginocchio bilaterale, all'interno del ginocchio e sulla parte superiore. Riferisce bruciore alla schiena, nella zona scapolare sinistra, quando sta in piedi a lavare i piatti. Sente una tensione costante che le provoca ansia, manifestata anche con un movimento involontario del piede, e percepisce che questa tensione influisce sulla sua voce e sul diaframma quando canta.",
+    "s_storia": "- Trauma/contusione spalla in occasione di incidente\n- Trauma cranico minore\n- Configurando una sindrome da conflitto subacromiale alla spalla bilaterale\n- Due anni fa ha subito un colpo di frusta\n- Fisioterapia per la spalla\n- Trent'anni fa ha subito una miomectomia a cielo aperto\n- Un'ernia discale paramediana bilaterale a livello C4-C5 con compressione del sacco durale e delle radici nervose ventrali di destra e sinistra\n- Una RM cervicale e spalla bilaterale ha confermato l'abolizione della lordosi cervicale e la disidratazione dei dischi intersomatici\n- Presenta malocclusione e utilizza un bite\n- La paziente assume un farmaco antipertensivo per ipertensione arteriosa",
+    "s_agg": "- Il dolore alla spalla bilaterale è aggravato quando si spoglia\n- Il dolore alla schiena si manifesta stando in piedi a lavare i piatti\n- La paziente riferisce che non stare attenta alla postura sul divano può peggiorare i sintomi",
+    "s_all": "- Il cortisone ha alleviato immediatamente gli episodi di vertigine",
+    "s_med": "La paziente assume un farmaco antipertensivo, vitamina C, vitamina D e altri integratori",
+    "domains": {
+      "grezzo": [
+        "cervicale",
+        "dorsale",
+        "ginocchio",
+        "spalla",
+        "mascella",
+        "piede",
+        "vestibolare",
+        "polso",
+        "gomito",
+        "parestesia"
+      ],
+      "S_desc": [
+        "cervicale",
+        "dorsale",
+        "ginocchio",
+        "spalla",
+        "mascella",
+        "piede",
+        "vestibolare",
+        "parestesia"
+      ],
+      "storia": [
+        "cervicale",
+        "spalla",
+        "mascella"
+      ],
+      "O": [
+        "cervicale",
+        "dorsale",
+        "ginocchio",
+        "anca",
+        "spalla",
+        "mascella",
+        "piede",
+        "polso"
+      ]
+    },
+    "grezzo_snips": {
+      "cervicale": "sembra che ce l'ho qua non riesco arriva fino al collo identificare però [Paziente] invece che m'ha portato e poi c'è un po' di dolori",
+      "dorsale": "questi punti qua di qua qui adesso sì a sinistra scapolare a sinistra succede che quando sto in piedi dentro al lavo i piatti poi dopo un",
+      "ginocchio": "verso sinistra poi c'è un angolo di valgismo del ginocchio sinistro sempre che è [Paziente] anche il ginocchio destro comunque anche se a",
+      "spalla": "le adesso è giusto qui anche un po' il braccio la spalla destra sinistra Il mio problema però adesso [Paziente] un dolore che non è prop",
+      "mascella": "la parte bassa al collo e come dicevamo anche era mandibola secondo me c'è si è creato uno squilibrio tra tutti questi elementi perché rip",
+      "piede": "dove spingo io Sì lasciare morbida toccare con il piede il lettino ora da questa posizione comodissima spingere il peso su tutto la pia",
+      "vestibolare": "bene però adesso ogni tanto poi c'ho il mio degli acufeni che però sono leggeri quanto tempo ce li ha dal 14 anni fa che sarà fatto già",
+      "polso": "li piace lavorare e io per chiedere il lavoro del polso mi allontano un po' E lei mi deve venire a contatto con questa parte e [Pazient",
+      "gomito": "incollati andiamo prima in rotazione pieghiamo il gomito troppo da qui andiamo in distensione con il gomito tutto disteso manca ancora u",
+      "parestesia": "he di anche degli acufeni Sì e anche di eventuale parestesie e dolori insomma però l'anestesia di qua mi è andata [Indirizzo] cioè quando"
+    },
+    "gap_domains_desc_vs_grezzo": [
+      "gomito",
+      "polso"
+    ],
+    "gap_domains_S_vs_grezzo": [
+      "gomito",
+      "polso"
+    ],
+    "dump_flags_S": [],
+    "dump_flags_pdf_S": [],
+    "o_jargon_in_S": false,
+    "laterality_S": [
+      "bilaterale",
+      "sinistra",
+      "bilaterale",
+      "sinistra",
+      "bilaterale",
+      "sinistra",
+      "bilaterale",
+      "bilaterale",
+      "destra",
+      "sinistra",
+      "bilaterale"
+    ],
+    "fans_path": {
+      "grezzo_fans": true,
+      "S_fans": true,
+      "grezzo_path": true,
+      "S_path": true
+    },
+    "apr_bullets_n": 10,
+    "apr_bullets": [
+      "- Trauma/contusione spalla in occasione di incidente",
+      "- Trauma cranico minore",
+      "- Configurando una sindrome da conflitto subacromiale alla spalla bilaterale",
+      "- Due anni fa ha subito un colpo di frusta",
+      "- Fisioterapia per la spalla",
+      "- Trent'anni fa ha subito una miomectomia a cielo aperto",
+      "- Un'ernia discale paramediana bilaterale a livello C4-C5 con compressione del sacco durale e delle radici nervose ventrali di destra e sinistra",
+      "- Una RM cervicale e spalla bilaterale ha confermato l'abolizione della lordosi cervicale e la disidratazione dei dischi intersomatici",
+      "- Presenta malocclusione e utilizza un bite",
+      "- La paziente assume un farmaco antipertensivo per ipertensione arteriosa"
+    ],
+    "apr_mashup": [
+      "- Trauma/contusione spalla in occasione di incidente"
+    ],
+    "code_counts": {
+      "P1": 9,
+      "P2": 5,
+      "P3": 0,
+      "UNK": 0
+    },
+    "code_tipo": {
+      "attuale": 9,
+      "pregresso": 5
+    },
+    "code_sez": {
+      "codici_soap": 14
+    },
+    "bucket_domains": {
+      "P1": [
+        "cervicale",
+        "dorsale",
+        "ginocchio",
+        "spalla",
+        "mascella",
+        "piede",
+        "vestibolare",
+        "polso"
+      ],
+      "P2": [],
+      "P3": []
+    },
+    "gap_p1_vs_S": [],
+    "codes": {
+      "P1": [
+        {
+          "tipo": "attuale",
+          "sezione_ui": "codici_soap",
+          "condizione": "B710 — Mobilità articolare ginocchio sinistra (Ginocchio sinistro: La mobilità in estensione dei ginocchi è limitata)",
+          "codice": "b710",
+          "codice_icf": "b710",
+          "regione": "ginocchio",
+          "lato": "sinistra"
+        },
+        {
+          "tipo": "attuale",
+          "sezione_ui": "codici_soap",
+          "condizione": "B280 — Dolore alla palpazione atm / mandibola",
+          "codice": "b280",
+          "codice_icf": "b280",
+          "regione": "atm",
+          "lato": null
+        },
+        {
+          "tipo": "attuale",
+          "sezione_ui": "codici_soap",
+          "condizione": "B710 — Limitazione funzionale polso (Scafoide DX; Scafoide SN, Tc max 1)",
+          "codice": "b710",
+          "codice_icf": "b710",
+          "regione": "polso",
+          "lato": null
+        },
+        {
+          "tipo": "attuale",
+          "sezione_ui": "codici_soap",
+          "condizione": "Dolore/limitazione cervicale",
+          "codice": null,
+          "codice_icf": null,
+          "regione": "collo",
+          "lato": null
+        },
+        {
+          "tipo": "attuale",
+          "sezione_ui": "codici_soap",
+          "condizione": "Dolore alla schiena/dorsale",
+          "codice": null,
+          "codice_icf": null,
+          "regione": "dorso",
+          "lato": null
+        },
+        {
+          "tipo": "attuale",
+          "sezione_ui": "codici_soap",
+          "condizione": "localizzato sotto il ginocchio bilaterale",
+          "codice": null,
+          "codice_icf": null,
+          "regione": "ginocchio",
+          "lato": "bilaterale"
+        },
+        {
+          "tipo": "attuale",
+          "sezione_ui": "codici_soap",
+          "condizione": "Dolore/limitazione spalla",
+          "codice": null,
+          "codice_icf": null,
+          "regione": "spalla",
+          "lato": null
+        },
+        {
+          "tipo": "attuale",
+          "sezione_ui": "codici_soap",
+          "condizione": "Instabilità/sballo vestibolare",
+          "codice": null,
+          "codice_icf": null,
+          "regione": null,
+          "lato": null
+        },
+        {
+          "tipo": "attuale",
+          "sezione_ui": "codici_soap",
+          "condizione": "manifestata anche con un movimento involontario del piede",
+          "codice": null,
+          "codice_icf": null,
+          "regione": "piede",
+          "lato": null
+        }
+      ],
+      "P2": [
+        {
+          "tipo": "pregresso",
+          "sezione_ui": "codici_soap",
+          "condizione": "Trent'anni fa ha subito una miomectomia a cielo aperto",
+          "codice": null,
+          "codice_icf": null,
+          "regione": null,
+          "lato": null
+        },
+        {
+          "tipo": "pregresso",
+          "sezione_ui": "codici_soap",
+          "condizione": "History of craniofacial trauma / concussion",
+          "codice": null,
+          "codice_icf": null,
+          "regione": null,
+          "lato": null
+        },
+        {
+          "tipo": "pregresso",
+          "sezione_ui": "codici_soap",
+          "condizione": "Due anni fa ha subito un colpo di frusta",
+          "codice": null,
+          "codice_icf": null,
+          "regione": null,
+          "lato": null
+        },
+        {
+          "tipo": "pregresso",
+          "sezione_ui": "codici_soap",
+          "condizione": "History of shoulder trauma/contusion",
+          "codice": null,
+          "codice_icf": null,
+          "regione": null,
+          "lato": null
+        },
+        {
+          "tipo": "pregresso",
+          "sezione_ui": "codici_soap",
+          "condizione": "Hypertension",
+          "codice": null,
+          "codice_icf": null,
+          "regione": null,
+          "lato": null
+        }
+      ],
+      "P3": [],
+      "UNK": []
+    },
+    "errors": [],
+    "meta": {
+      "pipeline_b_polished": true,
+      "anti_shrink": false,
+      "anti_shrink_domains": null,
+      "anti_shrink_concomitanti": null,
+      "browser_grezzo": true,
+      "conformita_gate": {
+        "esito": "ok",
+        "n_hard": 0,
+        "n_soft": 0,
+        "violazioni": [],
+        "regole": [],
+        "rimedi": {
+          "rf_rimossi": 0,
+          "anamnesi_split": 0,
+          "anamnesi_dedup": 0,
+          "anamnesi_dropped": 0,
+          "anamnesi_lato_strip": 0,
+          "sintomi_apr_rimossi": 0,
+          "codici_p1_p2_coerenza": 0
+        },
+        "pre_rimedi": {
+          "esito": "ok",
+          "n_hard": 0,
+          "n_soft": 0,
+          "regole": [],
+          "violazioni": []
+        }
+      },
+      "s_agent_keys": [
+        "applied",
+        "gaps",
+        "grezzo_domains",
+        "n_gaps",
+        "ok",
+        "patches_applied",
+        "s_domains",
+        "skipped_reason",
+        "step1_enriched"
+      ]
+    },
+    "plan_preview": "{\"esami_da_prescrivere\": [], \"esercizi_autocura\": [\"Esercizio di rotazione delle mani con estensione del torace e della schiena per liberare il diaframma e lavorare sulla gabbia toracica, da eseguire più volte al giorno\"], \"interventi_in_seduta\": [\"Trattamento della mandibola per rialzare la muscolatura e riequilibrare la dimensione verticale (per trigemino).\", \"Ribilanciamento della posizione della spalla sinistra per evitare il conflitto subacromiale (per Trauma/contusione spalla in occasione di incidente).\", \"Mobilizzazione assistita della spalla sinistra, del gomito e del polso per miglior…",
+    "pdf_len": 19659,
+    "pdf_s_preview": "(Anamnesi e sintomatologia) Motivo del consulto e sintomatologia attuale La paziente riferisce come motivo di consulto principale un dolore o fastidio alla spalla bilaterale, presente da quest'estate, che non si risolve nonostante gli esercizi. Il dolore si manifesta in particolare quando si spoglia e si irradia fino al collo. In passato, la spalla sinistra era stata bloccata e non riusciva ad alzare il braccio bilaterale. Attualmente, lamenta anche dolori diffusi e un malessere generale. Riferisce acufeni presenti da 14 anni, ora più acuti, che ritiene di natura osteoarticolare, correlati a una malocclusione. Ha episodi di vertigini iniziati 6 anni fa, poi 3 anni fa, l'anno scorso e a marzo…",
+    "pdf_p_preview": "(Programma terapeutico) Interventi e indicazioni in seduta:  Trattamento della mandibola per rialzare la muscolatura e riequilibrare la dimensione verticale (per trigemino).  Ribilanciamento della posizione della spalla sinistra per evitare il conflitto subacromiale (per Trauma/contusione spalla in occasione di incidente).  Mobilizzazione assistita della spalla sinistra, del gomito e del polso per migliorare la centratura articolare (per Trauma/contusione spalla in occasione di incidente).  Mobilizzazione assistita del ginocchio destro e sinistro per migliorare l'estensione (per Ginocchio: Localizzato sotto il ginocchio bilaterale).  Trattamento dei polpacci per ridurre la tensione.  T…",
+    "o_keys": [
+      "fattori_rischio",
+      "limitazioni_funzionali",
+      "osservazioni_esame",
+      "segni_clinici",
+      "disfunzioni_somatiche",
+      "note_esame"
+    ],
+    "o_len": 9470,
+    "classificazione_keys": []
+  },
+  {
+    "analisi_id": 485,
+    "colloquio_id": 188,
+    "paziente_id": "P-A4E76C",
+    "data_analisi": "2026-10-07 14:34:15",
+    "data_colloquio": "2026-06-10 14:30:00",
+    "grezzo_len": 33925,
+    "pulito_len": 4197,
+    "s_lens": {
+      "descrizione_sintomi": 1233,
+      "storia_clinica": 358,
+      "aggravanti": 260,
+      "allevianti": 148,
+      "medicazioni": 0,
+      "s_total": 2003
+    },
+    "s_desc": "Il paziente riferisce di essere venuto per un quadro sintomatologico complesso insorto due anni fa a seguito di un incidente automobilistico. La cervicalgia, definita cronica su base discogenica da un fisiatra, si manifesta con dolore fortissimo al collo subito dopo l'incidente, con una sensazione di intorpidimento sul lato destro e un fastidio costante a sinistra. doppiaggio. La lombalgia si presenta con una sensazione di blocco nella zona del sacro, mobilità ridotta a livello lombosacrale e difficoltà ad alzarsi dal divano, con un dolore localizzato sulla parte destra della colonna vertebrale. Il piede destro, in particolare l'alluce, è gonfio e dolente, impedendo al paziente di caricare correttamente il peso e alterando la deambulazione. Il dolore si manifesta quando tira fuori o flette il dito, e il primo metatarso risulta bloccato. La tensione mandibolare è evidente con la lingua piena di tagli, indicando bruxismo notturno, e difficoltà nell'apertura della bocca. Il paziente riferisce inoltre che le ginocchia si gonfiano se prova a correre e che non riesce più a praticare pugilato a causa della ridotta mobilità della schiena. Riferisce inoltre parestesia/addormentamento della mano (anche notturno / a riposo).",
+    "s_storia": "- Frattura radio-ulna del braccio sinistro da bambino\n- Distorsione di caviglia sinistra in giovane età adulta\n- Incidente automobilistico pregresso (maggio 2022): Ha subito un colpo di frusta\n- Trauma/contusione spalla in occasione di incidente\n- Intervento al nervo ulnare pregresso per parestesie alle dita\n- Digrignamento / bruxismo con tentativo di bite",
+    "s_agg": "- Il caldo pesante aggrava il mal di testa\n- Movimenti come piegarsi per prendere oggetti sotto il divano o correre aggravano la sintomatologia lombare e alle ginocchia\n- Lo stress legato al lavoro di doppiaggio influisce sulla capacità di articolare la lingua",
+    "s_all": "- Gli esercizi di respirazione e i trattamenti fisioterapici (come quelli ricevuti l'anno scorso) hanno mostrato un miglioramento del mal di schiena",
+    "s_med": "",
+    "domains": {
+      "grezzo": [
+        "cervicale",
+        "lombare",
+        "dorsale",
+        "ginocchio",
+        "spalla",
+        "mascella",
+        "piede",
+        "vestibolare",
+        "polso",
+        "gomito",
+        "testa",
+        "parestesia"
+      ],
+      "S_desc": [
+        "cervicale",
+        "lombare",
+        "ginocchio",
+        "mascella",
+        "piede",
+        "parestesia"
+      ],
+      "storia": [
+        "spalla",
+        "mascella",
+        "piede",
+        "polso",
+        "parestesia"
+      ],
+      "O": [
+        "ginocchio",
+        "spalla",
+        "mascella",
+        "piede",
+        "vestibolare",
+        "polso"
+      ]
+    },
+    "grezzo_snips": {
+      "cervicale": "mare. Ho fatto l'esame audio vestibolare male al collo fortissimo. Non sapendo dove sbattere la testa sono andato alla paideia dove do",
+      "lombare": "ta ha detto che ero tutto bloccato nella zona del Sacro, quindi me. Cose per per [Paziente] e poi ha detto io non capisco. Che succede?",
+      "dorsale": "zata ovviamente facendolo Io spero che. Mischiamo dorsale vedi la protezione questo che vuol dire qua in mezzo?",
+      "ginocchio": "niente. Se provo a correre dopo un po' insomma le ginocchia. Ciao a tutta la parte si gonfia ed adesso credo che venga là. A volte mi fa m",
+      "spalla": "ubito dopo l'incidente c'avevo. Parte sbattuto la spalla il dito del piede non mi sono ribaltato ma fa tutti gli sta cosa m'ha mandato s",
+      "mascella": "ancora molta tensione su tutta la regione maxillo mandibolare. Sì, proprio [Paziente] c'è tanta tensione molte rallentata, Cioè hai un po'",
+      "piede": "nte c'avevo. Parte sbattuto la spalla il dito del piede non mi sono ribaltato ma fa tutti gli sta cosa m'ha mandato sulla pista ciclabi",
+      "vestibolare": "mportante che senti che puoi tenere il vassoio in equilibrio. Ok? Proviamo di qua.",
+      "polso": "Mi era operato al nervo ulnare perché mi si addormentava sempre le dita. Quindi da qua me l'hanno spostato qui",
+      "gomito": "sei insaccato il messaggio ma capita ha messo il gomito. C'è la messa salta e io ho fatto il montante e io ho preso il gomito qua e c'h",
+      "testa": "C'è un mal di testa tutte le sere perché mi si rincuoriva sta cosa qua dopo il lavoro anche in gior",
+      "parestesia": "Mi era operato al nervo ulnare perché mi si addormentava sempre le dita. Quindi da qua me l'hanno spostato qui nel canale. Si dicevan"
+    },
+    "gap_domains_desc_vs_grezzo": [
+      "dorsale",
+      "gomito",
+      "polso",
+      "spalla",
+      "testa",
+      "vestibolare"
+    ],
+    "gap_domains_S_vs_grezzo": [
+      "dorsale",
+      "gomito",
+      "testa",
+      "vestibolare"
+    ],
+    "dump_flags_S": [
+      "POSSIBLE_ASR_LEAK"
+    ],
+    "dump_flags_pdf_S": [
+      "POSSIBLE_ASR_LEAK"
+    ],
+    "o_jargon_in_S": false,
+    "laterality_S": [
+      "destro",
+      "sinistra",
+      "destra",
+      "destro",
+      "sinistro",
+      "sinistra"
+    ],
+    "fans_path": {
+      "grezzo_fans": false,
+      "S_fans": false,
+      "grezzo_path": true,
+      "S_path": true
+    },
+    "apr_bullets_n": 6,
+    "apr_bullets": [
+      "- Frattura radio-ulna del braccio sinistro da bambino",
+      "- Distorsione di caviglia sinistra in giovane età adulta",
+      "- Incidente automobilistico pregresso (maggio 2022): Ha subito un colpo di frusta",
+      "- Trauma/contusione spalla in occasione di incidente",
+      "- Intervento al nervo ulnare pregresso per parestesie alle dita",
+      "- Digrignamento / bruxismo con tentativo di bite"
+    ],
+    "apr_mashup": [
+      "- Trauma/contusione spalla in occasione di incidente"
+    ],
+    "code_counts": {
+      "P1": 7,
+      "P2": 7,
+      "P3": 0,
+      "UNK": 0
+    },
+    "code_tipo": {
+      "attuale": 7,
+      "pregresso": 7
+    },
+    "code_sez": {
+      "codici_soap": 14
+    },
+    "bucket_domains": {
+      "P1": [
+        "cervicale",
+        "lombare",
+        "ginocchio",
+        "mascella",
+        "piede"
+      ],
+      "P2": [
+        "mascella"
+      ],
+      "P3": []
+    },
+    "gap_p1_vs_S": [],
+    "codes": {
+      "P1": [
+        {
+          "tipo": "attuale",
+          "sezione_ui": "codici_soap",
+          "condizione": "B280 — Dolore alla palpazione atm / mandibola sinistra (Mandibola: Dolore all'apertura della bocca (a sinistra))",
+          "codice": "b280",
+          "codice_icf": "b280",
+          "regione": "atm",
+          "lato": "sinistra"
+        },
+        {
+          "tipo": "attuale",
+          "sezione_ui": "codici_soap",
+          "condizione": "B710 — Mobilità articolare piede destra (Capsula articolare metatarso-falangea dell'alluce DX; Capsula articolare metatarso-falangea dell'alluce SN, Tc max 3)",
+          "codice": "b710",
+          "codice_icf": "b710",
+          "regione": "piede",
+          "lato": "destra"
+        },
+        {
+          "tipo": "attuale",
+          "sezione_ui": "codici_soap",
+          "condizione": "B735 — Tono muscolare rachide cervicale (M.scaleno medio DX; M.scaleno medio SN, Tc max 2)",
+          "codice": null,
+          "codice_icf": "b735",
+          "regione": "cervicale",
+          "lato": null
+        },
+        {
+          "tipo": "attuale",
+          "sezione_ui": "codici_soap",
+          "condizione": "B710 — Mobilità articolare ginocchio (Capsula articolare del ginocchio DX; Capsula articolare del ginocchio SN, Tc max 1)",
+          "codice": "b710",
+          "codice_icf": "b710",
+          "regione": "ginocchio",
+          "lato": null
+        },
+        {
+          "tipo": "attuale",
+          "sezione_ui": "codici_soap",
+          "condizione": "Lombalgia",
+          "codice": null,
+          "codice_icf": null,
+          "regione": "lombare",
+          "lato": null
+        },
+        {
+          "tipo": "attuale",
+          "sezione_ui": "codici_soap",
+          "condizione": "Capsulite 1° dito piede destro",
+          "codice": null,
+          "codice_icf": null,
+          "regione": "piede",
+          "lato": "destro"
+        },
+        {
+          "tipo": "attuale",
+          "sezione_ui": "codici_soap",
+          "condizione": "La tensione mandibolare è evidente con la lingua piena di tagli",
+          "codice": null,
+          "codice_icf": null,
+          "regione": "atm_trigemino",
+          "lato": null
+        }
+      ],
+      "P2": [
+        {
+          "tipo": "pregresso",
+          "sezione_ui": "codici_soap",
+          "condizione": "History of ulnar nerve surgery",
+          "codice": null,
+          "codice_icf": null,
+          "regione": null,
+          "lato": null
+        },
+        {
+          "tipo": "pregresso",
+          "sezione_ui": "codici_soap",
+          "condizione": "Bruxism / teeth grinding (history)",
+          "codice": null,
+          "codice_icf": null,
+          "regione": null,
+          "lato": null
+        },
+        {
+          "tipo": "pregresso",
+          "sezione_ui": "codici_soap",
+          "condizione": "History of radius/ulna fracture",
+          "codice": null,
+          "codice_icf": null,
+          "regione": null,
+          "lato": null
+        },
+        {
+          "tipo": "pregresso",
+          "sezione_ui": "codici_soap",
+          "condizione": "History of ankle sprain",
+          "codice": "N/D",
+          "codice_icf": null,
+          "regione": null,
+          "lato": null
+        },
+        {
+          "tipo": "pregresso",
+          "sezione_ui": "codici_soap",
+          "condizione": "Storia recente del problema attuale / iter già svolto: Due anni fa (maggio 2022) ha subito un incidente automobilistico che ha causato un colpo di frusta con movimenti laterali",
+          "codice": null,
+          "codice_icf": null,
+          "regione": null,
+          "lato": null
+        },
+        {
+          "tipo": "pregresso",
+          "sezione_ui": "codici_soap",
+          "condizione": "Incidente automobilistico pregresso (maggio 2022): Ha subito un colpo di frusta",
+          "codice": null,
+          "codice_icf": null,
+          "regione": null,
+          "lato": null
+        },
+        {
+          "tipo": "pregresso",
+          "sezione_ui": "codici_soap",
+          "condizione": "History of shoulder trauma/contusion",
+          "codice": null,
+          "codice_icf": null,
+          "regione": null,
+          "lato": null
+        }
+      ],
+      "P3": [],
+      "UNK": []
+    },
+    "errors": [],
+    "meta": {
+      "pipeline_b_polished": true,
+      "anti_shrink": true,
+      "anti_shrink_domains": 0,
+      "anti_shrink_concomitanti": 0,
+      "browser_grezzo": true,
+      "conformita_gate": {
+        "esito": "warning",
+        "n_hard": 1,
+        "n_soft": 0,
+        "violazioni": [
+          {
+            "code": "ANAM_MASHUP_FISIO_IMAGING",
+            "severita": "hard",
+            "messaggio": "Percorso di cure ≠ imaging nello stesso bullet. Vietato: Fisioterapia/riabilitazione e RM/RX/eco fusi in una riga.",
+            "evidenza_hash": "69298b011387d231",
+            "meta": {
+              "regola": "ANAM_MASHUP_FISIO_IMAGING"
+            }
+          }
+        ],
+        "regole": [
+          "ANAM_MASHUP_FISIO_IMAGING"
+        ],
+        "rimedi": {
+          "rf_rimossi": 0,
+          "anamnesi_split": 0,
+          "anamnesi_dedup": 0,
+          "anamnesi_dropped": 0,
+          "anamnesi_lato_strip": 0,
+          "sintomi_apr_rimossi": 0,
+          "codici_p1_p2_coerenza": 0
+        },
+        "pre_rimedi": {
+          "esito": "warning",
+          "n_hard": 1,
+          "n_soft": 0,
+          "regole": [
+            "ANAM_MASHUP_FISIO_IMAGING"
+          ],
+          "violazioni": [
+            {
+              "code": "ANAM_MASHUP_FISIO_IMAGING",
+              "severita": "hard",
+              "messaggio": "Percorso di cure ≠ imaging nello stesso bullet. Vietato: Fisioterapia/riabilitazione e RM/RX/eco fusi in una riga.",
+              "meta": {
+                "regola": "ANAM_MASHUP_FISIO_IMAGING"
+              }
+            }
+          ]
+        }
+      },
+      "s_agent_keys": [
+        "applied",
+        "gaps",
+        "grezzo_domains",
+        "n_gaps",
+        "ok",
+        "patches_applied",
+        "s_domains",
+        "skipped_reason",
+        "step1_enriched"
+      ]
+    },
+    "plan_preview": "{\"esami_da_prescrivere\": [\"Risonanza magnetica della colonna lombare\"], \"esercizi_autocura\": [\"Esercizi semplici per tonificare il muscolo trasverso dell'addome (posturale)\", \"Continuare gli esercizi di respirazione\", \"Esercizi di respirazione diaframmatica/costale\", \"Massaggio leggero consentito\", \"Continuare gli esercizi domiciliari concordati\"], \"interventi_in_seduta\": [\"Mobilizzazione e scarico delle tensioni profonde a livello cervicale, lombare e maxillo-mandibolare (per trigemino).\", \"Lavoro specifico sulla regione maxillo-mandibolare sinistra (per trigemino).\", \"Onde d'urto sul primo r…",
+    "pdf_len": 16672,
+    "pdf_s_preview": "(Anamnesi e sintomatologia) Motivo del consulto e sintomatologia attuale - Il paziente riferisce di essere venuto per un quadro sintomatologico complesso insorto due anni fa a seguito di un incidente automobilistico. - La cervicalgia, definita cronica su base discogenica da un fisiatra, si manifesta con dolore fortissimo al collo subito dopo l'incidente, con una sensazione di intorpidimento sul lato destro e un fastidio costante a sinistra. doppiaggio. - La lombalgia si presenta con una sensazione di blocco nella zona del sacro, mobilità ridotta a livello lombosacrale e difficoltà ad alzarsi dal divano, con un dolore localizzato sulla parte destra della colonna vertebrale. - Il piede destro,…",
+    "pdf_p_preview": "(Programma terapeutico) Interventi e indicazioni in seduta:  Mobilizzazione e scarico delle tensioni profonde a livello cervicale, lombare e maxillo-mandibolare (per trigemino).  Lavoro specifico sulla regione maxillo-mandibolare sinistra (per trigemino).  Onde d'urto sul primo raggio / MTP. Terapie in corso (prescritte da altri / percorso già avviato):  Fisioterapia in corso (altro professionista / percorso già avviato). Autocura domiciliaria:  Esercizi semplici per tonificare il muscolo trasverso dell'addome (posturale)  Continuare gli esercizi di respirazione  Esercizi di respirazione diaframmatica/costale  Massaggio leggero consentito  Continuare gli esercizi domiciliari concord…",
+    "o_keys": [
+      "fattori_rischio",
+      "limitazioni_funzionali",
+      "osservazioni_esame",
+      "segni_clinici",
+      "disfunzioni_somatiche",
+      "note_esame"
+    ],
+    "o_len": 8074,
+    "classificazione_keys": []
+  }
+]

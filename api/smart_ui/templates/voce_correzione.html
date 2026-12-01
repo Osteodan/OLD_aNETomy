@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% set nav = "seduta" %}
+{% block title %}Correzione vocale #{{ colloquio_id }} — Smart{% endblock %}
+{% block content %}
+<p class="sub">
+  <a href="/smart/sedute/{{ colloquio_id }}">← Torna al report</a>
+</p>
+<h1>Correggi a voce</h1>
+<p class="sub">
+  Dettatura o testo della correzione → anteprima dei campi A/O/P → conferma sulla SOAP.
+</p>
+
+{% if preview %}
+<div class="card smart-ops">
+  <h2>Anteprima modifiche</h2>
+  <p class="hint" style="margin-top:0">
+    Correzione: <em>{{ preview.correzione }}</em>
+    · metodo {{ preview.method }}
+  </p>
+  {% for p in preview.patches %}
+  <div class="ops-azione-group" style="margin-top:0.65rem">
+    <div class="ops-azione-kind">{{ p.label }}</div>
+    <div class="diff-grid">
+      <div>
+        <div class="ops-label">Prima</div>
+        <p class="ops-text diff-before">{{ p.before }}</p>
+      </div>
+      <div>
+        <div class="ops-label">Dopo</div>
+        <p class="ops-text diff-after">{{ p.after }}</p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+
+  <form method="post" action="/smart/sedute/{{ colloquio_id }}/report">
+    {% for k, v in preview.form.items() %}
+    <textarea name="{{ k }}" hidden>{{ v }}</textarea>
+    {% endfor %}
+    <div class="actions" style="margin-top:1rem;padding-bottom:0">
+      <button type="submit" class="primary">Applica sulla SOAP</button>
+      <a class="btn btn-ghost" href="/smart/sedute/{{ colloquio_id }}/voce">Riprova</a>
+    </div>
+  </form>
+</div>
+{% else %}
+<div class="card">
+  <form method="post" action="/smart/sedute/{{ colloquio_id }}/voce" id="form-voce">
+    <label for="correzione">Correzione (dettata o scritta)</label>
+    <textarea
+      id="correzione"
+      name="correzione"
+      rows="5"
+      placeholder="Es. Aggiungi a casa: cammino 20 minuti. Oppure: Nella sintesi metti: quadro lombare in miglioramento."
+    >{{ correzione or '' }}</textarea>
+    <div class="voce-toolbar">
+      <button type="button" class="secondary" id="btn-detta" style="width:auto">🎤 Dettatura</button>
+      <span class="hint" id="detta-status" style="margin:0"></span>
+    </div>
+    <button type="submit" class="primary">Proponi modifiche</button>
+  </form>
+</div>
+{% endif %}
+
+<div class="actions">
+  <a class="btn btn-ghost" href="/smart/sedute/{{ colloquio_id }}">Annulla</a>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById("btn-detta");
+  var area = document.getElementById("correzione");
+  var status = document.getElementById("detta-status");
+  if (!btn || !area) return;
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    btn.disabled = true;
+    if (status) status.textContent = "Dettatura non supportata in questo browser: digita o incolla.";
+    return;
+  }
+  var rec = new SR();
+  rec.lang = "it-IT";
+  rec.interimResults = true;
+  rec.continuous = false;
+  var listening = false;
+  btn.addEventListener("click", function () {
+    if (listening) {
+      try { rec.stop(); } catch (e) {}
+      return;
+    }
+    listening = true;
+    btn.textContent = "⏹ Stop";
+    if (status) status.textContent = "Ascolto… parla la correzione.";
+    try { rec.start(); } catch (e) {
+      listening = false;
+      btn.textContent = "🎤 Dettatura";
+    }
+  });
+  rec.onresult = function (ev) {
+    var text = "";
+    for (var i = 0; i < ev.results.length; i++) {
+      text += ev.results[i][0].transcript;
+    }
+    area.value = (area.value ? area.value.replace(/\s+$/, "") + " " : "") + text.trim();
+  };
+  rec.onerror = function () {
+    listening = false;
+    btn.textContent = "🎤 Dettatura";
+    if (status) status.textContent = "Errore microfono. Controlla i permessi.";
+  };
+  rec.onend = function () {
+    listening = false;
+    btn.textContent = "🎤 Dettatura";
+    if (status) status.textContent = "Dettatura terminata. Controlla il testo e proponi.";
+  };
+})();
+</script>
+{% endblock %}

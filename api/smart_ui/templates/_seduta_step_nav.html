@@ -1,0 +1,54 @@
+{# Nav prev/next seduta — sticky vicino a Excursus/report. Richiede: seduta_nav (o timeline.seduta_nav), opz. edit_mode #}
+{% set _nav = seduta_nav if seduta_nav is defined and seduta_nav else ((timeline.seduta_nav if timeline is defined and timeline else {}) or {}) %}
+{% if _nav and _nav.has_nav and (_nav.prev or _nav.next or _nav.current) %}
+{% set _inpage = _nav.inpage if _nav.inpage is defined else false %}
+<nav class="seduta-step-nav{% if _inpage %} seduta-step-nav-inpage{% endif %} no-print" aria-label="Navigazione tra sedute">
+  {% if _nav.prev %}
+  <a class="seduta-step-nav-btn seduta-step-nav-prev{% if _inpage %} js-sedute-goto{% endif %}"
+     href="{{ _nav.prev.href }}"
+     {% if _inpage %}data-seduta-open="{{ _nav.prev.colloquio_id }}"{% endif %}
+     title="Seduta precedente · {{ _nav.prev.label }}">
+    <span class="seduta-step-nav-chev" aria-hidden="true">←</span>
+    <span class="seduta-step-nav-txt">
+      <span class="seduta-step-nav-kicker">Precedente</span>
+      <span class="seduta-step-nav-cap">{{ _nav.prev.data_short }}</span>
+    </span>
+  </a>
+  {% else %}
+  <span class="seduta-step-nav-btn seduta-step-nav-prev is-disabled" aria-disabled="true">
+    <span class="seduta-step-nav-chev" aria-hidden="true">←</span>
+    <span class="seduta-step-nav-txt">
+      <span class="seduta-step-nav-kicker">Precedente</span>
+      <span class="seduta-step-nav-cap">—</span>
+    </span>
+  </span>
+  {% endif %}
+
+  {% if _nav.current %}
+  <span class="seduta-step-nav-here" title="Seduta corrente">
+    {% if _nav.index and _nav.n_total %}{{ _nav.index }}/{{ _nav.n_total }} · {% endif %}{{ _nav.current.data_short }}
+  </span>
+  {% endif %}
+
+  {% if _nav.next %}
+  <a class="seduta-step-nav-btn seduta-step-nav-next{% if _inpage %} js-sedute-goto{% endif %}"
+     href="{{ _nav.next.href }}"
+     {% if _inpage %}data-seduta-open="{{ _nav.next.colloquio_id }}"{% endif %}
+     title="Seduta successiva · {{ _nav.next.label }}">
+    <span class="seduta-step-nav-txt">
+      <span class="seduta-step-nav-kicker">Successiva</span>
+      <span class="seduta-step-nav-cap">{{ _nav.next.data_short }}</span>
+    </span>
+    <span class="seduta-step-nav-chev" aria-hidden="true">→</span>
+  </a>
+  {% else %}
+  <span class="seduta-step-nav-btn seduta-step-nav-next is-disabled" aria-disabled="true">
+    <span class="seduta-step-nav-txt">
+      <span class="seduta-step-nav-kicker">Successiva</span>
+      <span class="seduta-step-nav-cap">—</span>
+    </span>
+    <span class="seduta-step-nav-chev" aria-hidden="true">→</span>
+  </span>
+  {% endif %}
+</nav>
+{% endif %}

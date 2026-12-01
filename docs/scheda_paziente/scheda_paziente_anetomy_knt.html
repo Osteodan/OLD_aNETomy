@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scheda paziente — aNETomy® KNT · SportHealth Colli Albani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4; margin: 0; }
+
+    :root {
+      --navy: #2A3B7D;
+      --navy-deep: #1B2757;
+      --green: #249633;
+      --green-tint: #EAF5EC;
+      --blue-tint: #F3F6FB;
+      --ink: #333A45;
+      --muted: #6B7280;
+      --hair: #DCE1EA;
+      --white: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #E8ECF2;
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 12mm auto;
+      background: var(--white);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* —— Header (bianco: wordmark logo ~#505050 su trasparenza) —— */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8mm;
+      padding: 2.2mm 14mm 1.8mm;
+      background: var(--white);
+      border-bottom: none;
+      box-shadow: inset 0 -2.5pt 0 0 var(--navy);
+    }
+
+    .header-text { flex: 1; min-width: 0; }
+
+    .kicker {
+      font-family: Archivo, "Arial Narrow", sans-serif;
+      font-weight: 600;
+      font-size: 7.5pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 1.8mm;
+    }
+
+    .who {
+      font-family: Archivo, "Arial Narrow", sans-serif;
+      font-weight: 700;
+      font-size: 13pt;
+      line-height: 1.15;
+      color: var(--navy);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .who-role {
+      margin: 1.2mm 0 0;
+      font-size: 8.5pt;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .who-role span { color: var(--green); font-weight: 600; }
+
+    .logo {
+      width: 26mm;
+      height: auto;
+      display: block;
+      flex-shrink: 0;
+      background: transparent;
+    }
+
+    /* —— Hero —— */
+    .hero {
+      padding: 1.6mm 14mm 1.3mm;
+    }
+
+    .occhiello {
+      font-family: Archivo, "Arial Narrow", sans-serif;
+      font-weight: 600;
+      font-size: 7.5pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin: 0 0 1.2mm;
+    }
+
+    h1 {
+      font-family: Archivo, "Arial Narrow", sans-serif;
+      font-weight: 700;
+      font-size: 15.5pt;
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      color: var(--navy);
+      margin: 0 0 1.2mm;
+    }
+
+    .subtitle {
+      margin: 0 0 1.5mm;
+      font-size: 8.8pt;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .standfirst {
+      margin: 0;
+      font-size: 8.8pt;
+      line-height: 1.34;
+      color: var(--ink);
+      max-width: 172mm;
+    }
+
+    /* —— Stats —— */
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3mm;
+      margin: 0 14mm;
+      padding: 1.2mm 0;
+      border-top: 0.6pt solid var(--hair);
+      border-bottom: 0.6pt solid var(--hair);
+    }
+
+    .stat {
+      padding-left: 3mm;
+      border-left: 2.5pt solid var(--green);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: Archivo, "Arial Narrow", sans-serif;
+      font-weight: 700;
+      font-size: 13pt;
+      line-height: 1.1;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 0.8mm;
+      font-size: 6.6pt;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* —— Body —— */
+    .body {
+      flex: 1 0 auto;
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      align-content: start;
+      gap: 4.2mm;
+      padding: 1.6mm 13mm 1.2mm;
+    }
+
+    .col { min-width: 0; }
+
+    h2 {
+      font-family: Archivo, "Arial Narrow", sans-serif;
+      font-weight: 700;
+      font-size: 8.3pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin: 0 0 1.3mm;
+      padding-left: 3.2mm;
+      position: relative;
+      line-height: 1.2;
+    }
+
+    h2::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.5mm;
+      width: 2mm;
+      height: 2mm;
+      background: var(--green);
+    }
+
+    section { margin: 0 0 1.6mm; }
+    section:last-child { margin-bottom: 0; }
+
+    p {
+      margin: 0 0 1.1mm;
+      font-size: 8.6pt;
+      line-height: 1.31;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    /* —— Testi correnti giustificati (titoli e dati restano a bandiera) —— */
+    .standfirst,
+    .body p,
+    .body li,
+    .cta-segreteria p,
+    .footer p,
+    .footer-micro {
+      text-align: justify;
+      text-justify: inter-word;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+    }
+
+    h1, h2, h3, .kicker, .occhiello, .who, .who-role, .subtitle,
+    .stat strong, .stat span, .cta-segreteria .cta-title, .screen-hint {
+      text-align: left;
+      -webkit-hyphens: manual;
+      hyphens: manual;
+    }
+
+    .emphasis {
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      position: relative;
+      padding-left: 3.5mm;
+      margin: 0 0 0.9mm;
+      font-size: 8.4pt;
+      line-height: 1.30;
+    }
+
+    li:last-child { margin-bottom: 0; }
+
+    li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      /* Align to first-line cap height (not vertical center of multi-line li) */
+      top: 0.45em;
+      width: 1.6mm;
+      height: 1.6mm;
+      background: var(--green);
+      border-radius: 0.3mm;
+    }
+
+    li strong { font-weight: 600; color: var(--navy-deep); }
+
+    .note {
+      margin-top: 1.3mm;
+      font-size: 7.7pt;
+      line-height: 1.32;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .box {
+      background: var(--blue-tint);
+      padding: 2.3mm 2.8mm;
+      border-radius: 1.5px;
+    }
+
+    .box-green {
+      background: var(--green-tint);
+      border-left: 2pt solid var(--green);
+    }
+
+    .box h2 { margin-bottom: 1.3mm; }
+
+    .box p, .box li { font-size: 8.0pt; }
+
+    .cta-segreteria {
+      margin-top: 2.3mm;
+      padding: 2.2mm 2.6mm;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 1.5px;
+    }
+
+    .cta-segreteria .cta-title {
+      font-family: Archivo, "Arial Narrow", sans-serif;
+      font-weight: 700;
+      font-size: 7.6pt;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin: 0 0 1mm;
+      text-align: left;
+    }
+
+    .cta-segreteria p {
+      margin: 0;
+      font-size: 8pt;
+      line-height: 1.38;
+      color: #E8EDF8;
+    }
+
+    .cta-segreteria p b {
+      font-weight: 700;
+      color: var(--white);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    /* —— Footer —— */
+    .footer {
+      margin-top: auto;
+      background: var(--navy-deep);
+      color: #C9D0E4;
+      padding: 1.4mm 14mm 1.2mm;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4mm;
+      align-items: start;
+    }
+
+    .footer h3 {
+      margin: 0 0 1mm;
+      font-family: Archivo, "Arial Narrow", sans-serif;
+      font-weight: 700;
+      font-size: 7.8pt;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .footer p {
+      margin: 0;
+      font-size: 7.3pt;
+      line-height: 1.36;
+      color: #C9D0E4;
+    }
+
+    .footer a {
+      color: #FFFFFF;
+      text-decoration: none;
+      border-bottom: 0.5pt solid rgba(255,255,255,0.35);
+    }
+
+    .footer-micro {
+      margin-top: 1.1mm;
+      padding-top: 1.0mm;
+      border-top: 0.5pt solid rgba(255,255,255,0.15);
+      font-size: 6.4pt;
+      line-height: 1.32;
+      color: #9AA3BC;
+    }
+
+    /* Watermark nodes */
+    .watermark {
+      position: absolute;
+      right: 5mm;
+      bottom: 46mm;
+      width: 52mm;
+      height: 52mm;
+      opacity: 0.05;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .header, .hero, .stats, .body, .footer { position: relative; z-index: 1; }
+
+    @media print {
+      html, body { background: white; }
+      .sheet {
+        margin: 0;
+        box-shadow: none;
+        page-break-after: avoid;
+        break-inside: avoid;
+      }
+    }
+
+    @media screen {
+      .sheet {
+        box-shadow: 0 8px 40px rgba(27, 39, 87, 0.18);
+      }
+      .screen-hint {
+        max-width: 210mm;
+        margin: 0 auto 4mm;
+        padding: 0 2mm;
+        font-size: 12px;
+        color: #6B7280;
+        font-family: Inter, sans-serif;
+      }
+    }
+
+    @media print {
+      .screen-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <p class="screen-hint">Anteprima A4 · Stampa con Ctrl+P → «Salva come PDF» · margini: Nessuno · sfondi grafici: attivi</p>
+
+  <article class="sheet" aria-label="Scheda informativa paziente">
+    <svg class="watermark" viewBox="0 0 200 200" aria-hidden="true">
+      <g fill="#2A3B7D">
+        <circle cx="100" cy="28" r="4"/><circle cx="128" cy="36" r="5.5"/><circle cx="152" cy="56" r="7"/>
+        <circle cx="164" cy="86" r="8.5"/><circle cx="158" cy="120" r="7.5"/><circle cx="136" cy="146" r="6"/>
+        <circle cx="106" cy="160" r="5"/><circle cx="74" cy="152" r="4.5"/><circle cx="52" cy="128" r="4"/>
+        <circle cx="46" cy="98" r="3.5"/><circle cx="56" cy="70" r="3"/><circle cx="76" cy="48" r="3.5"/>
+        <circle cx="108" cy="58" r="3"/><circle cx="126" cy="74" r="4"/><circle cx="132" cy="100" r="4.5"/>
+        <circle cx="118" cy="122" r="3.5"/><circle cx="94" cy="128" r="3"/><circle cx="78" cy="108" r="2.5"/>
+      </g>
+    </svg>
+
+    <header class="header">
+      <div class="header-text">
+        <p class="kicker">Informazioni per il paziente · Edizione 2026</p>
+        <p class="who">Daniele Della Posta</p>
+        <p class="who-role">Fisioterapista e Osteopata · <span>aNETomy® KNT</span></p>
+      </div>
+      <img class="logo" src="logo_trasparenza.png" alt="Logo Dr. Daniele Della Posta — Osteopatia · Fisioterapia" />
+    </header>
+
+    <div class="hero">
+      <p class="occhiello">Da leggere con calma prima del primo incontro</p>
+      <h1>Una visita che guarda tutto il movimento</h1>
+      <p class="subtitle">Valutazione e terapia manuale aNETomy® KNT — presso SportHealth Colli Albani</p>
+      <p class="standfirst">
+        Se ha un dolore o fa fatica a muoversi, durante la visita non guardiamo soltanto
+        il punto dove sente male: osserviamo anche come si muovono le altre parti del
+        corpo, perché lavorano una per l’altra.
+      </p>
+    </div>
+
+    <div class="stats" aria-label="Indicazioni di percorso">
+      <div class="stat">
+        <strong>60 min</strong>
+        <span>Durata del primo incontro</span>
+      </div>
+      <div class="stat">
+        <strong>2–5</strong>
+        <span>Incontri nella prima fase</span>
+      </div>
+      <div class="stat">
+        <strong>3–4 sett.</strong>
+        <span>Tra un incontro e l’altro</span>
+      </div>
+    </div>
+
+    <div class="body">
+      <div class="col">
+        <section>
+          <h2>Chi la riceve</h2>
+          <p>
+            Sono Daniele Della Posta, fisioterapista e osteopata. La ricevo presso
+            <strong>SportHealth Colli Albani</strong> e lavoro con il metodo aNETomy® KNT:
+            prima di trattare, cerco di capire come le diverse parti del suo corpo si
+            muovono insieme.
+          </p>
+        </section>
+
+        <section>
+          <h2>Che cos’è il trattamento aNETomy® KNT</h2>
+          <p>
+            È un trattamento manuale: niente aghi e niente macchinari.
+            Si appoggia su due cardini: come le diverse parti del corpo si muovono
+            insieme e come il sistema nervoso le governa.
+          </p>
+          <p>
+            Le faccio un esempio molto comune. Quando entra un piccolo sassolino nella
+            scarpa non c’è una lesione, ma si tende subito ad alterare l’appoggio per
+            non sentire fastidio. Continuando per qualche giorno, il dolore non
+            comparirà nel piede, ma si manifesterà a livello della schiena o del
+            ginocchio: una reazione a distanza dovuta a un semplice adattamento del
+            movimento. Non vi è un danno strutturale da riparare, ma un equilibrio da
+            ripristinare. Tolta la causa iniziale, il corpo ritrova spontaneamente il
+            suo passo naturale.
+          </p>
+          <p>
+            Durante il trattamento muovo braccia e gambe con delicatezza, verso punti
+            scelti con cura: nessun movimento brusco. Si mira così a un assetto più
+            equilibrato, in cui il carico si distribuisca meglio fra le varie parti, e
+            insieme a risposte più calme del sistema nervoso, che col tempo può perdere
+            la taratura come uno strumento che non misura più bene: è la
+            <strong>neuromodulazione</strong>, di cui le parlo qui a fianco.
+          </p>
+          <p class="emphasis">
+            L’obiettivo non è «rimettere a posto» un osso.
+          </p>
+          <p>
+            Serve piuttosto a creare condizioni più favorevoli al movimento, così che
+            anche gli esercizi e le cure che sta già seguendo possano lavorare meglio.
+          </p>
+        </section>
+
+        <section>
+          <h2>Come funziona il percorso</h2>
+          <p>
+            Il primo incontro dura circa un’ora. Iniziamo con un colloquio per conoscere
+            la sua storia, da quanto tempo si presenta il disturbo e quali cure sta già
+            seguendo. Le chiederò poi di eseguire alcuni semplici movimenti per valutare
+            la mobilità articolare, per poi passare al primo trattamento e all’analisi di
+            quanto emerso.
+          </p>
+          <p>
+            La prima fase del percorso terapeutico prevede da due a cinque sedute,
+            distanziate di tre o quattro settimane: il corpo ha infatti bisogno di tempo
+            per assimilare i cambiamenti. Se il problema è cronico o ricorrente, si può
+            poi proseguire con incontri di mantenimento ogni due o tre mesi. Si tratta di
+            un controllo preventivo con eventuale trattamento, utile a preservare i
+            risultati ottenuti e a mantenere il benessere, prima che il dolore si
+            ripresenti.
+          </p>
+          <p class="note">
+            Numero e frequenza degli incontri non sono una regola fissa: si adattano a
+            come risponde e a ciò di cui ha bisogno.
+          </p>
+        </section>
+
+        <section>
+          <h2>Buono a sapersi</h2>
+          <p>
+            Questo trattamento non sostituisce la visita del medico né le cure che le
+            sono state prescritte: si aggiunge al percorso che sta già seguendo. Se
+            qualcosa non le è chiaro me lo chieda pure; le consiglio di arrivare qualche
+            minuto prima.
+          </p>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="box">
+          <h2>Il movimento e il sistema nervoso</h2>
+          <p>
+            Un’articolazione lavora bene quando le sue parti restano ben bilanciate
+            mentre si muove e nessuna zona resta troppo compressa. Nel movimento il
+            carico si alterna, comprime e poi lascia andare: questo ricambio favorisce
+            il ricircolo del liquido sinoviale (il liquido che lubrifica l’articolazione),
+            che rende scorrevoli le superfici e partecipa al nutrimento della cartilagine.
+            Se i tessuti attorno si irrigidiscono, quel ricambio si riduce.
+          </p>
+          <p>
+            Il corpo, però, non è fatto solo di leve e di incastri: a decidere quanto un
+            muscolo resta contratto e quanto una zona è sensibile è il sistema nervoso,
+            che raccoglie e interpreta le informazioni che arrivano da fuori e da dentro.
+          </p>
+          <p>
+            Anche lui, come uno strumento di misura, può «stararsi». Pensi a una bilancia
+            di casa che continua a funzionare, ma non segna più il peso giusto: le
+            informazioni ci sono, però vengono lette con meno precisione, oppure a un
+            antifurto con i sensori regolati male, che suona anche quando in casa non sta
+            succedendo nulla: la reazione è più forte di quanto servirebbe. Nel corpo
+            questi «finti allarmi» diventano una difesa, una contrattura, un dolore che
+            compare in certe situazioni. Così dolore e difficoltà di movimento possono
+            mantenersi anche quando, sul piano meccanico, le articolazioni sembrano in
+            ordine.
+          </p>
+          <p>
+            A far perdere la taratura possono concorrere più cose insieme: un dolore che
+            dura da tempo, il sonno scarso, lo stress prolungato, una malattia o un
+            intervento, le fatiche di tutti i giorni. È quello che viene chiamato
+            <strong>carico allostatico</strong>: la somma degli sforzi che il corpo compie
+            per adattarsi a ciò che gli viene chiesto. Finché restano misurati il corpo li
+            assorbe; quando si accumulano, il «sensore» può tararsi peggio.
+          </p>
+          <p>
+            Un contatto lento e misurato può parlare proprio a questo sistema: è la
+            <strong>neuromodulazione</strong>, e mira a favorire una taratura più fine —
+            informazioni distinte con più accuratezza e risposte più calme. Può accadere
+            che una zona si lasci muovere con più facilità e si senta meno in allarme.
+          </p>
+        </section>
+
+        <section class="box box-green" style="margin-top: 2.3mm;">
+          <h2>Cosa portare</h2>
+          <ul>
+            <li>Referti ed esami recenti (radiografie, risonanza, ecografia) e relazioni di altri professionisti</li>
+            <li>L’elenco dei farmaci che sta prendendo</li>
+            <li>Abbigliamento comodo: pantaloncini e maglietta</li>
+            <li>Plantari, bite o tutori, se li usa</li>
+            <li>Programma di esercizi o riabilitativo eventualmente seguito</li>
+          </ul>
+        </section>
+
+        <div class="cta-segreteria">
+          <p class="cta-title">Prenotazioni e informazioni</p>
+          <p>
+            Per orari e ogni dettaglio pratico si rivolga alla
+            <b>segreteria di SportHealth Colli&nbsp;Albani:</b> La aiuteranno volentieri.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div>
+          <h3>Dove</h3>
+          <p><strong style="color:#fff;">SportHealth Colli Albani</strong></p>
+          <p>Prestazioni aNETomy® KNT con Daniele Della Posta</p>
+        </div>
+        <div>
+          <h3>Se desidera saperne di più</h3>
+          <p>
+            <a href="https://anetomy.net/pages/per-il-paziente.html">anetomy.net → Per il paziente</a>
+          </p>
+          <p>Per prenotare o chiedere informazioni pratiche: la segreteria del centro.</p>
+        </div>
+      </div>
+      <p class="footer-micro">
+        Informazioni per il paziente · ed. 2026 · rev. 09/2026 —
+        Documento informativo, non sostituisce la diagnosi medica.
+        Tariffe, orari e contatti: esclusivamente in segreteria.
+      </p>
+    </footer>
+  </article>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{# Striscia orizzontale: events, list_href; opz. selected_id, next, pcode, timeline.
+   No green «NUOVO COLLOQUIO» helper card — Nuovo resta sull’icona + / empty state. #}
+{% set events = events if events is defined else ((timeline.events if timeline else []) or []) %}
+{% set next = next if next is defined else ((timeline.next_step if timeline else {}) or {}) %}
+{% set selected_id = selected_id if selected_id is defined else none %}
+{% set _tl = (timeline if (timeline is defined and timeline) else {}) or {} %}
+{% set _pcode = pcode if (pcode is defined and pcode) else (_tl.paziente_id if _tl else none) %}
+{# Nuovo sempre — nessuna banner «Chiudi la seduta» / force-close. #}
+{% set add_href = next.nuovo_cta_href
+  or _tl.nuovo_colloquio_href
+  or (('/smart/pazienti/' ~ _pcode ~ '/colloquio') if _pcode else none)
+  or (next.cta_href if next.kind in ['evolve', 'start'] else none) %}
+{% set add_label = next.nuovo_cta_label or _tl.nuovo_colloquio_label or 'Nuovo colloquio' %}
+<nav class="sedute-path" aria-label="Sedute" id="sedute-path">
+  <p class="sedute-path-kicker">Tocca un’icona per aprire la seduta</p>
+  <ol class="sedute-path-track">
+    {% for ev in events|reverse %}
+    {% set kind = ev.kind or 'session' %}
+    {% set d = ev.data or '' %}
+    {% set dshort = (d[8:10] ~ '.' ~ d[5:7]) if (d|length >= 10 and d[4] == '-') else (d or '—') %}
+    {% set cid = ev.colloquio_id %}
+    {% set num = ev.n if ev.n else loop.index %}
+    {% set is_on = selected_id and cid == selected_id %}
+    <li>
+      <a
+        class="sedute-path-node stato-{{ ev.stato }} kind-{{ kind }}{% if is_on %} is-selected{% endif %}"
+        href="{{ list_href }}&seduta={{ cid }}"
+        data-seduta-open="{{ cid }}"
+        aria-pressed="{% if is_on %}true{% else %}false{% endif %}"
+        title="Seduta {{ num }} · {{ dshort }}"
+      >
+        {% include "sedute_kind_icon.html" %}
+        <span class="sedute-path-n">n. {{ num }}</span>
+        <span class="sedute-path-cap">{{ dshort }}</span>
+      </a>
+    </li>
+    {% endfor %}
+    {% if add_href %}
+    <li>
+      <a class="sedute-path-node is-next" href="{{ add_href }}" title="{{ add_label }}">
+        <svg class="sedute-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <line x1="12" y1="8" x2="12" y2="16"/>
+          <line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+        <span class="sedute-path-n">nuova</span>
+        <span class="sedute-path-cap">+</span>
+      </a>
+    </li>
+    {% endif %}
+  </ol>
+</nav>

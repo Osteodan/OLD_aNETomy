@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% set nav = "sedute" %}
+{% block title %}Sedute · aNETomy Smart{% endblock %}
+{% block content %}
+
+{% if not paziente %}
+<section class="sedute-page">
+  <h1>Sedute</h1>
+  <div class="sedute-empty">
+    <p class="muted" style="margin:0">Nessun paziente selezionato.</p>
+    <p style="margin:0.85rem 0 0">
+      <a class="btn btn-primary" href="/smart/pazienti" style="width:auto;min-width:12rem">Vai a Pazienti</a>
+    </p>
+  </div>
+</section>
+{% else %}
+{% set tl = timeline or {} %}
+{% set next = tl.next_step or {} %}
+{% set events = tl.events or [] %}
+{% set pcode = paziente.id %}
+{% set list_href = "/smart/sedute?paziente_id=" ~ (pcode|urlencode) %}
+{% set selected_id = selected.colloquio_id if selected else none %}
+{% set back_label = paziente_ui_label if paziente_ui_label is defined and paziente_ui_label else (pcode or 'Paziente') %}
+
+<section class="sedute-page" id="sedute-app" data-list-href="{{ list_href }}">
+  <p class="sub sedute-back">
+    <a href="/smart/pazienti/{{ pcode }}">← {{ back_label }}</a>
+  </p>
+  <h1>Sedute</h1>
+
+  {% if events %}
+    {% include "sedute_path_strip.html" %}
+    {% include "sedute_andamento_chart.html" %}
+    <p class="hint" id="sedute-empty-hint" style="margin-top:0.85rem"{% if selected %} hidden{% endif %}>Nessuna seduta aperta.</p>
+    <div id="sedute-panels">
+      {% for ev in events %}
+      {% if ev._hydrated %}
+      <div
+        class="sedute-panel-wrap"
+        id="seduta-{{ ev.colloquio_id }}"
+        data-seduta-panel="{{ ev.colloquio_id }}"
+        {% if not selected or ev.colloquio_id != selected_id %}hidden{% endif %}
+      >
+      {% with selected=ev, quadro=ev.quadro, qm=ev.quick_metrics, seduta=ev.seduta_pub, panel_nav=ev.panel_nav %}
+          {% include "sedute_picked_panel.html" %}
+        {% endwith %}
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+  {% else %}
+  <div class="sedute-empty">
+    <p class="muted" style="margin:0">Nessuna seduta ancora.</p>
+    {% set empty_href = next.nuovo_cta_href or next.cta_href or tl.nuovo_colloquio_href %}
+    {% if empty_href %}
+    <p style="margin:0.75rem 0 0">
+      <a class="btn btn-primary" href="{{ empty_href }}" style="width:auto">{{ next.nuovo_cta_label or next.cta_label or 'Nuovo colloquio' }}</a>
+    </p>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+<script>
+(function () {
+  var root = document.getElementById("sedute-app");
+  if (!root) return;
+  var listHref = root.getAttribute("data-list-href") || "";
+  var hint = document.getElementById("sedute-empty-hint");
+  var panels = root.querySelectorAll("[data-seduta-panel]");
+  var nodes = root.querySelectorAll("[data-seduta-open]");
+
+  function panelFor(id) {
+    if (!id) return null;
+    return root.querySelector("[data-seduta-panel='" + id + "']");
+  }
+
+  function show(id, opts) {
+    opts = opts || {};
+    id = id ? String(id) : "";
+    panels = root.querySelectorAll("[data-seduta-panel]");
+    panels.forEach(function (p) {
+      p.hidden = !id || p.getAttribute("data-seduta-panel") !== id;
+    });
+    nodes.forEach(function (n) {
+      var on = id && n.getAttribute("data-seduta-open") === id;
+      n.classList.toggle("is-selected", !!on);
+      n.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (hint) hint.hidden = !!id;
+    var cols = root.querySelectorAll("[data-chart-cid]");
+    cols.forEach(function (c) {
+      c.classList.toggle("is-on", !!id && c.getAttribute("data-chart-cid") === id);
+    });
+    var url = listHref;
+    if (id) url += (url.indexOf("?") >= 0 ? "&" : "?") + "seduta=" + encodeURIComponent(id);
+    try { history.replaceState(null, "", url); } catch (e) {}
+    if (id && !opts.quiet) {
+      var open = panelFor(id);
+      if (open) open.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  function openOrNavigate(id, href) {
+    id = id ? String(id) : "";
+    if (!id) { show(""); return; }
+    if (panelFor(id)) {
+      show(id);
+      return;
+    }
+    var url = href || (listHref + (listHref.indexOf("?") >= 0 ? "&" : "?") + "seduta=" + encodeURIComponent(id));
+    window.location.assign(url);
+  }
+
+  var startId = "";
+  nodes.forEach(function (n) {
+    if (n.classList.contains("is-selected")) startId = n.getAttribute("data-seduta-open") || "";
+  });
+  if (startId && panelFor(startId)) show(startId, { quiet: true });
+
+  nodes.forEach(function (n) {
+    n.addEventListener("click", function (ev) {
+      var id = n.getAttribute("data-seduta-open");
+      if (!id) return;
+      if (n.classList.contains("is-selected") && panelFor(id)) {
+        ev.preventDefault();
+        show("");
+        return;
+      }
+      if (panelFor(id)) {
+        ev.preventDefault();
+        show(id);
+        return;
+      }
+      // Panel not hydrated on this page → allow full navigation (O(1) hydrate).
+      if (n.tagName === "A" && n.getAttribute("href")) return;
+      ev.preventDefault();
+      openOrNavigate(id);
+    });
+  });
+  root.querySelectorAll(".js-sedute-goto").forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      var id = a.getAttribute("data-seduta-open");
+      openOrNavigate(id, a.getAttribute("href"));
+    });
+  });
+  root.querySelectorAll(".js-sedute-close").forEach(function (btn) {
+    btn.addEventListener("click", function () { show(""); });
+  });
+  /* Navigazione esplicita: evita che il pannello “inghiotta” il click su Modifica */
+  root.querySelectorAll("a.js-sedute-modifica").forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      var href = a.getAttribute("href");
+      if (href) window.location.assign(href);
+    });
+  });
+})();
+</script>
+{% endif %}
+{% endblock %}

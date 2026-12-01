@@ -1,0 +1,566 @@
+{% extends "base.html" %}
+{% from "_readiness_banners.html" import readiness_banners %}
+{% set nav = "seduta" %}
+{% block title %}Prima di analizzare #{{ gate.colloquio_id }} — Smart{% endblock %}
+{% block head %}
+<style>
+  /* Wizard «Prima di analizzare»: un passo alla volta, form unico */
+  .profilo-page { margin: 0; }
+  .profilo-page > h1 {
+    font-size: 1.2rem;
+    margin: 0 0 0.2rem;
+  }
+  .profilo-page > .sub.profilo-lead {
+    margin: 0 0 0.65rem;
+    font-size: 0.85rem;
+  }
+  .profilo-wizard {
+    margin: 0;
+  }
+  .profilo-wiz-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 0.65rem;
+    margin: 0 0 0.55rem;
+  }
+  .profilo-wiz-progress {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .profilo-wiz-passo {
+    font-size: 0.82rem;
+    font-weight: 650;
+    color: #a7f3d0;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .profilo-wiz-dots {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+  }
+  .profilo-wiz-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.35);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+  }
+  .profilo-wiz-dot.is-active {
+    background: linear-gradient(145deg, #5eead4, #20c997);
+    border-color: rgba(32, 201, 151, 0.55);
+    transform: scale(1.15);
+  }
+  .profilo-wiz-dot.is-done {
+    background: rgba(52, 211, 153, 0.55);
+    border-color: rgba(52, 211, 153, 0.4);
+  }
+  .profilo-wiz-step {
+    display: none;
+    margin: 0;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+  }
+  .profilo-wiz-step.is-active { display: block; }
+  .profilo-wiz-step h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+  }
+  .profilo-wiz-step > label { margin-top: 0.35rem; }
+  .profilo-wiz-step select {
+    padding: 0.55rem 0.75rem;
+    min-height: 2.6rem;
+  }
+  .profilo-wiz-hint-details {
+    margin: 0 0 0.45rem;
+  }
+  .profilo-wiz-hint-details > summary {
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .profilo-wiz-hint-details > summary::-webkit-details-marker { display: none; }
+  .profilo-wiz-hint-details .hint {
+    margin: 0.3rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+  .profilo-wiz-help-inline {
+    margin: 0.35rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+  .profilo-wiz-check {
+    margin-top: 0.65rem;
+  }
+  .profilo-wiz-check label { margin: 0; }
+  .profilo-dictation-wrap {
+    margin: 0.25rem 0 0.45rem;
+    padding: 0.45rem 0.55rem;
+    border: 1px solid var(--border, #c9d2e0);
+    border-radius: 8px;
+    background: transparent;
+    box-shadow: none;
+  }
+  .profilo-wiz-step #note_operatore {
+    min-height: 96px;
+    margin-top: 0.15rem;
+  }
+  /* Barra unica: passi 1–2 = Indietro|Avanti; passo 3 = Indietro|Conferma */
+  .profilo-wiz-bar {
+    margin-top: 0.65rem;
+  }
+  .profilo-wiz-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    align-items: center;
+  }
+  .profilo-wiz-nav .btn,
+  .profilo-wiz-nav button {
+    width: auto;
+    min-width: 6.5rem;
+    min-height: 2.5rem;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.92rem;
+  }
+  /* base.html .btn{display:inline-flex} vince su [hidden] senza !important */
+  .profilo-wiz-nav [hidden],
+  .profilo-wiz-bar [hidden] {
+    display: none !important;
+  }
+  .profilo-wiz-nav [data-profilo-back]:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .profilo-wiz-nav [data-profilo-confirm] {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 2.55rem;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.92rem;
+  }
+  .profilo-wiz-eta {
+    margin: 0.35rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .profilo-wiz-eta-short { display: none; }
+  .profilo-wiz-cancel {
+    display: block;
+    margin: 0.35rem 0 0;
+    padding: 0.15rem 0.25rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    background: none;
+    border: none;
+    min-height: 0;
+    width: auto;
+  }
+  .profilo-wiz-cancel:hover {
+    color: var(--text, #e2e8f0);
+  }
+
+  @media (max-width: 520px) {
+    .profilo-page > h1 {
+      font-size: 1.05rem;
+      margin-bottom: 0.1rem;
+    }
+    .profilo-page > .sub.profilo-lead {
+      display: none; /* hint lungo sotto details sulla riga progress */
+    }
+    .profilo-page > .sedute-back { margin-bottom: 0.35rem; }
+    .profilo-wiz-head { margin-bottom: 0.4rem; }
+    .profilo-wiz-passo { font-size: 0.72rem; }
+    .profilo-wiz-dot { width: 0.4rem; height: 0.4rem; }
+    .profilo-wiz-step {
+      padding: 0.55rem 0.65rem;
+    }
+    .profilo-wiz-step h2 {
+      font-size: 0.92rem;
+      margin-bottom: 0.25rem;
+    }
+    .profilo-wiz-step select {
+      min-height: 2.45rem;
+      padding: 0.45rem 0.65rem;
+      font-size: 16px; /* no zoom iOS */
+    }
+    .profilo-wiz-step #note_operatore {
+      min-height: 72px;
+    }
+    .profilo-dictation-wrap { padding: 0.35rem 0.45rem; }
+    .profilo-wiz-bar { margin-top: 0.5rem; }
+    .profilo-wiz-nav { gap: 0.35rem; }
+    .profilo-wiz-nav .btn,
+    .profilo-wiz-nav button {
+      min-height: 2.4rem;
+      min-width: 0;
+      flex: 1 1 0;
+      padding: 0.4rem 0.65rem;
+      font-size: 0.88rem;
+    }
+    .profilo-wiz-nav [data-profilo-back] {
+      flex: 0 1 auto;
+      min-width: 5.25rem;
+      max-width: 38%;
+    }
+    .profilo-wiz-nav [data-profilo-confirm] {
+      flex: 1 1 auto;
+      font-size: 0.86rem;
+      padding: 0.4rem 0.55rem;
+    }
+    /* Disclaimer lungo → versione corta su mobile */
+    .profilo-wiz-eta-full { display: none; }
+    .profilo-wiz-eta-short { display: inline; }
+    .profilo-wiz-eta { margin-top: 0.25rem; font-size: 0.72rem; }
+    .profilo-wiz-cancel { margin-top: 0.25rem; font-size: 0.75rem; }
+  }
+</style>
+{% endblock %}
+{% block content %}
+<div class="profilo-page">
+<p class="sub sedute-back">
+  <a href="/smart/sedute?paziente_id={{ paziente.id|urlencode }}">← Elenco sedute</a>
+  <span class="sedute-back-sep" aria-hidden="true">·</span>
+  <a class="sedute-back-alt" href="/smart/pazienti/{{ paziente.id }}">{{ paziente.id or 'Paziente' }}</a>
+</p>
+<h1>Prima di analizzare</h1>
+
+{% if token_fail_calm and token_fail_msgs %}
+{# Calm stop MAX_TOKENS / risposta incompleta: banner + CTA «Riprendi analisi» (stesso form). #}
+<div class="banner warn" role="status" data-token-fail-calm="1">
+  <strong>{{ token_fail_msgs.titolo }}</strong><br/>
+  {{ token_fail_msgs.corpo }}
+  {% if token_fail_msgs.invito %}<br/><span class="hint">{{ token_fail_msgs.invito }}</span>{% endif %}
+</div>
+{% endif %}
+
+{% if gate.readiness %}
+{{ readiness_banners(gate.readiness) }}
+{% elif gate.grezzo_diag and gate.grezzo_diag.blocca_analisi %}
+<div class="banner err">
+  <strong>{{ gate.grezzo_diag.titolo }}</strong><br/>
+  {{ gate.grezzo_diag.messaggio }}<br/>
+  <span class="hint">{{ gate.grezzo_diag.azione }}</span>
+</div>
+{% elif gate.grezzo_diag and gate.grezzo_diag.stato == 'corto' %}
+<div class="banner warn">
+  <strong>{{ gate.grezzo_diag.titolo }}</strong> {{ gate.grezzo_diag.messaggio }}
+</div>
+{% endif %}
+{# Generic ?error= is rendered once by base.html — do not duplicate here. #}
+
+<form
+  method="post"
+  action="/smart/sedute/{{ gate.colloquio_id }}/profilo"
+  data-analisi
+  data-analisi-title="Analisi AI in corso"
+  data-analisi-msg="Generazione SOAP in corso. Di solito richiede <strong>1–3 minuti</strong> (colloqui lunghi anche di più)."
+  data-analisi-btn="Analisi in corso…"
+  id="form-profilo-seduta"
+  class="profilo-wizard"
+  data-profilo-wizard="1"
+>
+
+  <header class="profilo-wiz-head">
+    <div class="profilo-wiz-progress" aria-live="polite">
+      <span class="profilo-wiz-passo" data-profilo-passo>Passo 1/3</span>
+      <ol class="profilo-wiz-dots" aria-hidden="true">
+        <li class="profilo-wiz-dot is-active" data-profilo-dot="1"></li>
+        <li class="profilo-wiz-dot" data-profilo-dot="2"></li>
+        <li class="profilo-wiz-dot" data-profilo-dot="3"></li>
+      </ol>
+    </div>
+  </header>
+
+  {# —— Passo 1: forma del testo —— #}
+  <section class="profilo-wiz-step is-active" data-profilo-step="1" aria-labelledby="profilo-step1-title">
+    <h2 id="profilo-step1-title">1 · Forma del testo</h2>
+
+    <label for="sorgente_input">Forma del testo</label>
+    <select id="sorgente_input" name="sorgente_input">
+      {% for o in opzioni_sorgente %}
+      <option value="{{ o.value }}" {% if (proposta.sorgente_input or 'auto') == o.value %}selected{% endif %}>
+        {{ o.label }}
+      </option>
+      {% endfor %}
+    </select>
+
+    <div id="blocco-profilo-resoconto" style="margin-top:0.65rem">
+      <label for="profilo_resoconto">Se è un resoconto, di cosa parla?</label>
+      <select id="profilo_resoconto" name="profilo_resoconto">
+        {% for o in opzioni_profilo_resoconto %}
+        <option value="{{ o.value }}" {% if (proposta.profilo_resoconto or 'auto') == o.value %}selected{% endif %}>
+          {{ o.label }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+  </section>
+
+  {# —— Passo 2: ruolo nel percorso —— #}
+  <section class="profilo-wiz-step" data-profilo-step="2" hidden aria-labelledby="profilo-step2-title">
+    <h2 id="profilo-step2-title">2 · Ruolo nel percorso</h2>
+
+    <label for="tipo">Ruolo nel percorso</label>
+    <select id="tipo" name="tipo" required>
+      {% for o in opzioni %}
+      <option value="{{ o.value }}" {% if proposta.tipo == o.value %}selected{% endif %}>
+        {{ o.label }}
+      </option>
+      {% endfor %}
+    </select>
+    {% if proposta.help %}
+    <p class="hint profilo-wiz-help-inline">{{ proposta.help }}</p>
+    {% endif %}
+
+    <div class="check profilo-wiz-check">
+      <input type="checkbox" id="solo_valutazione" name="solo_valutazione" value="1"
+        {% if proposta.solo_valutazione %}checked{% endif %}/>
+      <label for="solo_valutazione" style="margin:0">Solo Valutazione (scheda Prescrizione)</label>
+    </div>
+  </section>
+
+  {# —— Passo 3: note + CTA —— #}
+  {# Note: mic always available — GCP if opted-in+ready, else Web Speech (no Preferenze gate). #}
+  <section
+    class="profilo-wiz-step"
+    id="card-note-operatore"
+    data-profilo-step="3"
+    data-stt-mode="{% if dettatura_cloud_show %}gcp{% else %}webspeech{% endif %}"
+    hidden
+    aria-labelledby="profilo-step3-title"
+  >
+    <h2 id="profilo-step3-title">3 · Note (opzionale)</h2>
+    <label for="note_operatore">Note operatore</label>
+    <div class="dictation-notes-wrap profilo-dictation-wrap">
+      {# div+role=toolbar (non .actions): evita display:grid / hide-print di .actions; type=button obbligatorio in form #}
+      <div class="dictation-toolbar" id="notes-dictation-toolbar" role="toolbar" aria-label="Dettatura note" data-target="note_operatore">
+        <button type="button" class="btn btn-secondary btn-dict" id="btn-notes-session" title="Avvia sessione e abilita comandi vocali">▶ Sessione</button>
+        <button type="button" class="btn primary btn-dict" id="btn-notes-dictation" title="Registra / dettatura note">🎤 Registra</button>
+        <button type="button" class="btn btn-ghost btn-dict" id="btn-notes-dictation-stop" disabled title="Pausa microfono">⏸ Pausa</button>
+        <button type="button" class="btn btn-secondary btn-dict" id="btn-notes-punctuate" title="Solo punteggiatura e maiuscole sul testo (o selezione)">✦ Puntegg.</button>
+        <span class="hint" id="notes-dictation-status" aria-live="polite">{% if dettatura_cloud_show %}Pronto — Sessione, poi Registra{% else %}Pronto — Web Speech; Sessione, poi Registra{% endif %}</span>
+      </div>
+      <p class="hint" id="notes-dictation-interim" style="margin:0.25rem 0 0; opacity:0.72; min-height:1.1em; font-style:italic" aria-live="polite"></p>
+      <p class="hint" id="notes-dictation-error" style="color:#b00020; margin:0.2rem 0 0" aria-live="assertive"></p>
+    </div>
+    <textarea id="note_operatore" name="note_operatore" rows="3"
+      placeholder="Osservazioni, ipotesi, piano…">{{ gate.note_operatore or '' }}</textarea>
+  </section>
+
+  <div class="profilo-wiz-bar" data-profilo-bar>
+    <div class="profilo-wiz-nav" data-profilo-nav>
+      <button type="button" class="btn btn-ghost" data-profilo-back disabled>Indietro</button>
+      <button type="button" class="btn primary" data-profilo-next>Avanti</button>
+      <button type="submit" class="primary" data-profilo-confirm
+        data-cta-default="Conferma e avvia analisi"
+        data-cta-riprendi="{{ (token_fail_msgs.cta_riprendi if token_fail_msgs else 'Riprendi analisi')|e }}"
+        {% if token_fail_calm %}data-token-fail-cta="1"{% endif %}
+        hidden
+        {% if gate.readiness and gate.readiness.blocca_analisi %}disabled{% elif gate.grezzo_diag and gate.grezzo_diag.blocca_analisi %}disabled{% endif %}>{% if token_fail_calm and token_fail_msgs and token_fail_msgs.cta_riprendi %}{{ token_fail_msgs.cta_riprendi }}{% else %}Conferma e avvia analisi{% endif %}</button>
+    </div>
+    <p class="hint profilo-wiz-eta" data-profilo-eta hidden>
+      <span class="profilo-wiz-eta-full">L’analisi richiede di solito <strong>1–3 minuti</strong>. Dopo la conferma non chiudere la pagina.</span>
+      <span class="profilo-wiz-eta-short">Di solito <strong>1–3 min</strong> — non chiudere la pagina.</span>
+    </p>
+    <a class="profilo-wiz-cancel" data-profilo-cancel hidden
+      href="/smart/sedute?paziente_id={{ paziente.id|urlencode }}">Annulla — torna all’elenco</a>
+  </div>
+
+</form>
+</div>
+
+<script src="/smart/static/js/dictation_toolbar.js?v=20261010c"></script>
+<script>
+(function () {
+  var sorg = document.getElementById("sorgente_input");
+  var blk = document.getElementById("blocco-profilo-resoconto");
+  if (sorg && blk) {
+    function sync() {
+      // Nascondi solo se è esplicitamente un colloquio dialogo
+      blk.style.display = (sorg.value === "colloquio") ? "none" : "";
+    }
+    sorg.addEventListener("change", sync);
+    sync();
+  }
+
+  /* Wizard 1 → 2 → 3: campi restano nel form (hidden, non disabled). */
+  var form = document.getElementById("form-profilo-seduta");
+  if (form && form.getAttribute("data-profilo-wizard") === "1" && !form.dataset.profiloBound) {
+    form.dataset.profiloBound = "1";
+    var TOTAL = 3;
+    var cid = "{{ gate.colloquio_id }}";
+    var storageKey = "smart-profilo-step-" + cid;
+    var passoEl = form.querySelector("[data-profilo-passo]");
+    var steps = Array.prototype.slice.call(form.querySelectorAll("[data-profilo-step]"));
+    var dots = Array.prototype.slice.call(form.querySelectorAll("[data-profilo-dot]"));
+    var btnBack = form.querySelector("[data-profilo-back]");
+    var btnNext = form.querySelector("[data-profilo-next]");
+    var btnConfirm = form.querySelector("[data-profilo-confirm]");
+    var etaEl = form.querySelector("[data-profilo-eta]");
+    var cancelEl = form.querySelector("[data-profilo-cancel]");
+    var current = 1;
+
+    function readStored() {
+      try {
+        var n = parseInt(sessionStorage.getItem(storageKey) || "", 10);
+        return (n >= 1 && n <= TOTAL) ? n : null;
+      } catch (e) { return null; }
+    }
+    function writeStored(step) {
+      try { sessionStorage.setItem(storageKey, String(step)); } catch (e) {}
+    }
+
+    var stored = readStored();
+    if (stored != null) current = stored;
+    /* Dopo interruzione analisi: apri direttamente Passo 3 dove c’è la CTA. */
+    {% if token_fail_calm %}
+    current = TOTAL;
+    {% endif %}
+
+    function render() {
+      steps.forEach(function (sec) {
+        var n = parseInt(sec.getAttribute("data-profilo-step"), 10);
+        var active = n === current;
+        sec.classList.toggle("is-active", active);
+        if (active) sec.removeAttribute("hidden");
+        else sec.setAttribute("hidden", "");
+      });
+      if (passoEl) passoEl.textContent = "Passo " + current + "/" + TOTAL;
+      dots.forEach(function (d) {
+        var n = parseInt(d.getAttribute("data-profilo-dot"), 10);
+        d.classList.toggle("is-active", n === current);
+        d.classList.toggle("is-done", n < current);
+      });
+      var onLast = current >= TOTAL;
+      /* Passi 1–2: Indietro (disabilitato al 1) + Avanti. Passo 3: Indietro + Conferma; Avanti nascosto. */
+      if (btnBack) {
+        btnBack.disabled = current <= 1;
+        btnBack.removeAttribute("hidden");
+      }
+      if (btnNext) {
+        if (onLast) btnNext.setAttribute("hidden", "");
+        else {
+          btnNext.removeAttribute("hidden");
+          btnNext.textContent = "Avanti";
+        }
+      }
+      if (btnConfirm) {
+        if (onLast) btnConfirm.removeAttribute("hidden");
+        else btnConfirm.setAttribute("hidden", "");
+      }
+      if (etaEl) {
+        if (onLast) etaEl.removeAttribute("hidden");
+        else etaEl.setAttribute("hidden", "");
+      }
+      if (cancelEl) {
+        if (onLast) cancelEl.removeAttribute("hidden");
+        else cancelEl.setAttribute("hidden", "");
+      }
+      writeStored(current);
+      /* Focus sul primo controllo utile del passo (accessibilità / mobile) */
+      var activeSec = form.querySelector("[data-profilo-step=\"" + current + "\"]");
+      if (activeSec) {
+        var focusEl = activeSec.querySelector("select, textarea, input:not([type=hidden])");
+        if (focusEl && current > 1) {
+          try { focusEl.focus({ preventScroll: true }); } catch (e) {
+            try { focusEl.focus(); } catch (e2) {}
+          }
+        }
+      }
+    }
+
+    function go(step) {
+      if (step < 1) step = 1;
+      if (step > TOTAL) step = TOTAL;
+      current = step;
+      render();
+    }
+
+    if (btnBack) {
+      btnBack.addEventListener("click", function () { go(current - 1); });
+    }
+    if (btnNext) {
+      btnNext.addEventListener("click", function () { go(current + 1); });
+    }
+
+    /* Click sui dots: vai al passo (già visitabile / qualsiasi) */
+    dots.forEach(function (d) {
+      d.style.cursor = "pointer";
+      d.addEventListener("click", function () {
+        var n = parseInt(d.getAttribute("data-profilo-dot"), 10);
+        if (!isNaN(n)) go(n);
+      });
+    });
+
+    render();
+  }
+
+  /* Dettatura note_operatore: plain append (campo già CLINICO).
+     GCP se adesione+servizio; altrimenti sempre Web Speech (non richiedere Preferenze).
+     Allineato a colloquio: Sessione → comandi vocali; Registra/Pausa sul target note.
+     Init subito (toolbar nel DOM anche se step 3 nascosto). */
+  function bootNotesDictation() {
+    var errEl = document.getElementById("notes-dictation-error");
+    var statusEl = document.getElementById("notes-dictation-status");
+    function fail(msg) {
+      if (errEl) errEl.textContent = msg;
+      if (statusEl) statusEl.textContent = "Toolbar non attiva";
+    }
+    if (!window.AnetomyDictation || !window.AnetomyDictation.create) {
+      fail("Script dettatura non caricato. Ricarica con Ctrl+F5 (hard refresh).");
+      return;
+    }
+    var area = document.getElementById("note_operatore");
+    if (!area) {
+      fail("Campo note_operatore assente nella pagina.");
+      return;
+    }
+    var USE_GCP = {{ "true" if dettatura_cloud_show else "false" }};
+    var USE_LEGACY = !USE_GCP;
+    try {
+      window.AnetomyDictation.create({
+        area: area,
+        toolbar: "notes-dictation-toolbar",
+        btnSession: "btn-notes-session",
+        btnStart: "btn-notes-dictation",
+        btnStop: "btn-notes-dictation-stop",
+        btnPunct: "btn-notes-punctuate",
+        statusEl: "notes-dictation-status",
+        interimEl: "notes-dictation-interim",
+        errorEl: "notes-dictation-error",
+        useGcp: USE_GCP,
+        useLegacy: USE_LEGACY,
+        sttUrl: "/smart/pazienti/{{ paziente.id|urlencode }}/colloquio/stt/chunk",
+        chunkMs: {{ dettatura_chunk_ms|default(2000) }},
+        sessionLabel: "Sessione note attiva. Di' «registra» / «pausa», oppure usa i pulsanti."
+      });
+    } catch (e) {
+      fail("Init dettatura fallita: " + (e && e.message ? e.message : e));
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootNotesDictation);
+  } else {
+    bootNotesDictation();
+  }
+})();
+</script>
+{% endblock %}

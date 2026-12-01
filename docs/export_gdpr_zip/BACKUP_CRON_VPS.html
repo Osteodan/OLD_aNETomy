@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backup cron e VPS - aNETomy</title>
+    <style>
+        @page { size: A4; margin: 2cm; }
+        body {
+            font-family: 'Segoe UI', 'Calibri', Arial, sans-serif;
+            line-height: 1.5;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            font-size: 10pt;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            page-break-after: avoid;
+            font-size: 20pt;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 22px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 5px;
+            page-break-after: avoid;
+            font-size: 14pt;
+        }
+        h3 {
+            color: #7f8c8d;
+            margin-top: 16px;
+            page-break-after: avoid;
+            font-size: 12pt;
+        }
+        h4 {
+            color: #95a5a6;
+            margin-top: 12px;
+            font-size: 11pt;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 12px 0;
+            page-break-inside: avoid;
+            font-size: 9pt;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) { background-color: #f8f9fa; }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 9pt;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 12px;
+            border-radius: 5px;
+            overflow-x: auto;
+            page-break-inside: avoid;
+            font-size: 8pt;
+            border: 1px solid #ddd;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            margin: 12px 0;
+            padding-left: 16px;
+            color: #555;
+        }
+        ul, ol { margin: 10px 0; padding-left: 28px; }
+        li { margin: 4px 0; }
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 20px 0;
+        }
+        strong { color: #2c3e50; font-weight: bold; }
+        a { color: #3498db; text-decoration: none; }
+        .page-break { page-break-before: always; }
+        @media print {
+            body { max-width: 100%; padding: 0; }
+            h1, h2, h3 { page-break-after: avoid; }
+            table, pre { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<h1>Backup VPS (cron) — aNETomy Clinic AI</h1>
+<p>Questo documento descrive la configurazione <strong>operativa</strong> dei backup sul VPS e la checklist di verifica.</p>
+<h2>Panoramica</h2>
+<p>Sul VPS coesistono due livelli di backup:</p>
+<ul>
+<li><strong>Backup VPS (infrastrutturale)</strong>: script bash + cifratura <strong>GPG</strong> + audit trail JSONL.</li>
+<li><strong>Backup applicativo</strong>: backup cifrati <strong>AES/Fernet</strong> (UI / <code>scripts/backup_periodico.py</code>) con registrazione in tabella <code>backup_log</code>.</li>
+</ul>
+<p>Questo file riguarda <strong>il livello VPS</strong>.</p>
+<h2>Sorgenti reali (DB)</h2>
+<ul>
+<li><strong>DB clinico</strong>: <code>/home/ubuntu/MiniApp/aNETomy/data/anetomy_database.db</code></li>
+<li><strong>DB anagrafico</strong>: <code>/home/ubuntu/MiniApp/aNETomy/data/anetomy_anagrafica.db</code></li>
+</ul>
+<h2>Destinazioni (directory backup)</h2>
+<ul>
+<li>Clinico: <code>/home/ubuntu/backups/clinico/</code></li>
+<li>Anagrafico: <code>/home/ubuntu/backups/anagrafico/</code></li>
+<li>Full app (DR): <code>/home/ubuntu/backups/full/</code></li>
+</ul>
+<h2>Script VPS</h2>
+<p>Directory script:</p>
+<ul>
+<li><code>/home/ubuntu/scripts/</code></li>
+</ul>
+<p>Script principali:</p>
+<ul>
+<li><code>backup_clinico.sh</code></li>
+<li><code>backup_anagrafico.sh</code></li>
+<li><code>backup_full.sh</code></li>
+</ul>
+<h2>Crittografia (GPG)</h2>
+<p>Chiavi separate per separazione logica dei dati:</p>
+<ul>
+<li><strong>Clinico</strong>: key id <code>63CA09AD7DF5C9CF</code></li>
+<li><strong>Anagrafico</strong>: key id <code>3919480B516EF90F</code></li>
+</ul>
+<p>Comando verifica chiavi:</p>
+<pre><code class="language-bash">gpg --list-keys --keyid-format LONG
+</code></pre>
+<h2>Crontab (schedule)</h2>
+<p>Verifica crontab:</p>
+<pre><code class="language-bash">crontab -l
+</code></pre>
+<h3>Inventario schedulazioni VPS (non solo <code>ubuntu</code>)</h3>
+<p>Il crontab dell’utente <code>ubuntu</code> <strong>non</strong> rappresenta “tutta la VPS”. Per un inventario completo:</p>
+<pre><code class="language-bash">crontab -l
+sudo crontab -l
+sudo crontab -u www-data -l 2&gt;/dev/null || true
+
+sudo cat /etc/crontab
+sudo ls -la /etc/cron.d/
+sudo ls -la /etc/cron.hourly /etc/cron.daily /etc/cron.weekly /etc/cron.monthly
+
+systemctl list-timers --all | head -n 50
+</code></pre>
+<p>File spool crontab utente (tipico Ubuntu):</p>
+<ul>
+<li><code>/var/spool/cron/crontabs/ubuntu</code></li>
+</ul>
+<h3>Job legacy da rimuovere (o sostituire) — rischio compliance</h3>
+<p>Sul VPS possono essere presenti job “SISTEMA BACKUP DEFINITIVO” che chiamano:</p>
+<ul>
+<li><code>/home/ubuntu/final_backup_system.sh</code> (SQLite <code>.backup</code> → file <code>.db</code> in chiaro → <code>git push</code>)</li>
+<li><code>/home/ubuntu/local_backup_only.sh</code> (backup locale <code>.db</code> + <code>gzip</code>, non cifrato)</li>
+<li><code>/home/ubuntu/cleanup_backups.sh</code> (pulizie su path legacy)</li>
+</ul>
+<p>Problemi tipici:</p>
+<ul>
+<li><strong>duplicazione</strong> con <code>backup_clinico.sh</code> (stesso slot <code>0 */3 * * *</code>)</li>
+<li><strong>path DB legacy</strong> (<code>/home/ubuntu/MiniApp/AI_Clinic/anetomy_database.db</code>) non allineato al deploy attuale (<code>/home/ubuntu/MiniApp/aNETomy/data/anetomy_database.db</code>)</li>
+<li><strong>copie in chiaro</strong> di dati sanitari/identificativi (non coerenti con il modello GPG+registry)</li>
+</ul>
+<p><strong>Raccomandazione operativa:</strong> disattivare questi job dal crontab di <code>ubuntu</code> e mantenere solo il blocco GPG (<code>/home/ubuntu/scripts/backup_*.sh</code>) finché non esiste una variante offsite che archivia <strong>solo artefatti cifrati</strong> (es. <code>.gpg</code>).</p>
+<h3>Crontab “pulito” consigliato (solo GPG + retention)</h3>
+<p>Prima di modificare:</p>
+<pre><code class="language-bash">crontab -l &gt; /home/ubuntu/crontab_backup_$(date +%Y%m%d_%H%M%S).txt
+</code></pre>
+<p>Esempio contenuto consigliato:</p>
+<pre><code class="language-cron">SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+0 */3 * * * /home/ubuntu/scripts/backup_clinico.sh &gt;&gt; /home/ubuntu/backup_anetomy.log 2&gt;&amp;1
+0 1 * * * /home/ubuntu/scripts/backup_anagrafico.sh &gt;&gt; /home/ubuntu/backup_anetomy.log 2&gt;&amp;1
+0 2 * * 0 /home/ubuntu/scripts/backup_full.sh &gt;&gt; /home/ubuntu/backup_anetomy.log 2&gt;&amp;1
+0 3 * * * find /home/ubuntu/backups/clinico -name &quot;*.gpg&quot; -mtime +30 -delete
+0 4 * * 0 find /home/ubuntu -name &quot;backup_*.log&quot; -mtime +90 -delete
+</code></pre>
+<p>Esempio configurazione (riferimento operativo):</p>
+<ul>
+<li>Clinico: ogni 3 ore</li>
+<li>Anagrafico: ogni giorno alle 01:00</li>
+<li>Full app: domenica alle 02:00</li>
+<li>Retention clinico: cancellazione automatica oltre 30 giorni (<code>find -mtime +30 -delete</code>)</li>
+</ul>
+<h2>Backup offsite (repository Git privato)</h2>
+<p>Dopo i backup GPG sul VPS, uno script può replicare <strong>solo</strong> gli artefatti cifrati e il registry su un repository Git remoto (es. GitHub privato) per disaster recovery geografico.</p>
+<ul>
+<li><strong>Script:</strong> <code>/home/ubuntu/scripts/offsite_push_gpg.sh</code></li>
+<li><strong>Contenuto nel repo:</strong> cartella <code>backups_gpg/</code> (solo <code>*.tar.gz.gpg</code>) + <code>backup_registry.jsonl</code> nella root del repo locale <code>/home/ubuntu/anetomy_backups_repo</code></li>
+<li><strong>Log:</strong> <code>/home/ubuntu/offsite_push_gpg.log</code></li>
+<li><strong>Schedulazione tipica (crontab <code>ubuntu</code>):</strong> <code>20 */6 * * *</code> (ogni 6 ore, minuto 20 per evitare sovrapposizioni con i backup ogni 3 ore)</li>
+</ul>
+<p>Verifica ultimo push:</p>
+<pre><code class="language-bash">tail -n 30 /home/ubuntu/offsite_push_gpg.log
+</code></pre>
+<p><strong>Nota:</strong> eventuali file <code>.db</code> storici nel repository remoto da vecchie procedure non fanno parte di questo flusso; valutare pulizia o repository separato “solo GPG” se richiesto da policy interna.</p>
+<h3>Controllo periodico repository offsite (nessun DB/SQL in chiaro nell’indice git)</h3>
+<p>Nel repository del progetto sono presenti:</p>
+<ul>
+<li><strong><code>scripts/check_offsite_backup_repo_plaintext.sh</code></strong> — controllo git</li>
+<li><strong><code>scripts/offsite_check_status_writer.py</code></strong> — scrive lo stato per l’interfaccia admin (Streamlit)</li>
+</ul>
+<p>Sul VPS: lo <strong>script bash</strong> va in <code>/home/ubuntu/scripts/</code> (o path equivalente). Il <strong><code>offsite_check_status_writer.py</code></strong> può stare <strong>nella cartella <code>scripts/</code> del deploy dell’app</strong> (es. <code>/home/ubuntu/MiniApp/aNETomy/scripts/</code>): lo script bash lo trova automaticamente se <code>APP_ROOT</code> punta alla radice dell’app (default <code>/home/ubuntu/MiniApp/aNETomy</code>), oppure resta valido metterlo <strong>accanto</strong> al <code>.sh</code> in <code>/home/ubuntu/scripts/</code>. Override: variabile <code>OFFSITE_STATUS_WRITER</code>.</p>
+<p>Esempio percorsi:</p>
+<ul>
+<li><code>/home/ubuntu/scripts/check_offsite_backup_repo_plaintext.sh</code></li>
+<li><code>/home/ubuntu/MiniApp/aNETomy/scripts/offsite_check_status_writer.py</code> <em>(tipico dopo sync del progetto)</em></li>
+</ul>
+<p>Rendere eseguibile lo script bash:</p>
+<pre><code class="language-bash">chmod +x /home/ubuntu/scripts/check_offsite_backup_repo_plaintext.sh
+</code></pre>
+<p>Lo script controlla che <code>git ls-files</code> nel repo locale <code>anetomy_backups_repo</code> non elenchi file con estensione <code>.db</code>, <code>.sql</code> o varianti compresse <code>.gz</code> (regex: <code>\.(db|sql)(\.gz)?$</code>). Risultato in log:</p>
+<ul>
+<li><code>/home/ubuntu/offsite_repo_check.log</code></li>
+</ul>
+<p>Test manuale:</p>
+<pre><code class="language-bash">REPO_DIR=/home/ubuntu/anetomy_backups_repo bash /home/ubuntu/scripts/check_offsite_backup_repo_plaintext.sh
+tail -n 30 /home/ubuntu/offsite_repo_check.log
+</code></pre>
+<p><strong>Crontab consigliata (es. ogni lunedì alle 06:10):</strong></p>
+<pre><code class="language-cron">10 6 * * 1 /home/ubuntu/scripts/check_offsite_backup_repo_plaintext.sh &gt;&gt; /home/ubuntu/offsite_repo_check.log 2&gt;&amp;1
+</code></pre>
+<p>(Lo script scrive già su <code>offsite_repo_check.log</code>; reindirizzare anche <code>stdout</code>/<code>stderr</code> evita mail di cron “sporche” se il sistema invia output di cron all’MTA.)</p>
+<p>Se il controllo trova file sensibili tracciati, lo script termina con exit code <code>1</code>. In caso di directory non valida (non è un repo git), exit code <code>2</code>.</p>
+<h3>Allerta in app (consigliato): file JSON + pagina <strong>💾 Backup</strong></h3>
+<p>La VPS <strong>non può</strong> inviare email senza un <strong>MTA o relay SMTP</strong> configurato (Postfix, <strong>msmtp</strong> verso Gmail, ecc.). Il flusso consigliato è locale allo stesso server dove gira aNETomy:</p>
+<ol>
+<li>Lo script bash chiama <strong><code>offsite_check_status_writer.py</code></strong> e scrive un file JSON nella cartella <code>data</code> dell’app, predefinito:</li>
+<li><strong><code>/home/ubuntu/MiniApp/aNETomy/data/offsite_repo_check_status.json</code></strong></li>
+<li>Override del path (se il deploy non usa il path sopra):</li>
+<li>variabile d’ambiente <strong><code>OFFSITE_CHECK_STATUS_JSON</code></strong> (punta al file <code>.json</code> completo). <strong>Stesso valore</strong> nel crontab (o script wrapper del cron) <strong>e</strong> nel servizio che avvia Streamlit (systemd <code>Environment=</code>, <code>.env</code>, ecc.), così lo script e l’app leggono lo stesso file. Se non impostata, l’app usa <code>data/offsite_repo_check_status.json</code> accanto a <code>anetomy_database.db</code> (come da <code>core.config</code>).</li>
+<li>In interfaccia (<strong>💾 Backup</strong>): l’<strong>admin</strong> ha un pannello fisso in cima con stato OK/FAIL/non disponibile, promemoria e procedure SSH di verifica; il <strong>supervisore</strong> vede solo un avviso quando l’ultimo controllo ha esito <strong>FAIL</strong> (o errore di configurazione).</li>
+</ol>
+<p><strong>Permessi:</strong> l’utente che esegue il cron (tipicamente <code>ubuntu</code>) deve poter <strong>scrivere</strong> il file nella directory <code>data</code> dell’app (stesso utente del processo Streamlit o gruppo/<code>chmod</code> adeguati).</p>
+<p>Test manuale del writer (dopo un check):</p>
+<pre><code class="language-bash">cat /home/ubuntu/MiniApp/aNETomy/data/offsite_repo_check_status.json
+</code></pre>
+<h3>Email opzionale (FAIL)</h3>
+<p>Se si desidera anche l’email, impostare <strong><code>SEND_OFFSITE_ALERT_EMAIL=1</code></strong> (nel crontab o nell’ambiente). Lo script userà <code>mail</code> o <code>sendmail</code> solo in quel caso. Destinatario: <strong><code>ALERT_EMAIL</code></strong> (default <code>osteodan@gmail.com</code>). Serve comunque <strong>mailutils</strong> + relay (es. <strong>msmtp</strong> + Gmail con password per app):</p>
+<pre><code class="language-bash">sudo apt update
+sudo apt install -y mailutils msmtp msmtp-mta
+</code></pre>
+<p>Esempio test dopo configurazione:</p>
+<pre><code class="language-bash">echo &quot;test aNETomy check&quot; | mail -s &quot;test aNETomy&quot; osteodan@gmail.com
+</code></pre>
+<p><strong>Opzione</strong> <code>MAILTO</code> <strong>nel crontab:</strong> in cima al crontab, <code>MAILTO=...</code> fa inviare a cron l’output dei comandi (meno strutturato dell’email opzionale dello script).</p>
+<p>Per la cronologia Git remota già pushata in caso di FAIL valgono le avvertenze del manuale (eventuale <code>git filter-repo</code> o nuovo repo).</p>
+<h2>Audit trail tecnico (JSONL)</h2>
+<p>File:</p>
+<ul>
+<li><code>/home/ubuntu/backup_registry.jsonl</code></li>
+</ul>
+<p>Formato:</p>
+<ul>
+<li>una riga JSON per evento</li>
+<li>campi tipici: <code>timestamp</code>, <code>type</code>, <code>file</code>, <code>size</code>, <code>hash</code> (SHA256), <code>status</code>, <code>error</code> (solo in caso di fallimento)</li>
+</ul>
+<p>Verifica rapida:</p>
+<pre><code class="language-bash">ls -la /home/ubuntu/backup_registry.jsonl
+tail -n 10 /home/ubuntu/backup_registry.jsonl
+</code></pre>
+<h2>Log operativo</h2>
+<ul>
+<li><code>/home/ubuntu/backup_anetomy.log</code></li>
+</ul>
+<pre><code class="language-bash">tail -n 100 /home/ubuntu/backup_anetomy.log
+</code></pre>
+<h2>Checklist di verifica (post-change / audit)</h2>
+<p>1) Esistenza sorgenti DB:</p>
+<pre><code class="language-bash">ls -la /home/ubuntu/MiniApp/aNETomy/data/anetomy_database.db
+ls -la /home/ubuntu/MiniApp/aNETomy/data/anetomy_anagrafica.db
+</code></pre>
+<p>2) Esecuzione manuale test:</p>
+<pre><code class="language-bash">bash /home/ubuntu/scripts/backup_clinico.sh
+bash /home/ubuntu/scripts/backup_anagrafico.sh
+</code></pre>
+<p>3) Verifica output:</p>
+<pre><code class="language-bash">tail -n 5 /home/ubuntu/backup_registry.jsonl
+ls -la /home/ubuntu/backups/clinico | tail -n 5
+ls -la /home/ubuntu/backups/anagrafico | tail -n 5
+</code></pre>
+<h2>Troubleshooting</h2>
+<h3><code>source_not_found</code></h3>
+<p>Significa che lo script non trova il DB sorgente. Verifica che <code>BACKUP_SOURCE</code> punti al path corretto in <code>MiniApp/aNETomy/data/</code>.</p>
+<pre><code class="language-bash">grep -n 'BACKUP_SOURCE=' /home/ubuntu/scripts/backup_clinico.sh /home/ubuntu/scripts/backup_anagrafico.sh
+</code></pre>
+</body>
+</html>

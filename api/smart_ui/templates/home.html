@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% set nav = "home" %}
+{% block title %}Home — aNETomy Smart{% endblock %}
+{% block content %}
+<div class="card flow-card" id="flow-card">
+  <div class="flow-head">
+    <h2>Flusso di lavoro</h2>
+  </div>
+  <div class="flow-track" role="tablist" aria-label="Passi del flusso di lavoro">
+    <div class="flow-steps" id="flow-steps">
+      <button type="button" class="flow-step is-active" role="tab" aria-selected="true" data-step="0"
+        data-title="Paziente"
+        data-text=""
+        data-href="/smart/pazienti"
+        data-link="Vai ai pazienti">
+        <span class="flow-num" aria-hidden="true">1</span>
+        <span class="flow-label">Paziente</span>
+      </button>
+      <button type="button" class="flow-step" role="tab" aria-selected="false" data-step="1"
+        data-title="Colloquio"
+        data-text=""
+        data-href="/smart/pazienti"
+        data-link="Vai ai pazienti">
+        <span class="flow-num" aria-hidden="true">2</span>
+        <span class="flow-label">Colloquio</span>
+      </button>
+      <button type="button" class="flow-step" role="tab" aria-selected="false" data-step="2"
+        data-title="Profilo"
+        data-text=""
+        data-href="/smart/sedute"
+        data-link="Vai alle sedute">
+        <span class="flow-num" aria-hidden="true">3</span>
+        <span class="flow-label">Profilo</span>
+      </button>
+      <button type="button" class="flow-step" role="tab" aria-selected="false" data-step="3"
+        data-title="Scheda"
+        data-text=""
+        data-href="/smart/sedute"
+        data-link="Vai alle sedute">
+        <span class="flow-num" aria-hidden="true">4</span>
+        <span class="flow-label">Scheda</span>
+      </button>
+      <button type="button" class="flow-step" role="tab" aria-selected="false" data-step="4"
+        data-title="Nota"
+        data-text=""
+        data-href="/smart/sedute"
+        data-link="Vai alle sedute">
+        <span class="flow-num" aria-hidden="true">5</span>
+        <span class="flow-label">Nota</span>
+      </button>
+    </div>
+  </div>
+  <div class="flow-panel" id="flow-panel" role="tabpanel" aria-live="polite">
+    <p class="flow-panel-kicker" id="flow-panel-kicker">Passo 1 di 5</p>
+    <p class="flow-panel-title" id="flow-panel-title">Paziente</p>
+    <p class="flow-panel-text" id="flow-panel-text" hidden></p>
+    <a class="btn btn-primary flow-panel-cta" id="flow-panel-link" href="/smart/pazienti">Vai ai pazienti</a>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:0.85rem">
+  <h2>Agenda</h2>
+  <a class="btn btn-primary" href="/smart/agenda">Apri Agenda</a>
+</div>
+
+<div class="home-apps-bar">
+  <p class="apps-label">Funzioni avanzate</p>
+  <div class="home-apps-row">
+    <a class="btn btn-secondary" href="/smart/apri/clinica" target="_blank" rel="noopener">Clinica</a>
+    <a class="btn btn-secondary" href="/smart/apri/anagrafica" target="_blank" rel="noopener">Anagrafica</a>
+  </div>
+  <details>
+    <summary>Dettaglio piani</summary>
+    <p class="home-apps-note">
+      {% if can_clinica_avanzate %}
+      <strong>Clinica</strong> — Completa: strumentali e moduli avanzati.
+      {% else %}
+      <strong>Clinica</strong> — percorso desktop; avanzate con Completa / add-on.
+      {% endif %}
+      {% if can_anag_avanzate %}
+      <strong>Anagrafica</strong> — Studio+: FSE, TS, fatturazione, portale.
+      {% else %}
+      <strong>Anagrafica</strong> — base inclusa; FSE / TS / fatturazione con Studio+.
+      {% endif %}
+    </p>
+  </details>
+</div>
+
+<script>
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll("#flow-steps .flow-step"));
+  var kicker = document.getElementById("flow-panel-kicker");
+  var title = document.getElementById("flow-panel-title");
+  var text = document.getElementById("flow-panel-text");
+  var link = document.getElementById("flow-panel-link");
+  if (!steps.length || !title || !text) return;
+
+  function activate(btn) {
+    var i = steps.indexOf(btn);
+    if (i < 0) return;
+    steps.forEach(function (el) {
+      var on = el === btn;
+      el.classList.toggle("is-active", on);
+      el.setAttribute("aria-selected", on ? "true" : "false");
+      el.tabIndex = on ? 0 : -1;
+    });
+    if (kicker) kicker.textContent = "Passo " + (i + 1) + " di " + steps.length;
+    title.textContent = btn.getAttribute("data-title") || "";
+    var t = (btn.getAttribute("data-text") || "").trim();
+    text.textContent = t;
+    text.hidden = !t;
+    var href = (btn.getAttribute("data-href") || "").trim();
+    var linkLabel = (btn.getAttribute("data-link") || "").trim();
+    if (link) {
+      if (href) {
+        link.href = href;
+        link.textContent = linkLabel || "Apri";
+        link.hidden = false;
+        link.classList.remove("is-hidden");
+      } else {
+        link.hidden = true;
+        link.classList.add("is-hidden");
+        link.removeAttribute("href");
+      }
+    }
+  }
+
+  steps.forEach(function (btn, idx) {
+    btn.tabIndex = idx === 0 ? 0 : -1;
+    btn.addEventListener("click", function () { activate(btn); });
+    btn.addEventListener("keydown", function (e) {
+      var key = e.key;
+      if (key !== "ArrowRight" && key !== "ArrowLeft" && key !== "Home" && key !== "End") return;
+      e.preventDefault();
+      var i = steps.indexOf(btn);
+      if (key === "ArrowRight") i = Math.min(steps.length - 1, i + 1);
+      if (key === "ArrowLeft") i = Math.max(0, i - 1);
+      if (key === "Home") i = 0;
+      if (key === "End") i = steps.length - 1;
+      steps[i].focus();
+      activate(steps[i]);
+    });
+  });
+
+  activate(steps[0]);
+})();
+</script>
+{% endblock %}

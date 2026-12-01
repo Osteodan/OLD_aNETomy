@@ -1,0 +1,109 @@
+==== core/codici_distribuzione_regole.py
+    **P1** — condizioni attuali (anamnesi soggettiva / motivo seduta) = solo voce paziente
+    **P3** — valutazione obiettivo (ICF da esame / disfunzioni somatiche)
+  Separazione P1↔O (corpus-general): reperti d'esame (palpazione, TART, Tc, sticky,
+  scaleni/tono, ROM d'esame) finiti in P1 → spostati a P3 o droppati da P1; non restano
+  AMBITO_P1 = "p1_attuali"
+  AMBITO_P3 = "p3_valutazione_o"
+  _FONTI_P1 = frozenset({"sintomi_anamnesi", "icf_paziente", "motivo_consulto", ""})
+  _FONTI_P3 = frozenset({"icf_terapista", "funzionamento_o_a", "esame_obiettivo"})
+  _ORIGINI_P3 = frozenset({"accorpato_nodo_regione", "disfunzione_somatica", "ds_strutturata"})
+      """COD-P1-02 / COD-P2-03 — parestesia, episodio, in decubito…"""
+      """COD-P1-03 — migliorato / non più presente."""
+  def codice_e_riga_p3(codice: dict) -> bool:
+      """COD-P3-01 / COD-P3-02."""
+      if fc in _FONTI_P3:
+      if orig in _ORIGINI_P3:
+          return AMBITO_P3
+      return AMBITO_P1
+      """Fonte coerente con P1/P2 dopo uscita da strato esame/ICF."""
+      if fc and fc not in _FONTI_P3:
+      if blocco == AMBITO_P3:
+          if orig in _ORIGINI_P3 and fc not in _FONTI_P3:
+  n ("sintomi_anamnesi", "icf_paziente") and orig in _ORIGINI_P3:
+   # Scelta P2 (anche operatore da Strato): non ricacciare in P3 per sola fonte ICF/esame.
+          if fc in _FONTI_P3:
+      # P1
+      # Uscita da P3: rimappa fonte P3 così classifica/persist non re-forzano valutazione O.
+      if fc in _FONTI_P3:
+   codice["fonte_codifica"] = _fonte_non_p3_per_blocco(AMBITO_P1, codice)
+      if amb in (AMBITO_P3, "valutazione_o"):
+          return AMBITO_P3
+      if amb in (AMBITO_P1, "motivo_seduta"):
+          return AMBITO_P1
+          return AMBITO_P1
+  def _voce_is_p3(codice: dict) -> bool:
+      if codice_e_riga_p3(codice):
+       from core.codici_termine_who_strato import voce_is_icf_p3
+          return bool(voce_is_icf_p3(codice))
+      if _voce_lock_o_confermata(codice) or _voce_is_p3(codice):
+  def _voce_apr_pregresso_in_p1(codice: dict) -> bool:
+      if not isinstance(codice, dict) or _voce_is_p3(codice):
+      if tipo not in ("attuale", "") and amb not in (AMBITO_P1, "motivo_seduta", ""):
+      # resta P1 anche se motivazione cita incidente/anni fa come onset (SOAP 464 / 188).
+  def sposta_voce_reperto_o_a_p3(codice: dict) -> None:
+      """Rialloca riga P1 spuria (reperto O) nello strato P3 — non lascia «Attuale» sintomo."""
+      codice["ambito_ui"] = AMBITO_P3
+      if orig not in _ORIGINI_P3 and orig not in (
+          "o_da_p1",
+      codice["coerenza_p1_p3_auto"] = "o_reperto_spostato_p3"
+      if _voce_is_p3(codice):
+      Post-AI deterministico (no LLM): allinea distretto P1 e sposta APR/trauma da P1 a P2.
+      - P1 tossici: EMPTY / stub anatomico / mismatch sede↔WHO (se ``soap`` dato).
+      - Reperti O in P1 (palpazione/TART/…) → P3 o drop (via ``ripara_o_drop_p1_tossici``).
+      - Non tocca ICF P3 / lock operatore; non inventa ICD da O; non riscrive O.
+      # Gate anti-mismatch + drop EMPTY/stub + separazione P1↔O prima dell'allineamento
+          if _voce_is_p3(c) or _voce_lock_o_confermata(c):
+          if _voce_is_p3(c) or _voce_lock_o_confermata(c) or not _voce_apr_pregresso_in_p1(c):
+      # Dedup residuo stesso filone APR: tieni P2, scarta P1.
+          if _voce_is_p3(c) or _voce_lock_o_confermata(c):
+          if not _voce_apr_pregresso_in_p1(c) and not (
+      """Normalizza una singola riga secondo COD-P1/P2/P3."""
+          and not _voce_is_p3(c)
+          risolto_p1 = any(
+              inferisci_blocco_target(c, pb) == AMBITO_P1
+          if AMBITO_P3 in blocchi and blocchi == {AMBITO_P3}:
+          if AMBITO_P2 in blocchi and AMBITO_P1 not in blocchi:
+          if trans_prob or trans_cod or risolto_p1:
+              if risolto_p1:
+          if AMBITO_P1 in blocchi and AMBITO_P2 not in blocchi:
+          "**2b-bis) Tre blocchi UI — P1 / P2 / P3 (normalizzazione automatica aNETomy)**",
+  ssun sintomo transitorio/risolto con `tipo: pregresso` (COD-P1-02, COD-P1-03).",
+              "3. Nessuna baseline cronica in P1 senza evidenza pluriennale (COD-P2-01).",
+  on DS in `disfunzioni_somatiche` (Tc≥1) ha copertura ICF in P3 "
+              "(COD-P3-02; preferisci B710 accorpato).",
+==== core/codici_pdf_distretto.py
+  Etichetta Tipo: voci P3 (fonte esame/ICF terapista) → «Esame (O)», non «Attuale»
+  (sintomo paziente). Allineato a separazione P1↔O in ``codici_distribuzione_regole``.
+   Ordine preservato: prima occorrenza di una regione apre il bucket;
+      bucket_merge: Dict[str, List[Dict[str, Any]]] = {}
+      bucket_order: List[str] = []
+              if rk not in bucket_merge:
+                  bucket_merge[rk] = []
+                  bucket_order.append(rk)
+              bucket_merge[rk].append(c)
+      for rk in bucket_order:
+          rows = bucket_merge.get(rk) or []
+      # P3 (esame O): non etichettare come «Attuale» sintomo anche se tipo=attuale in griglia.
+          tipo_disp = "Esame (O)"
+          tipo_disp = "Esame (O)"
+==== core/strati_clinici.py
+    1. Motivo / HPI (SOCRATES)     → P1  attuale, voce paziente
+    3. Esame obiettivo            → P3  ICF terapista / DS
+   Codifica WHO               → risoluzione deterministica su P1–P3
+  CRATES governa solo lo strato 1 (precisione HPI), non P2 né P3.
+  STRATO_HPI = "hpi_p1"
+  STRATO_ESAME = "esame_p3"
+  AMBITO_P1 = "dinamici"
+  AMBITO_P3 = "valutazione_o"
+          "titolo_ui": "P1 — Motivo e sintomi attuali (HPI / SOCRATES)",
+          "blocco_codici": "P1",
+          "titolo_ui": "P3 — Esame (reperti terapista)",
+          "blocco_codici": "P3",
+      """Metadati P1/P2/P3 per Codici & VAS (senza lo strato «codifica»)."""
+                      STRATO_HPI: AMBITO_P1,
+                      STRATO_ESAME: AMBITO_P3,
+  ato HPI/SOCRATES su un blob clinico (etichetta o condizione P1).
+  def annota_socrates_su_voce_p1(codice: Dict[str, Any]) -> Dict[str, Any]:
+      """Aggiunge ``socrates_*`` su una voce P1 (non muta se non dict)."""
+      """True solo per voci P1 paziente (non baseline, non esame O, non hallux da reperto)."""

@@ -1,0 +1,662 @@
+{
+  "meta": {
+    "id": 502,
+    "colloquio_id": 159,
+    "paziente_id": "P-8F173E",
+    "modello": "Gemini AI",
+    "scc": 64.0,
+    "data": "2026-10-07 22:31:57"
+  },
+  "n_icd": 7,
+  "codici_icd": [
+    {
+      "condizione": "B710 — Limitazione funzionale anca (Capsula articolare coxo-femorale DX; Capsula articolare coxo-femorale SN, Tc max 1)",
+      "codice_icf": "b710",
+      "tipo": "attuale",
+      "fonte_codifica": "icf_terapista",
+      "origine_codifica": "suggerimento_ai",
+      "sezione_ui": "codici_soap",
+      "nodi_anatomici": [
+        "Capsula articolare coxo-femorale DX",
+        "Capsula articolare coxo-femorale SN"
+      ],
+      "tc_gravita_max": 1,
+      "accorpamento_da_n": 2,
+      "regione_anatomica": "anca",
+      "distretto_icf": "anca",
+      "stato_rilevazione": "🤖 Automatica",
+      "tipo_problema_suggested": "attuale",
+      "descrizione_codice": "Mobility of joint functions",
+      "descrizione": "Mobility of joint functions",
+      "termine_who_operatore": "Mobility of joint functions (hip)",
+      "motivazione": "Reperto O: Anca: anche monitorati per mantenere elasticità",
+      "citazione_esame": "Anca: anche monitorati per mantenere elasticità.",
+      "ambito_ui": "p3_valutazione_o",
+      "testo_originale": "Reperto O: Anca: anche monitorati per mantenere elasticità.",
+      "concetto_normalizzato": "Reperto O: Anca: anche monitorati per mantenere elasticità.",
+      "oms_categoria": "p3",
+      "oms_sottotipo": "limitazione_funzionale",
+      "localizzazione_distretto": "anca",
+      "fonte_evidenza_oms": "rilevato_esame",
+      "stato_pipeline": "in_attesa_codifica_who_osiics",
+      "confermato_umano": false,
+      "solo_suggerimento_post_analisi": true,
+      "pipeline_nota": "Suggerimento da analisi colloquio: codice ICD/ICF/OSIICS da attribuire in Codici & VAS (WHO / OSIICS).",
+      "stato_temporale": "nuovo",
+      "origine_continuita": "nuovo_seduta",
+      "ruolo_percorso": "motivo_centrale",
+      "temporalita_stato": "nuovo",
+      "codice": "b710",
+      "problema_n": 5
+    },
+    {
+      "condizione": "B735 — Tono muscolare spalla (Capsula articolare gleno-omerale SN, Tc max 1) (sinistra)",
+      "codice_icf": "b735",
+      "tipo": "attuale",
+      "fonte_codifica": "icf_terapista",
+      "origine_codifica": "suggerimento_ai",
+      "sezione_ui": "codici_soap",
+      "nodi_anatomici": [
+        "Capsula articolare gleno-omerale SN"
+      ],
+      "tc_gravita_max": 1,
+      "accorpamento_da_n": 1,
+      "regione_anatomica": "spalla",
+      "distretto_icf": "spalla",
+      "stato_rilevazione": "🤖 Automatica",
+      "tipo_problema_suggested": "attuale",
+      "descrizione_codice": "Muscle tone functions",
+      "descrizione": "Muscle tone functions",
+      "termine_who_operatore": "Muscle tone functions (shoulder)",
+      "lato_distretto": "sinistra",
+      "motivazione": "Reperto O: Spalla: Rigidità cranica e tensione muscolare diffusa.",
+      "citazione_esame": "Spalla: Rigidità cranica e tensione muscolare diffusa; Dolore alla spalla sinistra e spalla sinistra dolente e difficoltà digestive e presenza di stomia che limita l'uso della cintura di sicurezza.",
+      "problema_n": 3,
+      "ambito_ui": "p3_valutazione_o",
+      "lato": "sinistra",
+      "laterality": "sinistra",
+      "localizzazione_distretto": "spalla sinistra",
+      "testo_originale": "Reperto O: Spalla: Rigidità cranica e tensione muscolare diffusa; Dolore alla spalla sinistra e spalla sinistra dolente e difficoltà digestive e presenza di stomia che limita l'uso della cintura di sicurezza.",
+      "concetto_normalizzato": "Reperto O: Spalla: Rigidità cranica e tensione muscolare diffusa; Dolore alla spalla sinistra e spalla sinistra dolente e difficoltà digestive e presenza di stomia che limita l'uso della cintura di sicurezza.",
+      "oms_categoria": "p3",
+      "oms_sottotipo": "alterazione_funzionale",
+      "lateralita": "sinistra",
+      "fonte_evidenza_oms": "rilevato_esame",
+      "stato_pipeline": "in_attesa_codifica_who_osiics",
+      "confermato_umano": false,
+      "solo_suggerimento_post_analisi": true,
+      "pipeline_nota": "Suggerimento da analisi colloquio: codice ICD/ICF/OSIICS da attribuire in Codici & VAS (WHO / OSIICS).",
+      "stato_temporale": "nuovo",
+      "origine_continuita": "nuovo_seduta",
+      "ruolo_percorso": "motivo_centrale",
+      "temporalita_stato": "nuovo",
+      "evidenza_allineata_da_objective": true
+    },
+    {
+      "condizione": "B280 — Dolore alla palpazione spalla sinistra",
+      "codice_icf": "b280",
+      "codice": "b280",
+      "tipo": "attuale",
+      "fonte_codifica": "icf_terapista",
+      "origine_codifica": "componente_o",
+      "sezione_ui": "codici_soap",
+      "regione_anatomica": "spalla",
+      "distretto_icf": "spalla",
+      "lato_distretto": "sinistra",
+      "stato_rilevazione": "🤖 Automatica",
+      "tipo_problema_suggested": "attuale",
+      "citazione_esame": "Dolore alla spalla sinistra e spalla sinistra dolente e difficoltà digestive e presenza di stomia che limita l'uso della cintura di sicurezza.",
+      "motivazione": "Reperto O: Dolore alla spalla sinistra e spalla sinistra dolente e difficoltà digestive e presenza di stomia che limita l'uso della cintura di sicurezza.",
+      "descrizione_codice": "Sensation of pain",
+      "descrizione": "Sensation of pain",
+      "termine_who_operatore": "Sensation of pain (shoulder)",
+      "problema_n": 3,
+      "testo_originale": "Reperto O: Dolore alla spalla sinistra e spalla sinistra dolente e difficoltà digestive e presenza di stomia che limita l'uso della cintura di sicurezza.",
+      "concetto_normalizzato": "Reperto O: Dolore alla spalla sinistra e spalla sinistra dolente e difficoltà digestive e presenza di stomia che limita l'uso della cintura di sicurezza.",
+      "oms_categoria": "p3",
+      "oms_sottotipo": "alterazione_funzionale",
+      "localizzazione_distretto": "spalla",
+      "lateralita": "sinistra",
+      "fonte_evidenza_oms": "rilevato_esame",
+      "ambito_ui": "p3_valutazione_o"
+    },
+    {
+      "condizione": "B710 — Limitazione funzionale rachide lombare (Sacro, Tc max 1)",
+      "codice_icf": "b710",
+      "codice": "b710",
+      "tipo": "attuale",
+      "fonte_codifica": "icf_terapista",
+      "origine_codifica": "accorpato_nodo_regione",
+      "sezione_ui": "codici_soap",
+      "nodi_anatomici": [
+        "Sacro"
+      ],
+      "tc_gravita_max": 1,
+      "accorpamento_da_n": 1,
+      "regione_anatomica": "lombare",
+      "distretto_icf": "lombare",
+      "stato_rilevazione": "🤖 Automatica",
+      "tipo_problema_suggested": "attuale",
+      "descrizione_codice": "Mobility of joint functions",
+      "descrizione": "Mobility of joint functions",
+      "termine_who_operatore": "Mobility of joint functions (lumbar)",
+      "testo_originale": "B710 — Limitazione funzionale rachide lombare (Sacro, Tc max 1)",
+      "concetto_normalizzato": "B710 — Limitazione funzionale rachide lombare (Sacro, Tc max 1)",
+      "oms_categoria": "p3",
+      "oms_sottotipo": "limitazione_funzionale",
+      "localizzazione_distretto": "lombare",
+      "fonte_evidenza_oms": "rilevato_esame",
+      "ambito_ui": "p3_valutazione_o",
+      "problema_n": 6
+    },
+    {
+      "problema_n": 1,
+      "sezione_ui": "codici_soap",
+      "condizione": "Limitazione/dolore anca",
+      "descrizione_codice": "Reduced range of motion of shoulder",
+      "tipo": "pregresso",
+      "fonte_codifica": "sintomi_anamnesi",
+      "categoria": "Sintomi e segni relativi al sistema muscoloscheletrico e connettivo",
+      "confidenza": "alta",
+      "motivazione": "Il terapista menziona la necessità di lavorare sulle gambe e sull'elasticità della zona del bacino, suggerendo una potenziale limitazione",
+      "vas_condizione": 3,
+      "ambito_ui": "p2_baseline",
+      "tipo_problema_suggested": "pregresso",
+      "lato": "sinistra",
+      "laterality": "sinistra",
+      "localizzazione_distretto": "sinistra",
+      "testo_originale": "Paziente riferisce dolore e rigidità alla spalla sinistra",
+      "concetto_normalizzato": "Paziente riferisce dolore e rigidità alla spalla sinistra",
+      "oms_categoria": "p2",
+      "oms_sottotipo": "condizione_remota",
+      "lateralita": "sinistra",
+      "fonte_evidenza_oms": "documentato",
+      "origine_codifica": "suggerimento_ai",
+      "stato_pipeline": "in_attesa_codifica_who_osiics",
+      "confermato_umano": false,
+      "solo_suggerimento_post_analisi": true,
+      "pipeline_nota": "Suggerimento da analisi colloquio: codice ICD/ICF/OSIICS da attribuire in Codici & VAS (WHO / OSIICS).",
+      "stato_temporale": "nuovo",
+      "origine_continuita": "nuovo_seduta",
+      "ruolo_percorso": "baseline",
+      "temporalita_stato": "nuovo",
+      "condizione_correzione_auto": "evidenza_clinica: «Reduced range of motion of shoulder (ridotta ampiezza di mov…» → «Limitazione/dolore anca»",
+      "baseline_tipologia": "morbidita"
+    },
+    {
+      "condizione": "Dolore/limitazione spalla",
+      "motivazione": "Riferisce dolore alla spalla sinistra",
+      "fonte_codifica": "sintomi_anamnesi",
+      "tipo": "attuale",
+      "tipo_problema_suggested": "attuale",
+      "problema_n": 4,
+      "origine_codifica": "suggerimento_ai",
+      "stato_temporale": "nuovo",
+      "regione_anatomica": "spalla",
+      "lato": "sinistra",
+      "laterality": "sinistra",
+      "localizzazione_distretto": "spalla sinistra",
+      "descrizione_codice": "Pain in joint",
+      "codice_candidati": [
+        {
+          "codice": "ME82",
+          "descrizione": "Pain in joint",
+          "title": "Pain in joint"
+        }
+      ],
+      "sezione_ui": "codici_soap",
+      "ambito_ui": "p1_attuali",
+      "testo_originale": "Riferisce dolore alla spalla sinistra",
+      "concetto_normalizzato": "Riferisce dolore alla spalla sinistra",
+      "oms_categoria": "p1",
+      "oms_sottotipo": "sintomo_dolore",
+      "lateralita": "sinistra",
+      "temporalita_stato": "nuovo",
+      "fonte_evidenza_oms": "riferito",
+      "stato_pipeline": "in_attesa_codifica_who_osiics",
+      "confermato_umano": false,
+      "solo_suggerimento_post_analisi": true,
+      "pipeline_nota": "Suggerimento da analisi colloquio: codice ICD/ICF/OSIICS da attribuire in Codici & VAS (WHO / OSIICS).",
+      "origine_continuita": "nuovo_seduta",
+      "ruolo_percorso": "motivo_centrale"
+    },
+    {
+      "sezione_ui": "codici_soap",
+      "condizione": "Intervento chirurgico per la rimozione del tumore e dei linfonodi",
+      "descrizione_codice": "Intervento chirurgico per la rimozione del tumore e dei linfonodi",
+      "baseline_rule_name": "apr_atom:intervento_chirurgico_per_la_rimozione_del_tumor",
+      "baseline_tipologia": "chirurgico",
+      "tipo": "pregresso",
+      "fonte_codifica": "anamnesi_patologica_remota",
+      "categoria": "Anamnesi remota",
+      "confidenza": "media",
+      "motivazione": "Da anamnesi patologica (SOAP S): Intervento chirurgico per la rimozione del tumore e dei linfonodi",
+      "citazione_anamnesi": "Intervento chirurgico per la rimozione del tumore e dei linfonodi",
+      "vas_condizione": 0,
+      "origine_codifica": "suggerimento_ai",
+      "stato_pipeline": "in_attesa_codifica_who_osiics",
+      "ambito_ui": "p2_baseline",
+      "coerenza_p1_p2_auto": "apr_p2_pin",
+      "tipo_problema_suggested": "pregresso",
+      "testo_originale": "Da anamnesi patologica (SOAP S): Intervento chirurgico per la rimozione del tumore e dei linfonodi",
+      "concetto_normalizzato": "Da anamnesi patologica (SOAP S): Intervento chirurgico per la rimozione del tumore e dei linfonodi",
+      "oms_categoria": "p2",
+      "oms_sottotipo": "intervento_pregresso",
+      "fonte_evidenza_oms": "documentato",
+      "confermato_umano": false,
+      "solo_suggerimento_post_analisi": true,
+      "pipeline_nota": "Suggerimento da analisi colloquio: codice ICD/ICF/OSIICS da attribuire in Codici & VAS (WHO / OSIICS).",
+      "stato_temporale": "cronico_baseline",
+      "ruolo_percorso": "baseline",
+      "temporalita_stato": "cronico_baseline",
+      "problema_n": 7
+    }
+  ],
+  "analisi_soap": {
+    "subjective": {
+      "descrizione_sintomi": "La paziente riferisce di aver avvertito inizialmente fastidi generici e stanchezza, seguiti da difficoltà digestive marcate, gonfiore e stipsi, insolite per lei. Questi sintomi, comparsi intorno a giugno, hanno rappresentato un campanello d'allarme. A seguito di una visita gastroenterologica, è emersa la necessità di un day hospital immediato, ma la paziente ha rimandato la procedura di circa 20 giorni. Le è stato diagnosticato un tumore aggressivo, descritto come simile a un cavolfiore, che interessava i linfonodi circostanti. La paziente ricorda frammenti confusi degli eventi. Attualmente, porta una stomia, che considera salvavita ma fonte di disagio (\"rottura dei dell'organismo da tossine legate alla malattia, chemioterapia e anestesie. Riferisce inoltre fastidio/dolore alla spalla sinistra.",
+      "storia_clinica": "- Intervento chirurgico per la rimozione del tumore e dei linfonodi\n- Percorso di cure già intrapreso: TAC, fisioterapia (episodio recente ~20 giorni)",
+      "fattori_aggravanti": "- Dolore alla spalla sinistra\n- Presenza di stomia\n- Rigidità cranica\n- Sensazione di Tirare. Durante il trattamento\n- Tossicità da trattamenti (chemioterapia, anestesie)",
+      "fattori_allevianti": "- Trattamento osteopatico che ha iniziato (altro centro) cranio e (altro centro) muscolari",
+      "medicazioni_attuali": null
+    },
+    "objective": {
+      "fattori_rischio": "Storia di tumore, interventi chirurgici multipli, chemioterapia, numerose anestesie",
+      "limitazioni_funzionali": "",
+      "osservazioni_esame": [
+        "Spalla: Rigidità cranica e tensione muscolare diffusa, Dolore alla spalla sinistra e spalla sinistra dolente e difficoltà digestive e presenza di stomia che limita l'uso della cintura di sicurezza",
+        "Arto superiore: Movimentazione di braccia e gambe eseguita con la paziente",
+        "Sacro: Bacino monitorati per mantenere elasticità"
+      ],
+      "segni_clinici": "Spalla: Rigidità cranica e tensione muscolare diffusa, Dolore alla spalla sinistra e spalla sinistra dolente e difficoltà digestive e presenza di stomia che limita l'uso della cintura di sicurezza.\nArto superiore: Movimentazione di braccia e gambe eseguita con la paziente.\nSacro: Bacino monitorati per mantenere elasticità.",
+      "disfunzioni_somatiche": [
+        {
+          "distretto_osservazione": "Spalla",
+          "tessuto": "muscolare",
+          "tart": {
+            "T": 1,
+            "A": 0,
+            "R": 2,
+            "Tenderness": 0
+          },
+          "note": "Spalla: Rigidità cranica e tensione muscolare diffusa sinistra",
+          "stato_rilevazione": "🤖 Automatica",
+          "origine": "note_esame_tart",
+          "riga_origine": "Spalla: Rigidità cranica e tensione muscolare diffusa sinistra",
+          "nodo_specifico": "Capsula articolare gleno-omerale SN",
+          "nodo": "Capsula articolare gleno-omerale SN",
+          "regione": "Modulo Scapolo-Palmare SN",
+          "modulo": "Modulo Scapolo-Palmare SN",
+          "ancoraggio": "nodo_master"
+        },
+        {
+          "distretto_osservazione": "Arto superiore",
+          "tessuto": "—",
+          "tart": {
+            "T": 1,
+            "A": 0,
+            "R": 0,
+            "Tenderness": 0
+          },
+          "note": "Arto superiore: Movimentazione di braccia e gambe eseguita con la paziente",
+          "stato_rilevazione": "🤖 Automatica",
+          "origine": "note_esame_tart",
+          "riga_origine": "Arto superiore: Movimentazione di braccia e gambe eseguita con la paziente.",
+          "nodo_specifico": "Arto superiore",
+          "nodo": "Arto superiore",
+          "regione": "Arto superiore",
+          "modulo": "—",
+          "ancoraggio": "nodo_grezzo"
+        },
+        {
+          "distretto_osservazione": "Sacro",
+          "tessuto": "—",
+          "tart": {
+            "T": 1,
+            "A": 0,
+            "R": 0,
+            "Tenderness": 0
+          },
+          "note": "Sacro: Bacino monitorati per mantenere elasticità",
+          "stato_rilevazione": "🤖 Automatica",
+          "origine": "note_esame_tart",
+          "riga_origine": "Sacro: Bacino monitorati per mantenere elasticità.",
+          "nodo_specifico": "Sacro",
+          "nodo": "Sacro",
+          "regione": "Modulo Costo-Toraco-Lombare",
+          "modulo": "Modulo Costo-Toraco-Lombare",
+          "ancoraggio": "nodo_master"
+        }
+      ],
+      "note_esame": null
+    },
+    "assessment": {
+      "ipotesi_diagnostiche": [
+        "- Rigidità cranica di origine metabolica/tossica post-trattamenti oncologici.",
+        "- Tensioni muscolari residue post-chirurgiche e post-anestesia.",
+        "- Dolore alla spalla sinistra correlato a procedure mediche (prelievo venoso).",
+        "[Ipotesi di lavoro — confidenza bassa] Sollecitazione biomeccanica cronica su stazioni coxo-femorali e catena assiale."
+      ],
+      "priorita_clinica": "Gestione della rigidità cranica e delle tensioni muscolari residue, miglioramento del benessere generale post-trattamenti oncologici",
+      "problemi_clinici": [
+        {
+          "problema_n": 2,
+          "descrizione": "Spalla: Limitazione funzionale in seduta — Reperto O: Spalla: Rigidità cranica e tensione muscolare diffusa",
+          "tipo": "attuale",
+          "gravita": "da_valutare",
+          "stato_evolutivo": "non_valutabile",
+          "evoluzione_sintomi": false,
+          "priorita": 1
+        },
+        {
+          "problema_n": 5,
+          "descrizione": "Reperto O: Anca: anche monitorati per mantenere elasticità",
+          "tipo": "attuale",
+          "gravita": "da_valutare",
+          "stato_evolutivo": "stabile",
+          "evoluzione_sintomi": false,
+          "priorita": 1
+        },
+        {
+          "problema_n": 1,
+          "descrizione": "Il terapista menziona la necessità di lavorare sulle gambe e sull'elasticità della zona del bacino, suggerendo una potenziale limitazione",
+          "tipo": "pregresso",
+          "gravita": "da_valutare",
+          "stato_evolutivo": "non_valutabile",
+          "evoluzione_sintomi": true,
+          "priorita": 2
+        },
+        {
+          "problema_n": 7,
+          "descrizione": "Intervento chirurgico per la rimozione del tumore e dei linfonodi",
+          "tipo": "pregresso",
+          "gravita": "da_valutare",
+          "stato_evolutivo": "stabile",
+          "evoluzione_sintomi": true,
+          "priorita": 2
+        }
+      ],
+      "valutazione_interpretativa": {
+        "sintesi_interpretativa": "Di aver avvertito inizialmente fastidi generici e stanchezza, seguiti da difficoltà digestive marcate, gonfiore e stipsi, insolite per lei. Questi sintomi, comparsi intorno a giugno, hanno rappresentato un campanello d'allarme. A seguito di una visita gastroenterologica, è emersa la necessità di un day hospital immediato, ma la paziente ha rimandato la procedura di circa 20 giorni. Le è stato diagnosticato un tumore aggressivo, descritto come simile a un cavolfiore, che interessava i linfonodi circostanti. La paziente ricorda frammenti confusi degli eventi. Attualmente, porta una stomia, che considera salvavita ma fonte di disagio (\"rottura dei coglionitiraredrenaggio\" dell'organismo da tossine legate alla malattia, chemioterapia e anestesie. Sul piano strutturale emerge impegno multi-distrettuale (3 stazioni con segni di disfunzione). Nella lettura evolutiva, rispetto alle sedute precedenti il quadro è ancora in valutazione. Il panorama interpretativo offre al terapista queste ipotesi di lavoro da pesare sul quadro della seduta: (1) rigidità cranica di origine metabolica/tossica post-trattamenti oncologici; (2) tensioni muscolari residue post-chirurgiche e post-anestesia; (3) dolore alla spalla sinistra correlato a procedure mediche (prelievo venoso); (4) sollecitazione biomeccanica cronica su stazioni coxo-femorali e catena assiale. La più coerente in prima battuta appare rigidità cranica di origine metabolica/tossica post-trattamenti oncologici. Come filoni di baseline (contesto anamnestico, non motivo primario di questa seduta) restano: intervento chirurgico per la rimozione del tumore e dei linfonodi.",
+        "sintesi_fonte": "inquadramento",
+        "sintesi_blocchi": [
+          {
+            "titolo": "Contesto clinico",
+            "testo": "Di aver avvertito inizialmente fastidi generici e stanchezza, seguiti da difficoltà digestive marcate, gonfiore e stipsi, insolite per lei. Questi sintomi, comparsi intorno a giugno, hanno rappresentato un campanello d'allarme. A seguito di una visita gastroenterologica, è emersa la necessità di un day hospital immediato, ma la paziente ha rimandato la procedura di circa 20 giorni. Le è stato diagnosticato un tumore aggressivo, descritto come simile a un cavolfiore, che interessava i linfonodi circostanti. La paziente ricorda frammenti confusi degli eventi. Attualmente, porta una stomia, che considera salvavita ma fonte di disagio (\"rottura dei coglionitiraredrenaggio\" dell'organismo da tossine legate alla malattia, chemioterapia e anestesie."
+          },
+          {
+            "titolo": "Lettura clinica",
+            "testo": "Sul piano strutturale emerge impegno multi-distrettuale (3 stazioni con segni di disfunzione). Nella lettura evolutiva, rispetto alle sedute precedenti il quadro è ancora in valutazione. Il panorama interpretativo offre al terapista queste ipotesi di lavoro da pesare sul quadro della seduta: (1) rigidità cranica di origine metabolica/tossica post-trattamenti oncologici; (2) tensioni muscolari residue post-chirurgiche e post-anestesia; (3) dolore alla spalla sinistra correlato a procedure mediche (prelievo venoso); (4) sollecitazione biomeccanica cronica su stazioni coxo-femorali e catena assiale. La più coerente in prima battuta appare rigidità cranica di origine metabolica/tossica post-trattamenti oncologici. Come filoni di baseline (contesto anamnestico, non motivo primario di questa seduta) restano: intervento chirurgico per la rimozione del tumore e dei linfonodi."
+          }
+        ],
+        "snapshot_rete": {
+          "nodi_tc_positivi": 3,
+          "pattern_prevalente": "Alterazioni somatiche focali con focus su Modulo Scapolo-Palmare SN, —",
+          "moduli_critici": [
+            "Modulo Scapolo-Palmare SN",
+            "—",
+            "Modulo Costo-Toraco-Lombare"
+          ]
+        },
+        "dinamica_sistemi": [
+          {
+            "sistema": "Assiale (dorsale-lombare-sacrale)",
+            "filoni": [
+              "lombare",
+              "Il terapista menziona la necessità di lavorare sulle gambe e sull'elasticità della zona del bacino, suggerendo una potenziale limitazione",
+              "Intervento chirurgico per la rimozione del tumore e dei linfonodi"
+            ],
+            "nota": ""
+          },
+          {
+            "sistema": "Pelvico-coxofemorale",
+            "filoni": [
+              "Reperto O: Anca: anche monitorati per mantenere elasticità"
+            ],
+            "nota": ""
+          },
+          {
+            "sistema": "Periferico superiore",
+            "filoni": [
+              "Spalla: Limitazione funzionale in seduta — Reperto O: Spalla: Rigidità cranica e tensione muscolare diffusa",
+              "Reperto O: Spalla: Rigidità cranica e tensione muscolare diffusa.",
+              "Riferisce dolore alla spalla sinistra"
+            ],
+            "nota": ""
+          }
+        ],
+        "indicatori": {
+          "riga_rapida": "Complessità sistemica (SCC) 64/100 | PHS 5.0/10 | Priorità Gestione della rigidità cranica e delle tensioni muscolari residue, miglioramento del benessere generale post-trattamenti oncologici | Urgenza routine",
+          "certezza_globale": "basso",
+          "certezza_motivazione": "Prima visita o filoni clinici ancora da confermare al follow-up."
+        },
+        "ipotesi_sintesi": [
+          "Rigidità cranica di origine metabolica/tossica post-trattamenti oncologici",
+          "Tensioni muscolari residue post-chirurgiche e post-anestesia",
+          "Dolore alla spalla sinistra correlato a procedure mediche (prelievo venoso)",
+          "Sollecitazione biomeccanica cronica su stazioni coxo-femorali e catena assiale"
+        ]
+      },
+      "osservazioni_generiche": [],
+      "vah": 5.0,
+      "phs": 5.0,
+      "_phs_fonte_seduta": "default",
+      "metriche_codici": {
+        "n_attuali_vas": 5,
+        "n_pregressi_scc": 2,
+        "n_croniche_scc": 0,
+        "vas_medio_solo_attuali": null,
+        "seed_metriche": false
+      },
+      "osservazioni_specifiche": null,
+      "categorizzazione_sintomi": {
+        "risolti": [],
+        "persistenti": [
+          "Alla spalla, riferisce dolore alla spalla sinistra."
+        ],
+        "nuovi": []
+      },
+      "trend_evolutivo": "In valutazione evolutiva",
+      "scc": 64.0,
+      "score_complessita": 64.0,
+      "livello_certezza_globale": "basso"
+    },
+    "plan": {
+      "esami_da_prescrivere": [],
+      "esercizi_autocura": [
+        "Continuare a monitorare la risposta del ritmo cranico",
+        "Mantenere l'attività fisica generale (camminare)"
+      ],
+      "interventi_in_seduta": [
+        "Trattamento osteopatico del cranio per dinamizzarlo e liberare tensioni.",
+        "Mobilizzazione di braccia e gambe.",
+        "Lavoro sul bacino per mantenere l Elasticità (per anca).",
+        "Trattamento della spalla sinistra (per Riferisce dolore alla spalla sinistra)."
+      ],
+      "monitoraggio": "Rivalutazione tra tre settimane per monitorare l'evoluzione della rigidità cranica e del benessere generale.",
+      "monitoraggio_followup": [
+        "Rivalutazione tra tre settimane per monitorare l'evoluzione della rigidità cranica e del benessere generale."
+      ],
+      "suggerimenti_terapeutici": [],
+      "raccomandazioni_immediate": [
+        "Trattamento osteopatico del cranio per dinamizzarlo e liberare tensioni.",
+        "Mobilizzazione di braccia e gambe.",
+        "Lavoro sul bacino per mantenere l Elasticità (per anca).",
+        "Trattamento della spalla sinistra (per Riferisce dolore alla spalla sinistra)."
+      ],
+      "terapie_prescritte": [
+        {
+          "nome": "Medicina Osteopatica",
+          "numero_sedute": null
+        },
+        {
+          "nome": "Continuare a monitorare la risposta del ritmo cranico.",
+          "numero_sedute": null
+        },
+        {
+          "nome": "Mantenere l'attività fisica generale (camminare).",
+          "numero_sedute": null
+        }
+      ],
+      "esami_consigliati": [],
+      "terapie_in_corso": [
+        "Fisioterapia in corso (altro professionista / percorso già avviato)."
+      ],
+      "_plan_output_preferences": {
+        "register": "tecnico",
+        "link_problema": false,
+        "use_catalog_aliases": false,
+        "granularity": "detailed"
+      },
+      "_plan_output_formatted": true,
+      "_plan_terapie_buckets": true,
+      "_plan_arricchito_grezzo": true,
+      "suggerimenti_sistema": [
+        "Considerare valutazione HRV per stato neurovegetativo/stress",
+        "Considerare analisi PTF per diffusione del dolore"
+      ],
+      "numero_sedute": null,
+      "_prescrizione_auto": {
+        "terapie": [
+          "[Paziente]"
+        ],
+        "numero_sedute": null
+      }
+    },
+    "_soap_browser_grezzo": true,
+    "_box_anamnesi_assicura": true,
+    "_trascrizione_riferimento": "Ci sarei dovuta andare almeno due mesi prima. Due tre mesi prima di quello che è stato perché sono andato a giugno giugno a te che dall'inizio sentivi solo fastidi? Stanchezza stanchezza ma soprattutto difficoltà digerenti Cioè ma non come ci potevo avere. Sempre avuto un po' Io fastidiosi proprio già non era gonfiore.\n\nUn fiore l'espulsione, Cioè io che non sono mai stata stitica, stavo intendo stitica, Quindi questa cosa mi ha subito un po' dato il campanello d'allarme. Perché evidentemente non avevo più spacciare, le feci non passavano. Bene. Questo è stata una cosa e quindi ho iniziato a farmi è la pezza è stata quella è stata proprio la prima persa perché quando scopri di essere malato Quindi tu a giugno scorso dell'anno scorso il 25.\n\n16 luglio. Quindi? Avevo fatto una visita una gastroenterologa che andava aperto il day hospital immediatamente. Poi io invece avevo rimandato. Vigliaccamente sai quelli di 20 giorni che ti prendi? [Paziente] Ora abbastanza aggressivo. Cioè sono quelli che poi sono tipo un cavolfiore esatto. Che aveva incominciato praticamente Da quello che mi hanno spiegato è interessare.\n\nTutti questi ha trovato tutti i linfonodi là intorno belli pulsanti e se n'era presi abbastanza sotto la sua protezione. Però questa chirurgica meravigliosa che mi ha che mi ha aperto. Ha praticamente sezionato tutto levato tutto lei me l'ha detto subito. Io ti ho levato tutto, cioè tutto quello che è stato dopo è successo.\n\nPer la fistola ho avuto prima prima hanno provato a mettermi una Sponge interna rettale per assorbirla. Era andato tutto bene ma. E poi c'ho avuto l'occasione intestinale. Sono tornata a casa e dopo 18 ore sono verde.\n\nIo mi ricordo, cioè i ricordi sfalsati ancora di tutto quello che è mai successo. Per me hanno provato a [Paziente], nel endoscopia non ci sono riusciti alla fine. Sempre questa che si è presa la responsabilità a [Paziente] aperto. Chi è di questi? [Paziente]. Che non c'è qua No?\n\nPerché questo è il foglio dell'oncologo. Ah ok. Il suo binario ok. Che portato pure il reparto dell'ultima TAC [Paziente] c'è sotto e c'è anche il dischetto è quello invece se te lo vuoi vedere. No tanto non ci capirete Più che altro era giusto per.\n\nInferiore stavo persico se l'ultimo risultato dove si vedono sempre questi. Stati cicatriziale loro quando ti hanno detto che ti toglierebbero questo blastomia Allora l'astomia per ora. Non prima del 17 giugno, quando ripeto oncologo, cioè loro. Ci sono dati questi due mesi anche per lasciarmi ancora astomizzata. Perché è una rottura dei coglioni di base però è anche quella che.\n\nM'ha salvato la vita perché? La chirurgica m'ha detto se io Se io non avessi freelanceto a mettermi la stomia sul primo intervento eh E io probabilmente adesso con quello che mi è successo. Invece me la tengo tutto il tempo con me. Avevo te quando gli interventi so così invasivi.\n\nComunque poi alla fine che poi t'ho detto io vedo che genera adesso la lascia no, Quindi è stata. [Paziente] 6 mesi certo, c'ho sta papera sempre sulla panza però. Però [Paziente] mi fa mi fa casino e quindi anche con [Paziente] abbiamo Cioè io gli ho detto ma a questo punto della mia degenza.\n\nÈ il momento di fare intervenire il nostro deus ex machina preferite non mi lavo la giacca che sta più comoda. Così ti dico come ti trovo? Perché Io incomincio ad avere. Proprio perché cammino spesso così vedo cioè posture che non vorrei [Paziente]. Sicuramente però l'ho detto quello che secondo me bisogna capire.\n\nÈ come sta reagendo? Tutto [Paziente], lo sappiamo perché stai reggendo. E tu lo sai e poi c'è anche un altro. Un'altra cosa che? Che io comunque adesso trazonoterapia [Paziente], Mi sto cercando di drenare il più possibile l'organismo da tutta la m**** sia della malattia. Che? Della chemio e delle anestesie.\n\nIo ho subito una cifra di anestesia. Perché Considera che il tentativo di endoscopia quella sveglia che addormenta svegliata e tormenta e me l'hanno guardato una decina. Propri di prove di esplosione Nintendo stoviglie. E poi comunque? Due operazioni vere.\n\nProprio? [Paziente]. Senza contare che chiaramente.\n\nTe come hai chiesto? Molto bene dai Perché te serve? Cioè serve proprio questi momenti poi.\n\nMa anche perché c'è il tè e c'è tutto il mondo che ti sta intorno nel primo girone ad affrontare. Iscritti fratello. Che quelli comunque? Devi saper gestire le mani sulle mie. E mi fanno attaccare golo. Il polso non dove viene ritoccare bene la mano esatto.\n\nE parto dal prelievo quello. Se la spalla sinistra. Però ti fa male che hai portato qualche ago gambi No, ho portato il pic a destra, tutto a destra.\n\nAllora ti crea problemi. Se ti metti non c'è il sotto No ok?\n\nMa che colpo di carattere? [Paziente] ma non praticarlo il telefilm. No ma questi tutti i giorni. Colpo secco. Allora?\n\nFatto stasera non devi uscire a farmi sboccia. No scherzo No però domani [Familiare] compleanno. Non esagerà però. Allora ti devo muovere un po' gambe e braccia. Adesso lo facciamo insieme tu? Dimmi fino a che fino a dove la senti tanto con calma si fa tutto Spingi e stendi.\n\nLascia? Apriamo un pochino l'anca e distendi il ginocchio.\n\n[Paziente]. Lascia? [Paziente].\n\n[Paziente] il lavoro? Ora è tutto fermo fino. Dicembre 20 26. Sono dichiarate invalida al cento per cento dall'inps. Dopo circa 40-50 anni. circa 40-50 anni di lavoro dipendente quindi. Ti hanno dato al momento una aspettativa e l'INPS sono tra l'altro senza dove obbligo di controllo.\n\nE poi ho preso pure tutte le recensioni integrative già cioè. Per noi i lavoratori dipendenti. Possiamo accedere a una Branca dell'INPS che mi riportano stipendio uguale. Soprattutto visto che a me mancano manca poco.\n\nQuindi si chiama adeguamento proprio contributivo in caso di malattia. Che si abbassa nei contributi quando stai male? E soprattutto per accelerare? [Paziente] quindi ho fatto tutto quello che potrebbe la fase diciamo chemioterapica in cui ero ancora Attiva mi sono sistemato tutte queste faccende. Ma sì perché lasciagli altri [Paziente].\n\nEh no A parte quello e poi comunque ci aspetta. No per dirti Mo non guido perché con l'astronomia non te la senti. No perché la cintura non me la sento di mettere. Ok. E se il freno aveva il volante della panza?\n\nIl motorino della macchina però vabbè.\n\nMi muovo a piedi con l'autobus se so vuoti sennò vado avanti, Cioè se no non lo prende l'autobus piano spinge e stendi. Lascio. Esterni.\n\nQuindi l'accompagno Secondo me legittimo per una come mecciare perché mi sento proprio quasi in dovere di prenderci. Aspetta che questa mi mi dirà la busta Ok te l'ho detto apposta quando senti che ti dà problemi perché è normale che lo possa fare. Se ti tira troppo non lo facciamo no lo faremo perché sicuramente si potrà fare.\n\nIo l'ho fatto però devi essere te che senti se sta andando bene o no perché prima andate a bere però sto a sto giro. Mi sta attira la busta non è andata bene, non è gradevole no. Non è che dobbiamo per forza fare? Secondo me inutilmente stai a portar dietro.\n\nTutto tutto bene? E non la mano è il tuo video. Che non si muove?\n\nQuel tempo che sono stata per dirti a letto.\n\nArrivava mia cognata. La santa nonna. La sera io passava l'arnica sulla schiena sulle gambe. Veramente? Una santa. Su di tutti al risveglio della seconda anestesia. L'ho trattato malissimo. Registrato.\n\n[Paziente] Questo è uno dei più mio fratello. Poi a [Familiare] ritirato fuori cose che mi aveva fatto anni e anni. Prima a [Familiare] faccio mamma Mamma quanto sei bella?\n\nTu sei la più bella del palazzo, così dal padrone.\n\nAllora braccio.\n\nSono dovuta stare per. Sei giorni? Quasi sempre nella stessa posizione. Perché c'ero il tubo nel c***? E stavo poggiata su questo braccio. Secondo me è quello. Ormai è proprio duro quello.\n\nQuesta panza verde. Paura verde che è molto simpatica [Paziente].\n\nDammi la mano destra. Gioco così.\n\nGira la testa a sinistra. No discuterne tutto va bene attenzione. Figoso. Ancora gira a destra vai vai a destra [Paziente] ha preso Però io Ah scusa e riposo.\n\nAlcune palle qua a olive Pasqua. Ho mangiato [Paziente] un pezzetto di cioccolato. Sta ancora lì no la cioccolata.\n\nCi sono delle cose che ti dicono proprio mangiare fagioli [Paziente] perché ti gonfiano i carciofi. [Paziente] secondo me formaggio. Ho fatto proprio, ho fatto proprio una cosa che Se proprio devo mangiare formaggio. Normale le verdure a foglia. Io non mangio verdure, cioè mangio il brodo vegetale fatto, però ho capito che diventa.\n\nChe si sfragnano le verdure, poi un filtro. Però la zucca, Sì, la zucca, la metabolizzo pure bene, per cui passata di zucca non è la sorpresa, non quella non la Mantovana fibrosa, quella che c'ha meno capito pure più quella gialla. Dunque da verde dovrà giallona.\n\nPerò Ecco per dirlo soprattutto pesce. Perché la carne mi appesantisce proprio? No, poi va bene. Insomma carne si sa che c'è pure. Il pesce deve essere tanto meglio, però magari Purtroppo non è che il pesce è fondamentalmente. Io stavo per prima di scoprire tutta questa cosa lo stava a fa' grande passo, Cioè tipo di eliminarne il pesce completamente.\n\nNon me lo posso proprio permettere No adesso no perché te dice le ali sta attenta comunque quelli raffinati chi vuole mangiare No? Perché io ho provato anche la pasta. Allora guarda Ho provato a mangiare. Lenticchie decorticate Sono stata malissimo, ma me ne mangia col cucchiaio. Ah no, tu dici cereali non cereali e lo sto incominciando ad assumere farina.\n\n00 Voi mangiate. Sì, quella però poi di base. Io preferisco farina un pochino più pesante. Senatore cappelli provato tutto sommato non è troppo integrale ed è a basso contenuto di glutine. Un'altra cosa che mangio meno glutine quello proprio. Perché Ecco oggi. Gli spaghetti veri però a casa mia di base mangiate un sacco di perché la sorella è ciliata quindi.\n\nQuando mangia la pasta cerco di mangiarla senza glutine e cioè se mi mangio un piatto di pasta senza glutine c'è una digestione molto più serena.\n\nUna quantità soprattutto [Paziente] che già non. [Familiare] è fatto buiarti e [Paziente]. Io avevo fatto uno scarso di piatti di pasta. Oggi questo Comunque fa non stavamo ridogna a mangiare. [Paziente] anche di non ributtarti in una dimensione. Secondo me no perché. Forse la conosci? Si chiama [Paziente] scusa.\n\nE si chiama [Paziente] dal primario di gastroenterologia [Paziente]. [Paziente] comunque lei non mi sa di poco è andato in pensione. Di [Paziente] che [Paziente] non ne porta Eh, ma mi sa che è andata in pensione al [Paziente]. Ci sta da due tre anni perché prima stava a [Paziente].\n\nProbabilmente la [Paziente] perché perché lei aveva visitato privata alla piondicesimo perché ero andato da lei quattro anni fa sono tornata da lei. A fare questi annunci a fare questa visita perché non mi sentivo centrata eccetera e volevo rifare un'altra colonscopia di controllo. E lei quando mi ha visitato e [Struttura].\n\n[Struttura]. Non ti piace per niente e Però io pure da lì. Ho fatto spetta a 20 giorni per richiamarla. Poi lei mi ha riagganciato. E sta proprio lei a richiamarmi? [Struttura] ma ha iniziato a fare la colonscopia e la interrotta.\n\nHanno durato subito c'hai già ddr. Che danno da di voi? Quindi tra i polipi? E Questo vuol dire che c'è qualcosa che non sta andando? [Paziente] però dai è andata bene. Sì perché questi sono? [Paziente] che c'è genetica dietro. Infatti i miei fratelli sono andati tutti più a farsi.\n\nE non faremo nulla.\n\nÈ andato sempre da questa e gli ha detto. [Paziente] io la conosco a tua sorella gliela faccio 10 giorni a te. Te la faccio quando ti sei dimagrito almeno 10 kg perché? Mi ha detto mo, è inutile che te la faccio.\n\nOppure la musica più rilassante va? A me questo in realtà non ti dispiaceva. No lo so però vabbè va bene così.\n\nVolevo cogliere un momento di pomeriggio.\n\nQuel discorso che facevi prima no.\n\nSociale.\n\nUn paio di minuti così?\n\nCome va benissimo? Tu non le cambia musica? Secondo me parte dell'esperienza era musica. A volte ti dico sempre mo la lascio perché poi? Non so mai no, molti potrebbero essere disturbati Invece secondo me. [Struttura] benessere capito Se vuoi venire.\n\nTipo minuti mentre che stai a fare una cosa mi sono sentito estetico vicino. Era il mio. [Struttura] è stato lì.\n\nAmmazza. Io pensa quell'appartamento. Che io poi era amico col proprietario.\n\nSe ne Vendo di uno dietro l'altro.\n\nNo, io ho detto in faccia. Perché ho detto dico [Paziente] fateme [Indirizzo]? Perché io già qua la tetta Insomma alla fine niente e nel giro di due anni sono diventati 350 mila euro. Alla fine ti sei accoppia appartamento nemmeno qui. Te lo devi prendere con gli Albani.\n\nIl tuo Coez. Che io non mi venderò mai perché Beh tu è bellissimo. Però capito che se adesso ci pensi quella era 120 metri quadri, il quarto piano luminosissimo e facciamo posto bello. Cioè era sicuramente un'occasione bellissima appartamento. Però Come si dice navidad se vuoi e tutto No ma poi Mettiti io cioè le case sono belle ma io mi trovo bene dovunque mi deve piacere certo.\n\nSei stato un posto, Non mi piace e ci rimango però. Non sono uno che ha attaccato. Sì ma infatti è pure lei. Hai fatto [Targa] io non so arrivato a 300 milioni. Che è il suo 250 milioni non è. Non mi ricordo che te però che c'è non c'ha l'ascensore.\n\nPaga tutti i mesi quello sì ma pure io c'ho un appartamentino una [Paziente] un appartamentino in affitto che ti fa da. [Paziente] Come ti senti? Io adesso ti ho liberato da tensioni muscolari che ovviamente avevano a che fare sicuramente con intervento Ma te portavi dietro da tanto tempo e poi invece ci ho trovato questo cranio molto rigido.\n\nChe è in genere una condizione legata, soprattutto quando non mi si esprime Prima. Ti ho mosso, braccia e gambe. Grosso cranio è rimasto rigido per cui non è tensione da stress da postura. Attenzione che può essere più di tipo metabolico e quindi c'è il discorso della tossicità. Ecco perché poi ho dovuto lavorarci parecchio perché poi alla fine [Paziente] quanto meno.\n\nSo che non non dispiace e No è che semplicemente abbiamo dovuto dinamizzarlo. Immaginava proprio come se il cranio fosse. Una struttura all'incrocio mentre tu lavoravi sentivo proprio tirare. Qui eh sì, ma probabilmente Anche perché tutti abbandoni sempre di più, perché poi alla fine il cervello pure vi inizia a modificare le onde di frequenza e va in una fase che è Alfa.\n\nAlpha significa essere una fase di meditazione, quindi Tu inizia a mollare le tensioni muscolari di tutto il corpo, ma allo stesso tempo ho detto dinamizziamo sta [Paziente]. Perché quando fai questo tipo di Cure che al mio terapi che o comunque quando sei in uno stato di tossicità, la [Paziente] va in protezione del cervello.\n\nE quindi insinurisce fadica ed è una barriera anche da un trauma cranico eh per cui la [Paziente]s è pure una meningite. Ti irrigidisce rimani così. Infatti la meningite si riconosce per l'opesto tono che quest'anno irrigidimento esatto. Quindi questa cosa che un pochino parecchio No no Adesso ha iniziato a dinamizzarsi.\n\nTi rivedrei fra tre settimane e vediamo come va, perché è l'unica cosa che effettivamente. In questo contesto Secondo me puoi fare, cioè da fare proprio io, quello che quello che farei e che faccio su chi ha subito un intervento o sta facendo fortunatamente tu in questo caso non stai facendo.\n\nQuindi noi una volta che lo liberiamo questo ritmo cranico dobbiamo solo monitorare. Non serve un supporto dal momento in cui? I [Paziente] quando mi ha detto vai sapeva già cosa, ma forse sì perché poi sai lei le chiacchieriamo Tanto. Poi insomma adesso mettiamo a parlare ste cose pure quando No ma lui lo sa perché criteri è quello, cioè Noi siamo.\n\nFatto lui già. E quello [Paziente] che ti ho detto che poi alla fine [Paziente] pure quando viene ogni tanto che questo serve a tutti. Però gli ho detto un conto, è la tensione della muscolatura, è quella Sì. Io già che dopo che t'ho fatto Invece questo è proprio una condizione.\n\nChe è rimasta bloccata in protezione e Io già ho sentito che si è dinamizzata significa che sto cranio. Ha iniziato a essere un po' più plasmabile perché prima era proprio duro impattava. Quindi mo vediamo come va tra tre settimane, perché quella è il ritmo che gli dobbiamo dare la spinta.\n\nPoi però per il resto, una volta che lo teniamo in attività non devi fare altro, cioè fortunatamente e quando sarà che non c'hai questo [Paziente]. Se non c'è più lastomia. A quel punto iniziamo a lavorare meglio con le gambe, perché io non te l'ho proprio aperto, Cioè io detograph a fare delle rotazioni, ma non mandava di metterti in condizioni di difficoltà.\n\nHo ricominciato a camminare quasi subito. Però sai la campagna perché avendo di tolto l'utero avendoti tolto cioè. Sì, perché lì si inizia a costruire un tessuto di chiamiamolo rimaneggiamento e di riparazione che però le anche sono vicine. Ora stesse muovono bene, però noi dobbiamo lavorare in modo che l'elasticità della zona del bacino si mantenga bene, perché poi una volta che tu comunque eviti che piano piano ti va a chiudere.\n\nChe problema è che se ha preso una traiettoria e come a barca si incorreggi la traiettoria poteri dove si ce sta andando a Nettuno, te li trovi al barella. [Paziente]. Quindi questo è un po' il senso. Devi dargli quelle correzioni, però per complesso devo dire. Insomma ha detto benissimo.\n\nPoi alla fine tu adesso vado a decorata.\n\nQuindi non pensare alla mia salute, cioè nella la capoccia sia questo. Aspetto è quello che. Risolve? I problemi che abbiamo detto. Migliora la risposta immunitaria perché cioè recidive cose non avviene uno. Deve andare avanti un po' quest'idea. Poi tu già hai acquisito una mentalità e ce l'hai giù già giusta di chi diceva, Ma lo sai che c'è ma inizia a pensa' me stesso perché poi tanto quella è l'unica [Indirizzo] è da seguire, soprattutto una qualità della vita.\n\n[Paziente] ma non è che te mancava la qualità della vita però è arrivata. Eh Sì esatto, Purtroppo è successo incidente di percorso. [Paziente] i controlli perché tanto quelli come dice lui sta nel protocollo per cui no. [Paziente]. Io ormai mi chiama [Paziente] è fantastico. Perché internisti in ce ne [Paziente] non conoscevo.\n\nNessuno scalino rosso e questo [Paziente] è abbastanza quotato. E io sono in cura, però dal figlio che il figlio pure oncologo questa là dentro. Però per dirti l'attenzione per il malato che è una cosa che mi ha ma non penso di me che bene o male tu possa stare simpatico o meno oppure che ne so sai che so amica del professor [Paziente] qualche giorno.\n\nL'attenzione per il barbone per il barbone. Nel letto a fianco insomma l'attenzione per me e poi comunque io con la mia chirurga sto proprio in amore. A livello che mi ha fatto sta tipo io a un certo punto c'avevo paura attorno a casa cioè c'abbiamo proprio il panico del ritorno, ma tranquillizzato proprio leival.\n\nNon ti preoccupare, io appena tu mi dici che vuoi tornare a casa io dopo due ore che ho fatto il foglio di via e [Struttura] me li sono fatti nella singola che al [Paziente] ci mettono quelli con la polmonite, Cioè mi ha dato proprio la singola.\n\nHo visto proprio gli infermieri che mi hanno detto, era antologia chirurgica. Al quarto piano infermieri che mi hanno riaccolto dopo era veramente intensiva coi goccioloni. Cioè Sì, ci sta pure il mio carattere tutto quello che ti pare che crei simpatia eh E va bene. Però comunque c'è la sensibilità.\n\nNon è che suona una cosa isolata così ma anche perché per lavorano oncologia. No, devi essere un essere umano anche abbastanza forte perché sennò ne vai. Eh a un certo punto. Perché qualcosa? Non vi parlo mai. Sento la dottoressa che fa attacca il telefono e fa Ragazzi, ma non sapete chi era era cesarone l'infermiere di oncologia quello che non te.\n\nSaluta non ti dice niente. Che grugnisce volevano notizie della signora che ti mannavola via.\n\nInfermiere cesarone pure sarà sarà mosso a commozione che è il burbero da abitazione. Che gli vanno bene tutti però.\n\nMi fa piacere che ti sei rivolta a me ma non ci sei bisogno alla grande proprio E comunque ho convinto che con te Capito. Io io sto meglio. Ci vediamo al tuo Ponte che si ti rimetti in galleggiata. E poi appena verrà studiata in barca [Paziente] E certo dicono che ce se può anda'.\n\nPerò io non è un problema. Del periodo lui lo rastomia faceva [Paziente]. La convivenze in barca con la stomia No ma è sicuramente un fatto di privacy. È ovvio. Non mi fa paura, dice tuffati ma guarda con le giuste protezioni. Mi tuffo pure No. [Paziente], ma è una questione molto intima che non si può decidere a un certo punto.\n\nCome dire ci puoi fare tutto come niente. Dipende tutto da te. Società ieri fa tutta la settimana a [Paziente] [Paziente] raggiunge irraggiungibili, Ma chi auguri e chirurga. Allora? Io ho detto, guarda non tutto l'amore che ciò che io non me. La sento di dormire una cosa che non era mia ancora, Ma no.\n\nIl mio bagno. Ma certo [Paziente], Ma è normale Oh ma tutti devi abituà proprio a una dimensione di normalità che come se devi ritrovare una normalità, però comunque. Ma non la posso far diventare? Non mi posso per dire al disagio però perché nella transizione dici per me non è una situazione che posso vivere di non cominciare.\n\nDice no guarda da ridere. Cominciamo divertendo il disegno. No assolutamente.\n\nSpero che poteva mezz'ora. Avevo avuto la dura volontà. Il tempo è lo stesso però non volevo avere Anzi venerdì. No ma io poi oggi in genere i lavori vi è difficile. Da parecchio poi. Vivamente perché devi gestire poi e poi c'è stato.\n\nRiugnava. È un altro tipo di ogni a farei proprio il mio lavoro.\n\nPerò la gente.\n\nNon sapevo perfettamente che.\n\nUn mondo suo ed è ed è quello. Forse anche il suo barbecue è concentrato su quello che sta facendo lavorativamente adesso rispetto. Vieni dove stai Ciao, ti ricordi di me non puoi accarezzare perché lì è un po'.\n\nPerò perché vive con loro l'amore. Lo sai Secondo me che c'è nella sua sedia.\n\nCiao! Io pensavo che chiedesse generalmente. Collaterale però sei ancora diffidente lo sento?\n\nIo non vado d'accordo col suo figlia de [Paziente].\n\nAnche noi.\n\nMi sono risentire adesso c'è peni. Questa è proprio Grazie. Questo è f*** basta basta Però considera che io per vent'anni ho conosciuto con [Paziente] per cui il cane isterico per ottenere una misteri era E mo ci abbiamo sta psicopatica che. Insomma, quindi questo cane di questo fratello passa davanti a questi cugini e qualche lavoro.\n\nHa sbroccato è tornato a casa col cane è stato un attimo. Ed è un po' diffidente degli umani, Però anche se c'è sei un giorno solo con gente, così ne segna. Quindi molleriche con noi il mio fratello c'ha lei con due gatti.\n\nAllora vivono 55. Videocamere cucina bagno e salottino che è più piccolo di questo facciamo terrazzoni?\n\nNo no cappio e sudorante di questi Palazzetti vecchio è i Palazzetti quelli vecchi storici andiamo Elio. Non quelli vecchi vecchi vecchi vecchi vecchi vecchi vecchi. Perché comunque mio papà la metterò quindi tanto il billino nel 57. Quindi sono pazzo diciamo? [Paziente] sorella pure la fisioterapista. E uno dei motivi per cui sono tornata a casa un po' perché comunque condizioni da dover avere magari qualcuno dice esatto.\n\nDieci anni fa era più giovane di.\n\nInnanzitutto godendo il mio nipote. Perché se no più un ragazzino le minorenne quando lo vedi se non sapeva, Appunto pianerotto. Proprio che fanno tutta la navigazione addirittura campi bisettrice, cioè tornavano all'ufficio che nel modulo.\n\nMa no vabbè perché andava a giocare a calcetto con quelli della mia barca. [Paziente] ma chi cavolo arabi [Paziente]\n\nMa [Paziente] il calcio proprio non l'avrò mai nominare. Ha superato? Tutto? Ma adesso [Paziente] che?\n\nVeramente sentiva un po' a disegnare però non so perché so che doveva fare qualcosa anche la farmacia a livello di ogni tanto fa qualche fa qualche lobby qualcosa dei disegni però lo sai che c'è anche lì io lo vedo papi. Nel senso che qualche anno fa [Familiare] a studio.\n\nGli ha organizzato tutta la nostra invitando un sacco di gente eccetera. Infatti [Paziente] mi fa pure. E quindi sono andato? Io no tu non sei venuto perché io infatti arrivare tardissimo.\n\nE vabbè Comunque al di là di questo durante tutta l'organizzazione della cosa. Io pure il [Familiare] detto, cioè [Paziente]. Come sta così lui? Cammina così cammina così sta così. Non te [Paziente] la fotografia è arrivato l'altro. [Paziente] io questa cosa non ce l'ho perché lui come salterà poi niente magari con te.\n\nPerò? È pure vero, lo vedo che è molto introverso. Mo io non so se è soltanto carattere oppure se c'è una componente proprio fisiologica di lui che io un po'. Sì, Io l'ho sempre visto un po' così assente sin da quando era bambino capito. E questa cosa è una cosa che lui secondo me si porta dietro.\n\nPomeriggio stavamo su un Porticciolo un modo una mollica questa giornata con questi sassi. [Paziente] quando poi ho scelto questa? Nel tempo ha iniziato perché lavorando la musica perché noi poi anche con i suoi amici c'ha il suo gruppo di amici con amicizie. Poi adesso ha iniziato a lavorare. Ha capito che gli piace pure perché perché poi e lui fa il Pony di mondo.\n\nQui lo chiamano fa. Sì, lui ha sempre fatto il fonico, però poi insomma per pochi Basta che tarametta a Sky CD del gruppo tuo dei pure lavorare eh cioè insomma. Qualcuno de pagherà ogni tanto e là ha iniziato a vivere e puntualmente tramite un paziente. Devo dire Che carino l'ha chiamato un giorno a fare il microfonista.\n\nE lì poi perseguiti in un contesto che ogni tanto le cose devo dire che piano piano.\n\nAdesso sembra un artista no si vero aspetta invece ci ha detto. Io mi sono auto diagnosticato d'autismo. Prendi il gelato cioè hanno un concerto. Dura giornata e chips sta venendo. Davanti quando proprio la timidezza che ti congela lui non sa perché è lui è stato sempre servito rivedito dalla madre che.\n\nIo voglio far ridere, però p**** di sei ogni tanto gli devi fare cose. No questo una mamma c'ha anche una forma di protezione, però che non è handicappato. Ogni mamma che vede il figlio lento lo vede come handicappato. Certo nel momento in cui ha preso un po' più di confidenza col mondo, quindi io non vorrei Però lui va a lavorare però andare a lavorare da bimba.\n\nDa [Paziente]. Come si chiama [Paziente]? Sempre in famiglia Quindi secondo me lui sta cosa anche dei fumetti. Io pure l'ho presentata dei miei amici a questa forza.\n\nUn altro piccolo ogni tanto dice che voglio fare un regalo. Quelli si fa Magari li compriamo il quadro di [Paziente] perché cioè è proprio una cosa bella. Lui però per dirti che ne so pure a quella cosa abbiamo invitato sei Noi siamo molto amiche. Amici di [Paziente]?\n\n[Paziente] che fa per farti capire quello che fa la [Paziente] incinta per rompere molto pieno a Garbatella c'è la Garbatella quindi eravamo. In modo da dire a questo no ha capito per. Perché ti apre un mondo? Non è interessato però perché non fa i mercatini dende No, cioè si fa conoscere e guarda che sono che solo quando fa gli eventi eccetera vende le magliette cappelletti Anche perché viene magnato tesoro.\n\nIn tutto il mondo già magari. Anche una pagina G inizia a vendere sul web deve rendere paglietta Ma tu io cioè pure questi della musica. Quindi GTA maglietta è quello che ti fa entrare un po' di liquido, no? Poi è ovvio che aspirano tutti e qualcosa di più. Per tre settimane signorina.\n\nE però ti volevo dire questo che secondo me. Non so però io mi ricordo il fratello di [Paziente], invece che è una persona che c'ho una memoria. Lo vedo che spesso [Paziente] gli piace 'sta, cosa fratello? Lo zio che è quello che praticamente è fantastico. Ma secondo me ci sono stati una serie di cose che hanno confuso alcune di patologie proprio perché perché è nato?\n\nIo non ce lo scordiamo che era un bambino di un anno che dimostrava più mesi. Il cuore tutto questo gli ha dato una lentezza iniziale rispetto al mondo che quella quella quella per me non la Repubblica. Più di tanto poi però lui adesso è guarito. Sì, perché? Perché probabilmente sì la famiglia senape, la famiglia dove lui cresceva c'era poca serenità e questo e questo forse avrà ancora di più arenato perché poi è ovvio che magari il circuito che reagisce e quello che reagiscono con.\n\nDifesa di se stesso, ma anche perché se ci pensi è il cuore quello che era la storia.\n\nNon lo so. Mi dispiace che te l'ho detto. Io vado a distruggerentemente.\n\nQuando cerchi un po' di essere? Allora è come uno che si fa le canne, ma lui non sa fare cane capito che mi ricorda [Paziente] perché io non era data. No la [Paziente] No non è che.\n\n[Paziente] che [Paziente] certe volte ci ha l'aria che sa di che c'hanno una faccia di chi assume i farmaci o comunque droghe e noi di queste cose questo non mi fai vedere la birra. Ogni tanto da noi a ciò viene incosciente. Sono più super alcolici.\n\nNon mi sento di dirti che ci fai bene però. No [Paziente], perché poi magari sai, magari uno dice [Paziente], si conforma di più, però è vero pure che ho detto c'hanno delle similitudini. Ecco è già tutto loro dopo due. A volte io li vedo siti. Però [Paziente] si è sbloccato E secondo te si è sbloccato ma mi ha iniziato a.\n\n[Struttura] di grafica per dirti poi Ecco c'hai avuto una ragazza non c'è niente, quindi magari anche chiuso poi ho visto che ha perso un po' capelli. Ad esempio giochi uguali perché adesso sta?\n\nMa io non lavoro no. Lei è fino a dicembre. 26 è.\n\n32 alle 12. Mi fai un buon sacchetto. Non ce l'ha fatta. Ma sei una meraviglia.\n\nE vabbè avendo perso la tua paziente. E ci vediamo.\n\nLui da Brindisi il Brindisi. Ciao!\n\n[Paziente] là del Liri non abbia mai.\n\nAspetta che so 18:25. C'è uno d'urgenza? In che senso Ok? Si arriva per? Le 19. È uno dei Cristian. Mi ha chiesto se il pudore.\n\nCioè la delega praticamente è rimandata completa [Paziente] nostra storia.\n\nProvate a comprare da mangiare qua vicino per domani. Si aspetta tanto Chiama adesso.\n\nNo no no fogli famo il conto la prossima volta perché fa sempre così lei. Ok. Tu segnala?\n\nAlla fine paga.\n\nIo stasera mi mangerei. Un arrabbiata. No con quel [Paziente] quello però è [Paziente] fa diversamente o sennò te? Basta basta con quello la bomba piccante? Senza pomodori il bianco, così Beh oddio quello è pomodoro, quello è tutta. Peperone pomodoro. No col pomodoro io la farei Però se tenevo mangiare.\n\nTroviamo un'altra cosa, dai c'è il pesto c'è il pesto, cioè c'è il pesto dai.\n\nCi abbiamo il pesto da [Paziente].\n\nSe chiama questo aspettiamo un quarto d'ora. Se chiama questo gli dici che può arrivare entro le 19:00 se non poi andiamo via. A quale numero Chiama? Gli ho dato il tuo se arrivi se chiama o sul tuo o sul mio.\n\nDi [Paziente]. T'ha chiamato. Ho trovato una mano.\n\nC'è stato un profumo?\n\n[Paziente] insegna e pratica lo io.\n\nIl fatto è che oggi gli [Paziente] sono governati da Israele. Questa guerra fra l'altro sta svelando una cosa che fino a ieri appariva.\n\nMa chi è sta [Paziente]? [Paziente] dell'uva la mamma di. [Paziente].\n\nAh non è quella che.\n\nHa chiamato l'amica di [Paziente]. L'amica di.\n\nVuoi un appuntamento? Devo fare i dati non opposto non posso. [Paziente] e invece [Paziente] ma questa qua sta chiamando o no? Il cellulare in mano. Che palle però?",
+    "_paziente_antropometria": {
+      "eta": 58,
+      "sesso": "F",
+      "peso": 58.0,
+      "altezza": 175.0,
+      "bmi": 18.9,
+      "fonte": "anagrafica"
+    },
+    "_pipeline_warnings": [
+      {
+        "codice": "bestof_truncated",
+        "titolo": "Scelta su risposta incompleta",
+        "messaggio": "Il best-of ha tenuto un candidato ancora troncato o senza classificazione ICD/ICF. Le metriche (VAS/SCC) possono essere instabili.",
+        "severita": "warning"
+      }
+    ],
+    "_o_p_arricchito_grezzo": true,
+    "_soap_s_agent_report": {
+      "grezzo_domains": [
+        "spalla"
+      ],
+      "s_domains": [
+        "spalla"
+      ],
+      "gaps": [],
+      "applied": true,
+      "patches_applied": [
+        "anti_dump_asr"
+      ],
+      "skipped_reason": "",
+      "step1_enriched": false,
+      "ok": true,
+      "n_gaps": 0
+    },
+    "_memoria_anamnestica_seeded": true,
+    "_conformita_gate": {
+      "esito": "warning",
+      "n_hard": 1,
+      "n_soft": 0,
+      "violazioni": [
+        {
+          "code": "ANAM_MASHUP_FISIO_IMAGING",
+          "severita": "hard",
+          "messaggio": "Percorso di cure ≠ imaging nello stesso bullet. Vietato: Fisioterapia/riabilitazione e RM/RX/eco fusi in una riga.",
+          "evidenza_hash": "89a5ab4547f23050",
+          "meta": {
+            "regola": "ANAM_MASHUP_FISIO_IMAGING"
+          }
+        }
+      ],
+      "regole": [
+        "ANAM_MASHUP_FISIO_IMAGING"
+      ],
+      "rimedi": {
+        "rf_rimossi": 0,
+        "anamnesi_split": 0,
+        "anamnesi_dedup": 0,
+        "anamnesi_dropped": 0,
+        "anamnesi_lato_strip": 0,
+        "sintomi_apr_rimossi": 0,
+        "codici_p1_p2_coerenza": 0
+      },
+      "pre_rimedi": {
+        "esito": "warning",
+        "n_hard": 1,
+        "n_soft": 0,
+        "regole": [
+          "ANAM_MASHUP_FISIO_IMAGING"
+        ],
+        "violazioni": [
+          {
+            "code": "ANAM_MASHUP_FISIO_IMAGING",
+            "severita": "hard",
+            "messaggio": "Percorso di cure ≠ imaging nello stesso bullet. Vietato: Fisioterapia/riabilitazione e RM/RX/eco fusi in una riga.",
+            "meta": {
+              "regola": "ANAM_MASHUP_FISIO_IMAGING"
+            }
+          }
+        ]
+      }
+    },
+    "_smart_scheda": {
+      "version": 13,
+      "step": "step4_scheda_smart",
+      "quadro_clinico": "Paziente con diagnosi di tumore aggressivo e linfonodi circostanti, trattato chirurgicamente con rimozione e stomia. Riferisce difficoltà digestive, gonfiore e stipsi insorti circa a giugno.",
+      "red_flags": [],
+      "red_flags_items": [],
+      "yellow_flags": [],
+      "interpretazione": "Le tensioni muscolari e la rigidità cranica potrebbero essere correlate ai trattamenti oncologici, chirurgici e anestetici. Il dolore alla spalla sinistra potrebbe derivare da procedure mediche. Le problematiche digestive potrebbero avere una componente viscerale o metabolica.",
+      "andamento_sintomi": "La paziente presenta difficoltà digestive marcate, gonfiore e stipsi, insolite per lei. Riporta rigidità cranica, tensione muscolare diffusa e dolore alla spalla sinistra. La presenza della stomia limita l'uso della cintura di sicurezza",
+      "piano": "In seduta: Trattamento osteopatico del cranio, mobilizzazione arti, lavoro sul bacino e trattamento spalla sinistra.\nPercorso: Monitorare la risposta del ritmo cranico.\nCasa: Mantenere attività fisica generale (camminare).\nFollow-up: Rivalutazione tra tre settimane.",
+      "has_content": true,
+      "built_at": "2026-10-07T22:29:34+00:00",
+      "source": "llm",
+      "red_flags_fp": [],
+      "percorso_n_prior": 0,
+      "nota_collega": "Egregio collega,\n\nti invio il paziente P-8F173E.\n\nPaziente con diagnosi di tumore aggressivo e linfonodi circostanti, trattato chirurgicamente con rimozione e stomia. Riferisce difficoltà digestive, gonfiore e stipsi insorti circa a giugno. La paziente presenta difficoltà digestive marcate, gonfiore e stipsi, insolite per lei. Riporta rigidità cranica, tensione muscolare diffusa e dolore alla spalla sinistra.\n\nPer il collega può essere utile: Trattamento osteopatico del cranio, mobilizzazione arti, lavoro sul bacino e trattamento spalla sinistra; Monitorare la risposta del ritmo cranico.\n\nCordiali saluti,\nDaniele Della Posta\nStudio Osteodan\n",
+      "nota_collega_paziente_id": "P-8F173E"
+    },
+    "_profilo_percorso_operatore": "inquadramento",
+    "_profilo_percorso_fonte": "operatore",
+    "_natura_seduta_operatore": "continuita_trattamento",
+    "_assessment_da_codici": true,
+    "_assessment_referto_compose": true,
+    "_soap_browser_s_anti_shrink": true,
+    "_soap_browser_s_anti_shrink_domains": 1,
+    "_soap_browser_s_anti_shrink_concomitanti": 0,
+    "_plan_interventi_motivo_esplicito": true,
+    "fse_metadata": {
+      "tipo_documento": "Relazione/Referto (SOAP)",
+      "data_prestazione": "2026-04-10 17:12:00",
+      "setting": "Studio",
+      "durata_minuti": 45,
+      "include_cf_in_pdf": false,
+      "tecniche": [
+        "Medicina Osteopatica",
+        "Continuare a monitorare la risposta del ritmo cranico.",
+        "Mantenere l'attività fisica generale (camminare)."
+      ],
+      "strumenti": [],
+      "obiettivi": [],
+      "prossimi_passi": [
+        "Rivalutazione tra tre settimane per monitorare l'evoluzione della rigidità cranica e del benessere generale.",
+        "Trattamento osteopatico del cranio per dinamizzarlo e liberare tensioni",
+        "Mobilizzazione di braccia e gambe",
+        "Lavoro sul bacino per mantenere l'elasticità",
+        "Trattamento della spalla sinistra"
+      ]
+    },
+    "red_flags": [],
+    "classificazione_icd": [],
+    "_soap_pipeline_b_polished": true
+  }
+}

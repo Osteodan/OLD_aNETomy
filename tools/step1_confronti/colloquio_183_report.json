@@ -1,0 +1,48 @@
+{
+  "colloquio_id": 183,
+  "tipo_colloquio": "Colloquio Clinico Completo",
+  "grezzo_chars": 13667,
+  "prompt_compare": {
+    "system_copia_chars": 294,
+    "system_attuale_chars": 684,
+    "prompt_copia_chars": 37945,
+    "prompt_attuale_chars": 41810,
+    "copia_ha_soap_seed": false,
+    "attuale_ha_soap_seed": true,
+    "copia_ha_chi_parla": false,
+    "attuale_ha_chi_parla": true,
+    "copia_ha_p0": false,
+    "attuale_ha_p0": true,
+    "system_copia_head": "Sei un **Medical Clinical Scribe** su dati **de-identificati**.\nPrivacy: non re-identificare, non inventare dati assenti.\nOutput: oggetto JSON con **`narrativa_clinica_estratta`** (bozza S/O/A/P — output obbligatorio).\n*",
+    "system_attuale_head": "Sei un **Medical Clinical Scribe** su dati **de-identificati**.\nPrivacy: non re-identificare, non inventare dati assenti.\nOutput: oggetto JSON con **`estratto_strutturato` completo e ben smistato** (fonte di verità per l"
+  },
+  "step1_attuale_db": {
+    "label": "attuale_db",
+    "ok": true,
+    "narrativa_chars": 0,
+    "narrativa_head": "",
+    "estratto_counts": {
+      "sintomi_attuali": 3,
+      "anamnesi_patologica_remota": 2,
+      "farmaci_comorbidita_fattori_rischio": 0,
+      "storia_recente_problema_attuale": 0,
+      "esami_referti_citati": 0,
+      "piano_esplicito": 0,
+      "sintomi_invariati_rispetto_baseline": 0,
+      "evoluzione_rispetto_seduta_precedente": 0,
+      "reperti_obiettivi_terapista": 0,
+      "fattori_aggravanti": 0,
+      "fattori_allevianti": 0
+    },
+    "estratto_totale_bullet": 5,
+    "ha_soap_seed": false,
+    "ha_cmr": true,
+    "sintomi_attuali": [
+      "Lombalgia / rigidità lombare dopo massaggio intenso.",
+      "Limitazione funzionale all'arto inferiore destro (accavallare la gamba / mettersi i calzini).",
+      "Fastidio / dolorabilità residua al ginocchio sinistro."
+    ],
+    "reperti": [],
+    "piano": []
+  }
+}

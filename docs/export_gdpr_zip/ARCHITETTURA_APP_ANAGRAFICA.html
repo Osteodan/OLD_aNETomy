@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architettura App Anagrafica - aNETomy</title>
+    <style>
+        @page { size: A4; margin: 2cm; }
+        body {
+            font-family: 'Segoe UI', 'Calibri', Arial, sans-serif;
+            line-height: 1.5;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            font-size: 10pt;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            page-break-after: avoid;
+            font-size: 20pt;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 22px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 5px;
+            page-break-after: avoid;
+            font-size: 14pt;
+        }
+        h3 {
+            color: #7f8c8d;
+            margin-top: 16px;
+            page-break-after: avoid;
+            font-size: 12pt;
+        }
+        h4 {
+            color: #95a5a6;
+            margin-top: 12px;
+            font-size: 11pt;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 12px 0;
+            page-break-inside: avoid;
+            font-size: 9pt;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) { background-color: #f8f9fa; }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 9pt;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 12px;
+            border-radius: 5px;
+            overflow-x: auto;
+            page-break-inside: avoid;
+            font-size: 8pt;
+            border: 1px solid #ddd;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            margin: 12px 0;
+            padding-left: 16px;
+            color: #555;
+        }
+        ul, ol { margin: 10px 0; padding-left: 28px; }
+        li { margin: 4px 0; }
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 20px 0;
+        }
+        strong { color: #2c3e50; font-weight: bold; }
+        a { color: #3498db; text-decoration: none; }
+        .page-break { page-break-before: always; }
+        @media print {
+            body { max-width: 100%; padding: 0; }
+            h1, h2, h3 { page-break-after: avoid; }
+            table, pre { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<h1>Architettura App Anagrafica (aNETomy)</h1>
+<p><strong>Versione:</strong> 1.0<br />
+<strong>Data:</strong> Marzo 2026<br />
+<strong>Allineamento:</strong> <code>MANUALE_GESTIONE_PRIVACY_ANETOMY.md</code> Sez. <strong>8.4</strong>, <strong>8.4.1</strong>, <strong>27</strong></p>
+<hr />
+<h2>1. Scopo</h2>
+<p>Descrivere come l’<strong>App Anagrafica</strong> (<code>app_anagrafica.py</code>, porta tipica <strong>8502</strong>) si collega all’<strong>App Clinica</strong> senza unificare i database, e quali componenti gestiscono <strong>dati identificativi</strong>, <strong>documenti di incasso</strong>, <strong>Sistema TS</strong>, <strong>Sistema FSE</strong> e <strong>archiviazione ricevute</strong>.</p>
+<hr />
+<h2>2. Separazione dei database</h2>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>File / percorso tipico</th>
+<th>Contenuto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Clinica</strong></td>
+<td><code>data/anetomy_database.db</code> (<code>Config.DB_PATH</code>)</td>
+<td>Pazienti per codice, colloqui anonimizzati, analisi SOAP, utenti</td>
+</tr>
+<tr>
+<td><strong>Anagrafica</strong></td>
+<td><code>data/anetomy_anagrafica.db</code> (<code>Config.ANAGRAFICA_DB_PATH</code>)</td>
+<td><code>pazienti_anagrafica</code>, consensi, <code>fatture_paziente</code>, <code>ts_queue_spese</code>, <code>fse_queue_documenti</code>, ecc.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ponte logico:</strong> solo il <strong>codice paziente</strong> (<code>P-XXXXXX</code>). Nessun flusso automatico di PII dalla Clinica all’Anagrafica o viceversa oltre alle funzioni esplicitate nel codice (bridge, enqueue FSE, ecc.).</p>
+<hr />
+<h2>3. Controlli di accesso</h2>
+<p>Allineati al modello <strong>referente / autorizzato</strong> della Clinica:</p>
+<ul>
+<li>L’elenco <code>codici_anagrafica_consentiti</code> in sessione deriva da <code>terapista_referente_id</code> e <code>pazienti_operatori_autorizzati</code> sul DB clinico (servizio bridge).</li>
+<li>L’utente vede e modifica <strong>solo</strong> le anagrafiche consentite.</li>
+</ul>
+<p>Riferimento permessi ruolo: <strong><code>GERARCHIA_UTENTI_E_PERMESSI.md</code></strong> (App Clinica). Per l’Anagrafica vale la <strong>stessa identità utente</strong> (login condiviso o policy deploy-specific).</p>
+<hr />
+<h2>4. Moduli funzionali (sintesi codice)</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Tabelle / artefatti</th>
+<th>Note privacy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Anagrafica e consensi</strong></td>
+<td><code>pazienti_anagrafica</code>, <code>consensi_firma</code></td>
+<td>Dati identificativi; Art. 9 GDPR</td>
+</tr>
+<tr>
+<td><strong>Documenti di incasso</strong></td>
+<td><code>fatture_paziente</code>, file in <code>fatture/&lt;codice&gt;/</code></td>
+<td>Obblighi contabili/fiscali; flag <code>opposizione_ts</code> su ricevuta</td>
+</tr>
+<tr>
+<td><strong>Sistema TS</strong></td>
+<td><code>ts_queue_spese</code>, export XML tracciato, file in <code>ts_ricevute/</code></td>
+<td>Comunicazione dati a fini 730; ricevuta portale opzionale; vedi Manuale <strong>§ 8.4.1</strong></td>
+</tr>
+<tr>
+<td><strong>Sistema FSE</strong></td>
+<td><code>fse_queue_documenti</code>, file in <code>fse_ricevute/</code></td>
+<td>Coda invio fascicolo; ricevuta upload opzionale; Manuale <strong>§ 8.4.1</strong></td>
+</tr>
+<tr>
+<td><strong>Scheda paziente</strong></td>
+<td>Viste su registro + code TS/FSE</td>
+<td>Solo utenti con accesso al codice</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. Percorsi file sul server</h2>
+<p>Sotto la directory padre del file <code>anetomy_anagrafica.db</code> (tipicamente <code>data/</code>), possono essere create cartelle:</p>
+<ul>
+<li><code>fatture/&lt;codice_paziente&gt;/</code> — PDF/XML registrati</li>
+<li><code>ts_ricevute/&lt;codice_paziente&gt;/</code> e <code>ts_ricevute/_bulk/</code> — ricevute TS</li>
+<li><code>fse_ricevute/&lt;codice_paziente&gt;/</code> e <code>fse_ricevute/_bulk/</code> — ricevute FSE</li>
+</ul>
+<p>Backup: includere DB <strong>e</strong> cartelle di archivio ove presenti (vedi <code>docs/BACKUP_CRON_VPS.md</code>).</p>
+<hr />
+<h2>6. Riferimenti normativi e documentazione</h2>
+<ul>
+<li><strong>Privacy (trattamento, basi giuridiche, opposizione TS):</strong> <code>MANUALE_GESTIONE_PRIVACY_ANETOMY.md</code> § <strong>8.4.1</strong></li>
+<li><strong>Flusso dati end-to-end:</strong> <code>PRESENTAZIONE_FLUSSO_DATI_REVISIONE_TECNICA.md</code></li>
+<li><strong>Codice di riferimento:</strong> <code>models/anagrafica.py</code>, <code>ui/pages_anagrafica.py</code>, <code>services/anagrafica_bridge.py</code></li>
+</ul>
+<hr />
+<p><em>Documento tecnico di supporto al registro trattamenti e al Manuale privacy; non sostituisce pareri legali o commercialistici.</em></p>
+</body>
+</html>

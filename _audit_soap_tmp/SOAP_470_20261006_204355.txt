@@ -1,0 +1,308 @@
+===== PAGE 1 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+ANALISI SOAP
+Paziente: —
+Codice: P-DFE9C6
+Data colloquio: 06/10/2026 13:30
+Informazioni generali sulla prestazione
+• Tipo documento: Relazione/Referto (SOAP)
+• Setting e durata: Studio | 45 min
+• Specialista: Dr. Daniele Della Posta (Studio Osteodan)
+Metadati prestazione (FSE / documento clinico)
+• Tipo documento: Relazione/Referto (SOAP)
+• Data prestazione: 2026-10-06 13:30:00
+• Setting: Studio
+• Durata (minuti): 45
+• Tecniche / interventi: N/D
+• Strumenti: N/D
+• Obiettivi: N/D
+• Prossimi passi: La paziente è invitata a portare il bite alla prossima seduta per una valutazione approfondita
+del suo impatto sulla dimensione verticale e sulla postura. · L'evoluzione dei sintomi di vertigine, acufeni e dolore
+diffuso. · Lo stato di tensione generale e l'ansia., Mobilizzazione assistita della spalla sinistra per riposizionare
+l'articolazione e ridurre il conflitto subacromiale, Trattamento manuale della muscolatura mandibolare per
+riequilibrare la dimensione verticale e ridurre le tensioni che influenzano il collo e la spalla, Mobilizzazione
+assistita della gabbia toracica e del diaframma per migliorare la respirazione e ridurre la tensione generale,
+Mobilizzazione assistita del ginocchio per favorire la completa estensione, Trattamento per la tensione dei
+polpacci, Tecniche di rilascio per la tensione cervicale (C5-C6-C7)
+• Anagrafica estesa nel referto PDF: No
+S — SOGGETTIVO (Anamnesi e sintomatologia)
+Motivo del consulto e sintomatologia attuale
+La paziente si presenta principalmente per un persistente fastidio alla spalla bilaterale, insorto quest'estate.
+Attualmente, il fastidio non è sempre un dolore acuto ma è costante nonostante gli esercizi. Riferisce dolore
+quando si spoglia e la sensazione sembra irradiarsi dalla spalla fino al collo. Oltre alla spalla bilaterale, lamenta
+dolori diffusi nel corpo e una sensazione di malessere generale. Riferisce anche acufeni, presenti da 14 anni e
+attualmente più acuti, specialmente quando si "sbraga sul divano". Questi acufeni sono ritenuti di origine
+osteoarticolare, possibilmente correlati a una malocclusione per la quale utilizza una correzione. Inoltre, descrive
+episodi di vertigini e capogiri, con il primo episodio 6 anni fa, seguito da altri 3 anni fa, l'anno scorso e
+recentemente. Questi episodi, se trattati con cortisone, si risolvono immediatamente, suggerendo una
+componente infiammatoria. Ricorda anche una prolungata sensazione di parestesia alla mandibola dopo
+un'estrazione dentale, complicata dal dente che poggiava su un nervo. La paziente nota che l'ansia esacerba i
+suoi sintomi, in particolare influenzando la sua voce e il diaframma, e percepisce una costante tensione di fondo.
+
+===== PAGE 2 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+Riferisce che stare in piedi a lungo, come quando lava i piatti, le provoca una sensazione di bruciore alla
+schiena. Riferisce inoltre al ginocchio bilaterale persiste un fastidio/dolorabilità residua.
+Storia clinica (anamnesi remota)
+- 30 anni fa tramite chirurgia a cielo aperto
+- Trauma/contusione spalla in occasione di incidente
+- Trauma cranico minore
+- 10 anni fa aveva evidenziato una discopatia degenerativa diffusa
+- Un buon allineamento dei metameri e una riduzione degli spazi intervertebrali da C4 a C7
+- Una successiva risonanza magnetica della colonna cervicale e della spalla sinistra
+- Assume farmaci antipertensivi e integratori di Vitamina
+- Il bite viene utilizzato per la malocclusione
+RED FLAGS (segnali da verificare)
+• Neurologico · intestino
+  Stato: in attesa · Gravità: alta
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale neurologico: «intestino» emerso in anamnesi — verificare sequele e
+pertinenza rispetto al quadro attuale.
+  Azione raccomandata: Valutazione medica urgente
+• Neurologico · parestesie
+  Stato: in attesa · Gravità: alta
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale neurologico: «parestesie» emerso in anamnesi — verificare sequele e
+pertinenza rispetto al quadro attuale.
+  Azione raccomandata: Valutazione medica urgente
+• Sistemico · malessere generale
+  Stato: in attesa · Gravità: media
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale sistemico: «malessere generale» emerso in anamnesi — verificare sequele e
+pertinenza rispetto al quadro attuale.
+  Passaggio nel colloquio: «…alla spalla fino al collo. Oltre alla spalla bilaterale, lamenta dolori diffusi nel corpo e
+una sensazione di malessere generale. Riferisce anche acufeni, presenti da 14 anni e attualmente più acuti,
+specialmente quando»
+  Azione raccomandata: Valutazione medica
+
+===== PAGE 3 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+O — OBIETTIVO (Esame obiettivo e segni)
+Limitazioni funzionali osservate in seduta
+- Polso / mano bilaterale: Polso / alla mano, durante l'analisi del movimento, è stato notato che il polso mostrava
+una riluttanza a lavorare efficacemente, apertura bocca, resistenza, limitata/dolorosa.
+- Ginocchio: Al ginocchio sinistro, limitazione nella completa estensione del ginocchio sinistro.
+Segni clinici osservati
+Cervicale: La palpazione della colonna cervicale ha rivelato tensione nella regione C5-C6-C7.
+Piede: Tensione cervicale nella regione C5-C6-C7 al piede e la paziente ha esibito un gesto di tamburellare con
+il piede e interpretato come un segno di ansia e tensione sottostante costante.
+ATM / trigemino: Le articolazioni temporomandibolari erano dolenti alla palpazione bilateralmente, e l Apertura
+della bocca contro resistenza ha causato disagio e dolore e resistenza all'articolazione temporomandibolare
+Limitata dolorosa. Apertura bocca e limitata dolorosa.
+Spalla: Difficoltà nel movimento della spalla sinistra e nell'abduzione e rotazione interna e segni di impingement
+alla spalla sinistra e tensione ai polpacci.
+Arto superiore: La rotazione interna resistita del braccio bilaterale ha mostrato una forza ridotta.
+Polso / mano bilaterale: Polso alla mano e durante l'analisi del movimento e è stato notato che il polso mostrava
+una riluttanza a lavorare efficacemente.
+Rilevazioni strutturate (palpazione / strumenti)
+Note d'esame (testo — palpazione / test / pattern motorio)
+• Cervicale: La palpazione della colonna cervicale ha rivelato tensione nella regione C5-C6-C7.
+• Piede: Tensione cervicale nella regione C5-C6-C7 al piede e la paziente ha esibito un gesto di tamburellare con
+il piede e interpretato come un segno di ansia e tensione sottostante costante.
+• ATM / trigemino: Le articolazioni temporomandibolari erano dolenti alla palpazione bilateralmente, e l Apertura
+della bocca contro resistenza ha causato disagio e dolore e resistenza all'articolazione temporomandibolare
+Limitata dolorosa. Apertura bocca e limitata dolorosa.
+• Spalla: Difficoltà nel movimento della spalla sinistra e nell'abduzione e rotazione interna e segni di impingement
+alla spalla sinistra e tensione ai polpacci.
+• Arto superiore: La rotazione interna resistita del braccio bilaterale ha mostrato una forza ridotta.
+• Polso / mano bilaterale: Polso alla mano e durante l'analisi del movimento e è stato notato che il polso
+mostrava una riluttanza a lavorare efficacemente.
+Disfunzioni somatiche (nodo / TART)
+• C5 (Modulo Occipito-Cervico-Toracico) · Reg. ICD: Modulo Occipito-Cervico-Toracico — Severità Tc: 1/3
+(somma SDSS 1/12) — Stato rilevazione: Automatica
+• C6 (Modulo Occipito-Cervico-Toracico) · Reg. ICD: Modulo Occipito-Cervico-Toracico — Severità Tc: 1/3
+(somma SDSS 1/12) — Stato rilevazione: Automatica
+• C7 (Modulo Occipito-Cervico-Toracico) · Reg. ICD: Modulo Occipito-Cervico-Toracico — Severità Tc: 1/3
+(somma SDSS 1/12) — Stato rilevazione: Automatica
+
+===== PAGE 4 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+• Capsula articolare temporomandibolare DX (Modulo Cranio-Facciale) · Reg. ICD: Modulo Cranio-Facciale
+— Severità Tc: 1/3 (TART T=0/A=0/R=0/Te=1 · somma SDSS 1/12) — Stato rilevazione: Automatica
+• Capsula articolare temporomandibolare SN (Modulo Cranio-Facciale) · Reg. ICD: Modulo Cranio-Facciale
+— Severità Tc: 1/3 (TART T=0/A=0/R=0/Te=1 · somma SDSS 1/12) — Stato rilevazione: Automatica
+• Capsula articolare gleno-omerale SN (Modulo Scapolo-Palmare SN) · Reg. ICD: Modulo Scapolo-Palmare
+SN — Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+• Scafoide DX (Modulo Scapolo-Palmare DX) · Reg. ICD: Modulo Scapolo-Palmare DX — Severità Tc: 1/3
+(somma SDSS 1/12) — Stato rilevazione: Automatica
+• Scafoide SN (Modulo Scapolo-Palmare SN) · Reg. ICD: Modulo Scapolo-Palmare SN — Severità Tc: 1/3
+(somma SDSS 1/12) — Stato rilevazione: Automatica
+• Capsula articolare del ginocchio SN (Modulo Addomino-Pelvi-Crurale SN) · Reg. ICD: Modulo
+Addomino-Pelvi-Crurale SN — Severità Tc: 1/3 (TART T=0/A=0/R=1/Te=0 · somma SDSS 1/12) — Stato
+rilevazione: Automatica
+A — VALUTAZIONE (Inquadramento clinico)
+1. Filo rosso — sintesi interpretativa
+La paziente si presenta principalmente per un persistente fastidio alla spalla bilaterale, insorto quest'estate.
+Attualmente, il fastidio non è sempre un dolore acuto ma è costante nonostante gli esercizi. Segnala inoltre
+dolore quando si spoglia e la sensazione sembra irradiarsi dalla spalla fino al collo. Oltre alla spalla bilaterale,
+lamenta dolori diffusi nel corpo e una sensazione di malessere generale. Questi acufeni sono ritenuti di origine
+osteoarticolare, possibilmente correlati a una malocclusione per la quale utilizza una correzione. Inoltre, descrive
+episodi di vertigini e capogiri, con il primo episodio 6 anni fa, seguito da altri 3 anni fa, l'anno scorso e
+recentemente. Questi episodi, se trattati con cortisone, si risolvono immediatamente, suggerendo una
+componente infiammatoria. Ricorda anche una prolungata sensazione di parestesia alla mandibola dopo
+un'estrazione dentale, complicata dal dente che poggiava su un nervo. La paziente nota che l'ansia esacerba i
+suoi sintomi, in particolare influenzando la sua voce e il diaframma, e percepisce una costante tensione di fondo.
+Nota anche che stare in piedi a lungo, come quando lava i piatti, le provoca una sensazione di bruciore alla
+schiena. Aggiunge al ginocchio bilaterale persiste un fastidio/dolorabilità residua.
+2. Snapshot rete anatomica
+Nodi con Tc≥1: 10. Pattern: Rigidità multi-distrettuale con focus su Modulo Occipito-Cervico-Toracico, Modulo
+Cranio-Facciale. Moduli critici: Modulo Occipito-Cervico-Toracico, Modulo Cranio-Facciale, Modulo
+Scapolo-Palmare SN, Modulo Podalico-Crurale DX.
+3. Dinamica per sistemi funzionali
+Cefalico-cervicale / ATM
+— Reperto O: Cervicale: La palpazione della colonna cervicale ha rivelato tensione nella regione C5-C6-C7 e
+tensione cervicale nella regione C
+— Reperto O: ATM: apertura bocca; resistenza; limitata/dolorosa
+
+===== PAGE 5 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+Assiale (dorsale-lombare-sacrale)
+— Le provoca una sensazione di bruciore alla schiena
+— Reperto O: Piede: La paziente ha esibito un gesto di tamburellare con il piede, interpretato come un segno di
+ansia e tensione sottostante c
+— Ha una storia di malocclusione
+— Per la quale utilizza un bite
+— E riferisce di aver subito traumi cranici da bambina
+Periferico superiore
+— Spalla: Questa spalla ha una storia di problematiche pregresse
+— Trauma/contusione spalla in occasione di incidente
+Periferico inferiore
+— Ginocchio: Limitazione nella completa estensione del ginocchio sinistro.
+Comorbidità / sistemico
+— 30 anni fa tramite chirurgia a cielo aperto
+— 10 anni fa aveva evidenziato una discopatia degenerativa diffusa
+Baseline e comorbidità documentate (non motivo di consulto primario).
+4. Indicatori di carico clinico
+Intensità sintomi (VAS) 3.5/10 | Complessità sistemica (SCC) 64/100 | PHS 5.0/10 | Priorità media | Urgenza
+routine
+Certezza globale: basso. Prima visita o filoni clinici ancora da confermare al follow-up.
+Ipotesi di lavoro
+1. Lo squilibrio posturale generale, che coinvolge il torace, la schiena, il collo e la mandibola, contribuisce in
+modo significativo alla disfunzione della…
+2. Esiste una correlazione tra la disfunzione dell'articolazione temporomandibolare e la tensione muscolare
+cervicale e della spalla
+3. Il conflitto neurovascolare sul nervo acustico è una causa probabile delle vertigini e degli acufeni, con una
+componente infiammatoria acuta evidenziata dalla…
+4. La tensione e l'ansia della paziente amplificano la percezione del dolore e la rigidità muscolare
+Appendice — mappatura problema_n (ricerca / Codici & VAS)
+• n.1: Reperto O: Cervicale: La palpazione della colonna cervicale ha rivelato tensione nella regione C5-C6-C7 e
+tensione cervicale nella regione C5-C6-C7.
+• n.2: Spalla: Questa spalla ha una storia di problematiche pregresse
+• n.3: Le provoca una sensazione di bruciore alla schiena
+• n.4: Ginocchio: Limitazione nella completa estensione del ginocchio sinistro.
+• n.5: Reperto O: ATM: apertura bocca; resistenza; limitata/dolorosa
+
+===== PAGE 6 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+• n.6: Reperto O: Piede: La paziente ha esibito un gesto di tamburellare con il piede, interpretato come un segno
+di ansia e tensione sottostante costante.
+Categorizzazione sintomi
+Persistenti
+— Alla spalla, questa spalla ha una storia di problematiche pregresse.
+— Le provoca una sensazione di bruciore alla schiena.
+— Alla spalla, riferisce dolore quando si spoglia e la sensazione sembra irradiarsi dalla spalla fino al collo.
+Phs Fonte Seduta: default
+Livello Certezza Globale: basso
+CLASSIFICAZIONE ICD-11 / ICF
+Conteggi: 13 totali · 8 seduta · 5 remoti. «Codici clinici» = solo seduta (attuali / clinicamente attivi); i pregressi a VAS 0 sono in «Anamnesi
+remota — codici». Non confrontare il solo blocco seduta col totale della pagina Codici. Nella sezione seduta i 8 codici sono raggruppati in 7
+blocchi per distretto (non è un elenco 1 riga = 1 codice).
+Codici clinici — seduta (8 di 13)
+Solo sintomi e rilievi della seduta attuale (8 voci). Non è l’elenco completo della pagina Codici. I 5 pregressi a VAS 0 sono sotto in Anamnesi
+remota — codici. Raggruppamento per distretto: 7 blocchi (più codici possono comparire sulla stessa riga).
+1. Ginocchio: B710 — Mobilità articolare ginocchio sinistra (Ginocchio: Limitazione nella completa estensione
+del ginocchio sinistro) (Mobility of joint functions) (VAS 3.5/10) · Tipo: Attuale
+2. ATM / mandibola: B280 — Dolore alla palpazione atm / mandibola (ATM: apertura bocca; resistenza;
+limitata/dolorosa) (Sensation of pain) (VAS 3.5/10) · Tipo: Attuale
+3. Rachide cervicale: Riferisce dolore quando si spoglia e la sensazione sembra irradiarsi dalla spalla sinistra
+fino al collo. (Muscle tone functions) (VAS 3.5/10) · Tipo: Attuale
+4–5. Spalla: b710: B710 — Mobilità articolare spalla (Capsula articolare gleno-omerale SN, Tc max 1) (sinistra)
+(Mobility of joint functions) (VAS N/D/10) · Tipo: Attuale; Questa spalla sinistra ha una storia di problematiche
+pregresse (VAS 3.5/10) · Tipo: Attuale
+5. Piede: b735: B735 — Tono muscolare piede (Modulo Podalico-Crurale DX; Modulo Podalico-Crurale SN, Tc
+max 1) (Muscle tone functions) (VAS N/D/10) · Tipo: Attuale
+6. Polso: b710: B710 — Mobilità articolare polso (Scafoide DX; Scafoide SN, Tc max 1) (Mobility of joint
+functions) (VAS N/D/10) · Tipo: Attuale
+8. Rachide dorsale: le provoca una sensazione di bruciore alla schiena (VAS N/D/10) · Tipo: Attuale
+Anamnesi remota — codici (5 di 13)
+Baseline / storia (tipo pregresso, VAS 0): 5 voci. Allineata a «Storia clinica (anamnesi remota)» in S; contesto anamnestico, non focus
+primario della seduta.
+
+===== PAGE 7 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+9. Bruxism / teeth grinding (history) (Dentofacial parafunctional disorder / bruxism (history)) · Tipo: Pregresso
+10. History of craniofacial trauma / concussion (Craniofacial trauma or concussion (history)) · Tipo: Pregresso
+11. 30 anni fa tramite chirurgia a cielo aperto · Tipo: Pregresso
+12. 10 anni fa aveva evidenziato una discopatia degenerativa diffusa · Tipo: Pregresso
+13. Spalla: History of shoulder trauma/contusion (Shoulder trauma or contusion (history)) · Tipo: Pregresso
+P — PIANO (Programma terapeutico)
+Interventi e indicazioni in seduta:
+• Mobilizzazione assistita della spalla sinistra per riposizionare l'articolazione e ridurre il conflitto subacromiale
+(per Trauma/contusione spalla in occasione di incidente).
+• Trattamento manuale della muscolatura mandibolare per riequilibrare la dimensione verticale e ridurre le
+tensioni che influenzano il collo e la spalla (per Trauma/contusione spalla in occasione di incidente).
+• Mobilizzazione assistita della gabbia toracica e del diaframma per migliorare la respirazione e ridurre la
+tensione generale (per provoca una sensazione di bruciore alla schiena).
+• Mobilizzazione assistita del ginocchio per favorire la completa estensione (per ginocchio).
+• Trattamento per la tensione dei polpacci.
+• Tecniche di rilascio per la tensione cervicale (C5-C6-C7) (per collo).
+Terapie in corso (prescritte da altri / percorso già avviato):
+• Fisioterapia in corso (altro professionista / percorso già avviato).
+Autocura domiciliaria:
+• Esercizio di rotazione delle braccia con palmi uniti, ruotando di 180 gradi e poi estendendo le braccia verso i
+piedi, per mobilizzare la gabbia toracica, estendere la schiena e liberare il diaframma. Questo esercizio può
+essere ripetuto più volte al giorno
+Monitoraggio e follow-up:
+• La paziente è invitata a portare il bite alla prossima seduta per una valutazione approfondita del suo impatto
+sulla dimensione verticale e sulla postura.
+• L'evoluzione dei sintomi di vertigine, acufeni e dolore diffuso.
+• Lo stato di tensione generale e l'ansia.
+Contatti dello studio
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+
+===== PAGE 8 =====
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+06/10/2026
+www.osteodan.it

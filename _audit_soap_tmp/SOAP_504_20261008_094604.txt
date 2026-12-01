@@ -1,0 +1,248 @@
+--- PAGE 1 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+08/10/2026
+ANALISI SOAP
+Paziente: —
+Codice: P-DFE9C6
+Data colloquio: 06/10/2026 13:30
+Informazioni generali sulla prestazione
+ Tipo documento: Relazione/Referto (SOAP)
+ Setting e durata: Studio | 45 min
+ Specialista: Dr. Daniele Della Posta (Studio Osteodan)
+Metadati prestazione (FSE / documento clinico)
+ Tipo documento: Relazione/Referto (SOAP)
+ Data prestazione: 2026-10-06 13:30:00
+ Setting: Studio
+ Durata (minuti): 45
+ Tecniche / interventi: N/D
+ Strumenti: N/D
+ Obiettivi: N/D
+ Prossimi passi: da definire con il terapista, Follow-up / rivalutazione concordata (ordine di settimane–mese),
+Indicazioni di autocura (attività/ginnastica e/o pratiche di rilassamento)
+ Anagrafica estesa nel referto PDF: No
+S — SOGGETTIVO (Anamnesi e sintomatologia)
+Motivo del consulto e sintomatologia attuale
+La paziente lamenta un fastidio persistente alla spalla bilaterale, che non è un vero e proprio dolore ma non
+scompare nonostante gli esercizi. Questo fastidio è presente dall'estate scorsa. In passato, la spalla sinistra
+aveva già dato fastidio ed era stata bloccata, impedendo il sollevamento del braccio bilaterale, ma era stata
+sbloccata. Attualmente, oltre al fastidio, avverte dolore quando si spoglia, localizzato alla spalla e che si irradia
+fino al collo. Riferisce anche dolori diffusi e un malessere generale. Ultimamente ha notato un peggioramento
+degli acufeni, che sono leggeri e presenti da 14 anni, e che vengono attribuiti a natura osteoarticolare. Ha anche
+notato una sensazione di testa strana e occasionali episodi di vertigini, l'ultimo dei quali tre anni fa, che
+sembrano migliorare con il cortisone, suggerendo una componente infiammatoria. Riferisce anche una
+sensazione di tensione costante e a volte contrazioni, che influenzano la voce non arrivando forte e potente per
+mancanza di spinta dal basso, attribuendo ciò all'ansia e al diaframma contratto. Avverte anche una sensazione.
+Riferisce inoltre al ginocchio bilaterale persiste un fastidio/dolorabilità residua. Fastidio/dolore al piede.
+Storia clinica (anamnesi remota)
+- A seguito di questo incidente
+- Trauma/contusione alla spalla in occasione di un incidente
+- Trauma cranico minore occorsi
+
+--- PAGE 2 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+08/10/2026
+- Fisioterapia per la spalla sinistra per diversi mesi
+- Ha eseguito una RX della colonna cervicale che ha evidenziato una verticalizzazione
+- Ha eseguito una tomografia cervicale e spalla sinistra
+- È stata raccomandata una RM cervicale a causa della persistente sintomatologia algica
+- Assume farmaci antipertensivi e integratori come vitamina
+RED FLAGS (segnali da verificare)
+ Neurologico · intestino
+  Stato: in attesa · Gravità: alta
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale neurologico: «intestino» emerso in anamnesi — verificare sequele e
+pertinenza rispetto al quadro attuale.
+  Azione raccomandata: Valutazione medica urgente
+ Neurologico · parestesie
+  Stato: in attesa · Gravità: alta
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale neurologico: «parestesie» emerso in anamnesi — verificare sequele e
+pertinenza rispetto al quadro attuale.
+  Azione raccomandata: Valutazione medica urgente
+ Sistemico · malessere generale
+  Stato: in attesa · Gravità: media
+  Rilevato da: Step 1 · match keyword nel testo del colloquio
+  Motivo clinico: Possibile segnale sistemico: «malessere generale» emerso in anamnesi — verificare sequele e
+pertinenza rispetto al quadro attuale.
+  Passaggio nel colloquio: «…uando si spoglia, localizzato alla spalla e che si irradia fino al collo. Riferisce anche
+dolori diffusi e un malessere generale. Ultimamente ha notato un peggioramento degli acufeni, che sono leggeri
+e presenti da 14.»
+  Azione raccomandata: Valutazione medica
+
+--- PAGE 3 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+08/10/2026
+O — OBIETTIVO (Esame obiettivo e segni)
+Limitazioni funzionali osservate in seduta
+- Ginocchio: Al ginocchio sinistro, limitazione nel movimento di estensione del ginocchio sinistro.
+- Gomito: Limitazione nel movimento di flessione del gomito, Gomito: Limitazione nella flessione del gomito,
+Gomito: Limitazione nell'estensione del gomito, Polso: Limitazione nella flessione del polso, Polso: Limitazione
+nell, Estensione del polso, Mano bilaterale: Limitazione nella flessione delle dita, Mano: Limitazione
+nell'estensione delle dita, Polso: Limitazione nella rotazione del polso.
+- Polso: Limitazione nella flessione del polso.
+- Mano bilaterale: Limitazione nella flessione delle dita.
+- Mano: alla mano, limitazione nell'estensione delle dita.
+- Polso: Limitazione nella rotazione del polso.
+- Ginocchio: Al ginocchio, angolo di valgismo del ginocchio sinistro di 9 gradi (normale 6).
+- Limitazione nella rotazione del tronco.
+- Limitazione nell'estensione del tronco.
+Segni clinici osservati
+Cervicale: Cifosi anteriore del collo con perdita di verticalità alla spalla, spalle ruotate con squilibrio e una spalla
+rotonda arrotolata e senza differenza tra destra e sinistra e aspetto curvo e spalla destra moderatamente più alta
+e sollevamento moderato delle spalle e dolore alla palpazione della scapola durante la flessione del tronco.
+Cervicale: Cifosi anteriore del collo con perdita di verticalità alla spalla.
+Spalla: Spalle ruotate con squilibrio e una spalla rotonda arrotolata e senza differenza tra destra e sinistra e
+aspetto curvo e spalla destra moderatamente più alta e sollevamento moderato delle spalle e dolore alla
+palpazione della scapola durante la flessione del tronco.
+Sacro: Rotazione del bacino di 3 gradi verso sinistra.
+Rilevazioni strutturate (palpazione / strumenti)
+Note d'esame (testo — palpazione / test / pattern motorio)
+ Cervicale: Cifosi anteriore del collo con perdita di verticalità alla spalla.
+ Spalla: Spalle ruotate con squilibrio e una spalla rotonda arrotolata e senza differenza tra destra e sinistra e
+aspetto curvo e spalla destra moderatamente più alta e sollevamento moderato delle spalle e dolore alla
+palpazione della scapola durante la flessione del tronco.
+ Sacro: Rotazione del bacino di 3 gradi verso sinistra.
+Disfunzioni somatiche (nodo / TART)
+ Capsula articolare gleno-omerale DX (Modulo Scapolo-Palmare DX) · Reg. ICD: Modulo Scapolo-Palmare
+DX — Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+ Capsula articolare gleno-omerale SN (Modulo Scapolo-Palmare SN) · Reg. ICD: Modulo Scapolo-Palmare
+SN — Severità Tc: 1/3 (somma SDSS 1/12) — Stato rilevazione: Automatica
+ Sacro (Modulo Costo-Toraco-Lombare) · Reg. ICD: Modulo Costo-Toraco-Lombare — Severità Tc: 1/3
+(somma SDSS 1/12) — Stato rilevazione: Automatica
+
+--- PAGE 4 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+08/10/2026
+ Capsula articolare del ginocchio SN (Modulo Addomino-Pelvi-Crurale SN) · Reg. ICD: Modulo
+Addomino-Pelvi-Crurale SN — Severità Tc: 1/3 (TART T=0/A=0/R=1/Te=0 · somma SDSS 1/12) — Stato
+rilevazione: Automatica
+ Capsula articolare del gomito DX (Modulo Scapolo-Palmare DX) · Reg. ICD: Modulo Scapolo-Palmare DX —
+Severità Tc: 1/3 (TART T=0/A=0/R=1/Te=0 · somma SDSS 1/12) — Stato rilevazione: Automatica
+ Capsula articolare del gomito SN (Modulo Scapolo-Palmare SN) · Reg. ICD: Modulo Scapolo-Palmare SN —
+Severità Tc: 1/3 (TART T=0/A=0/R=1/Te=0 · somma SDSS 1/12) — Stato rilevazione: Automatica
+ Scafoide DX (Modulo Scapolo-Palmare DX) · Reg. ICD: Modulo Scapolo-Palmare DX — Severità Tc: 1/3
+(TART T=0/A=0/R=1/Te=0 · somma SDSS 1/12) — Stato rilevazione: Automatica
+ Scafoide SN (Modulo Scapolo-Palmare SN) · Reg. ICD: Modulo Scapolo-Palmare SN — Severità Tc: 1/3
+(TART T=0/A=0/R=1/Te=0 · somma SDSS 1/12) — Stato rilevazione: Automatica
+ Modulo Scapolo-Palmare DX (Modulo Scapolo-Palmare DX) · Reg. ICD: Modulo Scapolo-Palmare DX —
+Severità Tc: 1/3 (TART T=0/A=0/R=1/Te=0 · somma SDSS 1/12) — Stato rilevazione: Automatica
+ Modulo Scapolo-Palmare SN (Modulo Scapolo-Palmare SN) · Reg. ICD: Modulo Scapolo-Palmare SN —
+Severità Tc: 1/3 (TART T=0/A=0/R=1/Te=0 · somma SDSS 1/12) — Stato rilevazione: Automatica
+A — VALUTAZIONE (Inquadramento clinico)
+1. Filo rosso — sintesi interpretativa
+Riferisce un fastidio persistente alla spalla bilaterale, che non è un vero e proprio dolore ma non scompare
+nonostante gli esercizi. Questo fastidio è presente dall'estate scorsa. In passato, la spalla sinistra aveva già dato
+fastidio ed era stata bloccata, impedendo il sollevamento del braccio bilaterale, ma era stata sbloccata.
+Attualmente, oltre al fastidio, avverte dolore quando si spoglia, localizzato alla spalla e che si irradia fino al collo.
+Segnala inoltre dolori diffusi e un malessere generale. Ultimamente ha notato un peggioramento degli acufeni,
+che sono leggeri e presenti da 14 anni, e che vengono attribuiti a natura osteoarticolare. Ha anche notato una
+sensazione di testa strana e occasionali episodi di vertigini, l'ultimo dei quali tre anni fa, che sembrano migliorare
+con il cortisone, suggerendo una componente infiammatoria. Nota anche una sensazione di tensione costante e
+a volte contrazioni, che influenzano la voce non arrivando forte e potente per mancanza di spinta dal basso,
+attribuendo ciò all'ansia e al diaframma contratto. Aggiunge al ginocchio bilaterale persiste un fastidio/dolorabilità
+residua. Nella lettura evolutiva, rispetto alle sedute precedenti il quadro è ancora in valutazione. Come filoni di
+baseline (contesto anamnestico, non motivo primario di questa seduta) restano: con colpo di frusta e trauma
+cranico minore occorsi 2 anni fa.
+2. Snapshot rete anatomica
+Nodi con Tc≥1: 10. Pattern: Rigidità multi-distrettuale con focus su Modulo Scapolo-Palmare SN, Modulo
+Scapolo-Palmare DX. Moduli critici: Modulo Scapolo-Palmare SN, Modulo Scapolo-Palmare DX, Modulo
+Occipito-Cervico-Toracico, Modulo Costo-Toraco-Lombare.
+3. Dinamica per sistemi funzionali
+Cefalico-cervicale / ATM
+
+--- PAGE 5 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+08/10/2026
+— che si irradia fino al collo
+Assiale (dorsale-lombare-sacrale)
+— Piede: Fastidio/dolore al piede
+— Fastidio/dolore al piede
+— i testa strana e occasionali episodi di vertigini, l'ultimo dei quali tre anni fa, che sembrano migliorare con il
+cortisone, suggerendo una
+— Che sembrano migliorare con il cortisone
+— Con colpo di frusta e trauma cranico minore occorsi 2 anni fa
+Periferico superiore
+— la spalla sinistra aveva già dato fastidio ed era stata bloccata
+— La paziente ha una storia di trauma/contusione alla spalla in occasione di un incidente, con colpo di frusta e
+trauma cranico minore occorsi
+4. Indicatori di carico clinico
+Intensità sintomi (VAS) 3.6/10 | Complessità sistemica (SCC) 66/100 | PHS 5.0/10 | Priorità media | Urgenza
+routine
+Certezza globale: basso. Prima visita o filoni clinici ancora da confermare al follow-up.
+Categorizzazione sintomi
+Persistenti
+— Al piede, fastidio/dolore al piede.
+— Che si irradia fino al collo.
+— Alla spalla, la spalla sinistra aveva già dato fastidio ed era stata bloccata.
+— I testa strana e occasionali episodi di vertigini.
+— L'ultimo dei quali tre anni.
+— Che sembrano migliorare con il cortisone.
+— Suggerendo una componente.
+— Al ginocchio, a volte sotto il ginocchio.
+Phs Fonte Seduta: default
+Livello Certezza Globale: basso
+CLASSIFICAZIONE ICD-11 / ICF
+Conteggi: 12 totali · 8 seduta · 4 remoti. «Codici clinici» = solo seduta (attuali / clinicamente attivi); i pregressi a VAS 0 sono in «Anamnesi
+remota — codici». Non confrontare il solo blocco seduta col totale della pagina Codici. Nella sezione seduta i 8 codici sono raggruppati in 6
+blocchi per distretto (non è un elenco 1 riga = 1 codice).
+Codici clinici — seduta (8 di 12)
+Solo sintomi e rilievi della seduta attuale (8 voci). Non è l’elenco completo della pagina Codici. I 4 pregressi a VAS 0 sono sotto in Anamnesi
+remota — codici. Raggruppamento per distretto: 6 blocchi (più codici possono comparire sulla stessa riga).
+
+--- PAGE 6 ---
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it
+08/10/2026
+6. che si irradia fino al collo (VAS 3.5/10) · Tipo: Attuale
+1–2. Ginocchio: b710: B710 — Mobilità articolare ginocchio sinistra (Ginocchio: Limitazione nel movimento di
+estensione del ginocchio sinistro) (Mobility of joint functions) (VAS 3.5/10) · Tipo: Esame (O); a volte sotto il
+ginocchio sinistra (Subacromial impingement syndrome) (VAS 4/10) · Tipo: Attuale
+2–3. Rachide cervicale: b710: B710 — Mobilità articolare rachide cervicale (Modulo Occipito-Cervico-Toracico,
+Tc max 1) (Mobility of joint functions) (VAS N/D/10) · Tipo: Esame (O); Instabilità/sballo vestibolare (VAS N/D/10)
+· Tipo: Attuale
+3. Rachide lombare: b710: B710 — Mobilità articolare rachide lombare (Sacro, Tc max 1) (Mobility of joint
+functions) (VAS N/D/10) · Tipo: Esame (O)
+5. Piede: Fastidio/dolore al piede (VAS 3.5/10) · Tipo: Attuale
+7. Spalla: la spalla sinistra aveva già dato fastidio ed era stata bloccata (VAS 3.5/10) · Tipo: Attuale
+Anamnesi remota — codici (4 di 12)
+Baseline / storia (tipo pregresso, VAS 0): 4 voci. Allineata a «Storia clinica (anamnesi remota)» in S; contesto anamnestico, non focus
+primario della seduta.
+10. 3 anni fa e uno l'anno scorso, che migliorano con il cortisone · Tipo: Pregresso
+11. Ha avuto anche episodi di parestesia in un'area del viso dopo un intervento dentistico · Tipo: Pregresso
+9–10. Spalla: History of craniofacial trauma / concussion (Craniofacial trauma or concussion (history)) · Tipo:
+Pregresso; History of shoulder trauma/contusion (Shoulder trauma or contusion (history)) · Tipo: Pregresso
+P — PIANO (Programma terapeutico)
+Interventi e indicazioni in seduta:
+ Follow-up / rivalutazione concordata (ordine di settimane–mese).
+ Indicazioni di autocura (attività/ginnastica e/o pratiche di rilassamento).
+Terapie in corso (prescritte da altri / percorso già avviato):
+ Fisioterapia in corso (altro professionista / percorso già avviato).
+Contatti dello studio
+Dr. Daniele Della Posta
+Via Fermo 2c, 00182 Roma
+06/70307188 - 3924531574
+studioosteopaticodellaposta@gmail.com
+www.osteodan.it

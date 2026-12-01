@@ -1,0 +1,165 @@
+
+===== A491 C153 grezzo_len=43925 pulito_len=5534 =====
+  marker 'cervic': 13
+  marker 'lomb': 1
+  marker 'spalla': 2
+  marker 'ginocchio': 15
+  marker 'mastic': 4
+  marker 'anca': 16
+  marker 'tallone': 3
+  marker 'calcane': 1
+  marker 'piede': 3
+  marker 'volto|faccial|faccia': 20
+  marker 'digest|gonfiore|stitich': 1
+  marker 'scafoide': 1
+  marker 'FANS|antinfiammator': 1
+  marker 'ortopedic|fisioterap|risonanz|infiltraz|osteopat': 27
+--- PULITO HEAD ---
+ANAMNESI (Soggettivo):
+Anamnesi: (Nessun dato clinico esplicito in seduta per questa sezione.)
+Sintomi riferiti: Il paziente riferisce dolore cervicale e mobilità della testa molto limitata da circa un anno e mezzo, con una lenta e progressiva riduzione dei movimenti del capo. Il dolore è massimo di notte e si allevia in estensione. Lamenta mal di schiena, sia dorsale che lombare, che migliora in estensione. Riferisce dolore al ginocchio destro, diagnosticato come infiammazione del tendine del quadricipite al tallone destro lamenta tendinite e sperone calcaneare. La masticazione è fastidiosa, evita cibi duri e preferisce cibi morbidi, masticando prevalentemente a destra. LAnca sinistra è meno elastica e causa difficoltà nello scendere dall'auto quando è passeggero. Dopo un recente trattamento osteopatico a Catania, il paziente ha notato un miglioramento del fastidio di intorpidimento alla mano sinistra, riuscendo a stare per un po senza che si addormenti. Riferisce inoltre fastidio alla spalla destra. Assunzione di antinfiammatori FANS senza recupero utile della mobilità sintomi OBIETTIVO (se eseguito):
+Palpazione TART: - Mobilità della testa molto limitata, specialmente in rotazione sinistra, con il paziente che spinge contro la resistenza dell'operatore. Tensione fasciale profonda a livello dei muscoli scaleni esterni.
+- Ginocchio sinistro: Il paziente compie uno sforzo per allungare completamente il ginocchio fino a fine corsa.
+- Mandibola: Apertura della bocca limitata, con il paziente che fatica a mantenere la massima apertura contro la resistenza dell'operatore. Tensione nei muscoli del pavimento della bocca. Masticazione prevalentemente monolaterale destra con tensione a sinistra.
+- Colonna vertebrale: Rigidità sacrale. L'operatore evita manipolazioni dirette della colonna.
+- Sacro: rigidità.
+- ATM: tensione.
+- blocco restrizione marcata.
+- Rigidità marcata delle strutture muscolo-scheletriche, in particolare a livello cervicale, dei cingoli scapolari, delle anche e del sacro. Irritazione del nervo trigemino evidenziata da punti di tensione e dalla masticazione monolaterale. Tono muscolare elevato in diverse aree, inclusi i muscoli del pavimento della bocca e gli adduttori dell'anca.
+Valutazione funzionale: - Spalle: Mobilità testata, si rileva una rigidità significativa a livello dei cingoli scapolari, nonostante il movimento sia presente.
+- Anca sinistra: Meno elastica, il movimento provoca fastidio. Il paziente fa fatica a estendere completamente
+--- PULITO TAIL ---
+ticatoria, che contribuisce alla rigidità cervicale e alla reattività del sistema nervoso.
+Disfunzione biomeccanica complessa generalizzata con particolare rigidità cervicale lombare e delle anche Ricostruito da ipotesi diagnostiche (lista problemi assente o vuota nel modello).
+Saturazione neuro-infiammatoria cronica con un sistema nervoso in stato di allerta che contribuisce all'aumento del tono muscolare e alla rigidità. Ricostruito da ipotesi diagnostiche (lista problemi assente o vuota nel modello).
+'Irritazione cronica del nervo trigemino influenzata da esiti di trauma cranio-facciale e disfunzione masticatoria che contribuisce alla rigidità cervicale e alla reattività del sistema nervoso.' Ricostruito da ipotesi diagnostiche (lista problemi assente o vuota nel modello)
+
+PLAN:
+Mobilizzazione assistita delle strutture rigide, con particolare attenzione a cervicale, spalle, anche, ginocchia, caviglie e mandibola.
+Tecniche di scarico delle tensioni accumulate nel tempo.
+Lavoro sulle fasce profonde e sui muscoli del pavimento della bocca.
+Approccio indiretto alla colonna vertebrale, focalizzandosi sulle relazioni anatomiche e sulla modulazione del tono muscolare.
+Valutazione da parte di un terapista del dolore (allievo del Professor Dell'Acqua) se la modulazione della condizione neuro-infiammatoria non dovesse migliorare con il trattamento osteopatico.
+Rivalutazione dopo Pasqua, tra circa 10 giorni, per verificare i progressi e l'efficacia della modulazione della condizione.
+
+===== A492 C213 grezzo_len=25464 pulito_len=3953 =====
+  marker 'cervic': 6
+  marker 'dorsal': 1
+  marker 'spalla': 4
+  marker 'ginocchio': 3
+  marker 'mastic': 1
+  marker 'mascell': 5
+  marker 'anca': 2
+  marker 'piede': 38
+  marker 'neuroma': 2
+  marker 'parestes': 2
+  marker 'volto|faccial|faccia': 15
+  marker 'scafoide': 5
+  marker 'ernia|osteofit': 2
+  marker 'ortopedic|fisioterap|risonanz|infiltraz|osteopat': 15
+--- PULITO HEAD ---
+ANAMNESI (Soggettivo):
+Anamnesi: (Nessun dato clinico esplicito in seduta per questa sezione.)
+Sintomi riferiti: La paziente riferisce dolore al piede sinistro, attualmente diffuso e diverso dal precedente, che rende difficile camminare e cambiare scarpe, con un movimento specifico impossibile. Presenta inoltre parestesia nella regione facciale destra, che sebbene migliorata, si è stabilizzata negli ultimi mesi. A livello cervicale sinistro, lamenta dolore e una ridotta sensibilità al terzo dito della mano sinistra, con episodi di dolore al braccio. Riferisce anche dolore alla gamba sinistra, esteso fino al ginocchio, che si manifesta durante specifici movimenti di spinta o rotazione. Il percorso di cure già intrapreso include valutazioni ortopediche, risonanze magnetiche, fisioterapia e trattamenti osteopatici, con un episodio recente circa 20 giorni fa per il piede e trattamenti trimestrali per la parestesia facciale OBIETTIVO (se eseguito):
+Palpazione TART: - A livello dorsale, la regione toracica sinistra e la regione scapolare sinistra appaiono contratte.
+- Polpaccio: Durante la mobilizzazione, il polpaccio sinistro si presenta molto teso.
+- Al ginocchio, la gamba sinistra presenta dolore sulla parte esterna fino al ginocchio durante i movimenti di spinta e rotazione, indicando una tensione della fascia laterale.
+- Cranio: A livello facciale, si osserva tensione nella regione mascellare destra, con una spinta del mascellare in una direzione e una compressione di un'altra sutura, suggerendo una diagonale di lavoro e un cattivo drenaggio a livello del solco mascellare.
+- Dopo il trattamento, la paziente riferisce una sensazione di leggerezza al collo e alle spalle.
+Valutazione funzionale: - La cervicale presenta una maggiore rotazione a sinistra.
+- Al piede, il piede sinistro mostra una ridotta flessibilità e una limitazione del movimento di rollio, con dolore localizzato sotto il neuroma e sotto il piede.
+- Al piede, il movimento specifico del piede sinistro è impossibile. Difficoltà a camminare e cambiare scarpe. Dolore alla gamba sinistra durante movimenti di spinta e rotazione.
+- Il movimento specifico del piede sinistro è impossibile. Difficoltà a camminare e cambiare scarpe. Dolore alla gamba sinistra durante movimenti di spinta e rotazione
+
+OBIETTIVO (se eseguito):
+Palpazione TART: (Nessun dato clinico esplicito in seduta per questa sezione.)
+Valutazione funzionale: (Nessun dato clinico esplicito in seduta per questa sezione.)
+
+VALUTAZIONE EVOLUT
+--- PULITO TAIL ---
+seduta per questa sezione.)
+
+VALUTAZIONE EVOLUTIVA DELLO STATO CLINICO / ASSESSMENT:
+ASSESSMENT:
+Disfunzione biomeccanica del piede sinistro post-traumatica e post-chirurgica con componente neuropatica (neuroma di Morton) e fasciale.
+Disfunzione cranio-facciale con alterato drenaggio e parestesia post-chirurgica.
+Disfunzione cervicale con radicolopatia e componente posturale.
+'Disfunzione biomeccanica del piede sinistro post-traumatica e post-chirurgica con componente neuropatica (neuroma di Morton) e fasciale.' Ricostruito da ipotesi diagnostiche (lista problemi assente o vuota nel modello).
+Disfunzione cranio-facciale con alterato drenaggio e parestesia post-chirurgica Ricostruito da ipotesi diagnostiche (lista problemi assente o vuota nel modello).
+Disfunzione cervicale con radicolopatia e componente posturale Ricostruito da ipotesi diagnostiche (lista problemi assente o vuota nel modello)
+
+PLAN:
+Mobilizzazione assistita del piede sinistro, della gamba sinistra, della mano sinistra, della regione cervicale, della regione toracica e della regione facciale destra, con particolare attenzione al drenaggio della regione mascellare e al bilanciamento delle suture craniche.
+Esame del passo con sensori per una valutazione oggettiva dei meccanismi di lavoro del piede.
+Rivalutazione tra 15-20 giorni (2-3 settimane) per il piede e il volto. · Per il piede, si prevedono 3-4 sedute iniziali di ripristino, seguite da controlli ogni 3-4 mesi. · Per il volto, si stimano un paio di sedute.
+
+===== A493 C159 grezzo_len=31151 pulito_len=3626 =====
+  marker 'spalla': 1
+  marker 'ginocchio': 1
+  marker 'anca': 5
+  marker 'volto|faccial|faccia': 6
+  marker 'stom[iì]a': 6
+  marker 'digest|gonfiore|stitich': 2
+  marker 'tumore|chemio|isterect': 2
+  marker 'ortopedic|fisioterap|risonanz|infiltraz|osteopat': 1
+--- PULITO HEAD ---
+ANAMNESI (Soggettivo):
+Anamnesi: (Nessun dato clinico esplicito in seduta per questa sezione.)
+Sintomi riferiti: La paziente, 58 anni, si presenta per una seduta di follow-up riferendo una serie di sintomi attuali. Il quadro è caratterizzato da difficoltà digestive, stanchezza generalizzata, gonfiore addominale e stitichezza, disturbi insorti circa due o tre mesi prima della diagnosi di tumore avvenuta lo scorso giugno. Attualmente, lamenta dolore alla spalla sinistra, sviluppatosi dopo aver mantenuto una posizione statica prolungata per sei giorni a causa di un tubo rettale post-intervento. La paziente percepisce una marcata rigidità a livello cranico e tensioni muscolari diffuse, che attribuisce alle conseguenze degli interventi chirurgici subiti e a posture scorrette adottate nel tempo. La presenza della stomia le causa notevole disagio, limitando la capacità di guidare (a causa della cintura di sicurezza) e di partecipare ad attività sociali come il nuoto o i tuffi. Ha modificato significativamente la sua dieta, evitando alimenti come fagioli, carciofi, formaggi, verdure a foglia larga e cereali raffinati, mentre predilige il consumo di zucca, pesce e pasta senza glutine, che le garantiscono una digestione più serena OBIETTIVO (se eseguito):
+Palpazione TART: - Cranio: Palpazione iniziale ha rivelato una marcata rigidità, successivamente dinamizzata attraverso il trattamento.
+- Muscolatura: Rilevate tensioni muscolari diffuse, correlate sia agli esiti chirurgici che a problematiche pregresse.
+- Rigidità cranica (inizialmente severa, poi migliorata con la dinamizzazione), tensione muscolare generalizzata.
+Valutazione funzionale: - Arti superiori e inferiori: Mobilizzazione assistita di braccia e gambe, con apertura dell'anca e estensione del ginocchio.
+- Bacino: Le anche mostrano buona mobilità, ma è stata evidenziata la necessità di mantenere l'elasticità della zona pelvica.
+- Difficoltà nella guida (a causa della stomia e della cintura di sicurezza), limitazioni nelle attività acquatiche (nuoto, tuffi) per la stomia
+
+OBIETTIVO (se eseguito):
+Palpazione TART: (Nessun dato clinico esplicito in seduta per questa sezione.)
+Valutazione funzionale: (Nessun dato clinico esplicito in seduta per questa sezione.)
+
+VALUTAZIONE EVOLUTIVA DELLO STATO CLINICO / ASSESSMENT:
+ASSESSMENT:
+La rigidità cranica è ipotizzata essere di tipo metabolico, legata alla tossicità sistemica dovuta alla malattia, chemioterapia e anestesie, con il cranio che agisce come meccanismo di
+--- PULITO TAIL ---
+ito in seduta per questa sezione.)
+Valutazione funzionale: (Nessun dato clinico esplicito in seduta per questa sezione.)
+
+VALUTAZIONE EVOLUTIVA DELLO STATO CLINICO / ASSESSMENT:
+ASSESSMENT:
+La rigidità cranica è ipotizzata essere di tipo metabolico, legata alla tossicità sistemica dovuta alla malattia, chemioterapia e anestesie, con il cranio che agisce come meccanismo di protezione per il cervello.
+Le tensioni muscolari sono attribuite a conseguenze dell'intervento chirurgico e a problematiche preesistenti.
+La spalla sinistra è stata influenzata da una posizione statica prolungata.
+'La rigidità cranica è ipotizzata essere di tipo metabolico legata alla tossicità sistemica dovuta alla malattia chemioterapia e anestesie con il cranio che agisce come meccanismo di protezione per il cervello.' Ricostruito da ipotesi diagnostiche (lista problemi assente o vuota nel modello).
+Le tensioni muscolari sono attribuite a conseguenze dell'intervento chirurgico e a problematiche preesistenti. Ricostruito da ipotesi diagnostiche (lista problemi assente o vuota nel modello).
+La spalla sinistra è stata influenzata da una posizione statica prolungata Ricostruito da ipotesi diagnostiche (lista problemi assente o vuota nel modello)
+
+PLAN:
+Mobilizzazione assistita di braccia e gambe.
+Tecniche di apertura dell'anca e estensione del ginocchio.
+Dinamizzazione del cranio.
+Rivalutazione del ritmo cranico e delle condizioni generali tra tre settimane. · Monitoraggio dell'elasticità della zona pelvica.
+
+===== SOAP JSON keys A491 =====
+top_keys=['subjective', 'objective', 'assessment', 'plan', '_soap_browser_grezzo', '_soap_browser_s_anti_shrink', '_soap_browser_s_anti_shrink_domains', '_soap_browser_s_anti_shrink_concomitanti', '_trascrizione_riferimento', '_memoria_anamnestica_seeded', '_box_anamnesi_assicura', 'red_flags', '_paziente_antropometria', '_o_p_arricchito_grezzo', '_soap_s_agent_report', '_conformita_gate', '_smart_scheda', '_profilo_percorso_operatore', '_profilo_percorso_fonte', '_natura_seduta_operatore', '_resoconto_clinico', '_profilo_resoconto_clinico', '_soap_lock_operatore_sintomi', '_s_prose_locked', '_step1_sync_applied', '_step1_sync_mode', '_step1_projection_deterministic', '_assessment_ec_compiled', '_plan_interventi_motivo_esplicito', 'fse_metadata', 'classificazione_icd', '_soap_pipeline_b_polished']
+  .subjective: dict
+  .subjective.descrizione_sintomi: Il paziente riferisce dolore cervicale e mobilità della testa molto limitata da circa un anno e mezzo, con una lenta e progressiva riduzione dei movimenti del capo. Il dolore è. Lamenta mal di schiena, sia dorsale che lombare, che migliora in estensione. Riferisce dolore al ginocchio destro, diagnos
+  .subjective.storia_clinica: - Distacco epifisario del radio in adolescenza
+- Frattura della testa dell'omero a seguito di un incidente automobilistico in adolescenza (lato?)
+- Il paziente ha un'anamnesi remota complessa che include: lesione del polso sinistro e scafoide sinistro in età minorenne
+- Tra i 50 e i 70 anni gli è st
+
+===== SOAP JSON keys A492 =====
+top_keys=['subjective', 'objective', 'assessment', 'plan', '_soap_browser_grezzo', '_box_anamnesi_assicura', 'red_flags', '_trascrizione_riferimento', '_paziente_antropometria', '_o_p_arricchito_grezzo', '_soap_s_agent_report', '_memoria_anamnestica_seeded', '_conformita_gate', '_smart_scheda', '_profilo_percorso_operatore', '_profilo_percorso_fonte', '_natura_seduta_operatore', '_assessment_da_codici', '_assessment_referto_compose', '_plan_interventi_motivo_esplicito', 'fse_metadata', 'classificazione_icd', '_soap_pipeline_b_polished']
+  .subjective: dict
+  .subjective.descrizione_sintomi: La paziente riferisce dolore al piede sinistro, attualmente diffuso e diverso dal precedente, che rende difficile camminare e cambiare scarpe, con un movimento specifico impossibile. Presenta inoltre parestesia nella regione facciale destra, che sebbene migliorata, si è stabilizzata negli ultimi mes
+  .subjective.storia_clinica: - Frattura scomposta a scoppio dello scafoide sinistro del piede
+- 9 anni fa (2017)
+- Ha sviluppato due osteofiti e un'ernia discale (con coinvolgimento della radice C6-C7)
+- Il percorso di cure già intrapreso include valutazioni ortopediche, risonanze magnetiche, fisioterapia e trattamenti osteopat
+
+===== SOAP JSON keys A493 =====
+top_keys=['subjective', 'objective', 'assessment', 'plan', '_soap_browser_grezzo', '_box_anamnesi_assicura', '_trascrizione_riferimento', '_paziente_antropometria', '_o_p_arricchito_grezzo', '_soap_s_agent_report', '_memoria_anamnestica_seeded', '_conformita_gate', '_smart_scheda', '_profilo_percorso_operatore', '_profilo_percorso_fonte', '_natura_seduta_operatore', '_assessment_da_codici', '_assessment_referto_compose', '_soap_browser_s_anti_shrink', '_soap_browser_s_anti_shrink_domains', '_soap_browser_s_anti_shrink_concomitanti', '_plan_interventi_motivo_esplicito', 'fse_metadata']
+  .subjective: dict
+  .subjective.descrizione_sintomi: La paziente, 58 anni, si presenta per una seduta di follow-up riferendo una serie di sintomi attuali. Il quadro è caratterizzato da difficoltà digestive, stanchezza generalizzata, gonfiore addominale e stitichezza, disturbi insorti circa due o tre mesi prima della diagnosi di tumore avvenuta lo scor
+  .subjective.storia_clinica: - Intervento chirurgico: Resezione del tumore e dei linfonodi circostanti, isterectomia
+- Fisioterapia (episodio recente circa 20 giorni)

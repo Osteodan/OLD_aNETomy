@@ -1,0 +1,652 @@
+{# Checklist «Prima di chiudere la seduta» — dopo analisi Smart.
+   Wizard sequenziale (un passo alla volta). Codici = CTA consigliata, mai vincolante.
+   Richiede: seduta (con colloquio_id, analisi_soap, opz. verifica_da_confermare, paziente_id).
+   Opz.: edit_mode #}
+{% if seduta.analisi_soap %}
+{% set verifica_items = seduta.verifica_da_confermare or [] %}
+{% set _n_ver = verifica_items|length %}
+{% set _cid = seduta.colloquio_id %}
+{% set _modal_codes = 'modal-qe-codes-grid-' ~ _cid %}
+{% set _soap_href = '#form-report-edit' if edit_mode else '#soap-print-area' %}
+{% set _has_ver = 1 if _n_ver else 0 %}
+{% set _content_steps = 3 if _n_ver else 2 %}
+<section class="smart-preclose no-print" id="prima-di-chiudere"
+  aria-labelledby="smart-preclose-title"
+  data-preclose-wizard="1"
+  data-cid="{{ _cid }}"
+  data-has-verifica="{{ _has_ver }}"
+  data-content-steps="{{ _content_steps }}">
+  <header class="smart-preclose-head">
+    <div class="smart-preclose-head-row">
+      <h2 id="smart-preclose-title" class="smart-preclose-title">Prima di chiudere la seduta</h2>
+      <div class="smart-preclose-progress" aria-live="polite">
+        <span class="smart-preclose-passo" data-preclose-passo>Passo 1/{{ _content_steps }}</span>
+        <ol class="smart-preclose-dots" aria-hidden="true">
+          {% for i in range(1, _content_steps + 1) %}
+          <li class="smart-preclose-dot{% if i == 1 %} is-active{% endif %}" data-preclose-dot="{{ i }}"></li>
+          {% endfor %}
+        </ol>
+      </div>
+    </div>
+    <details class="smart-preclose-help">
+      <summary class="smart-preclose-help-sum">Guida</summary>
+      <p class="smart-preclose-lead">
+        Controlla Codici e SOAP{% if _n_ver %}, poi conferma i punti ambigui{% endif %}
+        prima di usare il referto o chiudere.
+      </p>
+    </details>
+  </header>
+
+  <ol class="smart-preclose-steps" aria-label="Azioni da completare">
+    <li class="smart-preclose-step is-active" data-preclose-step="1">
+      <span class="smart-preclose-step-num" aria-hidden="true">1</span>
+      <div class="smart-preclose-step-body">
+        <span class="smart-preclose-step-label">Codici e VAS</span>
+        <p class="smart-preclose-hint">
+          Consigliato, non obbligatorio: puoi saltare e continuare con SOAP e chiusura.
+        </p>
+        <div class="smart-preclose-step-actions">
+          <button type="button" class="btn-role btn-role-primary btn-role-sm smart-preclose-cta"
+            data-open-modal="{{ _modal_codes }}"
+            title="Apri la griglia Codici (opzionale, non obbligatorio)">
+            <span class="smart-preclose-cta-full">Controlla / Modifica Codici</span>
+            <span class="smart-preclose-cta-short" aria-hidden="true">Codici</span>
+          </button>
+          <a class="btn-role btn-role-ghost btn-role-sm smart-preclose-sec-link" href="#smart-codes">Vai alla sezione ↓</a>
+        </div>
+      </div>
+    </li>
+    <li class="smart-preclose-step" data-preclose-step="2" hidden>
+      <span class="smart-preclose-step-num" aria-hidden="true">2</span>
+      <div class="smart-preclose-step-body">
+        <span class="smart-preclose-step-label">Documento clinico</span>
+        <div class="smart-preclose-step-actions">
+          <a class="btn-role btn-role-secondary btn-role-sm js-preclose-soap smart-preclose-cta"
+            href="{{ _soap_href }}"
+            {% if not edit_mode %}data-open-details="soap-print-area"{% endif %}>
+            <span class="smart-preclose-cta-full">Rivedi SOAP</span>
+            <span class="smart-preclose-cta-short" aria-hidden="true">SOAP</span>
+          </a>
+          {% if not edit_mode %}
+          <a class="btn-role btn-role-ghost btn-role-sm smart-preclose-sec-link" href="#smart-report-print-area">Riassunto clinico ↓</a>
+          {% endif %}
+        </div>
+      </div>
+    </li>
+    {% if _n_ver %}
+    <li class="smart-preclose-step is-attention" data-preclose-step="3" id="verifica-da-confermare" hidden>
+      <span class="smart-preclose-step-num" aria-hidden="true">3</span>
+      <div class="smart-preclose-step-body">
+        <span class="smart-preclose-step-label">
+          Da confermare
+          <span class="smart-preclose-badge">{{ _n_ver }}</span>
+        </span>
+        <p class="smart-preclose-hint">
+          Lateralità, farmaci, livelli o ipotesi da verificare sulla trascrizione.
+        </p>
+        <ul class="smart-preclose-verifica">
+          {% for v in verifica_items %}
+          <li>
+            <div class="smart-preclose-verifica-text">
+              <strong>{{ v.label or 'Punto da confermare' }}</strong>
+              {% if v.detail %}<span class="meta"> — {{ v.detail }}</span>{% endif %}
+            </div>
+            <form method="post" action="/smart/sedute/{{ _cid }}/verifica/ack" class="smart-preclose-ack-form">
+              <input type="hidden" name="item_id" value="{{ v.id }}"/>
+              <button type="submit" class="btn-role btn-role-secondary btn-role-sm">Ok, visto</button>
+            </form>
+          </li>
+          {% endfor %}
+        </ul>
+        <form method="post" action="/smart/sedute/{{ _cid }}/verifica/ack" class="smart-preclose-ack-all">
+          <input type="hidden" name="ack_all" value="1"/>
+          <button type="submit" class="btn-role btn-role-secondary btn-role-sm">
+            Segna tutti come visti
+          </button>
+        </form>
+      </div>
+    </li>
+    {% else %}
+    <li class="smart-preclose-step is-done" id="verifica-da-confermare" hidden aria-hidden="true">
+      {# Ancora hash legacy; non è un passo wizard quando non ci sono voci. #}
+    </li>
+    {% endif %}
+  </ol>
+
+  <div class="smart-preclose-nav" data-preclose-nav>
+    <button type="button" class="btn-role btn-role-ghost btn-role-sm" data-preclose-back hidden>
+      Indietro
+    </button>
+    <button type="button" class="btn-role btn-role-primary btn-role-sm" data-preclose-next
+      title="Continua senza obbligo di salvare o completare i Codici">
+      Avanti / Salta
+    </button>
+  </div>
+
+  <footer class="smart-preclose-foot" data-preclose-foot hidden>
+    {% if _n_ver %}
+    <p class="smart-preclose-foot-msg">
+      Dopo aver revisionato Codici, SOAP e i punti sopra, puoi chiudere la seduta.
+    </p>
+    {% else %}
+    <p class="smart-preclose-foot-msg">
+      Checklist pronta: conferma Codici e SOAP se vuoi, poi chiudi.
+    </p>
+    <div class="smart-preclose-foot-actions">
+      <a class="btn-role btn-role-primary btn-role-sm"
+        href="/smart/sedute?paziente_id={{ seduta.paziente_id|urlencode }}">
+        Chiudi e torna alle sedute
+      </a>
+      <a class="btn-role btn-role-ghost btn-role-sm"
+        href="/smart/pazienti/{{ seduta.paziente_id }}">Scheda paziente</a>
+    </div>
+    {% endif %}
+  </footer>
+</section>
+<style>
+  .smart-preclose {
+    margin: 0.85rem 0 1.1rem;
+    padding: 1rem 1.1rem 1.05rem;
+    border-radius: 14px;
+    border: 1px solid rgba(32, 201, 151, 0.38);
+    background:
+      linear-gradient(165deg, rgba(32, 201, 151, 0.1) 0%, rgba(15, 23, 42, 0.55) 42%, rgba(15, 23, 42, 0.72) 100%);
+    box-shadow:
+      0 0 0 1px rgba(32, 201, 151, 0.08),
+      0 10px 28px rgba(0, 0, 0, 0.22);
+  }
+  .smart-preclose-head { margin-bottom: 0.65rem; }
+  .smart-preclose-head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 0.75rem;
+  }
+  .smart-preclose-title {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #ecfdf5;
+  }
+  .smart-preclose-help {
+    margin: 0.4rem 0 0;
+  }
+  .smart-preclose-help-sum {
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted, #94a3b8);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .smart-preclose-help-sum::-webkit-details-marker { display: none; }
+  .smart-preclose-lead {
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--muted, #94a3b8);
+  }
+  .smart-preclose-progress {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.45rem;
+    flex: 0 0 auto;
+  }
+  .smart-preclose-passo {
+    font-size: 0.82rem;
+    font-weight: 650;
+    color: #a7f3d0;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .smart-preclose-dots {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+  }
+  .smart-preclose-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.35);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+  }
+  .smart-preclose-dot.is-active {
+    background: linear-gradient(145deg, #5eead4, #20c997);
+    border-color: rgba(32, 201, 151, 0.55);
+    transform: scale(1.15);
+  }
+  .smart-preclose-dot.is-done {
+    background: rgba(52, 211, 153, 0.55);
+    border-color: rgba(52, 211, 153, 0.4);
+  }
+  .smart-preclose-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .smart-preclose-step {
+    display: none;
+    gap: 0.65rem;
+    align-items: flex-start;
+    padding: 0.65rem 0.75rem;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: rgba(15, 23, 42, 0.42);
+  }
+  .smart-preclose-step.is-active {
+    display: flex;
+  }
+  .smart-preclose-step.is-attention {
+    border-color: rgba(251, 191, 36, 0.45);
+    background: rgba(251, 191, 36, 0.08);
+  }
+  .smart-preclose-step.is-done {
+    border-color: rgba(52, 211, 153, 0.28);
+  }
+  .smart-preclose-step-num {
+    flex: 0 0 1.55rem;
+    width: 1.55rem;
+    height: 1.55rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #0f172a;
+    background: linear-gradient(145deg, #5eead4, #20c997);
+    margin-top: 0.1rem;
+  }
+  .smart-preclose-step.is-attention .smart-preclose-step-num {
+    background: linear-gradient(145deg, #fde68a, #f59e0b);
+    color: #422006;
+  }
+  .smart-preclose-step-body { flex: 1; min-width: 0; }
+  .smart-preclose-step-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 650;
+    color: var(--text, #e2e8f0);
+    margin-bottom: 0.35rem;
+  }
+  .smart-preclose-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.25rem;
+    padding: 0.05rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    background: rgba(251, 191, 36, 0.22);
+    color: #fde68a;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+  }
+  .smart-preclose-step-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+  }
+  .smart-preclose-cta-short { display: none; }
+  .smart-preclose-hint {
+    margin: 0 0 0.45rem;
+    font-size: 0.86rem;
+    color: var(--muted, #94a3b8);
+    line-height: 1.35;
+  }
+  .smart-preclose-verifica {
+    list-style: none;
+    margin: 0 0 0.55rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .smart-preclose-verifica > li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.65rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 0.45rem 0.55rem;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+  }
+  .smart-preclose-verifica-text {
+    flex: 1 1 12rem;
+    min-width: 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  .smart-preclose-ack-form { margin: 0; flex: 0 0 auto; }
+  .smart-preclose-ack-all { margin: 0; }
+  .smart-preclose-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+    margin-top: 0.7rem;
+  }
+  .smart-preclose-nav[hidden] { display: none !important; }
+  .smart-preclose-foot {
+    margin-top: 0.75rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+  }
+  .smart-preclose-foot[hidden] { display: none !important; }
+  .smart-preclose-foot-msg {
+    margin: 0 0 0.45rem;
+    font-size: 0.88rem;
+    color: var(--muted, #94a3b8);
+  }
+  .smart-preclose-foot-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+  }
+
+  /* —— Mobile: box ~40–50% viewport, no landing-page feel —— */
+  @media (max-width: 768px) {
+    .smart-preclose {
+      margin: 0.4rem 0 0.55rem;
+      padding: 0.5rem 0.6rem 0.45rem;
+      border-radius: 10px;
+      box-shadow: none;
+      background: rgba(15, 23, 42, 0.72);
+      border-color: rgba(32, 201, 151, 0.32);
+    }
+    .smart-preclose-head { margin-bottom: 0.35rem; }
+    .smart-preclose-head-row {
+      flex-wrap: nowrap;
+      gap: 0.35rem;
+    }
+    .smart-preclose-title {
+      font-size: 0.92rem;
+      line-height: 1.2;
+      min-width: 0;
+      max-width: 11.5rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .smart-preclose-help { display: none; }
+    .smart-preclose-hint { display: none; }
+    .smart-preclose-sec-link { display: none !important; }
+    .smart-preclose-passo { font-size: 0.72rem; }
+    .smart-preclose-dot {
+      width: 0.4rem;
+      height: 0.4rem;
+    }
+    .smart-preclose-steps { gap: 0; }
+    .smart-preclose-step {
+      padding: 0.35rem 0.4rem;
+      border-radius: 8px;
+      gap: 0.4rem;
+      align-items: center;
+      border-color: rgba(148, 163, 184, 0.14);
+      background: rgba(2, 6, 23, 0.35);
+    }
+    .smart-preclose-step-num {
+      width: 1.4rem;
+      height: 1.4rem;
+      flex-basis: 1.4rem;
+      font-size: 0.72rem;
+      margin-top: 0;
+    }
+    .smart-preclose-step-body {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 0.45rem;
+    }
+    .smart-preclose-step-label {
+      margin: 0;
+      font-size: 0.88rem;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .smart-preclose-step-actions {
+      flex: 0 0 auto;
+      gap: 0.3rem;
+    }
+    .smart-preclose-cta-full { display: none; }
+    .smart-preclose-cta-short { display: inline; }
+    .smart-preclose-nav {
+      margin-top: 0.35rem;
+      gap: 0.3rem;
+      justify-content: flex-end;
+      flex-wrap: nowrap;
+    }
+    .smart-preclose .btn-role-sm {
+      min-height: 44px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.82rem;
+    }
+    .smart-preclose-verifica > li {
+      flex-direction: column;
+      padding: 0.35rem 0.45rem;
+    }
+    .smart-preclose-foot {
+      margin-top: 0.45rem;
+      padding-top: 0.45rem;
+    }
+    .smart-preclose-foot-msg {
+      font-size: 0.8rem;
+      margin-bottom: 0.35rem;
+    }
+  }
+
+  /* Desktop: help text open by default look — summary hidden, lead always visible */
+  @media (min-width: 769px) {
+    .smart-preclose-help { margin-top: 0.35rem; }
+    .smart-preclose-help-sum { display: none; }
+    .smart-preclose-help .smart-preclose-lead { display: block; margin-top: 0.25rem; }
+    .smart-preclose-help:not([open]) .smart-preclose-lead {
+      display: block;
+    }
+    /* Force lead visible without needing open attribute */
+    .smart-preclose-help > .smart-preclose-lead { display: block !important; }
+  }
+</style>
+<script>
+(function () {
+  function openDetails(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (el.tagName === "DETAILS") el.open = true;
+    try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {
+      el.scrollIntoView(true);
+    }
+  }
+  document.querySelectorAll(".js-preclose-soap[data-open-details]").forEach(function (a) {
+    if (a.dataset.boundPreclose) return;
+    a.dataset.boundPreclose = "1";
+    a.addEventListener("click", function () {
+      var id = a.getAttribute("data-open-details");
+      if (id) {
+        setTimeout(function () { openDetails(id); }, 0);
+      }
+    });
+  });
+
+  var root = document.getElementById("prima-di-chiudere");
+  if (!root || root.dataset.precloseBound) return;
+  root.dataset.precloseBound = "1";
+
+  var contentSteps = parseInt(root.getAttribute("data-content-steps") || "2", 10) || 2;
+  var hasVerifica = root.getAttribute("data-has-verifica") === "1";
+  var cid = root.getAttribute("data-cid") || "";
+  var storageKey = "smart-preclose-step-" + cid;
+  var doneKey = "smart-preclose-done-" + cid;
+  /* done = contentSteps + 1 → pannello chiusura (solo se non ci sono verifica pending) */
+  var maxStep = hasVerifica ? contentSteps : contentSteps + 1;
+
+  var passoEl = root.querySelector("[data-preclose-passo]");
+  var steps = Array.prototype.slice.call(root.querySelectorAll("[data-preclose-step]"));
+  var dots = Array.prototype.slice.call(root.querySelectorAll("[data-preclose-dot]"));
+  var btnBack = root.querySelector("[data-preclose-back]");
+  var btnNext = root.querySelector("[data-preclose-next]");
+  var foot = root.querySelector("[data-preclose-foot]");
+  var nav = root.querySelector("[data-preclose-nav]");
+
+  function readStored() {
+    try {
+      var raw = sessionStorage.getItem(storageKey);
+      if (raw == null) return null;
+      var n = parseInt(raw, 10);
+      return isNaN(n) ? null : n;
+    } catch (e) { return null; }
+  }
+  function writeStored(step) {
+    try { sessionStorage.setItem(storageKey, String(step)); } catch (e) {}
+  }
+  function markDone() {
+    try { sessionStorage.setItem(doneKey, "1"); } catch (e) {}
+  }
+
+  function clamp(step) {
+    if (step < 1) return 1;
+    if (step > maxStep) return maxStep;
+    return step;
+  }
+
+  function initialStep() {
+    var hash = (location.hash || "").replace("#", "");
+    if (hash === "verifica-da-confermare" && hasVerifica) return 3;
+    if (hash === "prima-di-chiudere") {
+      var storedH = readStored();
+      if (storedH != null) return clamp(storedH);
+      return 1;
+    }
+    var stored = readStored();
+    if (stored != null) {
+      /* Dopo ack verifica: non più voci → vai a chiusura se eravamo sul passo 3 */
+      if (!hasVerifica && stored >= 3) return maxStep;
+      return clamp(stored);
+    }
+    return 1;
+  }
+
+  var current = initialStep();
+
+  function render() {
+    var onDone = !hasVerifica && current > contentSteps;
+    var onContent = current <= contentSteps;
+
+    steps.forEach(function (li) {
+      var n = parseInt(li.getAttribute("data-preclose-step"), 10);
+      var active = onContent && n === current;
+      li.classList.toggle("is-active", active);
+      if (active) li.removeAttribute("hidden");
+      else li.setAttribute("hidden", "");
+    });
+
+    if (passoEl) {
+      if (onDone) {
+        passoEl.textContent = "Pronto";
+      } else {
+        passoEl.textContent = "Passo " + current + "/" + contentSteps;
+      }
+    }
+    dots.forEach(function (d) {
+      var n = parseInt(d.getAttribute("data-preclose-dot"), 10);
+      d.classList.toggle("is-active", onContent && n === current);
+      d.classList.toggle("is-done", onDone || n < current);
+    });
+
+    if (btnBack) {
+      if (current > 1) btnBack.removeAttribute("hidden");
+      else btnBack.setAttribute("hidden", "");
+    }
+    if (btnNext) {
+      if (onDone) {
+        btnNext.setAttribute("hidden", "");
+      } else if (hasVerifica && current === contentSteps) {
+        /* Ultimo passo = verifica: niente Avanti (ack via Ok/Segna tutti) */
+        btnNext.setAttribute("hidden", "");
+      } else if (current === 1) {
+        /* Codici non vincolante: Avanti = Salta, senza save/completezza */
+        btnNext.removeAttribute("hidden");
+        btnNext.textContent = "Avanti / Salta";
+        btnNext.disabled = false;
+      } else {
+        btnNext.removeAttribute("hidden");
+        btnNext.textContent = "Avanti";
+        btnNext.disabled = false;
+      }
+    }
+    if (nav) {
+      var anyNav = (btnBack && !btnBack.hasAttribute("hidden")) ||
+        (btnNext && !btnNext.hasAttribute("hidden"));
+      if (anyNav) nav.removeAttribute("hidden");
+      else nav.setAttribute("hidden", "");
+    }
+    if (foot) {
+      if (onDone || (hasVerifica && current === contentSteps)) {
+        foot.removeAttribute("hidden");
+      } else {
+        foot.setAttribute("hidden", "");
+      }
+    }
+    writeStored(current);
+  }
+
+  function go(step) {
+    current = clamp(step);
+    if (!hasVerifica && current > contentSteps) markDone();
+    render();
+  }
+
+  if (btnBack) {
+    btnBack.addEventListener("click", function () {
+      go(current - 1);
+    });
+  }
+  function advance() {
+    /* Mai gated da completezza/salvataggio Codici */
+    if (hasVerifica && current >= contentSteps) return;
+    if (!hasVerifica && current >= contentSteps) {
+      go(contentSteps + 1);
+      return;
+    }
+    go(current + 1);
+  }
+  if (btnNext) btnNext.addEventListener("click", advance);
+
+  /* Prima di ack POST: resta sul passo verifica al reload */
+  root.querySelectorAll(".smart-preclose-ack-form, .smart-preclose-ack-all").forEach(function (f) {
+    f.addEventListener("submit", function () {
+      writeStored(hasVerifica ? 3 : current);
+    });
+  });
+
+  render();
+
+  if (location.hash === "#soap-print-area" || location.hash === "#verifica-da-confermare" || location.hash === "#prima-di-chiudere") {
+    var hid = location.hash.slice(1);
+    if (hid === "soap-print-area") openDetails(hid);
+    if (hid === "verifica-da-confermare" || hid === "prima-di-chiudere") {
+      try { root.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {
+        root.scrollIntoView(true);
+      }
+    }
+  }
+})();
+</script>
+{% endif %}

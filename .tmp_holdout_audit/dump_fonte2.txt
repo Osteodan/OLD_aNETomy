@@ -1,0 +1,21 @@
+A486 C213
+1|db=attuale|pdf=Esame (O)|fc=icf_terapista|orig=suggerimento_ai|amb=p3_valutazione_o|Il dolore al piede sinistro è significativamente più intenso rispetto al destro
+2|db=attuale|pdf=Esame (O)|fc=icf_terapista|orig=accorpato_nodo_regione|amb=p3_valutazione_o|B710 — Limitazione funzionale rachide cervicale (Modulo Occipito-Cervico-Toracico, Tc max 
+3|db=attuale|pdf=Esame (O)|fc=icf_terapista|orig=accorpato_nodo_regione|amb=p3_valutazione_o|B710 — Limitazione funzionale spalla (Capsula articolare gleno-omerale SN, Tc max 1) (sini
+4|db=attuale|pdf=Esame (O)|fc=icf_terapista|orig=accorpato_nodo_regione|amb=p3_valutazione_o|B710 — Limitazione funzionale rachide dorsale (Modulo Toraco-Costale Medio, Tc max 1) (sin
+5|db=attuale|pdf=Attuale|fc=sintomi_anamnesi|orig=suggerimento_ai|amb=p1_attuali|sintomi che associa a osteofiti ed ernia cervicale
+6|db=pregresso|pdf=Pregresso|fc=sintomi_anamnesi|orig=suggerimento_ai|amb=p2_baseline|Frattura sinistra
+7|db=pregresso|pdf=Pregresso|fc=sintomi_anamnesi|orig=suggerimento_ai|amb=p2_baseline|Eventi infiammatori hanno innescato interventi d'urgenza
+8|db=pregresso|pdf=Pregresso|fc=baseline_master|orig=suggerimento_ai|amb=p2_baseline|History of left wrist/scaphoid fracture
+9|db=pregresso|pdf=Pregresso|fc=prima_seduta_anamnesi|orig=suggerimento_ai|amb=p2_baseline|3 anni fa, in periodo non specificato)
+10|db=pregresso|pdf=Pregresso|fc=prima_seduta_anamnesi|orig=suggerimento_ai|amb=p2_baseline|Parto abortivo per trisomia 18 (9 anni fa)
+11|db=pregresso|pdf=Pregresso|fc=sintomi_anamnesi|orig=suggerimento_ai|amb=p2_baseline|
+A488 C159
+1|db=attuale|pdf=Esame (O)|fc=icf_terapista|orig=suggerimento_ai|amb=p3_valutazione_o|B735 — Tono muscolare spalla sinistra
+2|db=attuale|pdf=Esame (O)|fc=icf_terapista|orig=suggerimento_ai|amb=p3_valutazione_o|B710 — Limitazione funzionale anca (Capsula articolare coxo-femorale DX; Capsula articolar
+3|db=attuale|pdf=Esame (O)|fc=icf_terapista|orig=accorpato_nodo_regione|amb=p3_valutazione_o|B710 — Limitazione funzionale anca (Capsula articolare coxo-femorale DX; Capsula articolar
+4|db=attuale|pdf=Esame (O)|fc=icf_terapista|orig=accorpato_nodo_regione|amb=p3_valutazione_o|B710 — Limitazione funzionale rachide lombare (Sacro, Tc max 1)
+5|db=attuale|pdf=Esame (O)|fc=icf_terapista|orig=accorpato_nodo_regione|amb=p3_valutazione_o|B710 — Limitazione funzionale piede (Modulo Podalico-Crurale DX; Modulo Podalico-Crurale S
+6|db=attuale|pdf=Esame (O)|fc=icf_terapista|orig=accorpato_nodo_regione|amb=p3_valutazione_o|B710 — Limitazione funzionale spalla (Capsula articolare gleno-omerale SN, Tc max 1)
+7|db=pregresso|pdf=Pregresso|fc=sintomi_anamnesi|orig=suggerimento_ai|amb=p2_baseline|Ha subito un intervento chirurgico per la rimozione del tumore, durante il quale è stata p
+8|db=pregresso|pdf=Pregresso|fc=sintomi_anamnesi|orig=suggerimento_ai|amb=p2_baseline|In passato, circa quattro anni fa, aveva già effettuato una visita gastroenterologica e un

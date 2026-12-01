@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h1 style="text-align: center; font-size: 16pt; font-weight: bold; margin-bottom: 10px;">NOMINA COME INCARICATO DEL TRATTAMENTO</h1>
+    <p style="text-align: center; margin-bottom: 10px;">ai sensi dell'Art. 29 GDPR</p>
+    <p style="text-align: center; margin-bottom: 20px;">Progetto di Ricerca Scientifica "aNETomy Clinic AI"</p>
+    <p style="font-size: 9pt; color: #444; margin: 14px 0; padding: 10px; background: #f0f9ff; border-left: 3px solid #0369a1;">
+        <strong>Nota (distinzione trattamenti):</strong> Il presente documento riguarda il <strong>progetto di ricerca</strong>. Per le finalità di <strong>gestione amministrativa</strong> (anagrafica identificativa, documenti di incasso, invio dati spese sanitarie e fascicolo sanitario elettronico) si applica quanto descritto nel <em>Manuale Gestione Privacy aNETomy</em>, Sezione <strong>8.4.1</strong>.
+    </p>
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">IL TITOLARE DEL TRATTAMENTO</h2>
+        <p><strong>The Anatomical Network APS</strong></p>
+        <p>Responsabile Scientifico: Daniele Della Posta</p>
+        <p>{{ titolare.indirizzo }}</p>
+        {% if titolare.partita_iva %}<p>P.IVA: {{ titolare.partita_iva }}</p>{% endif %}
+        {% if titolare.codice_fiscale %}<p>Codice Fiscale: {{ titolare.codice_fiscale }}</p>{% endif %}
+        {% if titolare.pec %}<p>PEC: {{ titolare.pec }}</p>{% endif %}
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">NOMINA COME INCARICATO DEL TRATTAMENTO</h2>
+        <p><strong>Nome e Cognome:</strong> {{ incaricato.nome_completo }}</p>
+        <p><strong>Qualifica:</strong> {{ incaricato.qualifica }}</p>
+        <p><strong>Affiliazione:</strong> {{ incaricato.affiliazione }}</p>
+        <p><strong>Email:</strong> {{ incaricato.email }}</p>
+        {% if incaricato.telefono %}<p><strong>Telefono:</strong> {{ incaricato.telefono }}</p>{% endif %}
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">OGGETTO DELLA NOMINA</h2>
+        <p>Il/La sottoscritto/a è nominato/a come <strong>Incaricato del Trattamento</strong> ai sensi dell'Art. 29 GDPR per le seguenti attività nell'ambito del progetto di ricerca scientifica "aNETomy Clinic AI":</p>
+        <ul>
+            <li>Utilizzo della piattaforma aNETomy Clinic AI per la raccolta dati di partecipanti alla ricerca</li>
+            <li>Inserimento valutazioni SOAP (Soggettivo, Oggettivo, Analisi, Piano) nel sistema</li>
+            <li>Validazione obbligatoria (human-in-the-loop) dei risultati AI prima del salvataggio</li>
+            <li>Raccolta feedback per metriche di usabilità e accuratezza (O2, O3, O4)</li>
+            <li>Partecipazione allo studio di validazione clinica (Fase 2)</li>
+        </ul>
+        <p style="margin-top: 10px; padding: 10px; background-color: #dcfce7; border-left: 3px solid #16a34a;">
+            <strong>Finalità ESCLUSIVAMENTE di Ricerca Scientifica:</strong> Tutte le attività devono essere svolte ESCLUSIVAMENTE per finalità di ricerca scientifica, nel rispetto del protocollo di studio approvato dal Comitato Etico. NON è consentito l'utilizzo per finalità commerciali o di assistenza sanitaria clinica.
+        </p>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">OBBLIGHI DELL'INCARICATO</h2>
+        <p>L'Incaricato si impegna a:</p>
+        <ol>
+            <li><strong>Rispettare il Protocollo di Studio:</strong> Svolgere le attività esclusivamente secondo il protocollo di studio approvato dal Comitato Etico</li>
+            <li><strong>Validazione Obbligatoria:</strong> Validare OBBLIGATORIAMENTE tutti i risultati AI prima del salvataggio (human-in-the-loop obbligatorio)</li>
+            <li><strong>Consenso Informato:</strong> Ottenere consenso informato da ogni partecipante prima della raccolta dati (conforme protocollo Comitato Etico)</li>
+            <li><strong>Anonimizzazione:</strong> Verificare che l'anonimizzazione local-first sia sempre attiva prima dell'elaborazione AI</li>
+            <li><strong>Configurazione Google Cloud:</strong> Configurare correttamente il proprio account Google Cloud per Data Residency EU (europe-west3 o europe-west4)</li>
+            <li><strong>Riservatezza:</strong> Mantenere la massima riservatezza su tutti i dati trattati</li>
+            <li><strong>Non Divulgazione:</strong> Non divulgare dati, algoritmi o informazioni del progetto a terzi non autorizzati</li>
+            <li><strong>Notifica Incidenti:</strong> Notificare immediatamente al Responsabile Scientifico eventuali violazioni dati o incidenti</li>
+            <li><strong>Formazione:</strong> Partecipare alla formazione su procedure GDPR e protocollo di ricerca</li>
+        </ol>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">LIMITAZIONI E DIVIETI</h2>
+        <p style="padding: 10px; background-color: #fee2e2; border-left: 3px solid #dc2626; font-weight: bold;">
+            <strong>DIVIETI ASSOLUTI:</strong>
+        </p>
+        <ul>
+            <li>❌ Utilizzare i dati per finalità diverse dalla ricerca scientifica</li>
+            <li>❌ Condividere dati identificativi con terzi non autorizzati</li>
+            <li>❌ Utilizzare AI esterne (ChatGPT, Copilot, Claude) con codice/algoritmi proprietari aNETomy</li>
+            <li>❌ Bypassare la validazione obbligatoria dei risultati AI</li>
+            <li>❌ Modificare il protocollo di studio senza approvazione Comitato Etico</li>
+        </ul>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <h2 style="font-size: 14pt; font-weight: bold; margin-bottom: 10px;">DURATA</h2>
+        <p>La presente nomina ha durata pari a 18 (diciotto) mesi decorrenti dalla data di avvio ufficiale della Fase 2 di validazione clinica, o fino a revoca da parte del Titolare con preavviso di 30 giorni.</p>
+        <p style="margin-top: 10px; padding: 10px; background-color: #dbeafe; border-left: 3px solid #3b82f6;">
+            <strong>Conformità Protocollo:</strong> La nomina è subordinata al rispetto del protocollo di studio approvato dal Comitato Etico. Eventuali violazioni del protocollo comportano la revoca immediata della nomina.
+        </p>
+    </div>
+    
+    <div style="margin-top: 40px;">
+        <p><strong>Firma Titolare:</strong> The Anatomical Network APS - Dr. Daniele Della Posta, Responsabile Scientifico</p>
+        <p style="margin-top: 10px;">Firma: _________________________ <strong>Data:</strong> ____</p>
+        <p style="margin-top: 20px;"><strong>Firma Incaricato:</strong> _________________________ <strong>Data:</strong> ____</p>
+    </div>
+    
+    <div style="margin-top: 30px; text-align: right; font-style: italic;">
+        <p>Documento generato il {{ data_generazione }}</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1415 @@
+{% extends "base.html" %}
+{% from "_readiness_banners.html" import readiness_banners %}
+{% set nav = "seduta" %}
+{% block title %}Seduta {{ seduta.colloquio_id }} — Smart{% endblock %}
+{% block content %}
+{% set pid = seduta.paziente_id %}
+{% set back_label = paziente_ui_label if paziente_ui_label is defined and paziente_ui_label else (pid or 'Paziente') %}
+<p class="sub sedute-back">
+  <a href="/smart/sedute?paziente_id={{ pid|urlencode }}">← Elenco sedute</a>
+  <span class="sedute-back-sep" aria-hidden="true">·</span>
+  <a class="sedute-back-alt" href="/smart/pazienti/{{ pid }}">{{ back_label }}</a>
+</p>
+<header class="seduta-page-head">
+  <h1>
+    Seduta #{{ seduta.colloquio_id }}
+    <span class="seduta-page-meta-main">{{ seduta.data_colloquio or '—' }}</span>
+  </h1>
+  {% if seduta.data_analisi %}
+  <details class="seduta-meta-tech no-print">
+    <summary>Dettagli</summary>
+    <p class="hint seduta-page-meta-extra">Analizzata {{ seduta.data_analisi }}</p>
+  </details>
+  {% endif %}
+</header>
+
+{# Avvisi clinici utili: niente modello/seed/jargon pipeline in header. #}
+{% if seduta.pipeline_warnings %}
+{% for w in seduta.pipeline_warnings %}
+{% if w.messaggio and w.severita in ('warning', 'error', 'danger') %}
+<div class="banner warn">
+  <strong>{{ w.titolo or 'Attenzione' }}</strong><br/>
+  {{ w.messaggio }}
+  {% if w.codice in ('icd_empty', 'scc_unreliable') %}
+  <br/><a class="hint" href="#prima-di-chiudere">Controlla prima di chiudere ↓</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endfor %}
+{% endif %}
+{# Soft grezzo_corto / «Trascrizione breve»: log-only, mai banner (anche se
+   SOAP legacy ha ancora `_grezzo_avviso` con codice grezzo_corto). #}
+{% if seduta.grezzo_avviso and seduta.grezzo_avviso.messaggio and seduta.grezzo_avviso.codice != 'grezzo_corto' %}
+<div class="banner warn">
+  <strong>{{ seduta.grezzo_avviso.titolo or 'Trascrizione ASR' }}</strong><br/>
+  {{ seduta.grezzo_avviso.messaggio }}
+</div>
+{% elif not seduta.analisi_soap and seduta.readiness %}
+{{ readiness_banners(seduta.readiness) }}
+{% elif not seduta.analisi_soap and seduta.grezzo_diag and seduta.grezzo_diag.blocca_analisi %}
+<div class="banner err">
+  <strong>{{ seduta.grezzo_diag.titolo }}</strong><br/>
+  {{ seduta.grezzo_diag.messaggio }}<br/>
+  <span class="hint">{{ seduta.grezzo_diag.azione }}</span>
+</div>
+{% endif %}
+
+{% if seduta.profilo %}
+{% set _prof_lbl = (seduta.profilo.etichetta_profilo or seduta.profilo.tipo or '—')
+  |replace('🆕 ', '')|replace('🆕', '')
+  |replace('🔄 ', '')|replace('🔄', '')
+  |replace('🛡️ ', '')|replace('🛡️', '')
+  |replace('♻️ ', '')|replace('♻️', '')
+  |replace('✳️ ', '')|replace('✳️', '') %}
+{% set _nat_lbl = (seduta.profilo.etichetta_natura or seduta.profilo.natura or '')
+  |replace('🆕 ', '')|replace('🆕', '') %}
+<details class="card seduta-profilo-card">
+  <summary class="seduta-profilo-sum">
+    <strong>Profilo</strong>
+    <span class="meta">
+      {{ _prof_lbl }}{% if _nat_lbl %} · {{ _nat_lbl }}{% endif %}
+    </span>
+  </summary>
+  <p class="soap-block" style="margin:0.35rem 0 0">
+    <strong>{{ _prof_lbl }}</strong>
+    {% if _nat_lbl %}
+    <span class="meta"> · {{ _nat_lbl }}</span>
+    {% endif %}
+  </p>
+</details>
+{% endif %}
+
+{% include '_seduta_preclose.html' %}
+
+{% if not seduta.analisi_soap %}
+<div class="card">
+  <h2>SOAP non ancora disponibile</h2>
+  <a class="btn btn-primary" href="/smart/sedute/{{ seduta.colloquio_id }}/profilo">
+    Conferma profilo e analizza
+  </a>
+  <p class="hint">Di solito <strong>1–3 minuti</strong> dopo la conferma. Non chiudere la pagina.</p>
+</div>
+{% elif edit_mode %}
+<form method="post" action="/smart/sedute/{{ seduta.colloquio_id }}/scheda/rigenera" id="form-rigenera-scheda-edit" style="display:none"
+  onsubmit="if(window.anetomyShowAnalisiOverlay){window.anetomyShowAnalisiOverlay({title:'Rigenero scheda Smart',msg:'Step 4: reinterpretazione della SOAP. Di solito <strong>10–40 secondi</strong>.'});}">
+</form>
+
+{% set qm = quick_metrics or {} %}
+{% set rf_href = '#rf-section' %}
+{% include '_smart_codes_synth.html' %}
+
+<form method="post" action="/smart/sedute/{{ seduta.colloquio_id }}/report" class="card smart-ops" id="form-report-edit">
+  <h2>Modifica report</h2>
+  <p class="hint" id="field-voce-status" style="margin-top:0.25rem;color:var(--accent)">Nessun campo in ascolto.</p>
+
+  <h3 class="ops-label" style="margin-top:0.85rem">Riassunto clinico</h3>
+  <p style="margin:0 0 0.55rem">
+    <button type="submit" form="form-rigenera-scheda-edit" class="btn btn-secondary" style="width:auto;padding:0.25rem 0.65rem;min-height:auto;display:inline-flex"
+      onclick="if(window.anetomyShowAnalisiOverlay){window.anetomyShowAnalisiOverlay({title:'Rigenero scheda Smart',msg:'Step 4: reinterpretazione della SOAP. Di solito <strong>10–40 secondi</strong>.'});}">
+      Rigenera scheda
+    </button>
+  </p>
+
+  <div class="field-voce" data-field="sc_quadro_clinico">
+    <div class="field-voce-head">
+      <label for="sc_quadro_clinico">Quadro clinico — fatti (sintomi · lateralità · remota)</label>
+      <div class="field-voce-actions">
+        <button type="button" class="btn-clear" data-target="sc_quadro_clinico" title="Svuota campo">Svuota</button>
+        <button type="button" class="btn-ripara" data-target="sc_quadro_clinico" title="Ripulisci">✦ Ripulisci</button>
+        <button type="button" class="btn-mic" data-target="sc_quadro_clinico" data-mode="append" aria-label="Dettatura quadro">🎤</button>
+      </div>
+    </div>
+    <textarea id="sc_quadro_clinico" name="sc_quadro_clinico" rows="5">{{ (edit_form or {}).sc_quadro_clinico or '' }}</textarea>
+  </div>
+
+  <div class="field-voce" data-field="sc_interpretazione">
+    <div class="field-voce-head">
+      <label for="sc_interpretazione">Interpretazione — lettura A (non i sintomi)</label>
+      <div class="field-voce-actions">
+        <button type="button" class="btn-clear" data-target="sc_interpretazione" title="Svuota campo">Svuota</button>
+        <button type="button" class="btn-ripara" data-target="sc_interpretazione" title="Ripulisci">✦ Ripulisci</button>
+        <button type="button" class="btn-mic" data-target="sc_interpretazione" data-mode="append" aria-label="Dettatura interpretazione">🎤</button>
+      </div>
+    </div>
+    <textarea id="sc_interpretazione" name="sc_interpretazione" rows="4" placeholder="Lettura clinica A (non ripetere i sintomi). Se vuoto: compila qui o nelle ipotesi.">{{ (edit_form or {}).sc_interpretazione or '' }}</textarea>
+  </div>
+
+  <div class="field-voce" data-field="sc_piano">
+    <div class="field-voce-head">
+      <label for="sc_piano">Piano (righe: In seduta: … / Percorso: … / Casa: …)</label>
+      <div class="field-voce-actions">
+        <button type="button" class="btn-clear" data-target="sc_piano" title="Svuota campo">Svuota</button>
+        <button type="button" class="btn-mic" data-target="sc_piano" data-mode="line" aria-label="Dettatura piano">🎤</button>
+      </div>
+    </div>
+    <textarea id="sc_piano" name="sc_piano" rows="4">{{ (edit_form or {}).sc_piano or '' }}</textarea>
+  </div>
+
+  <h3 class="ops-label" id="rf-section" style="margin-top:1rem">Red flags</h3>
+  <div id="rf-rows">
+  {% for rf in (edit_red_flags or []) %}
+  <div class="rf-row" style="border:1px solid var(--line);border-radius:12px;padding:0.65rem 0.75rem;margin:0.45rem 0">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem">
+      <div>
+        <label for="rf_stato_{{ loop.index0 }}">Valutazione</label>
+        <select id="rf_stato_{{ loop.index0 }}" name="rf_stato_{{ loop.index0 }}">
+          {% for st in (rf_stato_opts or ['in_attesa','approvato','rifiutato']) %}
+          <option value="{{ st }}" {% if rf.stato == st %}selected{% endif %}>
+            {% if st == 'approvato' %}Approvato{% elif st == 'rifiutato' %}Rifiutato{% else %}In attesa{% endif %}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="rf_grav_{{ loop.index0 }}">Gravità</label>
+        <select id="rf_grav_{{ loop.index0 }}" name="rf_grav_{{ loop.index0 }}">
+          {% for g in (rf_grav_opts or ['bassa','media','alta']) %}
+          <option value="{{ g }}" {% if rf.gravita == g %}selected{% endif %}>{{ g|capitalize }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <label for="rf_cat_{{ loop.index0 }}">Categoria</label>
+    <input id="rf_cat_{{ loop.index0 }}" name="rf_cat_{{ loop.index0 }}" type="text" value="{{ rf.categoria }}" placeholder="es. traumatico, oncologico">
+    <label for="rf_kw_{{ loop.index0 }}">Termine / nota</label>
+    <input id="rf_kw_{{ loop.index0 }}" name="rf_kw_{{ loop.index0 }}" type="text" value="{{ rf.keyword }}" placeholder="es. massa, incidente">
+    {% if rf.dettaglio %}
+    <pre class="hint" style="margin:0.45rem 0 0;white-space:pre-wrap;font:inherit;color:var(--muted,#64748b)">{{ rf.dettaglio }}</pre>
+    {% elif rf.motivo %}
+    <p class="hint" style="margin:0.35rem 0 0">Perché attivato: {{ rf.motivo }}</p>
+    {% endif %}
+  </div>
+  {% else %}
+  <p class="sub" id="rf-empty-hint">Nessun red flag. Usa «+ Aggiungi red flag» se serve.</p>
+  {% endfor %}
+  </div>
+  <button type="button" class="btn btn-secondary" id="rf-add-btn" style="width:auto;margin-top:0.35rem;padding:0.35rem 0.75rem;min-height:auto">+ Aggiungi red flag</button>
+  <template id="rf-row-template">
+    <div class="rf-row" style="border:1px solid var(--line);border-radius:12px;padding:0.65rem 0.75rem;margin:0.45rem 0">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem">
+        <div>
+          <label>Valutazione</label>
+          <select data-rf-name="rf_stato_">
+            <option value="in_attesa" selected>In attesa</option>
+            <option value="approvato">Approvato</option>
+            <option value="rifiutato">Rifiutato</option>
+          </select>
+        </div>
+        <div>
+          <label>Gravità</label>
+          <select data-rf-name="rf_grav_">
+            <option value="bassa">Bassa</option>
+            <option value="media" selected>Media</option>
+            <option value="alta">Alta</option>
+          </select>
+        </div>
+      </div>
+      <label>Categoria</label>
+      <input type="text" data-rf-name="rf_cat_" placeholder="es. traumatico, oncologico">
+      <label>Termine / nota</label>
+      <input type="text" data-rf-name="rf_kw_" placeholder="es. massa, incidente">
+    </div>
+  </template>
+
+  {% set yf_on = (edit_form or {}).yf_attivo == '1' %}
+  <details class="yf-compact" style="margin-top:1rem" {% if yf_on %}open{% endif %}>
+    <summary class="ops-label" style="cursor:pointer;list-style:none">
+      Yellow flags
+      <span class="meta" style="font-weight:400">
+        — {% if yf_on %}attivo · {{ (edit_form or {}).yf_livello or 'moderato' }}{% else %}non attivo{% endif %}
+      </span>
+    </summary>
+    <label for="yf_attivo">Stato</label>
+    <select id="yf_attivo" name="yf_attivo">
+      <option value="0" {% if not yf_on %}selected{% endif %}>Non attivo</option>
+      <option value="1" {% if yf_on %}selected{% endif %}>Attivo</option>
+    </select>
+    <label for="yf_livello">Livello</label>
+    <select id="yf_livello" name="yf_livello">
+      {% for lv in ['nessuno','moderato','elevato'] %}
+      <option value="{{ lv }}" {% if (edit_form or {}).yf_livello == lv %}selected{% endif %}>{{ lv|capitalize }}</option>
+      {% endfor %}
+    </select>
+    <div class="field-voce" data-field="yf_motivi">
+      <div class="field-voce-head">
+        <label for="yf_motivi">Motivi (uno per riga)</label>
+        <div class="field-voce-actions">
+          <button type="button" class="btn-clear" data-target="yf_motivi" title="Svuota campo">Svuota</button>
+          <button type="button" class="btn-mic" data-target="yf_motivi" data-mode="line" aria-label="Dettatura yellow">🎤</button>
+        </div>
+      </div>
+      <textarea id="yf_motivi" name="yf_motivi" rows="2">{{ (edit_form or {}).yf_motivi or '' }}</textarea>
+    </div>
+    <label for="yf_nota">Nota</label>
+    <textarea id="yf_nota" name="yf_nota" rows="2">{{ (edit_form or {}).yf_nota or '' }}</textarea>
+  </details>
+
+  <details class="card soap-details" style="margin-top:1rem">
+    <summary>
+      <strong>Dettaglio campi S / A / O / P</strong>
+      <span class="meta"> — opzionale</span>
+    </summary>
+
+  <h3 class="ops-label" style="margin-top:0.85rem">S · Anamnesi</h3>
+  <div class="field-voce" data-field="s_motivo">
+    <div class="field-voce-head">
+      <label for="s_motivo">Motivo consulto</label>
+      <div class="field-voce-actions">
+        <button type="button" class="btn-clear" data-target="s_motivo" title="Svuota campo">Svuota</button>
+        <button type="button" class="btn-mic" data-target="s_motivo" data-mode="replace" aria-label="Dettatura motivo">🎤</button>
+      </div>
+    </div>
+    <textarea id="s_motivo" name="s_motivo" rows="2">{{ (edit_form or {}).s_motivo or '' }}</textarea>
+  </div>
+  <div class="field-voce" data-field="s_sintomi">
+    <div class="field-voce-head">
+      <label for="s_sintomi">Sintomi / racconto</label>
+      <div class="field-voce-actions">
+        <button type="button" class="btn-clear" data-target="s_sintomi" title="Svuota campo">Svuota</button>
+        <button type="button" class="btn-mic" data-target="s_sintomi" data-mode="append" aria-label="Dettatura sintomi">🎤</button>
+      </div>
+    </div>
+    <textarea id="s_sintomi" name="s_sintomi" rows="4">{{ (edit_form or {}).s_sintomi or '' }}</textarea>
+  </div>
+  <div class="field-voce" data-field="s_lateralita">
+    <div class="field-voce-head">
+      <label for="s_lateralita">Lateralità</label>
+      <div class="field-voce-actions">
+        <button type="button" class="btn-clear" data-target="s_lateralita" title="Svuota campo">Svuota</button>
+        <button type="button" class="btn-mic" data-target="s_lateralita" data-mode="replace" aria-label="Dettatura lateralità">🎤</button>
+      </div>
+    </div>
+    <textarea id="s_lateralita" name="s_lateralita" rows="1">{{ (edit_form or {}).s_lateralita or '' }}</textarea>
+  </div>
+  <div class="field-voce" data-field="s_remota">
+    <div class="field-voce-head">
+      <label for="s_remota">Anamnesi remota</label>
+      <div class="field-voce-actions">
+        <button type="button" class="btn-clear" data-target="s_remota" title="Svuota campo">Svuota</button>
+        <button type="button" class="btn-mic" data-target="s_remota" data-mode="line" aria-label="Dettatura remota">🎤</button>
+      </div>
+    </div>
+    <textarea id="s_remota" name="s_remota" rows="3">{{ (edit_form or {}).s_remota or '' }}</textarea>
+  </div>
+
+  <h3 class="ops-label" style="margin-top:0.85rem">A · Valutazione</h3>
+
+  <div class="field-voce" data-field="a_sintesi">
+    <div class="field-voce-head">
+      <label for="a_sintesi">Sintesi clinica</label>
+      <div class="field-voce-actions">
+        <button type="button" class="btn-clear" data-target="a_sintesi" title="Svuota campo">Svuota</button>
+        <button type="button" class="btn-ripara" data-target="a_sintesi" title="Ripulisci punteggiatura e refusi">✦ Ripulisci</button>
+        <button type="button" class="btn-mic" data-target="a_sintesi" data-mode="append" aria-label="Dettatura sintesi">🎤</button>
+      </div>
+    </div>
+    <textarea id="a_sintesi" name="a_sintesi" rows="5">{{ (edit_form or {}).a_sintesi or '' }}</textarea>
+  </div>
+
+  <div class="field-voce" data-field="a_ipotesi">
+    <div class="field-voce-head">
+      <label for="a_ipotesi">Ipotesi di lavoro (una per riga)</label>
+      <div class="field-voce-actions">
+        <button type="button" class="btn-clear" data-target="a_ipotesi" title="Svuota campo">Svuota</button>
+        <button type="button" class="btn-mic" data-target="a_ipotesi" data-mode="line" aria-label="Dettatura ipotesi">🎤</button>
+      </div>
+    </div>
+    <textarea id="a_ipotesi" name="a_ipotesi" rows="4">{{ (edit_form or {}).a_ipotesi or '' }}</textarea>
+  </div>
+
+  <h3 class="ops-label" style="margin-top:1rem">O · Osservazioni</h3>
+
+  <div class="field-voce" data-field="o_limitazioni">
+    <div class="field-voce-head">
+      <label for="o_limitazioni">Limitazioni funzionali (test / osservazione)</label>
+      <div class="field-voce-actions">
+        <button type="button" class="btn-clear" data-target="o_limitazioni" title="Svuota campo">Svuota</button>
+        <button type="button" class="btn-mic" data-target="o_limitazioni" data-mode="line" aria-label="Dettatura limitazioni">🎤</button>
+      </div>
+    </div>
+    <textarea id="o_limitazioni" name="o_limitazioni" rows="4">{{ (edit_form or {}).o_limitazioni or '' }}</textarea>
+  </div>
+
+  <div class="field-voce" data-field="o_reperti">
+    <div class="field-voce-head">
+      <label for="o_reperti">Note d’esame (palpazione / test / pattern)</label>
+      <div class="field-voce-actions">
+        <button type="button" class="btn-clear" data-target="o_reperti" title="Svuota campo">Svuota</button>
+        <button type="button" class="btn-mic" data-target="o_reperti" data-mode="line" aria-label="Dettatura note d'esame">🎤</button>
+      </div>
+    </div>
+    <textarea id="o_reperti" name="o_reperti" rows="5">{{ (edit_form or {}).o_reperti or '' }}</textarea>
+  </div>
+
+  <h3 class="ops-label" style="margin-top:1rem">P · Piano terapeutico</h3>
+
+  <div class="field-voce" data-field="p_in_seduta">
+    <div class="field-voce-head">
+      <label for="p_in_seduta">In seduta</label>
+      <div class="field-voce-actions">
+        <button type="button" class="btn-clear" data-target="p_in_seduta" title="Svuota campo">Svuota</button>
+        <button type="button" class="btn-mic" data-target="p_in_seduta" data-mode="line" aria-label="Dettatura in seduta">🎤</button>
+      </div>
+    </div>
+    <textarea id="p_in_seduta" name="p_in_seduta" rows="3">{{ (edit_form or {}).p_in_seduta or '' }}</textarea>
+  </div>
+
+  <div class="field-voce" data-field="p_consigli">
+    <div class="field-voce-head">
+      <label for="p_consigli">Consigli in seduta</label>
+      <div class="field-voce-actions">
+        <button type="button" class="btn-clear" data-target="p_consigli" title="Svuota campo">Svuota</button>
+        <button type="button" class="btn-mic" data-target="p_consigli" data-mode="line" aria-label="Dettatura consigli">🎤</button>
+      </div>
+    </div>
+    <textarea id="p_consigli" name="p_consigli" rows="3">{{ (edit_form or {}).p_consigli or '' }}</textarea>
+  </div>
+
+  <div class="field-voce" data-field="p_casa">
+    <div class="field-voce-head">
+      <label for="p_casa">Lavoro a casa</label>
+      <div class="field-voce-actions">
+        <button type="button" class="btn-clear" data-target="p_casa" title="Svuota campo">Svuota</button>
+        <button type="button" class="btn-mic" data-target="p_casa" data-mode="line" aria-label="Dettatura casa">🎤</button>
+      </div>
+    </div>
+    <textarea id="p_casa" name="p_casa" rows="3">{{ (edit_form or {}).p_casa or '' }}</textarea>
+  </div>
+
+  <div class="field-voce" data-field="p_accertamenti">
+    <div class="field-voce-head">
+      <label for="p_accertamenti">Accertamenti</label>
+      <div class="field-voce-actions">
+        <button type="button" class="btn-clear" data-target="p_accertamenti" title="Svuota campo">Svuota</button>
+        <button type="button" class="btn-mic" data-target="p_accertamenti" data-mode="line" aria-label="Dettatura accertamenti">🎤</button>
+      </div>
+    </div>
+    <textarea id="p_accertamenti" name="p_accertamenti" rows="2">{{ (edit_form or {}).p_accertamenti or '' }}</textarea>
+  </div>
+
+  <div class="field-voce" data-field="p_percorso">
+    <div class="field-voce-head">
+      <label for="p_percorso">Prescrizione / percorso</label>
+      <div class="field-voce-actions">
+        <button type="button" class="btn-clear" data-target="p_percorso" title="Svuota campo">Svuota</button>
+        <button type="button" class="btn-mic" data-target="p_percorso" data-mode="line" aria-label="Dettatura percorso">🎤</button>
+      </div>
+    </div>
+    <textarea id="p_percorso" name="p_percorso" rows="3">{{ (edit_form or {}).p_percorso or '' }}</textarea>
+  </div>
+
+  <div class="field-voce" data-field="p_followup">
+    <div class="field-voce-head">
+      <label for="p_followup">Monitoraggio / follow-up</label>
+      <div class="field-voce-actions">
+        <button type="button" class="btn-clear" data-target="p_followup" title="Svuota campo">Svuota</button>
+        <button type="button" class="btn-mic" data-target="p_followup" data-mode="line" aria-label="Dettatura follow-up">🎤</button>
+      </div>
+    </div>
+    <textarea id="p_followup" name="p_followup" rows="2">{{ (edit_form or {}).p_followup or '' }}</textarea>
+  </div>
+  </details>
+
+  <div class="actions" style="margin-top:1rem;padding-bottom:0">
+    <button type="submit" class="primary">Salva nella SOAP</button>
+    <a class="btn btn-ghost" href="/smart/sedute/{{ seduta.colloquio_id }}">Annulla</a>
+  </div>
+</form>
+<script>
+(function () {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var statusEl = document.getElementById("field-voce-status");
+  var activeBtn = null;
+  var activeField = null;
+  var rec = null;
+  var mode = "append";
+  var wantListen = false;
+  var restartTimer = null;
+  var starting = false;
+  var lastFinalNorm = "";
+  var FATAL = { "not-allowed": 1, "service-not-allowed": 1, "audio-capture": 1 };
+
+  function setStatus(msg) {
+    if (statusEl) statusEl.textContent = msg;
+  }
+
+  function clearListeningUI() {
+    document.querySelectorAll(".field-voce.is-listening").forEach(function (el) {
+      el.classList.remove("is-listening");
+    });
+    document.querySelectorAll(".btn-mic.is-on").forEach(function (b) {
+      b.classList.remove("is-on");
+      b.textContent = "🎤";
+    });
+  }
+
+  function clearRestart() {
+    if (restartTimer) {
+      clearTimeout(restartTimer);
+      restartTimer = null;
+    }
+  }
+
+  function isAlreadyStartedErr(e) {
+    if (!e) return false;
+    if (e.name === "InvalidStateError") return true;
+    return /already started|InvalidStateError/i.test(String(e.message || e));
+  }
+
+  function scheduleRestart(standby) {
+    clearRestart();
+    if (!wantListen || !rec) return;
+    if (standby) setStatus("In ascolto (standby silenzio)…");
+    restartTimer = setTimeout(function () {
+      restartTimer = null;
+      if (!wantListen || !rec || starting) return;
+      starting = true;
+      try {
+        rec.start();
+        if (wantListen && standby) setStatus("In ascolto (standby silenzio)…");
+      } catch (e) {
+        if (!isAlreadyStartedErr(e)) {
+          restartTimer = setTimeout(function () {
+            restartTimer = null;
+            if (wantListen) scheduleRestart(true);
+          }, 400);
+        }
+      }
+      starting = false;
+    }, 300);
+  }
+
+  function stopRec() {
+    wantListen = false;
+    clearRestart();
+    if (rec) {
+      try { rec.onresult = null; rec.onerror = null; rec.onend = null; rec.stop(); } catch (e) {}
+      try { rec.abort(); } catch (e2) {}
+      rec = null;
+    }
+    activeBtn = null;
+    activeField = null;
+    lastFinalNorm = "";
+    clearListeningUI();
+  }
+
+  function norm(s) {
+    return String(s || "").replace(/\s+/g, " ").trim();
+  }
+
+  /** Interpreta comandi vocali sul campo attivo; true se era un comando. */
+  function tryVoiceCommand(raw) {
+    if (!activeField) return false;
+    var t = norm(raw);
+    var low = t.toLowerCase();
+
+    // Cancella tutto / svuota
+    if (/^(cancella|elimina|svuota|pulisci)(\s+tutto)?(\s+il\s+contenuto)?\.?$/i.test(low) ||
+        /^(cancella|elimina|svuota)\s+tutto(\s+il\s+contenuto)?\.?$/i.test(low) ||
+        low === "cancella" || low === "svuota") {
+      activeField.value = "";
+      setStatus("Campo svuotato.");
+      return true;
+    }
+
+    // Cancella ultima riga
+    if (/cancella\s+l['’]?ultima|togli\s+l['’]?ultima|elimina\s+l['’]?ultima/i.test(low)) {
+      var lines = (activeField.value || "").split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+      lines.pop();
+      activeField.value = lines.join("\n");
+      setStatus("Ultima riga rimossa.");
+      return true;
+    }
+
+    // Sostituisci tutto con …
+    var mRep = t.match(/^(?:sostituisci(?:\s+tutto)?|riscrivi|metti(?:\s+solo)?|imposta)\s*(?:con|con:|:)?\s+(.+)$/i);
+    if (mRep && mRep[1]) {
+      var neu = norm(mRep[1]).replace(/^con\s+/i, "");
+      if (neu) {
+        activeField.value = neu;
+        setStatus("Contenuto sostituito.");
+        return true;
+      }
+    }
+
+    // «… sostituisci invece …» / «correggi … con …»
+    var mSwap = t.match(/(?:sostituisci(?:\s+invece)?|correggi(?:\s+con)?|rimpiazza(?:\s+con)?)\s*[:\-]?\s*(.+)$/i);
+    if (mSwap && /sostituisci|correggi|rimpiazza/i.test(low) && !mRep) {
+      // se il comando è lungo e sembra "sostituisci X" senza "con", tratta come replace all del campo
+      var after = norm(mSwap[1]);
+      // pattern: "sostituisci invece DISFUNZIONE..."
+      var mInv = t.match(/sostituisci\s+invece\s+(.+)$/i);
+      if (mInv) {
+        activeField.value = norm(mInv[1]);
+        setStatus("Sostituito con il nuovo testo.");
+        return true;
+      }
+      var mCon = t.match(/(?:sostituisci|correggi|rimpiazza)\s+(?:con\s+)?(.+)$/i);
+      if (mCon && mCon[1] && mCon[1].length > 8 && !/lasciat|sintomi/i.test(mCon[1].slice(0, 40))) {
+        // se inizia con "con " già gestito; qui take rest as new content when clearly a replace-all intent
+        if (/^(sostituisci|riscrivi)\s+(invece\s+|con\s+|tutto\s+)/i.test(t)) {
+          activeField.value = after.replace(/^(invece|con)\s+/i, "");
+          setStatus("Sostituito.");
+          return true;
+        }
+      }
+    }
+
+    // Aggiungi: …
+    var mAdd = t.match(/^aggiungi\s*(?:riga|:)?\s*(.+)$/i);
+    if (mAdd && mAdd[1]) {
+      var add = norm(mAdd[1]);
+      var cur = (activeField.value || "").replace(/\s+$/, "");
+      activeField.value = cur ? (cur + "\n" + add) : add;
+      setStatus("Riga aggiunta.");
+      return true;
+    }
+
+    // Togli riga che contiene …
+    var mDel = t.match(/^(?:togli|rimuovi|cancella)\s+(?:la\s+riga\s+)?(.+)$/i);
+    if (mDel && mDel[1] && !/tutto/i.test(mDel[1])) {
+      var needle = norm(mDel[1]).toLowerCase();
+      if (needle.length >= 4) {
+        var kept = (activeField.value || "").split(/\n+/).filter(function (ln) {
+          var x = ln.trim();
+          if (!x) return false;
+          return x.toLowerCase().indexOf(needle) === -1 && needle.indexOf(x.toLowerCase()) === -1;
+        });
+        activeField.value = kept.join("\n");
+        setStatus("Riga/e rimosse se trovate.");
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  function applyFinal(text) {
+    if (!activeField || !text) return;
+    var t = String(text).trim();
+    if (!t) return;
+    if (tryVoiceCommand(t)) return;
+    if (mode === "line") {
+      var cur = (activeField.value || "").replace(/\s+$/, "");
+      activeField.value = cur ? (cur + "\n" + t) : t;
+    } else if (mode === "replace") {
+      activeField.value = t;
+    } else {
+      var c2 = (activeField.value || "").replace(/\s+$/, "");
+      activeField.value = c2 ? (c2 + " " + t) : t;
+    }
+    setStatus("Testo inserito. Al termine dell’ascolto la sintesi viene ripulita.");
+  }
+
+  function riparaCampo(field, opts) {
+    opts = opts || {};
+    if (!field || !field.value || field.value.trim().length < 8) {
+      if (!opts.silent) setStatus("Poco testo da ripulire.");
+      return Promise.resolve(false);
+    }
+    setStatus(opts.silent ? "Ripulisco la prosa…" : "Ripulisco punteggiatura e refusi…");
+    return fetch("/smart/prosa/ripara", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ testo: field.value })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (!data || !data.ok) {
+          setStatus((data && data.error) || "Ripulitura non riuscita.");
+          return false;
+        }
+        if (data.changed && typeof data.testo === "string") {
+          field.value = data.testo;
+          setStatus("Prosa ripulita (punteggiatura / refusi). Controlla e salva.");
+          return true;
+        }
+        setStatus("Nessuna correzione automatica necessaria.");
+        return false;
+      })
+      .catch(function () {
+        setStatus("Ripulitura non disponibile (rete). Puoi salvare comunque.");
+        return false;
+      });
+  }
+
+  function startFor(btn) {
+    if (!SR) {
+      setStatus("Dettatura non supportata: digita nel campo.");
+      return;
+    }
+    var targetId = btn.getAttribute("data-target");
+    var field = document.getElementById(targetId);
+    if (!field) return;
+
+    if (activeBtn === btn && (rec || wantListen)) {
+      stopRec();
+      setStatus("Ascolto interrotto.");
+      return;
+    }
+
+    stopRec();
+    activeBtn = btn;
+    activeField = field;
+    mode = btn.getAttribute("data-mode") || "append";
+    wantListen = true;
+    lastFinalNorm = "";
+
+    var wrap = btn.closest(".field-voce");
+    if (wrap) wrap.classList.add("is-listening");
+    btn.classList.add("is-on");
+    btn.textContent = "⏹";
+    var lab = wrap && wrap.querySelector("label") ? wrap.querySelector("label").textContent : targetId;
+    setStatus("In ascolto su «" + lab + "». Di’ il testo oppure «cancella tutto» / «sostituisci con …».");
+
+    rec = new SR();
+    rec.lang = "it-IT";
+    rec.interimResults = true;
+    rec.continuous = true;
+    rec.maxAlternatives = 1;
+
+    rec.onresult = function (ev) {
+      var interim = "";
+      var finals = [];
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        var r = ev.results[i];
+        var piece = (r[0] && r[0].transcript) ? r[0].transcript : "";
+        if (r.isFinal) {
+          var n = String(piece).replace(/\s+/g, " ").trim().toLowerCase();
+          if (n && n === lastFinalNorm) continue;
+          if (n) lastFinalNorm = n;
+          finals.push(piece);
+        } else {
+          interim += piece;
+        }
+      }
+      if (interim) setStatus("… " + interim);
+      else if (wantListen && finals.length) setStatus("In ascolto…");
+      if (finals.length) applyFinal(finals.join(" ").trim());
+    };
+
+    rec.onerror = function (ev) {
+      var err = (ev && ev.error) || "errore";
+      if (FATAL[err]) {
+        setStatus("Microfono: " + err + ". Usa Svuota o digita.");
+        wantListen = false;
+        clearRestart();
+        stopRec();
+        return;
+      }
+      if (err === "no-speech" || err === "aborted") {
+        if (wantListen && err === "no-speech") setStatus("In ascolto (standby silenzio)…");
+        return;
+      }
+      if (wantListen) setStatus("In ascolto (standby silenzio)…");
+    };
+
+    rec.onend = function () {
+      if (wantListen) {
+        scheduleRestart(true);
+        return;
+      }
+      var fieldDone = activeField;
+      var fieldId = fieldDone ? fieldDone.id : "";
+      clearListeningUI();
+      activeBtn = null;
+      activeField = null;
+      rec = null;
+      if (fieldId === "a_sintesi" && fieldDone) {
+        riparaCampo(fieldDone, { silent: true });
+      } else {
+        setStatus("Ascolto terminato. Controlla il campo e salva.");
+      }
+    };
+
+    starting = true;
+    try {
+      rec.start();
+    } catch (e) {
+      starting = false;
+      if (!isAlreadyStartedErr(e)) {
+        setStatus("Impossibile avviare il microfono.");
+        stopRec();
+        return;
+      }
+    }
+    starting = false;
+  }
+
+  document.querySelectorAll(".btn-mic").forEach(function (btn) {
+    btn.addEventListener("click", function () { startFor(btn); });
+  });
+  document.querySelectorAll(".btn-clear").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-target");
+      var field = document.getElementById(id);
+      if (!field) return;
+      field.value = "";
+      setStatus("Campo svuotato («" + id + "»). Ricorda di Salvare nella SOAP.");
+      field.focus();
+    });
+  });
+  document.querySelectorAll(".btn-ripara").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-target");
+      riparaCampo(document.getElementById(id), { silent: false });
+    });
+  });
+
+  if (!SR) {
+    setStatus("Browser senza dettatura: modifica a tastiera o usa Svuota / Ripulisci.");
+    document.querySelectorAll(".btn-mic").forEach(function (b) { b.disabled = true; });
+  }
+
+  (function rfCountSync() {
+    var host = document.getElementById("rf-rows");
+    if (!host) return;
+
+    function countActiveRf() {
+      var n = 0;
+      host.querySelectorAll(".rf-row").forEach(function (row) {
+        var statoEl = row.querySelector('select[name^="rf_stato_"]');
+        var catEl = row.querySelector('input[name^="rf_cat_"]');
+        var kwEl = row.querySelector('input[name^="rf_kw_"]');
+        var stato = statoEl ? String(statoEl.value || "").trim().toLowerCase() : "in_attesa";
+        if (stato === "rifiutato") return;
+        var cat = catEl ? String(catEl.value || "").trim() : "";
+        var kw = kwEl ? String(kwEl.value || "").trim() : "";
+        if (cat || kw) n += 1;
+      });
+      return n;
+    }
+
+    function syncRfLabels() {
+      if (typeof window.anetomyUpdateRfCountLabels === "function") {
+        window.anetomyUpdateRfCountLabels(countActiveRf());
+      }
+    }
+
+    host.addEventListener("change", function (ev) {
+      var t = ev.target;
+      if (!t || !t.name) return;
+      if (t.name.indexOf("rf_stato_") === 0 || t.name.indexOf("rf_cat_") === 0 || t.name.indexOf("rf_kw_") === 0) {
+        syncRfLabels();
+      }
+    });
+    host.addEventListener("input", function (ev) {
+      var t = ev.target;
+      if (!t || !t.name) return;
+      if (t.name.indexOf("rf_cat_") === 0 || t.name.indexOf("rf_kw_") === 0) {
+        syncRfLabels();
+      }
+    });
+
+    var btn = document.getElementById("rf-add-btn");
+    var tpl = document.getElementById("rf-row-template");
+    if (!btn || !tpl) return;
+    btn.addEventListener("click", function () {
+      var idx = host.querySelectorAll(".rf-row").length;
+      if (idx >= 8) {
+        btn.disabled = true;
+        return;
+      }
+      var emptyHint = document.getElementById("rf-empty-hint");
+      if (emptyHint) emptyHint.remove();
+      var node = tpl.content.cloneNode(true);
+      node.querySelectorAll("[data-rf-name]").forEach(function (el) {
+        var base = el.getAttribute("data-rf-name");
+        el.setAttribute("name", base + idx);
+        el.removeAttribute("data-rf-name");
+        if (el.tagName === "INPUT" || el.tagName === "SELECT") {
+          el.id = base + idx;
+        }
+      });
+      host.appendChild(node);
+      if (idx + 1 >= 8) btn.disabled = true;
+      syncRfLabels();
+    });
+  })();
+})();
+</script>
+{% else %}
+
+  {% set scheda = (quadro.scheda if quadro else None) or {} %}
+  {% set qm = quick_metrics or {} %}
+  {% set rf_href = '/smart/sedute/' ~ seduta.colloquio_id ~ '?edit=1#rf-section' %}
+  {% include '_smart_codes_synth.html' %}
+  <div class="card smart-ops" id="smart-report-print-area">
+    <div class="no-print smart-report-head">
+      <h2 class="smart-report-title">Riassunto clinico</h2>
+      <div class="smart-report-toolbar action-toolbar" role="toolbar" aria-label="Azioni report">
+        <div class="action-group" data-group="modifica">
+          <span class="action-group__label">Modifica</span>
+          <div class="action-group__row">
+            <a class="btn-role btn-role-primary btn-role-sm" href="/smart/sedute/{{ seduta.colloquio_id }}?edit=1">Modifica report</a>
+            <form method="post" action="/smart/sedute/{{ seduta.colloquio_id }}/scheda/rigenera" class="smart-report-form" id="form-rigenera-scheda">
+              <button type="submit" class="btn-role btn-role-secondary btn-role-sm"
+                onclick="if(window.anetomyShowAnalisiOverlay){window.anetomyShowAnalisiOverlay({title:'Rigenero scheda Smart',msg:'Step 4 evolutivo: rileggo SOAP e sedute precedenti. Di solito <strong>10–40 secondi</strong>.'});}">
+                Rigenera scheda
+              </button>
+            </form>
+          </div>
+        </div>
+        <div class="action-group action-group--danger seduta-elimina-visible" data-group="pericolo">
+          <span class="action-group__label">Pericolo</span>
+          <div class="action-group__row">
+            <form
+              method="post"
+              action="/smart/sedute/{{ seduta.colloquio_id }}/analisi/elimina"
+              class="js-confirm-delete-analisi smart-report-form"
+              data-msg-single="Eliminare l'unica analisi di questa seduta? SOAP e scheda Smart verranno rimossi; la seduta torna in attesa e potrai rianalizzare."
+              data-msg-multiple="Eliminare l'analisi corrente? Resta visibile l'analisi precedente della stessa seduta."
+            >
+              {% if seduta.analisi_id %}
+              <input type="hidden" name="analisi_id" value="{{ seduta.analisi_id }}"/>
+              {% endif %}
+              <button
+                type="submit"
+                class="btn-role btn-role-danger btn-role-sm"
+                data-analisi-count="{{ seduta.analisi_count or 1 }}"
+              >Elimina analisi</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h2 class="print-only" style="display:none;margin:0 0 0.35rem">aNETomy Smart — Sintesi clinica</h2>
+    <p class="print-only" style="display:none;margin:0 0 0.75rem;color:#64748b;font-size:0.92rem">
+      Paziente: {% if paziente_ui_label is defined and paziente_ui_label %}{{ paziente_ui_label }}{% elif pid %}{{ pid }}{% else %}—{% endif %}
+      {% if seduta.data_colloquio %} · Seduta {{ seduta.data_colloquio }}{% endif %}
+    </p>
+    <details class="hint no-print seduta-report-hint">
+      <summary>Cos’è questa scheda</summary>
+      <p style="margin:0.35rem 0 0">Scheda Smart (Step 4) — stato attuale, filo rosso sintomatico e piano, senza ripetere quanto già consolidato. <strong>Rigenera scheda</strong> rilegge anche le sedute precedenti.</p>
+    </details>
+
+    {% if scheda.quadro_clinico %}
+    <div class="ops-block">
+      <div class="ops-label">Quadro clinico</div>
+      <p class="ops-text">{{ scheda.quadro_clinico }}</p>
+    </div>
+    {% endif %}
+
+    {% if scheda.andamento_sintomi %}
+    <div class="ops-block">
+      <div class="ops-label">{% if scheda.percorso_n_prior %}Andamento sintomi · filo rosso{% else %}Presentazione sintomatica{% endif %}</div>
+      <p class="ops-text">{{ scheda.andamento_sintomi }}</p>
+    </div>
+    {% endif %}
+
+    {% set rf_items = scheda.red_flags_items if scheda.red_flags_items else [] %}
+    {% if rf_items or scheda.red_flags %}
+    <div class="ops-block ops-warn">
+      <div class="ops-label">Red flags · azione</div>
+      <!-- rf-azioni-chiare-v2 -->
+      <div class="ops-rf-stack">
+        {% if rf_items %}
+          {% for it in rf_items %}
+          <div class="ops-rf-item">
+            <div class="ops-rf-segnale">{{ it.segnale }}</div>
+            {% if it.azione %}
+            <div class="ops-rf-azione"><strong>Azione:</strong> {{ it.azione|clarify_rf_azione }}</div>
+            {% endif %}
+          </div>
+          {% endfor %}
+        {% else %}
+          {% for it in scheda.red_flags %}
+          {% set parts = it.split('—', 1) %}
+          <div class="ops-rf-item">
+            <div class="ops-rf-segnale">{{ parts[0]|trim }}</div>
+            {% if parts|length > 1 and parts[1]|trim %}
+            <div class="ops-rf-azione"><strong>Azione:</strong> {{ parts[1]|trim|replace('Azione:', '')|replace('azione:', '')|trim|clarify_rf_azione }}</div>
+            {% endif %}
+          </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if soap_red_flags_cards %}
+    <details class="ops-block ops-warn no-print" style="padding:0.75rem 0.85rem">
+      <summary style="cursor:pointer;font-weight:600">
+        Red flags · dettaglio ({{ soap_red_flags_cards|length }})
+        <span class="meta" style="font-weight:400"> — un punto per segnale · azione inclusa</span>
+      </summary>
+      <div style="display:flex;flex-direction:column;gap:0.65rem;margin-top:0.65rem">
+        {% for card in soap_red_flags_cards %}
+        <details style="border:1px solid rgba(185,28,28,0.28);border-radius:8px;padding:0.55rem 0.7rem;background:rgba(185,28,28,0.06)">
+          <summary style="cursor:pointer;font-weight:600">
+            {{ loop.index }}. {{ card.title }}
+            <span class="meta" style="font-weight:400"> · {{ card.stato }} · {{ card.gravita }}</span>
+          </summary>
+          <div style="margin-top:0.45rem;font-size:0.92rem;line-height:1.45">
+            {% if card.fonte %}<div class="meta" style="margin-bottom:0.35rem">Rilevato da: {{ card.fonte }}</div>{% endif %}
+            {% if card.motivo %}
+            <div style="margin:0.35rem 0"><strong>Motivo clinico</strong><br>{{ card.motivo }}</div>
+            {% endif %}
+            {% if card.passaggio %}
+            <div style="margin:0.35rem 0"><strong>Passaggio nel colloquio</strong><br>«{{ card.passaggio }}»</div>
+            {% endif %}
+            {% if card.azione %}
+            <div style="margin:0.35rem 0;padding:0.4rem 0.5rem;border-radius:6px;background:rgba(15,23,42,0.06)">
+              <strong>Azione raccomandata</strong><br>{{ card.azione|clarify_rf_azione }}
+            </div>
+            {% endif %}
+          </div>
+        </details>
+        {% endfor %}
+      </div>
+    </details>
+    {% elif soap_red_flags_detail %}
+    <details class="ops-block ops-warn no-print" style="padding:0.75rem 0.85rem">
+      <summary style="cursor:pointer;font-weight:600">
+        Red flags · dettaglio SOAP
+        <span class="meta" style="font-weight:400"> — fonte nel colloquio (Step 1/2)</span>
+      </summary>
+      <pre style="margin:0.55rem 0 0;white-space:pre-wrap;font:inherit;line-height:1.45">{{ soap_red_flags_detail }}</pre>
+    </details>
+    {% elif scheda.red_flags %}
+    <p class="hint">Dettaglio fonte non disponibile in SOAP (mancano i record red_flags strutturati).</p>
+    {% endif %}
+
+    {% if scheda.yellow_flags %}
+    <div class="ops-block ops-warn">
+      <div class="ops-label">Yellow flags</div>
+      <ul class="ops-list">
+        {% for it in scheda.yellow_flags %}<li>{{ it }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if scheda.interpretazione %}
+    <div class="ops-block">
+      <div class="ops-label">Interpretazione</div>
+      <p class="ops-text">{{ scheda.interpretazione }}</p>
+    </div>
+    {% endif %}
+
+    {% if scheda.piano %}
+    <div class="ops-block">
+      <div class="ops-label">Piano</div>
+      <p class="ops-text" style="white-space:pre-wrap">{{ scheda.piano }}</p>
+    </div>
+    {% endif %}
+
+    {% if not scheda.has_content %}
+    <p class="sub">Riassunto non ancora disponibile — usa Modifica o riapri dopo un’analisi.</p>
+    {% endif %}
+  </div>
+
+  <details class="card soap-details no-print-smart">
+    <summary>
+      <strong>Dettaglio A / O / P</strong>
+      <span class="meta"> — sezioni operative complete</span>
+    </summary>
+  {% if quadro and quadro.valutazione %}
+  <div class="smart-ops" style="margin-top:0.75rem">
+    <h2>A · Valutazione</h2>
+    {% for block in quadro.valutazione %}
+    <div class="ops-block {% if block.tone == 'warn' %}ops-warn{% endif %}">
+      <div class="ops-label">{{ block.label }}</div>
+      {% if block.text %}<p class="ops-text">{{ block.text }}</p>{% endif %}
+      {% if block.points %}
+      <ul class="ops-list">
+        {% for it in block.points %}<li>{{ it }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if quadro and quadro.osservazioni %}
+  <div class="smart-ops" style="margin-top:0.75rem">
+    <h2>O · Osservazioni cliniche</h2>
+    {% for block in quadro.osservazioni %}
+    <div class="ops-block">
+      <div class="ops-label">{{ block.label }}</div>
+      {% if block.text %}<p class="ops-text">{{ block.text }}</p>{% endif %}
+      {% if block.points %}
+      <ul class="ops-list">
+        {% for it in block.points %}<li>{{ it }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="smart-ops" style="margin-top:0.75rem">
+    <h2>P · Piano terapeutico</h2>
+    {% if quadro and quadro.azione_groups %}
+    {% for g in quadro.azione_groups %}
+    <div class="ops-azione-group kind-{{ g.kind }}">
+      <div class="ops-azione-kind">{{ g.title }}</div>
+      <ul class="ops-list">
+        {% for it in g.points %}
+        <li>{{ it }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p class="sub">Nessun piano strutturato in P.</p>
+    {% endif %}
+  </div>
+  </details>
+
+<details class="card soap-details" id="soap-print-area">
+  <summary>
+    <strong>SOAP completa</strong>
+    <span class="meta soap-details-meta-full"> — documento clinico (stampa / PDF){% if soap_red_flags_detail %} · include Red flags dettagliati{% endif %}</span>
+    <span class="meta soap-details-meta-short" aria-hidden="true"> — espandi</span>
+  </summary>
+  {% if soap_sections %}
+    {% for block in soap_sections %}
+    <div class="soap-block">
+      <h3>{{ block.title }}</h3>
+      {% if block.fields %}
+        {% for f in block.fields %}
+        <div class="soap-field">
+          <div class="soap-label">{{ f.label }}</div>
+          <p>{{ f.text }}</p>
+        </div>
+        {% endfor %}
+      {% else %}
+        {% for line in block.lines %}
+        <p>{{ line }}</p>
+        {% endfor %}
+      {% endif %}
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="sub">SOAP presente ma non leggibile in forma semplificata.</p>
+  {% endif %}
+</details>
+{% endif %}
+
+{% if seduta.analisi_soap and not edit_mode %}
+{# Sempre visibile (anche mobile): non seppellire Elimina in «Altre azioni» chiuso. #}
+<div class="seduta-elimina-bar no-print seduta-elimina-visible" data-group="pericolo">
+  <form
+    method="post"
+    action="/smart/sedute/{{ seduta.colloquio_id }}/analisi/elimina"
+    class="js-confirm-delete-analisi smart-report-form"
+    data-msg-single="Eliminare l'unica analisi di questa seduta? SOAP e scheda Smart verranno rimossi; la seduta torna in attesa e potrai rianalizzare."
+    data-msg-multiple="Eliminare l'analisi corrente? Resta visibile l'analisi precedente della stessa seduta."
+  >
+    {% if seduta.analisi_id %}
+    <input type="hidden" name="analisi_id" value="{{ seduta.analisi_id }}"/>
+    {% endif %}
+    <button
+      type="submit"
+      class="seduta-elimina-link"
+      data-analisi-count="{{ seduta.analisi_count or 1 }}"
+    >Elimina analisi</button>
+  </form>
+</div>
+{% endif %}
+
+<details class="seduta-page-actions-wrap no-print">
+  <summary class="seduta-page-actions-sum">Altre azioni (PDF, copia…)</summary>
+<nav class="seduta-page-actions" aria-label="Azioni seduta">
+  {% if seduta.analisi_soap and not edit_mode %}
+  <div class="action-group seduta-actions-group" data-group="documenti">
+    <span class="action-group__label seduta-actions-label">Documenti</span>
+    <div class="action-group__row seduta-actions-row">
+      <a class="btn-role btn-role-secondary btn-role-sm" href="/smart/sedute/{{ seduta.colloquio_id }}/report.pdf" target="_blank" rel="noopener"
+         title="Nota breve PDF da inviare a un collega">Nota PDF</a>
+      <a class="btn-role btn-role-ghost btn-role-sm" href="/smart/sedute/{{ seduta.colloquio_id }}/pdf" target="_blank" rel="noopener">PDF SOAP</a>
+      <a class="btn-role btn-role-secondary btn-role-sm" href="/smart/sedute/{{ seduta.colloquio_id }}/relazione-clinica.pdf" target="_blank" rel="noopener"
+         title="Relazione clinica PDF per richieste assicurative e usi formali">Relazione clinica</a>
+      <a class="btn-role btn-role-ghost btn-role-sm" href="/smart/pazienti/{{ seduta.paziente_id }}">Scheda paziente</a>
+    </div>
+  </div>
+  <div class="action-group seduta-actions-group" data-group="testo">
+    <span class="action-group__label seduta-actions-label">Testo</span>
+    <div class="action-group__row seduta-actions-row">
+      <button type="button" class="btn-role btn-role-secondary btn-role-sm js-copia-nota-collega"
+        data-url="/smart/sedute/{{ seduta.colloquio_id }}/report.txt"
+        title="Copia testo breve da incollare in chat/mail">Copia testo</button>
+    </div>
+  </div>
+  <div class="action-group seduta-actions-group" data-group="modifica">
+    <span class="action-group__label seduta-actions-label">Modifica</span>
+    <div class="action-group__row seduta-actions-row">
+      <a class="btn-role btn-role-primary btn-role-sm" href="/smart/sedute/{{ seduta.colloquio_id }}?edit=1">Modifica report</a>
+      <form method="post" action="/smart/sedute/{{ seduta.colloquio_id }}/scheda/rigenera" class="smart-report-form"
+        onsubmit="if(window.anetomyShowAnalisiOverlay){window.anetomyShowAnalisiOverlay({title:'Rigenero scheda Smart',msg:'Step 4: reinterpretazione della SOAP. Di solito <strong>10–40 secondi</strong>.'});}">
+        <button type="submit" class="btn-role btn-role-secondary btn-role-sm">Rigenera scheda</button>
+      </form>
+    </div>
+  </div>
+  {% else %}
+  <div class="action-group seduta-actions-group" data-group="documenti">
+    <span class="action-group__label seduta-actions-label">Documenti</span>
+    <div class="action-group__row seduta-actions-row">
+      <a class="btn-role btn-role-ghost btn-role-sm" href="/smart/pazienti/{{ seduta.paziente_id }}">Scheda paziente</a>
+    </div>
+  </div>
+  {% endif %}
+  <div class="action-group seduta-actions-group" data-group="apri">
+    <span class="action-group__label seduta-actions-label">Apri</span>
+    <div class="action-group__row seduta-actions-row">
+      <a class="btn-role btn-role-ghost btn-role-sm" href="/smart/apri/clinica?paziente_id={{ seduta.paziente_id|urlencode }}" target="_blank" rel="noopener">Clinica</a>
+      <a class="btn-role btn-role-ghost btn-role-sm" href="/smart/apri/anagrafica?paziente_id={{ seduta.paziente_id|urlencode }}" target="_blank" rel="noopener">Anagrafica</a>
+    </div>
+  </div>
+</nav>
+</details>
+
+{% if seduta.analisi_soap %}
+<nav class="seduta-mobile-dock no-print" aria-label="Azioni rapide seduta">
+  <a class="seduta-mobile-dock-btn" href="#prima-di-chiudere">Checklist</a>
+  <button type="button" class="seduta-mobile-dock-btn seduta-mobile-dock-primary"
+    data-open-modal="modal-qe-codes-grid-{{ seduta.colloquio_id }}"
+    data-codes-count-label>Codici{% if (quick_metrics or {}).grid_count %} ({{ quick_metrics.grid_count }}){% endif %}</button>
+  <a class="seduta-mobile-dock-btn" href="/smart/sedute?paziente_id={{ pid|urlencode }}">Chiudi</a>
+</nav>
+{% endif %}
+<script>
+(function () {
+  document.querySelectorAll(".js-copia-nota-collega").forEach(function (btn) {
+    if (btn.dataset.boundCopia) return;
+    btn.dataset.boundCopia = "1";
+    btn.addEventListener("click", function () {
+      var url = btn.getAttribute("data-url");
+      if (!url) return;
+      var prev = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Copio…";
+      fetch(url, { credentials: "same-origin" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("fetch");
+          return r.text();
+        })
+        .then(function (text) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text).then(function () { return true; });
+          }
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          return true;
+        })
+        .then(function () {
+          btn.textContent = "Copiato ✓";
+          setTimeout(function () { btn.textContent = prev; btn.disabled = false; }, 1600);
+        })
+        .catch(function () {
+          btn.textContent = "Errore";
+          setTimeout(function () { btn.textContent = prev; btn.disabled = false; }, 1600);
+          window.open(url, "_blank", "noopener");
+        });
+    });
+  });
+})();
+</script>
+
+{# PHS + Excursus grid modals: in _smart_codes_synth.html (scoped per seduta). #}
+<style>
+  .yf-compact > summary::-webkit-details-marker { display: none; }
+
+  .seduta-page-head { margin-bottom: 0.25rem; }
+  .seduta-page-head h1 {
+    margin-bottom: 0.15rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.55rem;
+    line-height: 1.2;
+  }
+  .seduta-page-head .seduta-page-meta-main {
+    font-size: 0.82rem;
+    font-weight: 550;
+    color: var(--muted, #94a3b8);
+    font-variant-numeric: tabular-nums;
+  }
+  .seduta-page-meta { margin-bottom: 0.35rem; }
+  .seduta-meta-tech {
+    margin: 0 0 0.35rem;
+    border: none;
+    background: transparent;
+  }
+  .seduta-meta-tech > summary {
+    cursor: pointer;
+    list-style: none;
+    color: var(--muted, #94a3b8);
+    font-size: 0.78rem;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .seduta-meta-tech > summary::-webkit-details-marker { display: none; }
+  .seduta-meta-tech .hint { margin: 0.25rem 0 0; font-size: 0.8rem; }
+  .seduta-profilo-card > summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.5rem;
+  }
+  .seduta-profilo-card > summary::-webkit-details-marker { display: none; }
+  .seduta-profilo-sum strong { font-size: 0.95rem; }
+  .seduta-report-hint {
+    margin: 0 0 0.65rem;
+    font-size: 0.86rem;
+  }
+  .seduta-report-hint > summary {
+    cursor: pointer;
+    list-style: none;
+    color: var(--muted, #94a3b8);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .seduta-report-hint > summary::-webkit-details-marker { display: none; }
+  .seduta-elimina-bar {
+    margin: 0.65rem 0 0.35rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .seduta-elimina-link {
+    appearance: none;
+    background: none;
+    border: none;
+    padding: 0.35rem 0.15rem;
+    min-height: 44px;
+    color: #f87171;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+  .seduta-elimina-link:hover { color: #fecaca; }
+  .soap-details-meta-short { display: none; }
+  .seduta-page-actions-wrap {
+    margin: 0.45rem 0 0.35rem;
+    border: none;
+    background: transparent;
+  }
+  .seduta-page-actions-sum {
+    cursor: pointer;
+    list-style: none;
+    display: none;
+    padding: 0.55rem 0.75rem;
+    min-height: 44px;
+    align-items: center;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(15, 23, 42, 0.4);
+    color: var(--muted, #94a3b8);
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+  .seduta-page-actions-sum::-webkit-details-marker { display: none; }
+  .seduta-mobile-dock { display: none; }
+
+  @media (max-width: 768px) {
+    .seduta-page-head { margin-bottom: 0.15rem; }
+    .seduta-page-head h1 {
+      font-size: 1.05rem;
+      margin-bottom: 0.05rem;
+      gap: 0.2rem 0.4rem;
+    }
+    .seduta-page-head .seduta-page-meta-main {
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+    .seduta-page-meta {
+      margin-bottom: 0.2rem;
+      font-size: 0.82rem;
+    }
+    /* Timestamp «analizzata …»: solo sotto dettagli collassati (mai in header). */
+    .seduta-meta-tech { display: none; }
+    .sedute-back { margin-bottom: 0.25rem !important; font-size: 0.8rem; }
+    .banner {
+      padding: 0.5rem 0.65rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.86rem;
+    }
+    .banner .hint[href="#prima-di-chiudere"] { display: none; }
+    .seduta-profilo-card {
+      padding: 0.4rem 0.6rem;
+      margin-bottom: 0.4rem;
+    }
+    .seduta-profilo-sum strong { font-size: 0.82rem; }
+    .seduta-profilo-sum .meta { font-size: 0.78rem; }
+    .seduta-profilo-card .soap-block { display: none; }
+    .card {
+      padding: 0.7rem 0.75rem;
+      margin-bottom: 0.55rem;
+      border-radius: 12px;
+    }
+    .card h2, .smart-report-title { font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .smart-report-toolbar .action-group__label { display: none; }
+    .ops-block { margin: 0.45rem 0; }
+    .ops-label { font-size: 0.72rem; }
+    .soap-details > summary { font-size: 0.9rem; }
+    .soap-details-meta-full { display: none; }
+    .soap-details-meta-short { display: inline; }
+    .seduta-page-actions-sum { display: flex; }
+    .seduta-page-actions-wrap:not([open]) .seduta-page-actions { display: none; }
+    .seduta-page-actions-wrap[open] .seduta-page-actions {
+      margin-top: 0.45rem;
+      padding: 0.55rem 0.65rem;
+    }
+    .seduta-page-actions { grid-template-columns: 1fr; gap: 0.55rem; }
+    body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px)); }
+    .seduta-mobile-dock {
+      display: flex;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 55;
+      gap: 0.35rem;
+      padding: 0.4rem 0.55rem calc(0.4rem + env(safe-area-inset-bottom, 0px));
+      background: rgba(2, 6, 23, 0.92);
+      border-top: 1px solid rgba(32, 201, 151, 0.28);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .seduta-mobile-dock-btn {
+      flex: 1 1 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.35rem 0.4rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text, #e2e8f0);
+      font-size: 0.82rem;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .seduta-mobile-dock-primary {
+      background: linear-gradient(145deg, #4adeb5 0%, #20c997 42%, #148f6e 100%);
+      border: none;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(20, 120, 95, 0.28);
+    }
+  }
+
+  @media (min-width: 769px) {
+    .seduta-page-actions-wrap > .seduta-page-actions-sum { display: none; }
+    .seduta-page-actions-wrap .seduta-page-actions { display: grid; }
+    .seduta-mobile-dock { display: none !important; }
+    .soap-details-meta-short { display: none !important; }
+    /* Desktop: Elimina già in toolbar report; evita doppione in fondo. */
+    .seduta-elimina-bar { display: none; }
+    .seduta-report-hint > summary { display: none; }
+    .seduta-report-hint > p { display: block !important; margin: 0 !important; }
+    .seduta-profilo-card .soap-block { display: none; }
+  }
+</style>
+{% endblock %}

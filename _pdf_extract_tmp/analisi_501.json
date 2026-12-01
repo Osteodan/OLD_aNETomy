@@ -1,0 +1,851 @@
+{
+  "meta": {
+    "id": 501,
+    "colloquio_id": 194,
+    "paziente_id": "P-DB11B9",
+    "modello": "Gemini AI",
+    "scc": 70.0,
+    "data": "2026-10-07 22:27:31"
+  },
+  "n_icd": 12,
+  "codici_icd": [
+    {
+      "condizione": "B710 — Mobilità articolare rachide cervicale (Test di flessione del collo: dolore e sensazione di tiraggio)",
+      "codice_icf": "b710",
+      "tipo": "attuale",
+      "fonte_codifica": "icf_terapista",
+      "origine_codifica": "suggerimento_ai",
+      "sezione_ui": "codici_soap",
+      "regione_anatomica": "cervicale",
+      "distretto_icf": "cervicale",
+      "lato_distretto": null,
+      "stato_rilevazione": "🤖 Automatica",
+      "tipo_problema_suggested": "attuale",
+      "citazione_esame": "Test di flessione del collo: dolore e sensazione di tiraggio.",
+      "motivazione": "Reperto O: Spalla: Resistenza alla pressione in abduzione con pollice verso il basso e fastidio alla spalla destra e dolore sopportabile ma definito.",
+      "descrizione_codice": "Mobility of joint functions",
+      "descrizione": "Mobility of joint functions",
+      "termine_who_operatore": "Mobility of joint functions (cervical)",
+      "vas_condizione": 9.0,
+      "_vas_fonte": "qualitativo",
+      "ambito_ui": "p3_valutazione_o",
+      "testo_originale": "Test di flessione del collo: dolore e sensazione di tiraggio.",
+      "concetto_normalizzato": "Test di flessione del collo: dolore e sensazione di tiraggio.",
+      "oms_categoria": "p3",
+      "oms_sottotipo": "limitazione_funzionale",
+      "localizzazione_distretto": "cervicale",
+      "fonte_evidenza_oms": "rilevato_esame",
+      "stato_pipeline": "in_attesa_codifica_who_osiics",
+      "confermato_umano": false,
+      "solo_suggerimento_post_analisi": true,
+      "pipeline_nota": "Suggerimento da analisi colloquio: codice ICD/ICF/OSIICS da attribuire in Codici & VAS (WHO / OSIICS).",
+      "stato_temporale": "nuovo",
+      "origine_continuita": "nuovo_seduta",
+      "ruolo_percorso": "motivo_centrale",
+      "temporalita_stato": "nuovo",
+      "codice": "b710",
+      "problema_n": 11
+    },
+    {
+      "condizione": "B280 — Dolore alla palpazione rachide dorsale (Dolore alla schiena e alle spalle)",
+      "codice_icf": "b280",
+      "codice": "b280",
+      "tipo": "attuale",
+      "fonte_codifica": "icf_terapista",
+      "origine_codifica": "componente_o",
+      "sezione_ui": "codici_soap",
+      "regione_anatomica": "dorsale",
+      "distretto_icf": "dorsale",
+      "lato_distretto": null,
+      "stato_rilevazione": "🤖 Automatica",
+      "tipo_problema_suggested": "attuale",
+      "citazione_esame": "Dolore alla schiena e alle spalle.",
+      "motivazione": "Spalla: Resistenza alla pressione in abduzione con pollice verso il basso e fastidio alla spalla destra e dolore sopportabile ma definito.",
+      "descrizione_codice": "Sensation of pain",
+      "descrizione": "Sensation of pain",
+      "termine_who_operatore": "Sensation of pain (thoracic)",
+      "testo_originale": "Reperto O: Dolore alla schiena e alle spalle.",
+      "concetto_normalizzato": "Reperto O: Dolore alla schiena e alle spalle.",
+      "oms_categoria": "p3",
+      "oms_sottotipo": "alterazione_funzionale",
+      "localizzazione_distretto": "dorsale",
+      "fonte_evidenza_oms": "rilevato_esame",
+      "ambito_ui": "p3_valutazione_o",
+      "problema_n": 11
+    },
+    {
+      "condizione": "B715 — Stabilità articolare anca (lato?)",
+      "codice_icf": "b715",
+      "tipo": "attuale",
+      "fonte_codifica": "icf_terapista",
+      "origine_codifica": "suggerimento_ai",
+      "sezione_ui": "codici_soap",
+      "regione_anatomica": "anca",
+      "distretto_icf": "anca",
+      "lato_distretto": "destra",
+      "stato_rilevazione": "🤖 Automatica",
+      "tipo_problema_suggested": "attuale",
+      "citazione_esame": "Anca: Paziente riferisce sensazione di instabilità e come da ubriaca. Addome: Sensazione di gonfiore addominale. Orecchio: Vibrazioni all'orecchio destro.",
+      "motivazione": "Anca: Paziente riferisce sensazione di instabilità e come da ubriaca.",
+      "descrizione_codice": "Stability of joint functions",
+      "descrizione": "Stability of joint functions",
+      "termine_who_operatore": "Stability of joint functions (hip)",
+      "ambito_ui": "p3_valutazione_o",
+      "testo_originale": "Reperto O: Anca: Paziente riferisce sensazione di instabilità",
+      "concetto_normalizzato": "Reperto O: Anca: Paziente riferisce sensazione di instabilità",
+      "oms_categoria": "p3",
+      "oms_sottotipo": "alterazione_funzionale",
+      "localizzazione_distretto": "anca",
+      "fonte_evidenza_oms": "rilevato_esame",
+      "vas_condizione": 9.0,
+      "_vas_fonte": "qualitativo",
+      "stato_pipeline": "in_attesa_codifica_who_osiics",
+      "confermato_umano": false,
+      "solo_suggerimento_post_analisi": true,
+      "pipeline_nota": "Suggerimento da analisi colloquio: codice ICD/ICF/OSIICS da attribuire in Codici & VAS (WHO / OSIICS).",
+      "stato_temporale": "nuovo",
+      "origine_continuita": "nuovo_seduta",
+      "ruolo_percorso": "motivo_centrale",
+      "temporalita_stato": "nuovo",
+      "evidenza_allineata_da_objective": true,
+      "problema_n": 13
+    },
+    {
+      "condizione": "B710 — Limitazione funzionale atm / mandibola (Modulo Cranio-Facciale, Tc max 1)",
+      "codice_icf": "b710",
+      "codice": "b710",
+      "tipo": "attuale",
+      "fonte_codifica": "icf_terapista",
+      "origine_codifica": "accorpato_nodo_regione",
+      "sezione_ui": "codici_soap",
+      "nodi_anatomici": [
+        "Modulo Cranio-Facciale"
+      ],
+      "tc_gravita_max": 1,
+      "accorpamento_da_n": 1,
+      "regione_anatomica": "atm",
+      "distretto_icf": "atm",
+      "stato_rilevazione": "🤖 Automatica",
+      "tipo_problema_suggested": "attuale",
+      "descrizione_codice": "Mobility of joint functions",
+      "descrizione": "Mobility of joint functions",
+      "termine_who_operatore": "Mobility of joint functions (TMJ)",
+      "testo_originale": "B710 — Limitazione funzionale atm / mandibola (Modulo Cranio-Facciale, Tc max 1)",
+      "concetto_normalizzato": "B710 — Limitazione funzionale maxillo-mandibolare / mandibolare (Modulo Cranio-Facciale, Tc max 1)",
+      "oms_categoria": "p3",
+      "oms_sottotipo": "limitazione_funzionale",
+      "localizzazione_distretto": "atm",
+      "fonte_evidenza_oms": "rilevato_esame",
+      "ambito_ui": "p3_valutazione_o",
+      "problema_n": 14
+    },
+    {
+      "problema_n": 1,
+      "sezione_ui": "codici_soap",
+      "condizione": "Lesione cuffia dei rotatori (Rotator cuff lesion)",
+      "descrizione_codice": "Disorders of rotator cuff",
+      "tipo": "attuale",
+      "fonte_codifica": "sintomi_anamnesi",
+      "categoria": "Malattie del sistema osteomuscolare e del tessuto connettivo",
+      "confidenza": "alta",
+      "motivazione": "Referto RM spalla destra menziona 'viso omogenei sovraspinato nella zona critica del fenomenidendinosi e piccola regione parcellare. Distrazione'",
+      "vas_condizione": 5,
+      "ambito_ui": "p1_attuali",
+      "tipo_problema_suggested": "attuale",
+      "lato": "destra",
+      "laterality": "destra",
+      "localizzazione_distretto": "destra",
+      "testo_originale": "Referto RM spalla menziona 'viso omogenei sovraspinato nella zona critica del fenomenidendinosi e piccola regione parcellare. Distrazione'.",
+      "concetto_normalizzato": "Referto RM spalla menziona 'viso omogenei sovraspinato nella zona critica del fenomenidendinosi e piccola regione parcellare. Distrazione'.",
+      "oms_categoria": "p1",
+      "oms_sottotipo": "sintomo_riferito",
+      "lateralita": "destra",
+      "fonte_evidenza_oms": "riferito",
+      "origine_codifica": "suggerimento_ai",
+      "stato_pipeline": "in_attesa_codifica_who_osiics",
+      "confermato_umano": false,
+      "solo_suggerimento_post_analisi": true,
+      "pipeline_nota": "Suggerimento da analisi colloquio: codice ICD/ICF/OSIICS da attribuire in Codici & VAS (WHO / OSIICS).",
+      "stato_temporale": "nuovo",
+      "origine_continuita": "nuovo_seduta",
+      "ruolo_percorso": "motivo_centrale",
+      "temporalita_stato": "nuovo"
+    },
+    {
+      "condizione": "Dolore/limitazione cervicale",
+      "motivazione": "Un osteopata ha riscontrato una verticalizzazione della cervicale con andamento scorretto",
+      "fonte_codifica": "sintomi_anamnesi",
+      "tipo": "attuale",
+      "tipo_problema_suggested": "attuale",
+      "problema_n": 3,
+      "origine_codifica": "suggerimento_ai",
+      "stato_temporale": "nuovo",
+      "regione_anatomica": "collo",
+      "descrizione_codice": "Cervical spine pain",
+      "codice_candidati": [
+        {
+          "codice": "ME84.0",
+          "descrizione": "Cervical spine pain",
+          "title": "Cervical spine pain"
+        }
+      ],
+      "sezione_ui": "codici_soap",
+      "ambito_ui": "p1_attuali",
+      "testo_originale": "Un osteopata ha riscontrato una verticalizzazione della cervicale con andamento scorretto",
+      "concetto_normalizzato": "Un osteopata ha riscontrato una verticalizzazione della cervicale con andamento scorretto",
+      "oms_categoria": "p1",
+      "oms_sottotipo": "sintomo_dolore",
+      "localizzazione_distretto": "collo",
+      "temporalita_stato": "nuovo",
+      "fonte_evidenza_oms": "riferito",
+      "vas_condizione": 9.0,
+      "_vas_fonte": "qualitativo",
+      "stato_pipeline": "in_attesa_codifica_who_osiics",
+      "confermato_umano": false,
+      "solo_suggerimento_post_analisi": true,
+      "pipeline_nota": "Suggerimento da analisi colloquio: codice ICD/ICF/OSIICS da attribuire in Codici & VAS (WHO / OSIICS).",
+      "origine_continuita": "nuovo_seduta",
+      "ruolo_percorso": "motivo_centrale"
+    },
+    {
+      "condizione": "lombosacrale prima della caduta da cavallo",
+      "motivazione": "lombosacrale prima della caduta da cavallo",
+      "fonte_codifica": "sintomi_anamnesi",
+      "tipo": "attuale",
+      "tipo_problema_suggested": "attuale",
+      "problema_n": 4,
+      "origine_codifica": "suggerimento_ai",
+      "stato_temporale": "nuovo",
+      "regione_anatomica": "lombare",
+      "codice_candidati": [
+        {
+          "codice": "ME84.2",
+          "descrizione": "Low back pain",
+          "title": "Low back pain"
+        },
+        {
+          "codice": "ME84.2Y",
+          "descrizione": "Other specified low back pain",
+          "title": "Other specified low back pain"
+        },
+        {
+          "codice": "ME84.2Z",
+          "descrizione": "Low back pain, unspecified",
+          "title": "Low back pain, unspecified"
+        }
+      ],
+      "sezione_ui": "codici_soap",
+      "ambito_ui": "p1_attuali",
+      "testo_originale": "lombosacrale prima della caduta da cavallo",
+      "concetto_normalizzato": "lombosacrale prima della caduta da cavallo",
+      "oms_categoria": "p1",
+      "oms_sottotipo": "sintomo_riferito",
+      "localizzazione_distretto": "lombare",
+      "temporalita_stato": "nuovo",
+      "fonte_evidenza_oms": "riferito",
+      "stato_pipeline": "in_attesa_codifica_who_osiics",
+      "confermato_umano": false,
+      "solo_suggerimento_post_analisi": true,
+      "pipeline_nota": "Sede riga vs descrizione_codice/motivazione incoerenti: codice WHO svuotato (auto-fix).",
+      "origine_continuita": "nuovo_seduta",
+      "ruolo_percorso": "motivo_centrale",
+      "oms_motivo": "sede_mismatch_who_vs_regione"
+    },
+    {
+      "condizione": "Sintomi mano/polso",
+      "motivazione": "Riferisce inoltre parestesia/addormentamento della mano (anche notturno / a riposo)",
+      "fonte_codifica": "sintomi_anamnesi",
+      "tipo": "attuale",
+      "tipo_problema_suggested": "attuale",
+      "problema_n": 5,
+      "origine_codifica": "suggerimento_ai",
+      "stato_temporale": "nuovo",
+      "regione_anatomica": "mano_polso",
+      "descrizione_codice": "Tingling fingers or feet or toes",
+      "codice_candidati": [
+        {
+          "codice": "MB40.4",
+          "descrizione": "Tingling fingers or feet or toes",
+          "title": "Tingling fingers or feet or toes"
+        },
+        {
+          "codice": "ME65.4",
+          "descrizione": "Tingling of skin",
+          "title": "Tingling of skin"
+        }
+      ],
+      "sezione_ui": "codici_soap",
+      "ambito_ui": "p1_attuali",
+      "testo_originale": "Riferisce inoltre parestesia/addormentamento della mano (anche notturno / a riposo).",
+      "concetto_normalizzato": "formicolio / parestesia",
+      "oms_categoria": "p1",
+      "oms_sottotipo": "parestesia",
+      "localizzazione_distretto": "mano_polso",
+      "temporalita_stato": "nuovo",
+      "fonte_evidenza_oms": "riferito",
+      "vas_condizione": 3.5,
+      "_vas_fonte": "qualitativo",
+      "stato_pipeline": "in_attesa_codifica_who_osiics",
+      "confermato_umano": false,
+      "solo_suggerimento_post_analisi": true,
+      "pipeline_nota": "Suggerimento da analisi colloquio: codice ICD/ICF/OSIICS da attribuire in Codici & VAS (WHO / OSIICS).",
+      "origine_continuita": "nuovo_seduta",
+      "ruolo_percorso": "motivo_centrale"
+    },
+    {
+      "condizione": "si sveglia stanca",
+      "motivazione": "si sveglia stanca",
+      "fonte_codifica": "sintomi_anamnesi",
+      "tipo": "attuale",
+      "tipo_problema_suggested": "attuale",
+      "problema_n": 2,
+      "origine_codifica": "suggerimento_ai",
+      "stato_temporale": "nuovo",
+      "regione_anatomica": "anca",
+      "sezione_ui": "codici_soap",
+      "ambito_ui": "p1_attuali",
+      "testo_originale": "si sveglia stanca",
+      "concetto_normalizzato": "si sveglia stanca",
+      "oms_categoria": "p1",
+      "oms_sottotipo": "sintomo_riferito",
+      "localizzazione_distretto": "anca",
+      "temporalita_stato": "nuovo",
+      "fonte_evidenza_oms": "riferito",
+      "vas_condizione": 9.0,
+      "_vas_fonte": "qualitativo",
+      "stato_pipeline": "in_attesa_codifica_who_osiics",
+      "confermato_umano": false,
+      "solo_suggerimento_post_analisi": true,
+      "pipeline_nota": "Suggerimento da analisi colloquio: codice ICD/ICF/OSIICS da attribuire in Codici & VAS (WHO / OSIICS).",
+      "origine_continuita": "nuovo_seduta",
+      "ruolo_percorso": "motivo_centrale"
+    },
+    {
+      "condizione": "Instabilità/sballo vestibolare",
+      "motivazione": "nte ha manifestato sintomi vestibolari (vertigini, sensazione di instabilità, ritardo visivo, pressione alla testa, sensazione di barcollamento come…",
+      "fonte_codifica": "sintomi_anamnesi",
+      "tipo": "attuale",
+      "tipo_problema_suggested": "attuale",
+      "problema_n": 7,
+      "origine_codifica": "suggerimento_ai",
+      "stato_temporale": "nuovo",
+      "localizzazione_distretto": "cervico-vestibolare",
+      "testo_originale": "nte ha manifestato sintomi vestibolari (vertigini, sensazione di instabilità, ritardo visivo, pressione alla testa, sensazione di barcollamento come…",
+      "concetto_normalizzato": "nte ha manifestato sintomi vestibolari (vertigini, sensazione di instabilità, ritardo visivo, pressione alla testa, sensazione di barcollamento come…",
+      "oms_categoria": "p1",
+      "oms_sottotipo": "sintomo_riferito",
+      "temporalita_stato": "nuovo",
+      "fonte_evidenza_oms": "riferito",
+      "sezione_ui": "codici_soap",
+      "ambito_ui": "p1_attuali",
+      "stato_pipeline": "in_attesa_codifica_who_osiics",
+      "confermato_umano": false,
+      "solo_suggerimento_post_analisi": true,
+      "pipeline_nota": "Suggerimento da analisi colloquio: codice ICD/ICF/OSIICS da attribuire in Codici & VAS (WHO / OSIICS).",
+      "origine_continuita": "nuovo_seduta",
+      "ruolo_percorso": "motivo_centrale"
+    },
+    {
+      "sezione_ui": "codici_soap",
+      "condizione": "La paziente ha una storia di nevrite diffusa in età giovanile (20-30 anni)",
+      "descrizione_codice": "La paziente ha una storia di nevrite diffusa in età giovanile (20-30 anni)",
+      "baseline_rule_name": "apr_atom:la_paziente_ha_una_storia_di_nevrite_diffusa_in",
+      "baseline_tipologia": "morbidita",
+      "tipo": "pregresso",
+      "fonte_codifica": "sintomi_anamnesi",
+      "categoria": "Anamnesi remota",
+      "confidenza": "media",
+      "motivazione": "Da anamnesi patologica (SOAP S): La paziente ha una storia di nevrite diffusa in età giovanile (20-30 anni)",
+      "citazione_anamnesi": "La paziente ha una storia di nevrite diffusa in età giovanile (20-30 anni)",
+      "vas_condizione": 0,
+      "origine_codifica": "suggerimento_ai",
+      "stato_pipeline": "in_attesa_codifica_who_osiics",
+      "ambito_ui": "p2_baseline",
+      "tipo_problema_suggested": "pregresso",
+      "testo_originale": "Da anamnesi patologica (SOAP S): La paziente ha una storia di nevrite diffusa in età giovanile (20-30 anni)",
+      "concetto_normalizzato": "Da anamnesi patologica (SOAP S): La paziente ha una storia di nevrite diffusa in età giovanile (20-30 anni)",
+      "oms_categoria": "p2",
+      "oms_sottotipo": "condizione_remota",
+      "fonte_evidenza_oms": "documentato",
+      "confermato_umano": false,
+      "solo_suggerimento_post_analisi": true,
+      "pipeline_nota": "Suggerimento da analisi colloquio: codice ICD/ICF/OSIICS da attribuire in Codici & VAS (WHO / OSIICS).",
+      "stato_temporale": "cronico_baseline",
+      "ruolo_percorso": "baseline",
+      "temporalita_stato": "cronico_baseline",
+      "problema_n": 1
+    },
+    {
+      "sezione_ui": "codici_soap",
+      "condizione": "2 anni fa, è caduta da cavallo, riportando un trauma al fianco destro e al coccige, con conseguenti fitte dolorose e indurimento, ora quasi risolti",
+      "descrizione_codice": "2 anni fa, è caduta da cavallo, riportando un trauma al fianco destro e al coccige, con conseguenti fitte dolorose e indurimento, ora quasi risolti",
+      "baseline_rule_name": "apr_atom:2_anni_fa_caduta_da_cavallo_riportando_un_trauma",
+      "baseline_tipologia": "traumatologico",
+      "tipo": "pregresso",
+      "fonte_codifica": "sintomi_anamnesi",
+      "categoria": "Anamnesi remota",
+      "confidenza": "media",
+      "motivazione": "Da anamnesi patologica (SOAP S): 2 anni fa, è caduta da cavallo, riportando un trauma al fianco destro e al coccige, con conseguenti fitte dolorose e indurimento, ora quasi risolti",
+      "citazione_anamnesi": "2 anni fa, è caduta da cavallo, riportando un trauma al fianco destro e al coccige, con conseguenti fitte dolorose e indurimento, ora quasi risolti",
+      "vas_condizione": 0,
+      "origine_codifica": "suggerimento_ai",
+      "stato_pipeline": "in_attesa_codifica_who_osiics",
+      "ambito_ui": "p2_baseline",
+      "coerenza_p1_p2_auto": "apr_p2_pin",
+      "tipo_problema_suggested": "pregresso",
+      "testo_originale": "Da anamnesi patologica (SOAP S): 2 anni fa, è caduta da cavallo, riportando un trauma al fianco destro e al coccige, con conseguenti fitte dolorose e indurimento, ora quasi risolti",
+      "concetto_normalizzato": "Da anamnesi patologica (SOAP S): 2 anni fa, è caduta da cavallo, riportando un trauma al fianco destro e al coccige, con conseguenti fitte dolorose e indurimento, ora quasi risolti",
+      "oms_categoria": "p2",
+      "oms_sottotipo": "trauma_pregresso",
+      "lateralita": "destro",
+      "temporalita_stato": "pregresso",
+      "fonte_evidenza_oms": "documentato",
+      "confermato_umano": false,
+      "solo_suggerimento_post_analisi": true,
+      "pipeline_nota": "Suggerimento da analisi colloquio: codice ICD/ICF/OSIICS da attribuire in Codici & VAS (WHO / OSIICS).",
+      "stato_temporale": "cronico_baseline",
+      "ruolo_percorso": "baseline"
+    }
+  ],
+  "analisi_soap": {
+    "subjective": {
+      "descrizione_sintomi": "La paziente riferisce dolore alla spalla destra insorto sollevando un peso, con sospetta problematica pregressa. Dopo la manipolazione, la paziente ha manifestato sintomi vestibolari (vertigini, sensazione di instabilità, ritardo visivo, pressione alla testa, sensazione di barcollamento come da ubriaca) che sono durati tre giorni. Successivamente, ha avvertito una sensazione di pressione alla testa, soprattutto serale, e una sensazione di instabilità anche da sdraiata. Recentemente, ha ripreso formicolio diffuso e si sveglia con rigidità. Riferisce anche una sensazione di gonfiore/oppressione addominale e occasionali fitte/indurimento al fianco destro, esiti di un trauma pregresso. Ha avuto un episodio di sensazione di asfissia durante il sonno, seguito da un attacco di panico, ma non ricorda altri episodi simili. Soffre di mal di mare fin dall'infanzia, con problemi neurovegetativi. La masticazione è problematica, con digrignamento e necessità di un bite. Il sonno non è ristoratore, si sveglia stanca. Riferisce vibrazioni all'orecchio destro. Ha avuto un trauma cranico in età minore con caduta di testa. Ha subito un trauma da caduta da cavallo circa 2 anni fa, con interessamento del fianco destro e coccige, che ha causato fitte dolorose e indurimento, ora quasi spariti. Ha una diagnosi di protrusioni cervicali e una verticalizzazione della cervicale. Ha avuto un episodio di nevrite diffusa in passato. Riferisce sensibilità a luci forti e monitor. Ha effettuato una polisonnografia che non ha rilevato apnee notturne, ma la paziente ritiene di non aver dormito adeguatamente durante l'esame. Riferisce inoltre parestesia/addormentamento della mano (anche notturno / a riposo). Onset/peggioramento dopo manipolazione cervicale recente. Riferisce inoltre dolore dorso-lombare riferito.",
+      "storia_clinica": "- La risonanza magnetica ha evidenziato tendinosi e piccola lesione parcellare della cuffia dei rotatori, con omogeneità del sovraspinato nella zona critica\n- Trauma cranico in età minore con caduta di testa\n- E RM spalla destra\n- Un osteopata ha riscontrato una verticalizzazione della cervicale con andamento scorretto, suggerendo manipolazioni e esercizi posturali",
+      "fattori_aggravanti": "- Sollevare pesi\n- Sforzi fisici improvvisi\n- Luci forti\n- Monitor\n- Sbalzi di temperatura\n- Rumori improvvisi\n- Movimenti bruschi",
+      "fattori_allevianti": "- Riposo\n- Esercizi di respirazione",
+      "medicazioni_attuali": null
+    },
+    "objective": {
+      "fattori_rischio": "Disturbi neurovegetativi, bruxismo, possibile instabilità cervicale",
+      "limitazioni_funzionali": "- Braccio (lato?): Movimenti del braccio limitati e dolorosi.\n- Test di apertura della bocca: dolore e sensazione di tiraggio.",
+      "osservazioni_esame": [
+        "ATM / trigemino: Possibile reattività in area trigeminale",
+        "Spalla: Verticalizzazione riscontrata e dolore e sensazione di tiraggio alla spalla, Resistenza alla pressione in abduzione con pollice verso il basso e fastidio alla spalla destra. Dolore sopportabile ma definito alla spalla, Dolore alla schiena e alle spalle",
+        "Anca: All'anca, paziente riferisce sensazione di instabilità e come da ubriaca",
+        "Addome: Sensazione di gonfiore addominale",
+        "Orecchio: Vibrazioni all'orecchio destro"
+      ],
+      "disfunzioni_somatiche": [
+        {
+          "distretto_osservazione": "ATM / trigemino",
+          "tessuto": "nervoso",
+          "tart": {
+            "T": 1,
+            "A": 0,
+            "R": 0,
+            "Tenderness": 0
+          },
+          "note": "ATM / trigemino: Possibile reattività in area trigeminale",
+          "stato_rilevazione": "🤖 Automatica",
+          "origine": "note_esame_tart",
+          "riga_origine": "ATM / trigemino: Possibile reattività in area trigeminale.",
+          "nodo_specifico": "Capsula articolare temporomandibolare DX",
+          "nodo": "Capsula articolare temporomandibolare DX",
+          "regione": "Modulo Cranio-Facciale",
+          "modulo": "Modulo Cranio-Facciale",
+          "ancoraggio": "nodo_master"
+        },
+        {
+          "distretto_osservazione": "ATM / trigemino",
+          "tessuto": "nervoso",
+          "tart": {
+            "T": 1,
+            "A": 0,
+            "R": 0,
+            "Tenderness": 0
+          },
+          "note": "ATM / trigemino: Possibile reattività in area trigeminale",
+          "stato_rilevazione": "🤖 Automatica",
+          "origine": "note_esame_tart",
+          "riga_origine": "ATM / trigemino: Possibile reattività in area trigeminale.",
+          "nodo_specifico": "Capsula articolare temporomandibolare SN",
+          "nodo": "Capsula articolare temporomandibolare SN",
+          "regione": "Modulo Cranio-Facciale",
+          "modulo": "Modulo Cranio-Facciale",
+          "ancoraggio": "nodo_master"
+        },
+        {
+          "distretto_osservazione": "Spalla",
+          "tessuto": "—",
+          "tart": {
+            "T": 0,
+            "A": 0,
+            "R": 2,
+            "Tenderness": 1
+          },
+          "note": "Spalla: Resistenza alla pressione in abduzione con pollice verso il basso e fastidio alla spalla destra. Dolore sopportabile ma definito alla spalla",
+          "stato_rilevazione": "🤖 Automatica",
+          "origine": "note_esame_tart",
+          "riga_origine": "Spalla: Resistenza alla pressione in abduzione con pollice verso il basso e fastidio alla spalla destra. Dolore sopportabile ma definito alla spalla",
+          "nodo_specifico": "Capsula articolare gleno-omerale DX",
+          "nodo": "Capsula articolare gleno-omerale DX",
+          "regione": "Modulo Scapolo-Palmare DX",
+          "modulo": "Modulo Scapolo-Palmare DX",
+          "ancoraggio": "nodo_master"
+        },
+        {
+          "distretto_osservazione": "Orecchio",
+          "tessuto": "—",
+          "tart": {
+            "T": 1,
+            "A": 0,
+            "R": 0,
+            "Tenderness": 0
+          },
+          "note": "Orecchio: Vibrazioni all'orecchio destro",
+          "stato_rilevazione": "🤖 Automatica",
+          "origine": "note_esame_tart",
+          "riga_origine": "Orecchio: Vibrazioni all'orecchio destro.",
+          "nodo_specifico": "Modulo Cranio-Facciale",
+          "nodo": "Modulo Cranio-Facciale",
+          "regione": "Modulo Cranio-Facciale",
+          "modulo": "Modulo Cranio-Facciale",
+          "ancoraggio": "modulo_distrettuale"
+        },
+        {
+          "distretto_osservazione": "Braccio (lato?)",
+          "tessuto": "—",
+          "tart": {
+            "T": 0,
+            "A": 0,
+            "R": 1,
+            "Tenderness": 1
+          },
+          "note": "Braccio (lato?): Movimenti del braccio limitati e dolorosi",
+          "stato_rilevazione": "🤖 Automatica",
+          "origine": "note_esame_tart",
+          "riga_origine": "Braccio (lato?): Movimenti del braccio limitati e dolorosi.",
+          "nodo_specifico": "Modulo Scapolo-Palmare DX",
+          "nodo": "Modulo Scapolo-Palmare DX",
+          "regione": "Modulo Scapolo-Palmare DX",
+          "modulo": "Modulo Scapolo-Palmare DX",
+          "ancoraggio": "modulo_distrettuale"
+        },
+        {
+          "distretto_osservazione": "Braccio (lato?)",
+          "tessuto": "—",
+          "tart": {
+            "T": 0,
+            "A": 0,
+            "R": 1,
+            "Tenderness": 1
+          },
+          "note": "Braccio (lato?): Movimenti del braccio limitati e dolorosi",
+          "stato_rilevazione": "🤖 Automatica",
+          "origine": "note_esame_tart",
+          "riga_origine": "Braccio (lato?): Movimenti del braccio limitati e dolorosi.",
+          "nodo_specifico": "Modulo Scapolo-Palmare SN",
+          "nodo": "Modulo Scapolo-Palmare SN",
+          "regione": "Modulo Scapolo-Palmare SN",
+          "modulo": "Modulo Scapolo-Palmare SN",
+          "ancoraggio": "modulo_distrettuale"
+        }
+      ],
+      "segni_clinici": "ATM / trigemino: Possibile reattività in area trigeminale.\nSpalla: Verticalizzazione riscontrata e dolore e sensazione di tiraggio alla spalla, Resistenza alla pressione in abduzione con pollice verso il basso e fastidio alla spalla destra.\nDolore sopportabile ma definito alla spalla, Dolore alla schiena e alle spalle.\nAnca: All'anca, paziente riferisce sensazione di instabilità e come da ubriaca.\nAddome: Sensazione di gonfiore addominale.\nOrecchio: Vibrazioni all'orecchio destro.",
+      "note_esame": null
+    },
+    "_soap_browser_grezzo": true,
+    "_soap_browser_s_anti_shrink": true,
+    "_soap_browser_s_anti_shrink_domains": 1,
+    "_soap_browser_s_anti_shrink_concomitanti": 0,
+    "_trascrizione_riferimento": "No no va bene, L'unica cosa allora. Prego li chiedo però di sedersi sul lettino. Va bene tanto. Per il momento poi abbiamo da sé.\n\nAllora? Noi ci eravamo conosciuti tanti anni fa.\n\nÈ un caso di neverite diffusa. Diciamo sempre problemi. Penso alla cervicale. E io ho portato le analisi. Comunque diciamo era più o meno il tempo dell'università, quindi c'avevo circa 20-30 anni, quindi parliamo di spalla, ok? Però quando noi ci siamo conosciuti Allora io ho due protrusioni alla cervicale e anche a livello di portarlo tutto quello che ho.\n\nIn realtà Allora aspetta. Se hai dei dischetti Dammi il dischetto. Più recente. Allora le cose più recente ce l'ho su Drive. Posso condividere Sì, magari perché tanto qui non ci abbiamo vicino quindi. Dei dischetti non tutti me li rilasciano. Quindi no no basta il file. [Paziente] è forse a livello cervicale l'ultima cosa che mi è stato fatto.\n\nPronto soccorso perché sono cascata da Gallo. Quanto tempo fa 24 mi pare che era quindi più o meno. E poi 16 marzo del 24? [Paziente] poco prima perché questo è il 3 marzo 24 quindi siamo proprio lì a ridosso. Dove però il dischetto c'è solo del lombosacrale, Quindi ora le passo le immagini di tutte e due Ok senza che li copio.\n\nAllora Però intanto lì c'è il fatto andare anche con WhatsApp. Se la fa Eh roba più vecchia. Immagino che non gli interessa giusto adesso anche invece della spalla, che proprio stato recente che è stata la causa che per cui vuoi questa questa terapia. Della spalla Che tipo di problema c'ha?\n\nMi sono fatta male perché ho preso Diciamo sollevando un peso, Però secondo me c'era una problematica pregressa. Con. Predispone una condizione di imprigio. Intanto quello poi lo vediamo. Della cuffia dei rotatori viso omogenei sovraspinato nella zona critica del fenomenidendinosi e piccola regione parcellare. Distrazione, questo è del giugno del 26, quindi è successo da poco che sta a palla ha iniziato a darti fastidio.\n\nVi spiego anche come sul secondo che le volevo recuperare le analisi. Mi ha detto anche su WhatsApp, gliele posso girare no?\n\nVuole che le giro anche questo referto tutti? Ah il referto No il referto No, il CD della spalla Sì. Grazie. Intanto questo? Di luce accesa, Beh oddio che caldo, ormai siamo abituati sul suo dove l'ho chiamato giusto? Non è quello della. Dentro trova la RM rachide cervicale RM rachide rombosacrale sia referto che immagini precedenti alla caduta da cavallo.\n\nPer la caduta cavallo deve prendere da lì dal dischetto? Ora invece Cerco la spalla. [Paziente] scarica\n\nE poi invece che comunque Quelle sono non mi ricordo del 2 anni fa.\n\nMettiamo diamo la spalla se non riesco a trovare. La spalla le immagini. Dunque?\n\nPensa che le immagini della spalla ora non le sto trovando.\n\nVa bene, non ti preoccupare. Intanto vediamo questa cervicale. Raccontami un po' Che cosa è successo di nuovo, però lo voglio sentire. La storia in modo che così e poi semmai Ora provo a vedere ma non puoi vedere nelle mail Se trovi usi reparto della spalla. Allora cosa è successo?\n\nIo mi sono fatta male alla spalla c'ho ho cominciato a sentire dolore perché ho sollevato un peso molto forte molto pesante e ho cominciato a sentire dolore alla spalla destra, motivo per cui sono andata a fare la risonanza magnetica. Dalla quindi il medico poi di base è dato. Il risultato mi ha detto vai dal fisioterapista.\n\nSono andata al fisioterapista. Ho cominciato a fare l'ipertermia alla spalla. Con l'occasione ho cominciato a riparlare anche della della cervicale. E lui mi ha suggerito di fare questa visita. Sono andata quindi da questo osteopata che mi ha detto il tuo problema è che la cervicale non solo c'ha. Le due protrusioni ha un andamento, è una verticalizzazione, ti parlava come se fosse per dire diciamo.\n\nSi va in un andamento che è scorretto, cioè che è un posto a quello che doveva essere, quindi noi dobbiamo sostanzialmente. Fare un lavoro per riportarla a un andamento corretto? Questo vuol dire che io ti faccio delle manipolazioni e poi a casa Tu devi fare gli esercizi che sono quelli che ho girato che a suo dire ce ne sono.\n\nAlcuni che sono servono proprio a lavorare sulla postura. Tra cui quella del collo che io quando ho inviato e sopra e quello in cui diciamo sto in modalità spingere Sì, ho visto ieri di quello che ti aveva mandato lui come video. [Paziente] questa manipolazione io la sera stessa sono anche andata a mangiare fuori.\n\nHo esagerato con il bere non pensando. Io non sapevo della possibile esito a. Poi le devo dire un altro pregresso oltre a questo caso linee ferite però glielo dico. Dopo finisco il racconto se no mi perdo. Sono andata a mangiare fuori, ho mangiato. Ho esagerato anche con l'alcol. Il giorno dopo mi sono svegliata e pensavo che erano i postumi.\n\nA un certo punto ho visto che però questa situazione non cambiava. Ho scritto a lui e mi ha detto guarda al 100% è il trattamento perché quando si va a lavorare diciamo qui. Mi ero pure disegnare quello che mi aveva detto quando si va a lavorare a livello cervicale si stressa dice una parte della [Paziente] che comunica direttamente con il vestibolo e quindi ci può stare.\n\nCi può succedere? Tre giorni ai sintomi di vanno via. Ok questi sintomi sono più andati via.\n\nPoi dato che stavo continuando comunque andare dal fisioterapista per la spalla, quando ci sono andata? Lui mi ha fatto anche l'ipertermia alla cervicale. E in quell'occasione Mi ha anche toccato gli ho detto [Paziente]. Mi raccomando non fare niente perché mi hanno appena manipolato e fanno No. Ma io lavoro a livello muscolare solo per sciogliere le tensioni.\n\nCosa succede che io poi ho continuato a scrivere, diciamo ad aggiornare l'altro dottore e il quale però era dell'avviso di non dover fare nulla perché mi ha detto il tuo corpo si sta riassestando e totalmente normale. Se io adesso ti vado a rimane apolare, ti ridò altri input che non va bene e anche perché poi io gli ho descritto anche questa sensazione dello stomaco e gli ho detto.\n\nPotrebbe essere sia infiammata anche il nervo vago dato che è passato pure già mi è successo prima ha detto Sì, ma anche lì non c'è un modo unico per capire se infiammato oppure no. Se io te lo vado a toccare, Poi vabbè. Siamo rimasti così. L'ultima cosa che lui mi ha detto perché io insistevo lui Addirittura mi voleva rivedere ad agosto.\n\nE mi ha detto, se vuoi vieni facciamo dei test io. Poi però ho deciso di venire qua e questo è allora sì, c'è una verticalizza? Ormai quasi penso cinque anni fa, più o meno c'ho avuto dopo quel caso di neperire un altro caso molto importante, non di [Paziente]. Sempre di giramenti di testa nel senso che.\n\nIo soffro di barca. Andava in barca mi viene il classico mal diterra finiva mal di terra finiva al dopo il terzo giorno non mi è mai più andato [Indirizzo], Dopodiché sempre risolto a livello osteopatico lavorando a livello di stomaco e di cervicale, ma sono stata a letto veramente un mese.\n\nPerò in quel caso se non ricordo male era la stanza che girava non ero io, mentre in questa circostanza i sintomi che io c'ho anche io sbarello e. Ho una sensazione di ritardo nella vista ma penso che diventa dalla vertigine. E la sera diventa proprio una pressione allucinante tutto a livello di tempi e qua.\n\nE se anche un po' questa sensazione anche un leggero miglioramento me l'ha dato la sensazione. Un pochino sì. E oltre a questi sintomi di io, come se la sensazione? Cioè come se qualcuno dentro mi facesse questo? Di stabilità e ce l'ho anche uno sposo sdraiata. [Paziente] a fare cose le riesco, Cioè non è proprio da non riuscire a stare in piedi, abbastanza agevolmente più una sensazione diciamo.\n\nTranquillità e come come quando uno è ubriaco, Questa è la sensazione. E l'altra cosa è che nelle scorse giornali mi fanno riprese i fenomeni formicolio. Mi sveglio sono mi sento tutta dura questi motivi per.\n\nQuando noi avevamo trattato i fenomeni che ci avevo era formicolio e bruciore diffuso sensazione caldo freddo c'è una lacrima. Era ghiaccio un po' di calore. Era cuoco. Quindi adesso oltre? Non in quella forma non in quella forma. E poi appunto, cinque anni fa ci ha avuto questo grande caso di vertigini e adesso.\n\n[Paziente] una cosa questo sforzo che hai fatto recentemente dovuto. A che cosa per sollevare dentro una bavinello a un tappeto dei termometri per tre bagnato per le scale o si vede che ho caricato male? E quindi una cosa improvvisa di casa Non è che non era programmato? Un tubo in mano la realtà Stava cercando di chiudere una manopola dell'acqua [Paziente] rimossa e c'è stato un momento di agitazione generale circa per raggiungere.\n\nE da lì è così, poi dopo mentre stai facendo fisioterapia, quindi parliamo di. Che ne so 15 giorni successivi giugno. Che cos'è? Di casa è una settimana prima di questa risonanza, quindi parliamo che è 17 giugno 11 giugno 17 giugno ha fatto la risonanza quando ha iniziato la terapia.\n\nLa terapia l'ho fatta. No non questa della cervicale quella della spalla. Subito dopo la risonanza quindi 20 giorni dopo 20 giugno ok? Va bene, più o meno devo sapere altre cose. Ho avuto tra un incidente fratture di rotta qualcosa perché non c'è scheda, quindi non ho eh. Il lato sono cascata lateralmente quindi da questo lato quanti anni fa?\n\nQuando c'è la presa qua dell'ospedale quella del 2 anni fa ok? E tutto quanto Secondo me tutti i miei problemi. Nascono dal fatto che quando ero ragazzina per me era vent'anni. Un genio mi ha preso per i piedi per giocare mi ha lasciato così. Io ho fatto caduta di testa e ti sei impattata quindi.\n\nIo penso che tutto nasce dalla. Sicuramente non ti ha fatto bene. Però sicuramente ci sta anche quel trauma. Poi non so ha avuto risentimenti da quella caduta dietro la mamma perché magari lo sa da lì. Tutte le problematiche ha pianto solo oppure è stata. Ci ho visto nero per sintomi immediati.\n\nPoi però in realtà ero in vacanza. Avuto grandi effetti subito però poi iniziata ad avere ok? Una cosa, la masticazione come va digrigno? E devo lavorare per fa un bite, Cioè per il bite? Perché il diceva perché digrignavo? Quindi per far sì che non scaricarsi i denti mettere il Buy?\n\nPerché sei nervosa? Io sicuramente somatizzo da sempre su tutto su stomaco e probabilmente anche a livello, quindi generale. Cioè se continuativamente oppure no Dormi bene. In genere mi sveglio. Sei una persona che dorme bene oppure Ecco c'è il risveglio. Ti sei mai riposato? Il sonno Non è ristoratore per me no.\n\nCioè Comunque mi sveglio che sono stanca. Poi se dormi 7 ore 8 ore. Comunque c'ho sempre la sensazione di stanchezza, tanto che il dentista ipotizzato e potesse avere anche delle apnee notturne aveva. Che io penso di aver avuto un caso una volta perché mi ricordo il risveglio traumatico, la sensazione era di.\n\nEssere sveglia ma non il corpo no? Quindi a buio che non riuscivo quasi a respirare e che ci ho messo un po' di secondi mi sono svegliata sotto shock cioè con attacco di panico. Quello è l'unico caso che io mi ricordo però me. Molto bene che è stata boccia e nero.\n\nUn incubo era proprio una sensazione fisica. Esatto di asfissia letteralmente Poi da lì non c'ho più avuto. Ricordi di questo genere ho fatto una polisonnografia Ma dato che tutto ciò è stata fatta dopo l'allagamento il trauma e non sono riuscito a chiudere occhio Zero perché loro dicono che dormire sette ore ma io stavo stavo così quindi lo so che non ho dormito avrò dormito tre tre ore quattro ore dicono che hai dormito sette giorni e che loro c'hanno una macchinetta.\n\nMa io ero sveglia, nel senso non hai percepito quello che loro dicono. Il tempo di ristoro che loro hanno quindi è uscita normale. Questa poi insomma che io. 7 ore ma non è vero. Perché io mi sono addormentata alle 4:00 la mattina. Spostiamo la sedia che la mettiamo qui così l'unica domanda che le volevo fare è io.\n\nL'unica domanda che dobbiamo fare qui Guarda così c'hai tutto quanto a portata di mano. Sì qual è? Passato tantissimo dal trattamento che mi hanno fatto. Hai paura? È passato qua 10 giorni adesso. [Paziente] capire che cosa c'hai perché io non so uno, Cioè nel frattempo è andato anche dal medico di base.\n\nE è piena di aria, probabilmente Anche perché questa sensazione che è qui ha a che fare pure sempre con l'attività vagale. Però se il vago non è un po' più complesso, Mettiti adesso seduta. Per favore? No seduta così pronta. [Paziente] vedere questa spalla. Mi metti per favore il braccio così?\n\nCol pollice girato Esatto in basso Resisti alla mia pressione. Come va? Mi sento, ho sentito granc. Se ti fa male metti adesso la mano sulla spalla sinistra. Solleva il braccio.\n\nDà fastidio qua e qua Ok però non hai una sensazione di dolore. Cioè dolore Sì ma sopportabile. Ecco fastidio lo definirei. Mi fa male di destra soprattutto.\n\nAllora mettiti di distesa pancia in alto la testa qui.\n\nAttività fisica un mese facevo un po' di [Paziente] un po' di nuoto perché c'ho? Diciamo di circolo Dove posso fare varie cose, però non che si ecco.\n\nE non so se ha visto che anche lombosacrale c'ho delle delle fa malissimo. Questa parte qua ti fa male. Apri la bocca per favore. Al massimo. Tutta.\n\nE torno indietro.\n\nMetti le mani sopra le mie. Il palmo della mano così? Tenendo i Palmi e attaccato al mio. Andiamo qui. Direi che esatto. Da qui andiamo ancora indietro.\n\nA sinistra come va? In che senso c'è? Ho dolore? Ma io adesso raschiara me da tanto tutta tirata Cioè mi brucia. Grazie.\n\nQui come va?\n\nTutte e due sempre a destra. No è diffuso, è tutto una sensazione. Mi hanno tolto un dente in che stato è andata verso Natale e sarò abbastanza romantico perché? Non del giudizio quello prima era incluso e mi si è creata anche una questione. In alto mi si è creata anche una comunicazione.\n\nTra il seno si è sfondato a Brescia del vascellare. Non hanno fatto poi niente, non mi è stato ricostruito. Si è diciamo sia di emarginata. La frattura perché lui è come una breccia ossea che si forma. Quindi adesso si è ripristinato in teoria. [Paziente]. Ok. E questo a novembre?\n\nAllora? Ti spiego. Io non da quello che percepisco. Probabilmente. Quello che è successo e diciamo così accostabile a quello che ti ha riferito il collega. Il punto però appunto è proprio questo il fatto che ci sia una continuità. Nel sito non significa che tu non debba trattarlo, [Paziente] è proprio il contrario perché vuol dire che c'è qualcosa che si è sparato nella capacità anche di recupero del corpo.\n\nPerché è ovvio che se io ti do una spinta lì poi avere uno squilibrio devo dire e ritorni del tuo assetto, cosa che non è successo. In più si stanno sommando una serie di processi di compensazione Perché te per stare in piedi di spendere energie. C'è un costo da pagare e purtroppo questo costo aumenta.\n\nBeh è normale perché poi sei un compenso non funzionale entro il gioco, un altro e così via. Quindi io oggi quello che ti farei. Se tu sei d'accordo è di ridurre il carico che sta iniziando a portare addosso perché poi questo si sta sommando nei giorni. E scaricare Questo significa spesso quasi sempre a un recupero, intanto di un potenziale rimodellamento della condizione in maniera spontanea perché poi quello.\n\nPerché deve dirti che? Non ci sia stato nulla No? Perché sicuramente te hai notato la situazione di causa effetto. Però non si sta ripristinando spontaneamente, quindi io vedo che c'hai le dolori sulle spalle la schiena. Sicuramente adesso vanno di giri. La vedremo meglio, ma posso immaginare. Io ho visto già che questo braccio ti va male, quindi mi dorsa la sinistra.\n\nAllora ridare un po' più di equilibrio a questo senza né manipolazioni né niente. Stai tranquilla, va bene. Pancia di sotto. Però giustamente questa sensazione di grandissima pressione alla testa che soprattutto la sera ma arriva può dipendere dalla cervicale. Può essere anche una difficoltà di drenaggio venoso perché? Allora tu la cervicale ce l'hai già verticalizzata di tuo?\n\nE quello che ha detto lui non è che si è sbagliato perché la verticalizzazione è ovviamente è una. Con un comportamento non fisiologico perché la cervicale dovrebbe essere dovrebbe avere una pancia una curva. Però c'è anche un Perché Perché stai così? E non è che tu la vuoi forzare a stare in un altro modo e ti spiego perché Perché te c'hai sicuramente.\n\nUna reattività in area trigeminale che ti porta a stare così e questo può venire dai denti da come chiudi, la bocca e davanti altri fattori. Quindi è inutile andare a forzare su una cervicale. Quando per riflesso vuole stare così Ok. Questo è successo. Secondo me ha finito di trattare.\n\nMi ha fatto mettere in piedi ma ha fatto chiudere gli occhi per vedere se io andavo indietro io andavo indietro, Cioè io penso che mi abbia fatto. Da quello che ho capito io una manipolazione correttiva della postura da cui io poi dovevo fare ulteriori esercizi. Io se serve scrivere e chiedere esattamente che temeva la colazione.\n\nCircostanze, serve no no no no no no no era giusto per spiegarti che però. Per dire se io magari devo una cretinata, però è possibile che lui abbia instaurato un processo per cui il mio corpo? Sto andando contro semplicemente il tuo corpo sta cercando affannosamente di recuperare una condizione.\n\nÈ evidente che non ci riesce fa difficoltà, quindi quello che si può fare in maniera proprio ragionevole. È togliergli una serie di impegni che gli impediscono di fare il lavoro che sa fare perché il tuo corpo lo sa fare. Però dobbiamo aiutare in qualche modo. Ecco perché ho detto non serve correggere quello che lui ipoteticamente possa aver modificato, perché non funziona così il corpo.\n\nIl corpo decide lui come stare. Il punto è che se io lo impegno in una maniera esagerata e così a te. Ecco ripeto, ho chiesto quella cosa che era successo. Eh Perché te ti impegni già ce l'avevi tanti e non solo dal punto di vista fisico. Esatto, quindi il carico non è soltanto fisico, poi ci si è aggiunto questo.\n\nQuindi in quel contesto è arrivato. Il punto di ha superato ha superato la soglia critica e adesso vivi in questo imbambolamento perché hai bisogno di ritrovare una stabilità assolutamente pancia. E il fatto di essere stata manipolata comunque non ha un problema No ma io non puoi. Non ti manipolo quindi non.\n\nStai tranquilla che non ti farò quelle manovre che magari ti potrebbero ricordare e magari le litiga appunto come un'ansia. Perché le braccia qui le mani così?\n\nIo adesso tutto e formicolio. [Paziente] formicolio e io mi ci sveglia la mattina con questi dolori. Solo ora sono arrivata proprio a un punto estremo. Allora iniziamo da questa gamba. Ti chiedo di spingere estendere il ginocchio. Facciamo un po' di ginnastica insieme, lascia? Apriamo la gamba. E distendi? [Paziente] il ginocchio tira tantissimo.\n\nHai fatto bene? Se vuoi che io smetta mi rubasse e me lo dici Ma è tutto compatibile che facciamo. [Paziente], va bene, grazie spinge e distendi. Lascia? Lascia? E listelli. Tutto? E riposo.\n\nSegui il movimento.\n\nFa male avanti Eh io te lo te lo dico solo\n\nGuarda quello che stiamo facendo serve anche alla spalla Eh se tipo rinvorare. Perché la spalla devo dire? Nel complesso non c'è il pigment come veniva segnalato nella risonanza, perché ai test non è così, cioè sicuramente un po' di conflitto aggromiale, ma una cosa leggera. Forse anche in che Quante seduta hai fatto adesso dal sito?\n\nBeh, se in sostanza però di che cosa tecar ipertermia. Infatti io lo vorrei capire se continuare Non continuare. Poi vediamo.\n\nSpingi con il piede sul lettino. Lascia di stendere la gamba.\n\nE riposo.\n\nSpingi e listelli. Lascia?\n\nSempre con il piede che carichi sul lettino. Distendere.\n\nComunque è incredibile le posizioni che può fare il corpo. Non pensare di riuscirci. Problemi a fare questi movimenti.\n\nVertigini, Quindi secondo lei? Che cosa? Secondo me non sono tanto vertigini. Sono uno stato di instabilità interna. Che più che di tipo cervicale sono date da Perché te soffre di disturbi neurovegetativi di diretta perché già da quello che mi hai raccontato è fin amm. Affrontato quella sudorazione le cose, quindi secondo me tu hai avuto proprio una distonia sul piano neurovegerativo.\n\nChe va influenzata anche il senso dell'equilibrio, ma non in maniera vertiginosa come appunto, se fosse vestibolo che non lavora bene, perché sennò non t'ho visto entrare camminare non hai vertigini, Però hai questo senso di instabilità che ti genera appunto l'ansia il malessere e tutto quello che senti. Però se c'è pure l'altro giorno tipo ti ricordi mamma quando io stavo in piedi e girar, Cioè nel senso non riusciva a fare il diritto.\n\nNo no, ma proprio mi si chiedeva pure col corpo. Ti ricordi Mah nel momento in cui tutti soffermi un attimo a pensarci No? Quello può succedere che poi a un certo punto uno si deve mettere da parte ferma perché sennò sente di cadere. Esatto quindi specialmente nel momento in cui uno sta?\n\nPerò quella è una condizione che può venire appunto da un'attivazione vagale, ma il vago non è che si attiva soltanto dalla cervicale. Va con nervo importante. Cioè diversi punti di passaggio? Ad esempio soffre anche moltissimo il mal di macchina, ma da quando è bambina? Che vuol dire che ho problemi neurovegetativi?\n\nCioè perché il sistema neurovegetativo che corrisponde al nostro una parte del nostro sistema nervoso? Che svolge tutte le funzioni autonome? Tipo? La sudorazione non è che uno pensa di superare il consumo e basta. [Paziente] il caldo il freddo c'ha delle funzioni regolatorie che si attivano in base al contesto.\n\nSiccome il nostro contesto può essere più o meno confortevole, Quando inizi a diventare non confortevole, si attivano delle reazioni che possono essere di allarme. E quindi di attacco di fuga? Ok. Quindi è una cosa neurologica. Il neurovegetativo un fatto neurologico però è un po' quella parte del sistema nervoso di frontiera fra quello che è il nostro mondo interiore e il mondo esterno.\n\nPerché è proprio una sorta di sensore d'allarme che ci avvisa di quello che sta succedendo attorno a noi, per cui uno può avere anche una sensazione. No, Insomma non dice, ho la sensazione che non devo stare qui, non c'è un motivo fisico, no? Però a volte noi percepiamo delle sensazioni pancia in alto.\n\nPerò ripeto il fatto che sia. È turbabile? Vuol dire che c'è qualcosa che di base? Lo rende sparato. Quindi ho fatto di Tuning.\n\nPerché poi come tu stessa senti senti che qua ti si gonfia la pancia? Cioè è ovvio che quando sentiva il nervo vago il nervo vago e ne va anche il cuore. Uno può avere la tachicardia improvvisamente già che dire quanto c'è di biologico e Quanto c'è di psicologico perché poi ripeto una frontiera che unisce la nostra sfera dal punto di vista, perché è un pugno.\n\nPuò avere le palpitazioni perché è solo ansioso oppure perché c'ha una ritmica cardiaca. Certo, Quindi bisogna capire se stai morendo oppure semplicemente, cioè esatto. Che a volte vengono mi sconosciute certe condizioni perché si oggi ci sono tanti test. Guarda che oggi non voglio entrare troppo in questa sfera, perché la prima cosa che mi interessa è cercare di ridarti.\n\nGià un benessere nell'immediato, però si può misurare il nervo vago. Usiamo un cardiofrequenzimetro e si valuta come effettivamente di. Durante la seduta o della varie fasi della giornata ci diamo gli orologi che misuravano il battito cardiaco. Quello che mi avevi regalare Beh diciamo Diciamo che ce ne sono di vari modelli, ma con un paio di 100 euro si trova con un monologo.\n\nDiciamo di fatto bene. Certo, quindi a 30 euro? E sono proprio quelli adatti per fare questo lavoro. [Paziente] e attendibile Sì sì, insomma Secondo me anche più di quello che che serve. Sì! Garmin da 200 250 euro della galilea. Però vabbè poi ognuno di libero di scegliere. Proprio per capire se era se sono marketing col prezzo oppure sul marketing quello della Apple.\n\nFa pure il Garmin e ripeto [Paziente] pure che rende quello da €3000. Scenografia. Poi invece se io faccio scalate alla montagna cose erba magari mi potrebbe servire ma. Di fondo su tutti. Ripeto per l'utilità per misurare Ecco tu che sei magari sensibile a queste variazioni del tuo sistema vagale.\n\nPotrebbe essere utile per fare una rieducazione perché in realtà quello un paio feedback.\n\nPerché lo devi saper usare perché quello ti informa quando tu stai andando in una situazione di stress. Per esempio il Garmin c'ha nell'applicazione gli esercizi e tu inizi a fare degli esercizi di respirazione quegli esercizi di respirazione. [Paziente] a rimodulare la tua reazione vagale. E piano piano inizia a imparare come funzioni come dormi, come perché è proprio un sensore che ti misura il battiti, la resina, la frequenza, la variabilità della frequenza cardiaca, Ma è un software che praticamente misura 2 punte dell'onda dell'elettrocardiogramma.\n\nE vede quanto sono variabili. Quando non sono poco variabili, vuol dire che il nervo vago lavora male. Quando sono poco variabili ci deve essere variabilità della frequenza cardiaca. Ti faccio un esempio quelli che diceva. Allora io c'ho il cuore come l'orologio svizzero, Ma la terza. Una volta si diceva quelli di signori più grandi di me che avevano questa cosa il mio cuore batte.\n\nEcco ho finito perché il cuore deve avere variabilità proprio perché se io sono fermato dell'autobus e ovviamente ho una frequenza bassa improvvisamente vedo l'autobus io devo correre automaticamente deve accelerare e devo aumentare i battiti. Ciò sempre 60 battiti dove vado poi dopo di me e questo è un po' il senso del della variabile della frequenza E tutto questo è proprio un parametro oggi biologico ci aiuta a capire come lavora il lago.\n\nIo lo utilizzo Però ripeto oggi mi devo concentrare più su un aspetto globale meno focalizzato su quello. Me li metta nuovo che devo partire tra?\n\nAnche un esame anche complicato quindi bene. Ho imparato, mi sono presa due giorni di ferie per cui ho detto. Io ho detto finito esame tre giorni. Una certificazione legata al Project management.\n\nCome tutte le professioni ci saranno? Però C'erano anche questa cosa. Quando sono cascata da cavallo? In realtà una problematica mi è sorta Nel senso che l'ho sposato. Avevo quando mi sedevo delle schicchere fortissime Cioè non. Non delle schicchere era proprio così dolore delle fitte. Sono stata trattata. Diciamo a livello proprio anale, cioè quelli tirando.\n\nMa da dentro e dopo questo trattamento diciamo le fitte sono passate Però avevo dei fenomeni di indurimento. Adesso va Sono quasi sparite perché poi appunto sei andata proprio a battere il coccige. No in realtà il fianco tutto il fianco destro. E vabbè comunque adesso come stai? No ma ogni tanto questa sensazione indurimento Si ripresenta però non è più così frequente.\n\n[Paziente] adesso vi chiedo solo un po' di silenzio rilassati.\n\n[Paziente].\n\nQuello che ho notato in questi giorni che sicuramente una cosa che mi dà molto fastidio a ciò il monitor. O tutte le luci forti? Se qualcuno facevamo un momento, senza una persona sventolava, un ventaglio velocemente accanto a me dà fastidio proprio a livello visivo. Sollecitazione sensoriale. Molto elevata. Eh sì, perché poi come ho spiegato.\n\nParliamo di una sensorialità che non è legata solo a vista o è come se? Il tuo corpo non riuscisse più a trovare una condizione di comfort. Quindi qualche qualsiasi cosa, ti anche la temperatura, gli sbalzi di letteratura cose, così possono essere tutti motivi perturbazione. Ok e creò il problema sia l'affido da prima dell'evento del testamento cervicale.\n\nQuello è stato uno Star. Che quindi la boccia, diciamo il sovraccarico e la bottiglia troppo piena. Basta poco per. Se hai bisogno di una mano.\n\nAdesso un pochino sento tipo delle vibrazioni all'orecchio destro. Come una vibrazione insomma. Allora sarà nulla di immediato. Te lo dico subito perché non c'è questo detto un elemento preciso perché crea questo disturbo. Io ti suggerirei di aiutarti con delle respirazioni durante Ecco sei distesa respirazione che ti possono agevolare a modulare questa attività vagale.\n\n4 secondi di inspirazione Sei sicuro di espirazione? Quattro sei. La sdraiata ho seduta. Sarebbe meglio un modo che te ne stai tranquilla. Anche perché è come se te ogni tanto devi ritornare. Cioè non ce la fai a mollare subito completamente, ci sei riuscita in alcuni momenti, però poi ha bisogno di modulare in modo.\n\nPiù molli più il tuo corpo ritrova il suo stato di comfort. Poi vediamo come va. Io sono qui la settimana prossima, però fammi sapere tra un paio di giorni come va così? Ci regoliamo se proprio si anche la prossima settimana più in là. E gli esercizi che smetto di fare o di fatto non hanno senso ai fini di quello che stai vivendo adesso quindi.\n\nDetto tra me e te. Io quel discorso del fatto non lo capisco. Non c'ho una visione di questo tipo lì c'è una verticalizzazione, non è una cosa da correggere. È una condizione da gestire. Di conseguenza c'è bisogno. Sicuramente di fare qualcosa, ma bisognerebbe parlare contentissima perché sono convinto che c'è anche questo tuo modo di vivere la bocca, cioè ci sono tanti elementi considerare.\n\nNon solo. È tutto bene. Eh, sì sta un po' Allora. Adesso è possibile che ci sia anche l'effetto proprio così e ci sei rilassata un po', Quindi adesso rimetti riprende. Fare gli esercizi di respirazione Quelli sono più utili degli altri uguale. [Paziente] aria per 4 secondi e poi.\n\nRespirazione diaframmatica oppure solo parte 2 4. Mettere troppi obiettivi. L'unico obiettivo è fare stare l'aria e uscire. Il ritmo è quello. Se ti accorgi che fai Ti funziona bene, fai 7 e 11.\n\nPer capire se. È una direzione giusta, ok? E mi interrompo quindi, Ma se non lei quindi è fantascientifico che lui abbia fatto qualcosa per cui il mio corpo non sta riuscendo a riequilibrarsi. Allora io non credo che sia di peso perché lui che ti ha fatto dei Fast cervicali commissioni.\n\nNon mi ha nessun tipo di Trust ingram manipolato e poi a livello cervicale massaggio profondo.\n\nLa mobilizzazione. Tu venivi da quella condizione? Una bottiglia già piena se io ci metto altra acqua a un certo punto stravasa Il problema è che sono proprio costruiti i sistemi di scarico. E quindi è ovvio che anche se è uscita fuori però rimane sempre piena e che adesso stai con questo barcollare.\n\nQuindi se si è attivato il sistema di drenaggio che ti continuo a ripetere di continuare un respiro, perché il modo tu attivi il sistema di drenaggio? Allora lì a quel punto piano piano ritorniamo alla condizione di cioè piano piano, anche nell'arco di un paio di giorni, cioè è importante che si attivino.\n\nIo ho visto che tu a un certo punto hai mollato lo sento e poi come percepito. Io che si sono attivati, Vediamo se effettivamente si attivino nella pratica oggettiva anche più volte al giorno. Mi hai detto vero, questa cosa disperazione ogni volta che posso senza senza entrare nella paranoia come dire a maniacalità eh, cioè sto a letto da faccio.\n\nSto sul divano, Non c'ho niente da faccio un po' di respirazione, piuttosto che scrollare il cellulare. Faccio la respirazione tutto perché attivi quello che già. Ti ripeto credo che sia stato attivato perché ho i miei parametri. Vediamo come va e poi. Mi aggiorniamo. [Paziente] già insomma [Paziente] lo sa lei se c'è bisogno di un altro morto?\n\nPrego! Arrivederci. [Paziente]. [Paziente].\n\nChe dici?\n\n[Paziente] A garantirci l'ho fatta aspettare. Io no no ma io loro Calcola.\n\nI numeri perché si è rotto il telefono di mio marito, il quale il codice dell'iPhone.",
+    "assessment": {
+      "problemi_clinici": [],
+      "vas_medio": 7.4,
+      "phs": 5.0,
+      "vah": 5.0,
+      "_phs_fonte_seduta": "gemini_soap",
+      "metriche_codici": {
+        "n_attuali_vas": 10,
+        "n_pregressi_scc": 2,
+        "n_croniche_scc": 0,
+        "vas_medio_solo_attuali": 7.4,
+        "seed_metriche": false
+      },
+      "ipotesi_diagnostiche": [
+        "[Ipotesi di lavoro — confidenza media] Componente cervico-cranio-mandibolare (traumi pregressi + sintomi ATM/masticazione + reperti cervicali in O).",
+        "[Ipotesi di lavoro — confidenza bassa] Sollecitazione biomeccanica cronica su stazioni coxo-femorali e catena assiale."
+      ],
+      "osservazioni_generiche": [],
+      "osservazioni_specifiche": null,
+      "categorizzazione_sintomi": {
+        "risolti": [],
+        "persistenti": [
+          "Alla spalla, referto RM spalla menziona Viso omogenei sovraspinato nell'a zona critica del fenomenidendinosi e piccola regione parcellare.",
+          "Si sveglia stanca.",
+          "Un osteopata ha riscontrato una verticalizzazione dell'a cervicale con andamento scorretto.",
+          "A livello lombare, lombosacrale prima dell'a caduta da cavallo.",
+          "Alla mano, riferisce inoltre parestesia/addormentamento dell'a mano (anche notturno / a riposo).",
+          "Nte ha manifestato sintomi vestibolari (vertigini.",
+          "Sensazione di instabilità.",
+          "Pressione alla testa.",
+          "Sensazione di barcollamento come."
+        ],
+        "nuovi": []
+      },
+      "trend_evolutivo": "In valutazione evolutiva",
+      "scc": 70.0,
+      "score_complessita": 70.0,
+      "livello_certezza_globale": "basso",
+      "valutazione_interpretativa": {
+        "sintesi_interpretativa": "Il quadro attuale riguarda si sveglia stanca; Un osteopata ha riscontrato una verticalizzazione della cervicale con andamento scorretto; lombosacrale prima della caduta da cavallo. In sintesi interpretativa: contesto di traumi cranio-facciali pregressi coerente con il distretto cervico-mandibolare attuale; rete somatica con 4 nodi Tc≥1 (pattern di rigidità segmentaria con focus su modulo scapolo-palmare dx, modulo cranio-facciale).",
+        "sintesi_fonte": "legacy",
+        "sintesi_blocchi": [],
+        "snapshot_rete": {
+          "nodi_tc_positivi": 4,
+          "pattern_prevalente": "Pattern di rigidità segmentaria con focus su Modulo Scapolo-Palmare DX, Modulo Cranio-Facciale",
+          "moduli_critici": [
+            "Modulo Scapolo-Palmare DX",
+            "Modulo Cranio-Facciale",
+            "Modulo Scapolo-Palmare SN"
+          ]
+        },
+        "dinamica_sistemi": [
+          {
+            "sistema": "Cefalico-cervicale / ATM",
+            "filoni": [
+              "Un osteopata ha riscontrato una verticalizzazione della cervicale con andamento scorretto"
+            ],
+            "nota": ""
+          },
+          {
+            "sistema": "Assiale (dorsale-lombare-sacrale)",
+            "filoni": [
+              "lombosacrale prima della caduta da cavallo",
+              "Riferisce inoltre parestesia/addormentamento della mano (anche notturno / a riposo)",
+              "Mano: Riferisce inoltre parestesia/addormentamento della mano (anche notturno / a riposo)",
+              "nte ha manifestato sintomi vestibolari (vertigini, sensazione di instabilità, ritardo visivo, pressione alla testa, sensazione di barcollame",
+              "È caduta da cavallo"
+            ],
+            "nota": ""
+          },
+          {
+            "sistema": "Pelvico-coxofemorale",
+            "filoni": [
+              "si sveglia stanca"
+            ],
+            "nota": ""
+          },
+          {
+            "sistema": "Periferico superiore",
+            "filoni": [
+              "Referto RM spalla menziona 'viso omogenei sovraspinato nella zona critica del fenomenidendinosi e piccola regione parcellare. Distrazione'"
+            ],
+            "nota": ""
+          }
+        ],
+        "indicatori": {
+          "riga_rapida": "Intensità sintomi (VAS) 7.4/10 | Complessità sistemica (SCC) 70/100 | PHS 5.0/10 | Priorità media | Urgenza routine",
+          "certezza_globale": "basso",
+          "certezza_motivazione": "Prima visita o filoni clinici ancora da confermare al follow-up."
+        },
+        "ipotesi_sintesi": [
+          "Componente cervico-cranio-mandibolare (traumi pregressi + sintomi ATM/masticazione + reperti cervicali in O)",
+          "Sollecitazione biomeccanica cronica su stazioni coxo-femorali e catena assiale"
+        ]
+      }
+    },
+    "plan": {
+      "suggerimenti_terapeutici": [],
+      "interventi_in_seduta": [],
+      "esercizi_autocura": [
+        "Esercizi di respirazione diaframmatica/costale"
+      ],
+      "esami_da_prescrivere": [],
+      "monitoraggio_followup": [],
+      "raccomandazioni_immediate": [],
+      "terapie_prescritte": [],
+      "esami_consigliati": [],
+      "monitoraggio": "da definire con il terapista",
+      "terapie_in_corso": [
+        "Fisioterapia in corso (altro professionista / percorso già avviato)."
+      ],
+      "_plan_output_preferences": {
+        "register": "tecnico",
+        "link_problema": false,
+        "use_catalog_aliases": false,
+        "granularity": "detailed"
+      },
+      "_plan_output_formatted": true,
+      "_plan_terapie_buckets": true,
+      "_plan_arricchito_grezzo": true,
+      "suggerimenti_sistema": [
+        "Considerare valutazione HRV per stato neurovegetativo/stress",
+        "Considerare analisi PTF per diffusione del dolore"
+      ]
+    },
+    "_box_anamnesi_assicura": true,
+    "red_flags": [
+      {
+        "categoria": "neurologico",
+        "keyword": "formicolio",
+        "trovato": true,
+        "gravita": "alta",
+        "descrizione": "Trovato termine: 'formicolio' - Categoria: neurologico",
+        "azione_raccomandata": "Valutazione medica urgente",
+        "tipo_segnale": "alert_clinico"
+      },
+      {
+        "categoria": "neurologico",
+        "keyword": "instabilità",
+        "trovato": true,
+        "gravita": "alta",
+        "descrizione": "Trovato termine: 'instabilità' - Categoria: neurologico",
+        "azione_raccomandata": "Valutazione medica urgente",
+        "tipo_segnale": "alert_clinico"
+      },
+      {
+        "categoria": "infettivo",
+        "keyword": "calore",
+        "trovato": true,
+        "gravita": "media",
+        "descrizione": "Trovato termine: 'calore' - Categoria: infettivo",
+        "azione_raccomandata": "Valutazione medica",
+        "tipo_segnale": "segnale_da_verificare"
+      },
+      {
+        "categoria": "vascolare",
+        "keyword": "freddo",
+        "trovato": true,
+        "gravita": "media",
+        "descrizione": "Trovato termine: 'freddo' - Categoria: vascolare",
+        "azione_raccomandata": "Valutazione clinica prioritaria",
+        "tipo_segnale": "alert_clinico"
+      }
+    ],
+    "_paziente_antropometria": {
+      "eta": 38,
+      "sesso": null,
+      "peso": null,
+      "altezza": null,
+      "bmi": null,
+      "fonte": "anagrafica"
+    },
+    "_pipeline_warnings": [
+      {
+        "codice": "codici_in_post",
+        "titolo": "Codici in post",
+        "messaggio": "MAX_TOKENS gestito in lean: S+O accettati; P1/ICD riempiti in post (integra_motivi_p1 / agente ICD). Nessun secondo dump monolitico.",
+        "severita": "info"
+      }
+    ],
+    "_o_p_arricchito_grezzo": true,
+    "_soap_s_agent_report": {
+      "grezzo_domains": [
+        "cervicale",
+        "lombare",
+        "mandibolare",
+        "mano",
+        "masticazione",
+        "spalla"
+      ],
+      "s_domains": [
+        "cervicale",
+        "lombare",
+        "mandibolare",
+        "mano",
+        "masticazione",
+        "spalla"
+      ],
+      "gaps": [
+        {
+          "kind": "laterality",
+          "detail": "missing_laterality:mano:sinistra",
+          "evidence": "sinistra",
+          "proposed_patch": "mano sinistra"
+        }
+      ],
+      "applied": true,
+      "patches_applied": [
+        "anti_dump_asr",
+        "anti_shrink_domains_under_lock"
+      ],
+      "skipped_reason": "",
+      "step1_enriched": false,
+      "ok": false,
+      "n_gaps": 1
+    },
+    "_memoria_anamnestica_seeded": true,
+    "_conformita_gate": {
+      "esito": "ok",
+      "n_hard": 0,
+      "n_soft": 0,
+      "violazioni": [],
+      "regole": [],
+      "rimedi": {
+        "rf_rimossi": 0,
+        "anamnesi_split": 0,
+        "anamnesi_dedup": 0,
+        "anamnesi_dropped": 1,
+        "anamnesi_lato_strip": 0,
+        "sintomi_apr_rimossi": 0,
+        "codici_p1_p2_coerenza": 0
+      },
+      "pre_rimedi": {
+        "esito": "ok",
+        "n_hard": 0,
+        "n_soft": 0,
+        "regole": [],
+        "violazioni": []
+      }
+    },
+    "_smart_scheda": {
+      "version": 13,
+      "step": "step4_scheda_smart",
+      "quadro_clinico": "Paziente presenta dolore alla spalla destra insorto sollevando un peso. La RM evidenzia tendinosi e piccola lesione parcellare della cuffia dei rotatori. Riferisce inoltre sintomi vestibolari insorti dopo manipolazione cervicale.",
+      "red_flags": [
+        "? Neurologico · instabilità — Azione: Valutare la stabilità cervicale e la presenza di deficit neurologici focali; monitorare i sintomi vestibolari."
+      ],
+      "red_flags_items": [
+        {
+          "segnale": "? Neurologico! · (formicolio, instabilità)",
+          "azione": "Valutazione medica urgente"
+        },
+        {
+          "segnale": "? Infettivo · (calore)",
+          "azione": "Valutazione medica"
+        },
+        {
+          "segnale": "? Vascolare · (freddo)",
+          "azione": "Valutazione clinica prioritaria"
+        }
+      ],
+      "yellow_flags": [],
+      "interpretazione": "",
+      "andamento_sintomi": "Dolore alla spalla destra (VAS 7/10) con limitazione funzionale. Sintomi vestibolari quali vertigini, instabilità, ritardo visivo e pressione cranica persistono da tre giorni, con sensazione di instabilità anche a riposo. Riferisce anche dolore alla schiena e sensazione di gonfiore addominale",
+      "piano": "In seduta: Valutazione ATM e cervicale, test neurologici specifici, trattamento mirato alla spalla e alle disfunzioni riscontrate.\nPercorso: Monitoraggio sintomi vestibolari e neurologici.\nCasa: Esercizi di respirazione diaframmatica/costale.\nFollow-up: Da definire in base alla risposta al trattamento.",
+      "has_content": true,
+      "built_at": "2026-10-07T22:24:19+00:00",
+      "source": "llm",
+      "red_flags_fp": [
+        "infettivo|calore|in_attesa",
+        "neurologico|formicolio|in_attesa",
+        "neurologico|instabilità|in_attesa",
+        "vascolare|freddo|in_attesa"
+      ],
+      "percorso_n_prior": 0,
+      "nota_collega": "Egregio collega,\n\nti invio il paziente P-DB11B9.\n\nPaziente presenta dolore alla spalla destra insorto sollevando un peso. La RM evidenzia tendinosi e piccola lesione parcellare della cuffia dei rotatori. Riferisce inoltre sintomi vestibolari insorti dopo manipolazione cervicale. Dolore alla spalla destra (VAS 7/10) con limitazione funzionale.\n\nSegnalo in particolare: ? Neurologico! (Valutazione medica urgente); ? (Valutazione medica).\n\nPer il collega può essere utile: Valutazione ATM e cervicale, test neurologici specifici, trattamento mirato alla spalla e alle disfunzioni riscontrate; Monitoraggio sintomi vestibolari e neurologici.\n\nCordiali saluti,\nDaniele Della Posta\nStudio Osteodan\n",
+      "nota_collega_paziente_id": "P-DB11B9"
+    },
+    "_profilo_percorso_operatore": "inquadramento",
+    "_profilo_percorso_fonte": "operatore",
+    "_natura_seduta_operatore": "nuovo_sintomo",
+    "_assessment_da_codici": true,
+    "_assessment_referto_compose": true,
+    "fse_metadata": {
+      "tipo_documento": "Relazione/Referto (SOAP)",
+      "data_prestazione": "2026-07-16 16:00:00",
+      "setting": "Studio",
+      "durata_minuti": 45,
+      "include_cf_in_pdf": false,
+      "tecniche": [],
+      "strumenti": [],
+      "obiettivi": [],
+      "prossimi_passi": [
+        "da definire con il terapista"
+      ]
+    },
+    "classificazione_icd": [],
+    "_soap_pipeline_b_polished": true
+  }
+}
